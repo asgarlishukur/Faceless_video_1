@@ -1,0 +1,856 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "pele-pilot",
+  "language": "az",
+  "title": "Pele 17 yaşında necə dünya çempionu oldu?",
+  "question": "Pele 17 yaşında necə dünya çempionu oldu?",
+  "palette": {
+    "red": "#C9473A",
+    "mustard": "#EDBE55",
+    "sky": "#9CCAE4"
+  },
+  "thumbnail": {
+    "text": "17 yaşında çempion",
+    "numeral": "17",
+    "hero": "pele_teen",
+    "color": "red"
+  },
+  "cast": {
+    "pele_teen": {
+      "name": "Pele (17)",
+      "look": {
+        "age": "teen",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#FCD228",
+          "trim": "#148C46",
+          "number": 10
+        },
+        "pants": {
+          "color": "#2846A0"
+        },
+        "socks": "#FFFFFF",
+        "shoes": "#2B2135"
+      }
+    },
+    "pele_kid": {
+      "name": "Pele (uşaq)",
+      "look": {
+        "age": "kid",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#F2EEE4",
+          "trim": "#C9473A"
+        },
+        "pants": {
+          "color": "#6B5B4B"
+        },
+        "socks": "#7A4A2E",
+        "shoes": "#7A4A2E"
+      }
+    },
+    "dondinho": {
+      "name": "Dondinyo (ata)",
+      "look": {
+        "age": "adult",
+        "skin": "#6E4129",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "mustache": true,
+        "shirt": {
+          "color": "#FFFFFF",
+          "trim": "#2B2135",
+          "stripes": "#C9473A"
+        },
+        "pants": {
+          "color": "#2B2135"
+        },
+        "socks": "#2B2135"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki_pele",
+      "title": "Pelé — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pel%C3%A9",
+      "license": "CC BY-SA 4.0 (facts only, no text reused)"
+    },
+    {
+      "id": "wiki_final",
+      "title": "1958 FIFA World Cup final — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1958_FIFA_World_Cup_final",
+      "license": "CC BY-SA 4.0 (facts only)"
+    },
+    {
+      "id": "britannica",
+      "title": "Pelé | Biography, Britannica",
+      "url": "https://www.britannica.com/biography/Pele-Brazilian-athlete"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "1958 World Cup final was played in Sweden; Brazil beat Sweden 5–2 and Pelé scored twice.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s01_hook"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Pelé was 17 years old at the 1958 final.",
+      "sources": [
+        "wiki_pele",
+        "wiki_final"
+      ],
+      "scenes": [
+        "s01_hook",
+        "s05_question"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "His father, known as Dondinho, was a footballer.",
+      "sources": [
+        "wiki_pele",
+        "britannica"
+      ],
+      "scenes": [
+        "s02_father"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Pelé was born in 1940 in Três Corações, Brazil.",
+      "sources": [
+        "wiki_pele",
+        "britannica"
+      ],
+      "scenes": [
+        "s03_map"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "He grew up in Bauru, São Paulo state.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s03_map"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The family could not afford a football; he played with a sock stuffed with newspaper.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s04_sockball"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "purpose": "Cold open on the most interesting moment.",
+      "background": {
+        "type": "stadium",
+        "params": {
+          "time": "day"
+        }
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.06
+        ],
+        "focus": [
+          1100,
+          560
+        ]
+      },
+      "narration": {
+        "text": "Bu, 1958-ci il, İsveçdə dünya çempionatının finalıdır. Mənim cəmi 17 yaşım var və bu gün iki qol vuracağam."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 700,
+          "y": 190,
+          "visible": false,
+          "params": {
+            "left": "BRA",
+            "right": "SWE",
+            "score": [
+              0,
+              0
+            ],
+            "label": "FİNAL · 1958"
+          }
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 1380,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left",
+          "params": {
+            "tag": "PELE"
+          }
+        },
+        {
+          "id": "age",
+          "kind": "text",
+          "text": "17 YAŞ",
+          "style": "tag",
+          "x": 1000,
+          "y": 520,
+          "visible": false
+        },
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 1120,
+          "y": 930,
+          "scale": 0.55,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "board",
+          "at": {
+            "word": "finalıdır"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "pele",
+          "at": {
+            "word": "Mənim"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "age",
+          "at": {
+            "word": "17"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "ball",
+          "at": {
+            "word": "gün"
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "phrase": "iki qol"
+          },
+          "params": {
+            "score": [
+              5,
+              2
+            ]
+          }
+        },
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "qol"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "pele",
+          "at": {
+            "word": "qol"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "pele",
+          "at": {
+            "word": "qol"
+          },
+          "params": {
+            "height": 70
+          }
+        },
+        {
+          "do": "sfx",
+          "target": "audio",
+          "at": {
+            "word": "vuracağam"
+          },
+          "params": {
+            "name": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_father",
+      "purpose": "Introduce the narrator and the father.",
+      "background": {
+        "type": "home_interior",
+        "params": {
+          "mood": "warm"
+        }
+      },
+      "transition_in": "wipe_left",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Mən Peleyəm. Bizim evdə ilk futbolçu atam idi. Onu hamı Dondinyo deyə tanıyırdı."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 640,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "params": {
+            "tag": "MƏN"
+          }
+        },
+        {
+          "id": "father",
+          "kind": "character",
+          "ref": "dondinho",
+          "x": 1260,
+          "y": 985,
+          "visible": false,
+          "facing": "left",
+          "params": {
+            "tag": "ATAM"
+          }
+        },
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 960,
+          "y": 930,
+          "scale": 0.5,
+          "visible": false
+        },
+        {
+          "id": "name",
+          "kind": "text",
+          "text": "DONDİNYO",
+          "style": "label",
+          "x": 960,
+          "y": 330,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "kid",
+          "at": {
+            "word": "Peleyəm"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "ball",
+          "at": {
+            "word": "futbolçu"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "father",
+          "at": {
+            "word": "atam"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "atam"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "name",
+          "at": {
+            "word": "Dondinyo"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "father",
+          "at": {
+            "word": "Dondinyo"
+          },
+          "params": {
+            "pose": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_map",
+      "purpose": "Birthplace and the move, on the map.",
+      "background": {
+        "type": "map"
+      },
+      "transition_in": "iris",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.05
+        ],
+        "focus": [
+          1000,
+          560
+        ]
+      },
+      "narration": {
+        "text": "Mən 1940-cı ildə Braziliyada, Três Corações şəhərində doğuldum. Sonra ailəmizlə Bauru şəhərinə köçdük."
+      },
+      "elements": [
+        {
+          "id": "map",
+          "kind": "map",
+          "params": {
+            "bbox": [
+              -66,
+              -31,
+              -34,
+              -5
+            ],
+            "focus": [
+              "BRA"
+            ],
+            "title": "BRAZİLİYA"
+          }
+        },
+        {
+          "id": "year",
+          "kind": "text",
+          "text": "1940",
+          "style": "year",
+          "x": 1600,
+          "y": 200,
+          "visible": false
+        },
+        {
+          "id": "case",
+          "kind": "prop",
+          "ref": "suitcase",
+          "state": "open",
+          "x": 260,
+          "y": 930,
+          "scale": 0.9,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "year",
+          "at": {
+            "word": "1940-cı"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "phrase": "Três Corações"
+          },
+          "params": {
+            "pin": "tc",
+            "lon": -45.25,
+            "lat": -21.69,
+            "label": "Três Corações"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "case",
+          "at": {
+            "word": "ailəmizlə"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "word": "Bauru"
+          },
+          "params": {
+            "pin": "bauru",
+            "lon": -49.07,
+            "lat": -22.32,
+            "label": "Bauru"
+          }
+        },
+        {
+          "do": "set_state",
+          "target": "case",
+          "at": {
+            "word": "köçdük"
+          },
+          "params": {
+            "state": "closed"
+          }
+        },
+        {
+          "do": "map_route",
+          "target": "map",
+          "at": {
+            "word": "köçdük",
+            "offset": 0.25
+          },
+          "params": {
+            "from": "tc",
+            "to": "bauru",
+            "duration": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_sockball",
+      "purpose": "Poverty and the improvised ball.",
+      "background": {
+        "type": "street",
+        "params": {
+          "time": "day",
+          "road": "dirt"
+        }
+      },
+      "transition_in": "wipe_right",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.05
+        ]
+      },
+      "narration": {
+        "text": "Pulumuz az idi, top almaq çətin idi. Biz corabın içinə qəzet doldurub özümüzə top düzəldirdik."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 820,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "params": {
+            "tag": "BAURU"
+          }
+        },
+        {
+          "id": "paper",
+          "kind": "prop",
+          "ref": "newspaper",
+          "x": 1250,
+          "y": 900,
+          "scale": 0.8,
+          "visible": false
+        },
+        {
+          "id": "sock",
+          "kind": "prop",
+          "ref": "sockball",
+          "x": 1100,
+          "y": 900,
+          "scale": 0.7,
+          "visible": false
+        },
+        {
+          "id": "money",
+          "kind": "text",
+          "text": "PUL YOX",
+          "style": "tag",
+          "x": 1350,
+          "y": 300,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "kid",
+          "at": {
+            "time": "start"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "money",
+          "at": {
+            "word": "Pulumuz"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "çətin"
+          },
+          "params": {
+            "expression": "sad"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "money",
+          "at": {
+            "word": "corabın"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "paper",
+          "at": {
+            "word": "qəzet"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "paper",
+          "at": {
+            "word": "doldurub",
+            "edge": "end"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "sock",
+          "at": {
+            "word": "top",
+            "occurrence": 2
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "top",
+            "occurrence": 2
+          },
+          "params": {
+            "expression": "happy"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "kid",
+          "at": {
+            "word": "düzəldirdik"
+          },
+          "params": {
+            "pose": "kick"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "sock",
+          "at": {
+            "word": "düzəldirdik",
+            "offset": 0.1
+          },
+          "params": {
+            "height": 160,
+            "duration": 0.7
+          },
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "id": "s05_question",
+      "purpose": "State the episode's question and promise the story.",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "red",
+          "numeral": "17",
+          "numeral_color": "mustard"
+        }
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "hold": 1.2,
+      "narration": {
+        "text": "Bəs corab topla oynayan bu uşaq necə oldu ki, cəmi 17 yaşında dünya çempionu oldu?"
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 560,
+          "y": 985,
+          "visible": false,
+          "speaker": false
+        },
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 1380,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "cup",
+          "kind": "prop",
+          "ref": "trophy",
+          "x": 980,
+          "y": 930,
+          "scale": 0.8,
+          "visible": false
+        },
+        {
+          "id": "q",
+          "kind": "text",
+          "text": "NECƏ?",
+          "style": "question",
+          "x": 960,
+          "y": 170,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "kid",
+          "at": {
+            "word": "uşaq"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "q",
+          "at": {
+            "word": "necə"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "teen",
+          "at": {
+            "word": "17"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "cup",
+          "at": {
+            "word": "çempionu"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "teen",
+          "at": {
+            "word": "çempionu"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "çempionu"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        },
+        {
+          "do": "camera_zoom",
+          "target": "camera",
+          "at": {
+            "word": "oldu",
+            "occurrence": 2,
+            "edge": "end"
+          },
+          "params": {
+            "zoom": 1.25,
+            "x": 960,
+            "y": 650,
+            "duration": 2.0
+          }
+        }
+      ]
+    }
+  ]
+}

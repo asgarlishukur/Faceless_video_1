@@ -1,0 +1,39 @@
+# Unit prices used for cost estimates. Checked 2026-11-28; edit when providers change prices.
+# Anything marked ASSUMPTION could not be confirmed from the official page.
+llm:
+  claude-opus-5-5:   {input_per_1m: 4.00, output_per_1m: 20.00, cache_read_per_1m: 0.20}   # Anthropic pricing (claude-api reference, 2026-11)
+  claude-sonnet-5-5: {input_per_1m: 2.00, output_per_1m: 10.00, cache_read_per_1m: 0.10}
+  claude-haiku-5-5:  {input_per_1m: 0.10, output_per_1m: 0.50, cache_read_per_1m: 0.01}
+  default:           {input_per_1m: 4.00, output_per_1m: 20.00, cache_read_per_1m: 0.20}
+tts:
+  azure:  {usd_per_1m_chars: 15.00, free_chars_per_month: 500000}   # ASSUMPTION: price blank on azure.microsoft.com page; F0 free 0.5M chars/month confirmed
+  espeak: {usd_per_1m_chars: 0.0}
+image:
+  none: {usd_per_image: 0.0}
+  fal:  {usd_per_image: 0.003}     # ASSUMPTION: FLUX schnell ~$0.003/megapixel
+  openai: {usd_per_image: 0.011}   # ASSUMPTION: gpt-image-1-mini, low quality 1024px
+video_qa:
+  gemini-2.5-flash: {tokens_per_second: 290, input_per_1m: 0.30, output_per_1m: 2.50}   # ai.google.dev/gemini-api/docs/pricing; ~258 video + 32 audio tokens/s (audio billed $1.00/1M, folded in conservatively below)
+  default:          {tokens_per_second: 290, input_per_1m: 0.40, output_per_1m: 2.50}
+compute:
+  github_actions: {usd_per_minute: 0.0}      # public repo: free. Private repo: 2,000 free min/month, then ~$0.008/min (ASSUMPTION)
+  github_actions_private_overage: {usd_per_minute: 0.008}
+storage:
+  r2: {usd_per_gb_month: 0.015, free_gb: 10}  # Cloudflare R2; no egress fees
+
+# Per-episode usage assumptions (6-minute episode) used by `studio estimate`
+assumptions:
+  minutes: 6
+  narration_chars: 6000          # ~850 Azerbaijani words
+  llm_calls:
+    - {purpose: topic_scoring, input: 8000,  output: 2000}   # weekly, divided by episodes/week
+    - {purpose: research_notes, input: 30000, output: 4000}
+    - {purpose: script,        input: 12000, output: 6000}
+    - {purpose: scenes_json,   input: 20000, output: 16000}
+    - {purpose: repair_or_fix, input: 20000, output: 8000}
+    - {purpose: metadata,      input: 6000,  output: 1500}
+  new_images: 4
+  qa_passes: 2                   # initial QA + one re-check after an auto-fix
+  render_minutes: 18
+  storage_gb_per_episode: 0.6
+  episodes_per_month: 13

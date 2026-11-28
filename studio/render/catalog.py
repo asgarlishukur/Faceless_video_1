@@ -1,0 +1,73 @@
+"""Single source of truth for what the renderer supports.
+
+Claude is given this catalog (via `catalog_for_prompt()`) and the validator
+rejects any scenes.json that uses something not listed here.
+"""
+from __future__ import annotations
+
+BACKGROUNDS = {
+    "stadium": {"params": {"time": ["day", "night"], "crowd": "bool", "numeral": "string"}, "desc": "Stadium side view: stands with crowd, pitch, floodlights."},
+    "home_interior": {"params": {"mood": ["warm", "evening"]}, "desc": "Modest family room: wall, window, table, framed picture."},
+    "street": {"params": {"time": ["day", "evening"], "road": ["dirt", "paved"]}, "desc": "Small-town street with low colourful houses."},
+    "pitch_topdown": {"params": {}, "desc": "Top-down tactical pitch for formations and movement arrows."},
+    "paper": {"params": {"color": "palette"}, "desc": "Plain textured paper colour card; for titles, questions, timelines."},
+    "poster": {"params": {"color": "palette", "numeral": "string", "numeral_color": "palette"}, "desc": "Flat poster colour with a giant graphic numeral (age, year, shirt number)."},
+    "map": {"params": {}, "desc": "Ocean colour; use together with a `map` element."},
+}
+
+ELEMENT_KINDS = {
+    "character": "Character from the episode cast (`ref` = cast id). Anchor: feet (bottom-centre). Optional `params.tag` shows a tilted name tag above the head (e.g. \"ATAM\").",
+    "prop": "Object from the prop catalog (`ref`). Anchor: bottom-centre.",
+    "text": "On-screen label/title (`text`, `style`). Anchor: centre.",
+    "scoreboard": "Match scoreboard (`params.left`, `params.right`, `params.score`, `params.label`).",
+    "map": "Map filling the frame (`params.bbox` [lon0,lat0,lon1,lat1], `params.focus` ISO3 list, `params.title`).",
+    "timeline": "Horizontal timeline (`params.start`, `params.end` years).",
+}
+
+PROPS = {
+    "suitcase": {"states": ["open", "closed"], "desc": "Old travel suitcase; `set_state closed` animates the lid shut."},
+    "sockball": {"states": [], "desc": "Ball made of a stuffed sock tied with string."},
+    "football": {"states": [], "desc": "1950s leather football."},
+    "newspaper": {"states": [], "desc": "Folded newspaper."},
+    "trophy": {"states": [], "desc": "Generic golden cup (not a real trophy design)."},
+    "shoe_box": {"states": [], "desc": "Shoe-shine box."},
+}
+
+TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag"]
+
+POSES = ["stand", "wave", "cheer", "point", "kick"]
+EXPRESSIONS = ["neutral", "happy", "sad", "surprised", "determined"]
+
+# action -> allowed element kinds + params (name -> type / enum)
+ACTIONS = {
+    "enter": {"kinds": ["character", "prop", "text", "scoreboard", "timeline"], "params": {"from": ["left", "right", "bottom", "top"], "duration": "number"}, "desc": "Slide in from an edge."},
+    "exit": {"kinds": ["character", "prop", "text", "scoreboard", "timeline"], "params": {"to": ["left", "right", "bottom", "top"], "duration": "number"}, "desc": "Slide out."},
+    "pop_in": {"kinds": ["character", "prop", "text", "scoreboard", "timeline"], "params": {"duration": "number"}, "desc": "Scale up with a bounce."},
+    "pop_out": {"kinds": ["character", "prop", "text", "scoreboard", "timeline"], "params": {"duration": "number"}, "desc": "Scale down and disappear."},
+    "fade_in": {"kinds": ["character", "prop", "text", "scoreboard", "timeline", "map"], "params": {"duration": "number"}, "desc": "Fade in."},
+    "fade_out": {"kinds": ["character", "prop", "text", "scoreboard", "timeline", "map"], "params": {"duration": "number"}, "desc": "Fade out."},
+    "move_to": {"kinds": ["character", "prop", "text"], "params": {"x": "number", "y": "number", "duration": "number"}, "desc": "Move to position."},
+    "jump": {"kinds": ["character", "prop"], "params": {"height": "number", "duration": "number"}, "desc": "Hop (joy, goal)."},
+    "pose": {"kinds": ["character"], "params": {"pose": POSES}, "desc": "Change body pose."},
+    "expression": {"kinds": ["character"], "params": {"expression": EXPRESSIONS}, "desc": "Change face."},
+    "set_state": {"kinds": ["prop"], "params": {"state": "string", "duration": "number"}, "desc": "Prop state change (e.g. suitcase closed)."},
+    "score_set": {"kinds": ["scoreboard"], "params": {"score": "pair"}, "desc": "Update the score with a flip animation."},
+    "map_pin": {"kinds": ["map"], "params": {"pin": "string", "lon": "number", "lat": "number", "label": "string"}, "desc": "Drop a labelled city pin."},
+    "map_route": {"kinds": ["map"], "params": {"from": "string", "to": "string", "duration": "number", "icon": ["suitcase", "none"]}, "desc": "Draw an animated path between two pins."},
+    "timeline_mark": {"kinds": ["timeline"], "params": {"year": "number", "label": "string"}, "desc": "Add a marker to a timeline."},
+    "camera_zoom": {"kinds": ["camera"], "params": {"zoom": "number", "x": "number", "y": "number", "duration": "number"}, "desc": "Zoom the camera towards a point."},
+    "shake": {"kinds": ["camera"], "params": {"duration": "number", "amplitude": "number"}, "desc": "Short camera shake (impact)."},
+    "sfx": {"kinds": ["audio"], "params": {"name": "sfx"}, "desc": "Play a sound effect."},
+}
+
+SFX = ["pop", "whoosh", "ding", "click", "cheer", "whistle", "thud", "paper", "suitcase", "tick"]
+
+TRANSITIONS = ["cut", "fade", "wipe_left", "wipe_right", "iris"]
+
+
+def catalog_for_prompt() -> dict:
+    return {
+        "backgrounds": BACKGROUNDS, "element_kinds": ELEMENT_KINDS, "props": PROPS, "text_styles": TEXT_STYLES,
+        "poses": POSES, "expressions": EXPRESSIONS, "actions": ACTIONS, "sfx": SFX, "transitions": TRANSITIONS,
+        "canvas": {"width": 1920, "height": 1080, "title_safe": [96, 54, 1824, 1026]},
+    }

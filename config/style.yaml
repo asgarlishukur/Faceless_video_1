@@ -1,0 +1,30 @@
+# Channel visual style. Flat vector poster look, bold outlines, limited warm palette,
+# two-tone (cel) shading, big graphic numerals in the background.
+# Change colours here; every background, prop, label and caption reads from this file.
+palette:
+  red: "#C9473A"
+  red_dark: "#A2362C"
+  mustard: "#EDBE55"
+  mustard_dark: "#D29B3A"
+  sky: "#9CCAE4"
+  sky_dark: "#74A9CB"
+  cream: "#F6EBD3"
+  cream_dark: "#E6D3AE"
+  ink: "#2B2135"
+  grass: "#88B15E"
+  grass_dark: "#769F50"
+  brown: "#9A5B3C"
+  white: "#FFFFFF"
+outline_px: 6
+cel_shading: 0.82        # multiplier for the shadow side of characters/props (1.0 = off)
+grain: true              # subtle paper grain
+captions:
+  font_px: 60
+  color: "white"
+  highlight: "mustard"
+  box: "ink"
+tags:                    # tilted sticker labels (name tags, places, years)
+  fill: "cream"
+  text: "ink"
+  accent: "red"
+  tilt_deg: -4
