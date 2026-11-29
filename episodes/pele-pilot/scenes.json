@@ -192,8 +192,8 @@
         {
           "id": "board",
           "kind": "scoreboard",
-          "x": 700,
-          "y": 190,
+          "x": 560,
+          "y": 330,
           "visible": false,
           "params": {
             "left": "BRA",
@@ -234,6 +234,15 @@
           "x": 1120,
           "y": 930,
           "scale": 0.55,
+          "visible": false
+        },
+        {
+          "id": "hl",
+          "kind": "text",
+          "text": "DÜNYA FİNALI!",
+          "style": "headline",
+          "x": 960,
+          "y": 115,
           "visible": false
         }
       ],
@@ -321,6 +330,13 @@
           "params": {
             "name": "cheer"
           }
+        },
+        {
+          "do": "pop_in",
+          "target": "hl",
+          "at": {
+            "word": "finalında"
+          }
         }
       ]
     },
@@ -380,10 +396,19 @@
         {
           "id": "name",
           "kind": "text",
-          "text": "DONDİNYO",
-          "style": "label",
+          "text": "ATAM: DONDİNYO",
+          "style": "fact",
           "x": 960,
           "y": 330,
+          "visible": false
+        },
+        {
+          "id": "hl",
+          "kind": "text",
+          "text": "MƏN PELEYƏM",
+          "style": "headline",
+          "x": 960,
+          "y": 115,
           "visible": false
         }
       ],
@@ -440,6 +465,13 @@
           },
           "params": {
             "pose": "wave"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "hl",
+          "at": {
+            "word": "Peleyəm"
           }
         }
       ]
@@ -626,6 +658,15 @@
           "x": 1350,
           "y": 300,
           "visible": false
+        },
+        {
+          "id": "hl",
+          "kind": "text",
+          "text": "CORAB TOP!",
+          "style": "headline",
+          "x": 960,
+          "y": 115,
+          "visible": false
         }
       ],
       "actions": [
@@ -719,6 +760,13 @@
             "duration": 0.7
           },
           "sfx": "thud"
+        },
+        {
+          "do": "pop_in",
+          "target": "hl",
+          "at": {
+            "word": "düzəldirdik"
+          }
         }
       ]
     },
@@ -777,7 +825,7 @@
           "id": "q",
           "kind": "text",
           "text": "NECƏ?",
-          "style": "question",
+          "style": "headline",
           "x": 960,
           "y": 170,
           "visible": false

@@ -25,7 +25,7 @@ from .props import prop_sprite
 from .style import P, cel_shade
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
-RENDER_VERSION = "r4"  # bump to invalidate segment caches after renderer changes
+RENDER_VERSION = "r6"  # bump to invalidate segment caches after renderer changes
 FPS = 30
 
 DEFAULT_DUR = {"enter": 0.6, "exit": 0.5, "pop_in": 0.45, "pop_out": 0.35, "fade_in": 0.4, "fade_out": 0.4, "move_to": 0.8,
@@ -132,6 +132,10 @@ class SceneRenderer:
         self.pace = scene.get("pace") or style_pace()
         self.impacts = [a.t0 for a in self.actions if a.sfx in ("pop", "ding", "whoosh", "kick", "crowd") or a.do in ("enter", "pop_in", "score_set", "map_pin", "jump")]
         self.shots = self._build_shots()
+        hl = {e["id"] for e in self.els if e["kind"] == "text" and e.get("style") == "headline"}
+        ts = [a.t0 for a in self.actions if a.target in hl and a.do in ("pop_in", "fade_in", "enter")]
+        ts += [0.0 for e in self.els if e["id"] in hl and e.get("visible", True)]
+        self._headline_t = min(ts) if ts else None
 
     # ------------------------------------------------------------ state
     def element_state(self, el: dict, t: float) -> dict:
@@ -380,7 +384,10 @@ class SceneRenderer:
                 paste(world, im, x, y)
             tag = (el.get("params") or {}).get("tag") if el["kind"] == "character" else None
             if tag:
-                tim = with_opacity(scaled(text_label(tag, "tag"), st["scale"]), st["opacity"])
+                # a big headline owns the top of the frame: name tags step aside while it is up
+                fade = 1.0 - clamp01((t - self._headline_t) / 0.2) if self._headline_t is not None else 1.0
+                tim = with_opacity(scaled(text_label(tag, "tag"), st["scale"]), st["opacity"] * fade) if fade > 0.01 else None
+            if tag and tim is not None:
                 paste(world, tim, st["x"] + st["dx"] - tim.width / 2, y - tim.height - 18)
         z, fx, fy = self.camera(t)
         if parallax:
@@ -449,7 +456,7 @@ class SceneRenderer:
             q = ease_out(t / dur)
             sgn = 1 if kind == "whip_left" else -1
             r = int(60 * (1 - q)) + 1
-            moved = Image.new("RGBA", (W, H), P("ink"))
+            moved = Image.new("RGBA", (W, H), P("mustard"))
             blurred = world.filter(ImageFilter.BoxBlur(r)) if r > 2 else world
             # horizontal-only smear: blur a squashed copy
             if r > 2:

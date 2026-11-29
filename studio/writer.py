@@ -27,6 +27,7 @@ def write_script(research: dict, ep, cfg: dict, ledger: CostLedger, out: Path) -
     user = json.dumps({
         "channel_language": lang, "target_words": target_words(minutes, lang), "hero": ep.person,
         "story_angle": ep.angle, "question": ep.question, "sources": sources,
+        "tone": cfg.get("tone", {}),
     }, ensure_ascii=False)
     script = llm.ask_json(_p("script_system.md"), user, model=cfg["llm"]["model"], effort=cfg["llm"].get("effort", "high"),
                           ledger=ledger, purpose="script", est_usd=0.6)
@@ -40,7 +41,8 @@ def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger
         "\n\nJSON SCHEMA:\n" + json.dumps(SCHEMA, ensure_ascii=False) + \
         "\n\nEXAMPLE (a short pilot; real episodes are 5–7 minutes):\n" + json.dumps(example, ensure_ascii=False)
     srcs = [{k: s[k] for k in ("id", "title", "url") if k in s} | {"license": s.get("license", "")} for s in research["sources"]]
-    user = json.dumps({"episode_id": ep.id, "language": cfg["channel"]["language"], "script": script, "sources": srcs},
+    user = json.dumps({"episode_id": ep.id, "language": cfg["channel"]["language"], "script": script, "sources": srcs,
+                       "tone": cfg.get("tone", {})},
                       ensure_ascii=False)
     doc = llm.ask_json(system, user, model=cfg["llm"]["model"], effort=cfg["llm"].get("effort", "high"), ledger=ledger,
                        purpose="scenes_json", est_usd=0.8)

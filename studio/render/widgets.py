@@ -10,8 +10,61 @@ from .style import P, style
 
 
 @lru_cache(maxsize=256)
+def _headline(text: str) -> Image.Image:
+    """Big poster headline: two-tone mustard letters, thick ink outline, hard drop shadow."""
+    from PIL import ImageChops
+
+    S = SS
+    f = font("display", 132 * S)
+    l, t, r, b = f.getbbox(text, stroke_width=12 * S)
+    w, h = r - l + 60 * S, b - t + 60 * S
+    ox, oy = 30 * S - l, 30 * S - t
+    shadow, sd = new_layer(w, h)
+    sd.text((ox + 10 * S, oy + 12 * S), text, font=f, fill=P("ink"), stroke_width=12 * S, stroke_fill=P("ink"))
+    im, d = new_layer(w, h)
+    im.alpha_composite(shadow)
+    d.text((ox, oy), text, font=f, fill=P("ink"), stroke_width=12 * S, stroke_fill=P("ink"))
+    mask = Image.new("L", (w, h), 0)
+    from PIL import ImageDraw as _D
+
+    _D.Draw(mask).text((ox, oy), text, font=f, fill=255)
+    fill, fd = new_layer(w, h)
+    mid = oy + (b - t) * 0.55
+    fd.rectangle([0, 0, w, mid], fill=P("mustard"))
+    fd.rectangle([0, mid, w, h], fill=P("mustard_dark"))
+    fd.rectangle([0, oy + (b - t) * 0.12, w, oy + (b - t) * 0.2], fill=P("cream"))  # highlight band
+    fill.putalpha(ImageChops.multiply(fill.getchannel("A"), mask))
+    im.alpha_composite(fill)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+def _ribbon(text: str) -> Image.Image:
+    """Fact ribbon (e.g. 'ATASI: DONDİNYO'): banner with notched ends."""
+    S = SS
+    f = font("display", 54 * S)
+    l, t, r, b = f.getbbox(text)
+    tw, th = r - l, b - t
+    padx, pady, notch = 46 * S, 16 * S, 26 * S
+    w, h = tw + 2 * padx + 20 * S, th + 2 * pady + 20 * S
+    im, d = new_layer(w, h)
+    x0, y0, x1, y1 = 4 * S, 4 * S, 4 * S + tw + 2 * padx, 4 * S + th + 2 * pady
+    cy = (y0 + y1) / 2
+    poly = [(x0, y0), (x1, y0), (x1 - notch, cy), (x1, y1), (x0, y1), (x0 + notch, cy)]
+    d.polygon([(x + 8 * S, y + 10 * S) for x, y in poly], fill=P("ink"))
+    d.polygon(poly, fill=P("red"), outline=P("ink"), width=6 * S)
+    d.text(((x0 + x1) / 2, cy), text, font=f, fill=P("cream"), anchor="mm")
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+@lru_cache(maxsize=256)
 def text_label(text: str, style_name: str) -> Image.Image:
     """Title/label/tag sprites. `tag` = tilted sticker like the reference's name tags."""
+    if style_name == "headline":
+        return _headline(text)
+    if style_name == "fact":
+        return _ribbon(text)
     S = SS
     st = style()["tags"]
     cfg = {

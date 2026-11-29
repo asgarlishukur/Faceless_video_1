@@ -33,7 +33,7 @@ PROPS = {
     "shoe_box": {"states": [], "desc": "Shoe-shine box."},
 }
 
-TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag"]
+TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag", "headline", "fact"]
 
 POSES = ["stand", "wave", "cheer", "point", "kick"]
 EXPRESSIONS = ["neutral", "happy", "sad", "surprised", "determined"]

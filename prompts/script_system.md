@@ -23,3 +23,12 @@ Return ONE JSON object, no prose, with this shape:
   "places": [{"name": "...", "lon": 0.0, "lat": 0.0, "source": "wiki_en"}],
   "thumbnail": {"text": "2–4 word hook", "numeral": "big number if any (age/year)"}
 }
+
+
+## Pace and tone (read `tone` in the input)
+- `tone.pace = fast`: open with the single most surprising moment in the first sentence (no greeting, no "today we…").
+  Short sentences (6–14 words). A new fact, turn or image every 1–2 sentences. Cut background that does not move the story.
+- `tone.profanity = mild`: you may use at most `tone.profanity_max_per_episode` mild, casual swear words in the narration
+  for emphasis (Azerbaijani street register, nothing slurs/sexual/hateful), never in the first
+  `tone.profanity_first_safe_s` seconds (~2.5 words per second), never in the title, description or thumbnail text,
+  and never presented as something the real person actually said. `none` = no swearing at all.

@@ -11,6 +11,15 @@ channel:
 
 mode: test                     # test | production. test never publishes publicly (uploads stay private / not uploaded).
 
+tone:
+  pace: fast            # fast = 2-4 s shots, a headline / fact ribbon every few seconds, hook in the first 3 s
+  # profanity: none | mild. mild = occasional casual swear words in the narrator's own voice (never a quote put in the
+  # hero's mouth as fact). YouTube limits ads when strong profanity is in the first seconds, in the title/thumbnail,
+  # or used a lot, so: never in the first 30 s, never in title / thumbnail / description, at most ~3 per episode, mild words only.
+  profanity: mild
+  profanity_first_safe_s: 30
+  profanity_max_per_episode: 3
+
 voice:
   engine: auto                 # auto = azure if AZURE_SPEECH_KEY is set, else offline espeak test voice
   azure_voice: az-AZ-BabekNeural
