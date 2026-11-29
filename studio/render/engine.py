@@ -25,7 +25,7 @@ from .props import prop_sprite
 from .style import P, cel_shade
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
-RENDER_VERSION = "r1"  # bump to invalidate segment caches after renderer changes
+RENDER_VERSION = "r4"  # bump to invalidate segment caches after renderer changes
 FPS = 30
 
 DEFAULT_DUR = {"enter": 0.6, "exit": 0.5, "pop_in": 0.45, "pop_out": 0.35, "fade_in": 0.4, "fade_out": 0.4, "move_to": 0.8,
@@ -129,6 +129,9 @@ class SceneRenderer:
         self.chunks = chunk_words(timing.words) if timing.words else []
         self.layout_issues: list[str] = []
         self._cel_cache: dict = {}
+        self.pace = scene.get("pace") or style_pace()
+        self.impacts = [a.t0 for a in self.actions if a.sfx in ("pop", "ding", "whoosh", "kick", "crowd") or a.do in ("enter", "pop_in", "score_set", "map_pin", "jump")]
+        self.shots = self._build_shots()
 
     # ------------------------------------------------------------ state
     def element_state(self, el: dict, t: float) -> dict:
@@ -195,11 +198,110 @@ class SceneRenderer:
                 st["marks"].append((int(pr["year"]), pr.get("label", ""), p))
         return st
 
+    # ------------------------------------------------------------ camera
+    def _focus_of(self, tgt: str, t: float):
+        """Framing point for an element: for characters the upper body (head always in frame)."""
+        el = next((e for e in self.els if e["id"] == tgt), None)
+        if el is None or el["kind"] == "map":
+            return None
+        st = self.element_state(el, t + 0.6)
+        sc = st["scale"] or 1.0
+        x, y = st["x"] + st["dx"], st["y"] + st["dy"]
+        if el["kind"] in ("character", "prop"):
+            im = self.sprite_for(el, st, t)
+            h = (im.height if im is not None else 600) * sc
+            top = y - h - (90 if el["kind"] == "character" and (el.get("params") or {}).get("tag") else 30)
+            # put the top of the head ~12% below the top of a 1.42x frame
+            return (x, top + H / 1.42 * 0.5 - H / 1.42 * 0.12, el["kind"])
+        return (x, y, el["kind"])
+
+    def _build_shots(self) -> list[dict]:
+        """Auto 'editor': cut the scene into short shots that frame whatever just happened.
+
+        Fast pace = a new framing every ~1.6-2.8 s, chosen at action times (enter, pop, score, pin),
+        alternating hard cuts and snap zooms, with a wide shot between close framings."""
+        cam = self.scene.get("camera") or {}
+        z0 = cam.get("zoom", [1.0, 1.04])[0]
+        fx, fy = cam.get("focus", [W / 2, H / 2])
+        shots = [{"t": 0.0, "z": z0, "x": fx, "y": fy, "snap": False}]
+        if self.pace != "fast" or any(a.do == "camera_zoom" for a in self.actions) or self.scene.get("auto_shots") is False:
+            return shots
+        dur = self.timing.duration
+        min_len, max_len = 1.3, 2.6
+        cand = []
+        for a in self.actions:
+            if a.do in ("enter", "pop_in", "score_set", "jump", "set_state", "move_to", "pose", "expression"):
+                f = self._focus_of(a.target, a.t0)
+                if f:
+                    cand.append((a.t0 + (0.25 if a.do == "enter" else 0.0), f))
+            elif a.do in ("map_pin", "map_route") and self.map_el:
+                pr = a.params
+                if a.do == "map_pin":
+                    x, y = self.proj(pr["lon"], pr["lat"])
+                    cand.append((a.t0, (x, y, "pin")))
+        cand.sort(key=lambda c: c[0])
+        last = 0.0
+        close = False
+        k = 0
+        for tc, (x, y, kind) in cand:
+            if tc - last < min_len or tc > dur - 0.8:
+                continue
+            k += 1
+            z = {"character": 1.42, "prop": 1.5, "text": 1.25, "scoreboard": 1.0, "pin": 1.3, "timeline": 1.0}.get(kind, 1.3)
+            if kind == "prop":
+                # never crop a nearby character's head to show a prop on the ground: frame them together
+                near = [e for e in self.els if e["kind"] == "character" and abs(e.get("x", W / 2) - x) < 520
+                        and self.element_state(e, tc + 0.3)["opacity"] > 0.5]
+                if near:
+                    f = self._focus_of(near[0]["id"], tc)
+                    x, y, z = (f[0] + x) / 2, f[1] + 40, 1.25
+            if z <= 1.0:  # big info widgets read best in a wide shot with everyone else
+                x, y = W / 2, H / 2
+            shots.append({"t": tc, "z": z, "x": x, "y": y, "snap": k % 2 == 1})
+            last, close = tc, True
+        # fill long gaps: alternate wide <-> medium on the speaker / centre
+        speaker = next((e for e in self.els if e.get("speaker")), None)
+        filled = [shots[0]]
+        for i, sh in enumerate(shots[1:] + [{"t": dur}]):
+            prev = filled[-1]
+            gap_t = prev["t"] + max_len
+            while sh["t"] - gap_t > min_len and gap_t < dur - 1.0:
+                wide = prev["z"] > 1.15
+                if wide:
+                    nz, nx, ny = 1.0, W / 2, H / 2
+                else:
+                    f = self._focus_of(speaker["id"], gap_t) if speaker else None
+                    nx, ny = (f[0], f[1]) if f else (W / 2 + (180 if len(filled) % 2 else -180), H / 2)
+                    nz = 1.28
+                prev = {"t": gap_t, "z": nz, "x": nx, "y": ny, "snap": not wide}
+                filled.append(prev)
+                gap_t = prev["t"] + max_len
+            if "z" in sh:
+                filled.append(sh)
+        return filled
+
     def camera(self, t: float) -> tuple[float, float, float]:
         cam = self.scene.get("camera") or {}
         z0, z1 = cam.get("zoom", [1.0, 1.04])
         fx, fy = cam.get("focus", [W / 2, H / 2])
-        z = lerp(z0, z1, ease_in_out(clamp01(t / max(self.timing.duration, 0.1))))
+        if len(self.shots) <= 1:
+            z = lerp(z0, z1, ease_in_out(clamp01(t / max(self.timing.duration, 0.1))))
+        else:
+            i = max(k for k, sh in enumerate(self.shots) if sh["t"] <= t)
+            sh = self.shots[i]
+            z, fx, fy = sh["z"], sh["x"], sh["y"]
+            if sh["snap"] and i > 0:
+                pv = self.shots[i - 1]
+                e = ease_out(clamp01((t - sh["t"]) / 0.16))
+                z, fx, fy = lerp(pv["z"], z, e), lerp(pv["x"], fx, e), lerp(pv["y"], fy, e)
+            z *= 1.0 + 0.022 * (t - sh["t"])  # continuous push-in inside every shot
+        if self.pace == "fast":
+            # never-still camera: slow hand-held style drift + a small bump on every impact
+            fx += math.sin(t * 0.9 + 1.3) * 16
+            fy += math.cos(t * 0.7) * 9
+            for ti in self.impacts:
+                if 0 <= t - ti < 0.28:
+                    z *= 1.0 + 0.035 * (1 - (t - ti) / 0.28)
         sx = sy = 0.0
         for a in self.actions:
             if a.target != "camera" or t < a.t0:
@@ -214,7 +316,7 @@ class SceneRenderer:
                 amp = a.params.get("amplitude", 14) * (1 - p)
                 sx += math.sin(t * 83) * amp
                 sy += math.cos(t * 67) * amp
-        return z, fx + sx, fy + sy
+        return max(1.0, z), fx + sx, fy + sy
 
     def speaking(self, t: float) -> bool:
         return any(w["start"] <= t <= w["end"] for w in self.timing.words)
@@ -251,7 +353,8 @@ class SceneRenderer:
 
     # ------------------------------------------------------------ frame
     def frame(self, t: float) -> Image.Image:
-        world = self.bg.copy()
+        parallax = self.pace == "fast" and self.map_el is None
+        world = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if parallax else self.bg.copy()
         ui = []
         for el in self.els:
             st = self.element_state(el, t)
@@ -264,7 +367,8 @@ class SceneRenderer:
             if im is None:
                 continue
             im = with_opacity(scaled(im, st["scale"]), st["opacity"])
-            bob = math.sin(t * 2.4 + hash(el["id"]) % 7) * 3 if el["kind"] == "character" else 0
+            amp = 6 if self.pace == "fast" else 3
+            bob = math.sin(t * 2.6 + hash(el["id"]) % 7) * amp if el["kind"] == "character" else 0
             anchor_bottom = el["kind"] in ("character", "prop")
             x = st["x"] + st["dx"] - im.width / 2
             y = (st["y"] + st["dy"] + bob - im.height) if anchor_bottom else (st["y"] + st["dy"] - im.height / 2)
@@ -279,11 +383,15 @@ class SceneRenderer:
                 tim = with_opacity(scaled(text_label(tag, "tag"), st["scale"]), st["opacity"])
                 paste(world, tim, st["x"] + st["dx"] - tim.width / 2, y - tim.height - 18)
         z, fx, fy = self.camera(t)
-        if abs(z - 1) > 0.002 or fx != W / 2 or fy != H / 2:
-            cw, ch = W / z, H / z
-            x0 = min(max(fx - cw / 2, 0), W - cw)
-            y0 = min(max(fy - ch / 2, 0), H - ch)
-            world = world.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+        if parallax:
+            # background moves at ~half the camera's speed -> depth
+            bz = 1.0 + (z - 1.0) * 0.5 + 0.03
+            bfx, bfy = W / 2 + (fx - W / 2) * 0.5, H / 2 + (fy - H / 2) * 0.5
+            out = _crop(self.bg, bz, bfx, bfy)
+            out.alpha_composite(_crop(world, z, fx, fy))
+            world = out
+        else:
+            world = _crop(world, z, fx, fy)
         for im, x, y in ui:
             paste(world, im, x, y)
         if self.burn_captions:
@@ -321,6 +429,8 @@ class SceneRenderer:
             if start <= t < end:
                 hi = next((k for k, wi in enumerate(ch) if words[wi]["start"] <= t <= words[wi]["end"] + 0.05), -1)
                 im = caption_image(tuple(words[wi]["text"] for wi in ch), hi)
+                if self.pace == "fast" and t - start < 0.14:
+                    im = scaled(im, 0.82 + 0.18 * back_out((t - start) / 0.14))
                 x, y = W / 2 - im.width / 2, H - 64 - im.height
                 if im.width > W - 192:
                     self.layout_issues.append(f"caption wider than title-safe area at {t:.2f}s")
@@ -329,10 +439,32 @@ class SceneRenderer:
 
     def _transition(self, world: Image.Image, t: float):
         kind = self.scene.get("transition_in", "cut")
-        dur = 0.4
+        dur = 0.24 if kind in ("whip_left", "whip_right", "flash", "punch") else 0.4
         if kind == "cut" or t >= dur:
             return
         p = ease_in_out(t / dur)
+        if kind in ("whip_left", "whip_right"):
+            from PIL import ImageFilter
+
+            q = ease_out(t / dur)
+            sgn = 1 if kind == "whip_left" else -1
+            r = int(60 * (1 - q)) + 1
+            moved = Image.new("RGBA", (W, H), P("ink"))
+            blurred = world.filter(ImageFilter.BoxBlur(r)) if r > 2 else world
+            # horizontal-only smear: blur a squashed copy
+            if r > 2:
+                sm = world.resize((W // 8, H), Image.BILINEAR).filter(ImageFilter.BoxBlur(r // 6 + 1)).resize((W, H), Image.BILINEAR)
+                blurred = Image.blend(sm, world, q)
+            paste(moved, blurred, sgn * W * 0.45 * (1 - q), 0)
+            world.paste(moved)
+            return
+        if kind == "flash":
+            world.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(235 * (1 - ease_out(t / dur))))))
+            return
+        if kind == "punch":
+            z = 1.18 - 0.18 * ease_out(t / dur)
+            world.paste(_crop(world.copy(), z, W / 2, H / 2))
+            return
         if kind == "fade":
             world.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - p)))))
         elif kind in ("wipe_left", "wipe_right"):
@@ -348,6 +480,22 @@ class SceneRenderer:
             ov = Image.new("RGBA", (W, H), P("ink"))
             ov.putalpha(mask)
             world.alpha_composite(ov)
+
+
+def _crop(im: Image.Image, z: float, fx: float, fy: float) -> Image.Image:
+    if abs(z - 1) <= 0.002 and abs(fx - W / 2) < 0.5 and abs(fy - H / 2) < 0.5:
+        return im.copy()
+    z = max(z, 1.0)
+    cw, ch = W / z, H / z
+    x0 = min(max(fx - cw / 2, 0), W - cw)
+    y0 = min(max(fy - ch / 2, 0), H - ch)
+    return im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+
+
+def style_pace() -> str:
+    from .style import style
+
+    return style().get("pace", "calm")
 
 
 def segment_hash(doc: dict, scene: dict, timing: SceneTiming, burn: bool) -> str:

@@ -14,9 +14,9 @@ mode: test                     # test | production. test never publishes publicl
 voice:
   engine: auto                 # auto = azure if AZURE_SPEECH_KEY is set, else offline espeak test voice
   azure_voice: az-AZ-BabekNeural
-  rate: "-5%"
+  rate: "+8%"
   espeak_voice: az
-  espeak_wpm: 165
+  espeak_wpm: 180
 
 llm:
   provider: anthropic

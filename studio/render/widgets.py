@@ -103,7 +103,7 @@ def timeline(start: int, end: int, marks: list[tuple[int, str, float]], width=15
 
 
 # ---------------------------------------------------------------- captions
-def chunk_words(words: list[dict], max_chars=38, max_words=7) -> list[list[int]]:
+def chunk_words(words: list[dict], max_chars=26, max_words=4) -> list[list[int]]:
     """Group word indices into caption chunks, breaking at punctuation."""
     chunks, cur, n = [], [], 0
     for i, w in enumerate(words):

@@ -15,6 +15,7 @@ palette:
   grass_dark: "#769F50"
   brown: "#9A5B3C"
   white: "#FFFFFF"
+pace: fast               # fast = auto shot changes every ~2 s, never-still camera, parallax, punchy captions; calm = old behaviour
 outline_px: 6
 cel_shading: 0.82        # multiplier for the shadow side of characters/props (1.0 = off)
 grain: true              # subtle paper grain

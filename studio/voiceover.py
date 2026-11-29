@@ -11,7 +11,7 @@ from .render.engine import SceneTiming
 from .text_norm import build_spoken, map_timings_to_tokens
 from .tts import get_engine
 
-LEAD, TAIL = 0.35, 0.55
+LEAD, TAIL = 0.12, 0.22  # tight: fast pacing, no dead air between scenes
 
 
 def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_dir: Path, ledger: CostLedger | None = None,

@@ -4,17 +4,17 @@
   used in: s01_hook @ 00:00.00  
   sources: [1958 FIFA World Cup final — Wikipedia](https://en.wikipedia.org/wiki/1958_FIFA_World_Cup_final)
 - **c2** Pelé was 17 years old at the 1958 final.  
-  used in: s01_hook @ 00:00.00, s05_question @ 00:35.72  
+  used in: s01_hook @ 00:00.00, s05_question @ 00:30.22  
   sources: [Pelé — Wikipedia](https://en.wikipedia.org/wiki/Pel%C3%A9); [1958 FIFA World Cup final — Wikipedia](https://en.wikipedia.org/wiki/1958_FIFA_World_Cup_final)
 - **c3** His father, known as Dondinho, was a footballer.  
-  used in: s02_father @ 00:11.12  
+  used in: s02_father @ 00:09.43  
   sources: [Pelé — Wikipedia](https://en.wikipedia.org/wiki/Pel%C3%A9); [Pelé | Biography, Britannica](https://www.britannica.com/biography/Pele-Brazilian-athlete)
 - **c4** Pelé was born in 1940 in Três Corações, Brazil.  
-  used in: s03_map @ 00:18.10  
+  used in: s03_map @ 00:15.23  
   sources: [Pelé — Wikipedia](https://en.wikipedia.org/wiki/Pel%C3%A9); [Pelé | Biography, Britannica](https://www.britannica.com/biography/Pele-Brazilian-athlete)
 - **c5** He grew up in Bauru, São Paulo state.  
-  used in: s03_map @ 00:18.10  
+  used in: s03_map @ 00:15.23  
   sources: [Pelé — Wikipedia](https://en.wikipedia.org/wiki/Pel%C3%A9)
 - **c6** The family could not afford a football; he played with a sock stuffed with newspaper.  
-  used in: s04_sockball @ 00:27.88  
+  used in: s04_sockball @ 00:23.60  
   sources: [Pelé — Wikipedia](https://en.wikipedia.org/wiki/Pel%C3%A9)

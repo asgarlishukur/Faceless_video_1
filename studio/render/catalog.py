@@ -62,7 +62,7 @@ ACTIONS = {
 
 SFX = ["pop", "whoosh", "ding", "click", "cheer", "whistle", "thud", "paper", "suitcase", "tick"]
 
-TRANSITIONS = ["cut", "fade", "wipe_left", "wipe_right", "iris"]
+TRANSITIONS = ["cut", "fade", "wipe_left", "wipe_right", "iris", "whip_left", "whip_right", "flash", "punch"]
 
 
 def catalog_for_prompt() -> dict:

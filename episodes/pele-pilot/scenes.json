@@ -174,7 +174,7 @@
           "time": "day"
         }
       },
-      "transition_in": "fade",
+      "transition_in": "punch",
       "camera": {
         "zoom": [
           1.0,
@@ -186,7 +186,7 @@
         ]
       },
       "narration": {
-        "text": "Bu, 1958-ci il, İsveçdə dünya çempionatının finalıdır. Mənim cəmi 17 yaşım var və bu gün iki qol vuracağam."
+        "text": "Mənim cəmi 17 yaşım var. Bu gün, 1958-ci ildə, İsveçdə dünya çempionatının finalında iki qol vuracağam."
       },
       "elements": [
         {
@@ -242,7 +242,7 @@
           "do": "pop_in",
           "target": "board",
           "at": {
-            "word": "finalıdır"
+            "word": "finalında"
           }
         },
         {
@@ -333,7 +333,7 @@
           "mood": "warm"
         }
       },
-      "transition_in": "wipe_left",
+      "transition_in": "whip_left",
       "camera": {
         "zoom": [
           1.0,
@@ -450,7 +450,7 @@
       "background": {
         "type": "map"
       },
-      "transition_in": "iris",
+      "transition_in": "flash",
       "camera": {
         "zoom": [
           1.0,
@@ -577,7 +577,7 @@
           "road": "dirt"
         }
       },
-      "transition_in": "wipe_right",
+      "transition_in": "whip_right",
       "camera": {
         "zoom": [
           1.0,
@@ -733,7 +733,7 @@
           "numeral_color": "mustard"
         }
       },
-      "transition_in": "fade",
+      "transition_in": "punch",
       "camera": {
         "zoom": [
           1.0,

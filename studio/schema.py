@@ -72,6 +72,8 @@ SCHEMA = {
                     "narration": {"type": "object", "required": ["text"],
                                   "properties": {"text": {"type": "string", "minLength": 1}, "say": {"type": "string"}}},
                     "transition_in": {"enum": C.TRANSITIONS},
+                    "pace": {"enum": ["fast", "calm"]},
+                    "auto_shots": {"type": "boolean"},
                     "camera": {"type": "object", "properties": {"zoom": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
                                                                 "focus": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}},
                     "hold": {"type": "number", "minimum": 0, "maximum": 6},
