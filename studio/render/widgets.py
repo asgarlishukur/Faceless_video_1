@@ -59,8 +59,63 @@ def _ribbon(text: str) -> Image.Image:
 
 
 @lru_cache(maxsize=256)
+def _wrap(text: str, f, max_w: int) -> list[str]:
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if f.getbbox(t)[2] > max_w and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    return lines + ([cur] if cur else [])
+
+
+def _interview(text: str) -> Image.Image:
+    """Newspaper clipping with an interview question: masthead, rule lines, bold question, torn edge."""
+    import random
+
+    S = SS
+    rnd = random.Random(text)
+    w = 900 * S
+    fq = font("display", 64 * S)
+    fm = font("display", 40 * S)
+    lines = _wrap(text, fq, w - 120 * S)
+    lh = fq.getbbox("ÇƏĞy")[3] + 10 * S
+    h = 210 * S + lh * len(lines) + 70 * S
+    im, d = new_layer(w + 40 * S, h + 40 * S)
+    # torn-edge paper polygon
+    pts = [(10 * S, 10 * S), (w, 10 * S)]
+    y = 10 * S
+    while y < h:
+        y += rnd.randint(18, 34) * S
+        pts.append((w + rnd.randint(-10, 6) * S, min(y, h)))
+    x = w
+    while x > 10 * S:
+        x -= rnd.randint(22, 40) * S
+        pts.append((max(x, 10 * S), h + rnd.randint(-10, 6) * S))
+    shadow = [(px + 12 * S, py + 14 * S) for px, py in pts]
+    d.polygon(shadow, fill=P("ink"))
+    d.polygon(pts, fill=P("cream"), outline=P("ink"), width=5 * S)
+    d.text((60 * S, 40 * S), "MÜSAHİBƏ", font=fm, fill=P("red"))
+    d.line([(60 * S, 100 * S), (w - 60 * S, 100 * S)], fill=P("ink"), width=6 * S)
+    d.line([(60 * S, 114 * S), (w - 60 * S, 114 * S)], fill=P("ink"), width=2 * S)
+    d.text((60 * S, 140 * S), "SUAL:", font=fm, fill=P("ink"))
+    for i, ln in enumerate(lines):
+        d.text((60 * S, 200 * S + i * lh), ln, font=fq, fill=P("ink"))
+    # fake column text lines under the question
+    yb = 200 * S + lh * len(lines) + 16 * S
+    for k in range(2):
+        d.line([(60 * S, yb + k * 22 * S), (w - (60 + rnd.randint(0, 260)) * S, yb + k * 22 * S)], fill=P("cream_dark"), width=8 * S)
+    out = downsample(im)
+    out = out.crop(out.getbbox())
+    return out.rotate(2.5, resample=Image.BICUBIC, expand=True)
+
+
 def text_label(text: str, style_name: str) -> Image.Image:
     """Title/label/tag sprites. `tag` = tilted sticker like the reference's name tags."""
+    if style_name == "interview":
+        return _interview(text)
     if style_name == "headline":
         return _headline(text)
     if style_name == "fact":

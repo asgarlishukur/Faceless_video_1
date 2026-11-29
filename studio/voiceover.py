@@ -16,7 +16,7 @@ LEAD, TAIL = 0.12, 0.22  # tight: fast pacing, no dead air between scenes
 
 def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_dir: Path, ledger: CostLedger | None = None,
                 force: bool = False) -> tuple[SceneTiming, Path, dict]:
-    engine = get_engine(voice_cfg)
+    engine = get_engine(voice_cfg, scene["narration"].get("voice"))
     lang = doc.get("language", "az")
     display = scene["narration"]["text"]
     lex = {**lexicon, **doc.get("lexicon", {})}
@@ -28,7 +28,7 @@ def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_di
         smap = build_spoken(display, lex, engine.needs_number_normalization, lang)
         spoken_override = None
     spoken = spoken_override or smap.spoken
-    key = hashlib.sha256(json.dumps([engine.name, getattr(engine, "voice", ""), getattr(engine, "rate_wpm", getattr(engine, "rate", "")), spoken]).encode()).hexdigest()[:16]
+    key = hashlib.sha256(json.dumps([engine.name, getattr(engine, "voice", ""), getattr(engine, "rate_wpm", getattr(engine, "rate", "")), getattr(engine, "pitch", ""), spoken]).encode()).hexdigest()[:16]
     wav = cache_dir / f"{scene['id']}_{key}.wav"
     meta_p = wav.with_suffix(".json")
     if meta_p.exists() and wav.exists() and not force:

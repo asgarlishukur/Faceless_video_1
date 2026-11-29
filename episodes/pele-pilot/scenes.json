@@ -162,6 +162,16 @@
       "scenes": [
         "s04_sockball"
       ]
+    },
+    {
+      "id": "c7",
+      "text": "Pelé went on to win the World Cup three times (1958, 1962, 1970).",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s05_question"
+      ]
     }
   ],
   "scenes": [
@@ -357,7 +367,7 @@
         ]
       },
       "narration": {
-        "text": "Mən Peleyəm. Bizim evdə ilk futbolçu atam idi. Onu hamı Dondinyo deyə tanıyırdı."
+        "text": "Mən Peleyəm. Amma evimizin ilk futbolçusu mən deyildim, atam idi. Onu hamı Dondinyo deyə tanıyırdı."
       },
       "elements": [
         {
@@ -427,7 +437,7 @@
           "do": "pop_in",
           "target": "ball",
           "at": {
-            "word": "futbolçu"
+            "word": "futbolçusu"
           }
         },
         {
@@ -494,7 +504,7 @@
         ]
       },
       "narration": {
-        "text": "Mən 1940-cı ildə Braziliyada, Três Corações şəhərində doğuldum. Sonra ailəmizlə Bauru şəhərinə köçdük."
+        "text": "Mən 1940-cı ildə Braziliyada, Três Corações şəhərində doğuldum. Sonra çamadanlar bağlandı və Bauru şəhərinə köçdük."
       },
       "elements": [
         {
@@ -558,7 +568,7 @@
           "do": "pop_in",
           "target": "case",
           "at": {
-            "word": "ailəmizlə"
+            "word": "çamadanlar"
           }
         },
         {
@@ -617,7 +627,7 @@
         ]
       },
       "narration": {
-        "text": "Pulumuz az idi, top almaq çətin idi. Biz corabın içinə qəzet doldurub özümüzə top düzəldirdik."
+        "text": "Evdə pul az idi, top almaq isə xəyal idi. Ona görə corabın içinə qəzet doldurub topu özümüz düzəldirdik."
       },
       "elements": [
         {
@@ -684,14 +694,14 @@
           "do": "pop_in",
           "target": "money",
           "at": {
-            "word": "Pulumuz"
+            "word": "pul"
           }
         },
         {
           "do": "expression",
           "target": "kid",
           "at": {
-            "word": "çətin"
+            "word": "xəyal"
           },
           "params": {
             "expression": "sad"
@@ -723,16 +733,14 @@
           "do": "pop_in",
           "target": "sock",
           "at": {
-            "word": "top",
-            "occurrence": 2
+            "word": "topu"
           }
         },
         {
           "do": "expression",
           "target": "kid",
           "at": {
-            "word": "top",
-            "occurrence": 2
+            "word": "topu"
           },
           "params": {
             "expression": "happy"
@@ -790,7 +798,7 @@
       },
       "hold": 1.2,
       "narration": {
-        "text": "Bəs corab topla oynayan bu uşaq necə oldu ki, cəmi 17 yaşında dünya çempionu oldu?"
+        "text": "Corab topla başlayan o uşaq cəmi 17 yaşında dünya çempionu oldu. Və bu, hələ başlanğıc idi."
       },
       "elements": [
         {
@@ -807,7 +815,7 @@
           "kind": "character",
           "ref": "pele_teen",
           "x": 1380,
-          "y": 985,
+          "y": 1010,
           "visible": false,
           "speaker": true,
           "facing": "left"
@@ -824,7 +832,7 @@
         {
           "id": "q",
           "kind": "text",
-          "text": "NECƏ?",
+          "text": "HƏLƏ BAŞLANĞIC!",
           "style": "headline",
           "x": 960,
           "y": 170,
@@ -843,7 +851,7 @@
           "do": "pop_in",
           "target": "q",
           "at": {
-            "word": "necə"
+            "word": "başlanğıc"
           }
         },
         {
@@ -881,21 +889,6 @@
           },
           "params": {
             "expression": "happy"
-          }
-        },
-        {
-          "do": "camera_zoom",
-          "target": "camera",
-          "at": {
-            "word": "oldu",
-            "occurrence": 2,
-            "edge": "end"
-          },
-          "params": {
-            "zoom": 1.25,
-            "x": 960,
-            "y": 650,
-            "duration": 2.0
           }
         }
       ]

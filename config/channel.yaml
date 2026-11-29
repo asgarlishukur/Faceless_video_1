@@ -26,6 +26,11 @@ voice:
   rate: "+8%"
   espeak_voice: az
   espeak_wpm: 180
+  roles:                       # extra voices; a scene picks one with narration.voice
+    reporter:                  # interview questions ("newspaper reporter" asking the hero)
+      azure_voice: az-AZ-BanuNeural
+      espeak_voice: az+f3
+      espeak_pitch: 70
 
 llm:
   provider: anthropic

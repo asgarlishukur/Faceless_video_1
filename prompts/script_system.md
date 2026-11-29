@@ -32,3 +32,10 @@ Return ONE JSON object, no prose, with this shape:
   for emphasis (Azerbaijani street register, nothing slurs/sexual/hateful), never in the first
   `tone.profanity_first_safe_s` seconds (~2.5 words per second), never in the title, description or thumbnail text,
   and never presented as something the real person actually said. `none` = no swearing at all.
+
+## Storytelling voice (user feedback, 2026-11-29)
+- The hero simply tells their own story in a lively, confident, a little playful voice: vivid concrete details, short
+  punchy sentences, small surprises and punchlines ("Amma evimizin ilk futbolçusu mən deyildim, atam idi.").
+- Do NOT use self-interview or rhetorical question-and-answer lines ("Necə oldu ki 17 yaşında çempion oldum?",
+  "Bəs sonra nə oldu?"). State things; build curiosity with statements and teasers ("Və bu, hələ başlanğıc idi.").
+- The episode's viewer question guides what the story pays off, but it is not read out as a question.

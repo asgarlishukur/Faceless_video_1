@@ -25,7 +25,7 @@ from .props import prop_sprite
 from .style import P, cel_shade
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
-RENDER_VERSION = "r6"  # bump to invalidate segment caches after renderer changes
+RENDER_VERSION = "r7"  # bump to invalidate segment caches after renderer changes
 FPS = 30
 
 DEFAULT_DUR = {"enter": 0.6, "exit": 0.5, "pop_in": 0.45, "pop_out": 0.35, "fade_in": 0.4, "fade_out": 0.4, "move_to": 0.8,
@@ -325,6 +325,20 @@ class SceneRenderer:
     def speaking(self, t: float) -> bool:
         return any(w["start"] <= t <= w["end"] for w in self.timing.words)
 
+    def _word_at(self, t: float):
+        for i, w in enumerate(self.timing.words):
+            if w["start"] <= t <= w["end"]:
+                return {"start": w["start"], "end": w["end"], "i": i}
+        return None
+
+    def speaking_window(self, t: float) -> bool:
+        """True from the first word to the last word (pauses between words included)."""
+        ws = self.timing.words
+        return bool(ws) and ws[0]["start"] - 0.1 <= t <= ws[-1]["end"] + 0.2
+
+    def _explicit_pose_recent(self, eid: str, t: float) -> bool:
+        return any(a.target == eid and a.do in ("pose", "jump", "enter") and a.t0 - 0.2 <= t <= a.t0 + 1.6 for a in self.actions)
+
     # ------------------------------------------------------------ sprites
     def _cel(self, im: Image.Image) -> Image.Image:
         k = id(im)
@@ -337,11 +351,29 @@ class SceneRenderer:
         if kind == "character":
             cast = self.doc["cast"][el["ref"]]
             phase = (hash(el["id"]) % 100) / 100 * 3.7
-            blink = ((t + phase) % 3.7) < 0.12
+            blink = ((t + phase) % 3.1) < 0.11
             mouth = 0
-            if el.get("speaker") and self.speaking(t):
-                mouth = (1, 2, 1, 0)[int(t * 12) % 4]
-            im = char_sprite(cast["look"], st["pose"], st["expression"], mouth, blink, el.get("facing", "right"))
+            pose, expr = st["pose"], st["expression"]
+            talking = el.get("speaker") and self._word_at(t) is not None
+            if talking:
+                w = self._word_at(t)
+                # syllable-ish mouth cycle inside each word, shape picked per word so it does not loop mechanically
+                k = int((t - w["start"]) * 11) + w["i"]
+                mouth = (1, 2, 1, 3, 2, 1)[k % 6]
+                if t > w["end"] - 0.04:
+                    mouth = 0
+            if el.get("speaker") and self.pace == "fast" and pose == "stand" and not self._explicit_pose_recent(el["id"], t):
+                # auto gestures while the hero talks: change every ~1.3 s while speaking
+                if self.speaking_window(t):
+                    pose = ("talk_a", "stand", "talk_b", "talk_c", "talk_a", "talk_b")[int((t + phase) / 1.3) % 6]
+            look = 0
+            if not el.get("speaker"):
+                sp = next((e for e in self.els if e.get("speaker") and e["id"] != el["id"]), None)
+                if sp:
+                    look = 1 if sp.get("x", W / 2) > el.get("x", W / 2) else -1
+            elif self.pace == "fast":
+                look = (0, 0, 1, 0, -1, 0)[int((t + phase) / 0.9) % 6] if not talking else 0
+            im = char_sprite(cast["look"], pose, expr, mouth, blink, el.get("facing", "right"), look)
             return self._cel(im)
         if kind == "prop":
             return self._cel(prop_sprite(el["ref"], st["state"], st["state_p"]))
@@ -370,6 +402,9 @@ class SceneRenderer:
             im = self.sprite_for(el, st, t)
             if im is None:
                 continue
+            if el["kind"] == "character" and self.pace == "fast" and el.get("speaker") and self.speaking(t):
+                sq = 1.0 + 0.018 * math.sin(t * 17)
+                im = im.resize((im.width, max(1, int(im.height * sq))), Image.BILINEAR)
             im = with_opacity(scaled(im, st["scale"]), st["opacity"])
             amp = 6 if self.pace == "fast" else 3
             bob = math.sin(t * 2.6 + hash(el["id"]) % 7) * amp if el["kind"] == "character" else 0

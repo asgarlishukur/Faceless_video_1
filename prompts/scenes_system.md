@@ -28,6 +28,6 @@ Return ONLY the scenes.json object.
 ## Fast pacing (when `tone.pace = fast`)
 - Keep scenes short: 1–2 sentences, about 3–7 seconds of narration. Change background / layout every scene.
 - Something must happen at least every ~1.5 s: an element enters, pops, changes expression or pose, a score/pin/mark updates.
-- Use `headline` text (big poster words, 1–3 words, e.g. "DÜNYA FİNALI!") for the key idea of a scene at x 960, y 115,
+- Use `headline` text (big poster words, 1–3 words, e.g. "DÜNYA FİNALI!") for the key idea of a scene (statements, not questions) at x 960, y 115,
   and `fact` ribbons for facts ("ATASI: DONDİNYO"). Do not put a headline and a name tag in the same spot.
 - Prefer transitions whip_left / whip_right / flash / punch; the renderer auto-cuts close-ups inside each scene.

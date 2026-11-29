@@ -28,9 +28,10 @@ DEFAULT_LOOK = {
     "hat": None,
 }
 
-AGE = {  # total height px (at scale 1), head ratio
-    "kid": (520, 0.33), "teen": (700, 0.27), "adult": (760, 0.25), "elder": (730, 0.25),
+AGE = {  # total height px (at scale 1), head ratio (big expressive heads read better on small screens)
+    "kid": (540, 0.42), "teen": (720, 0.36), "adult": (780, 0.34), "elder": (750, 0.34),
 }
+BODY = {"kid": 0.33, "teen": 0.27, "adult": 0.25, "elder": 0.25}  # body width ratio (independent of head size)
 
 
 def _merge(base: dict, over: dict) -> dict:
@@ -45,16 +46,19 @@ def look_key(look: dict) -> str:
 
 
 @lru_cache(maxsize=512)
-def _sprite_cached(look_json: str, pose: str, expression: str, mouth: int, blink: bool, facing: str) -> Image.Image:
+def _sprite_cached(look_json: str, pose: str, expression: str, mouth: int, blink: bool, facing: str, look_dir: int = 0) -> Image.Image:
     look = _merge(DEFAULT_LOOK, json.loads(look_json))
-    return _draw_person(look, pose, expression, mouth, blink, facing)
+    return _draw_person(look, pose, expression, mouth, blink, facing, look_dir)
 
 
-def sprite(look: dict, pose="stand", expression="neutral", mouth=0, blink=False, facing="right") -> Image.Image:
-    return _sprite_cached(json.dumps(look, sort_keys=True), pose, expression, mouth, blink, facing)
+def sprite(look: dict, pose="stand", expression="neutral", mouth=0, blink=False, facing="right", look_dir=0) -> Image.Image:
+    """mouth: 0 closed, 1 small open, 2 wide open, 3 round 'o'. look_dir: -1/0/1 pupils left/centre/right (screen)."""
+    if facing == "left":
+        look_dir = -look_dir  # drawn facing right, then mirrored
+    return _sprite_cached(json.dumps(look, sort_keys=True), pose, expression, mouth, blink, facing, look_dir)
 
 
-def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, facing: str = "right") -> Image.Image:
+def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, facing: str = "right", look_dir: int = 0) -> Image.Image:
     Hpx, head_ratio = AGE.get(lk["age"], AGE["adult"])
     S = SS
     Ht = Hpx * S
@@ -64,12 +68,13 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     ow = 6 * S if lk["age"] != "kid" else 5 * S
     skin = color(lk["skin"])
     head_d = Ht * head_ratio
+    body_d = Ht * BODY.get(lk["age"], 0.25)
     head_cy = head_d * 0.55 + 6 * S
-    neck_y = head_cy + head_d * 0.45
+    neck_y = head_cy + head_d * 0.42
     torso_top = neck_y + 4 * S
     leg_len = Ht * (0.36 if lk["age"] != "kid" else 0.30)
     hip_y = Ht - leg_len - 8 * S
-    torso_w = head_d * (0.98 if lk["age"] != "kid" else 0.9)
+    torso_w = body_d * (0.98 if lk["age"] != "kid" else 0.9)
     shirt = color(lk["shirt"]["color"])
     trim = color(lk["shirt"]["trim"])
     pants = color(lk["pants"]["color"])
@@ -102,7 +107,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
 
     # ---- arms (behind torso for down pose: draw after torso for visibility)
     sh_y = torso_top + 18 * S
-    arm_len = Ht * 0.27
+    arm_len = Ht * 0.24
 
     def arm(side: int, front: bool):
         sx = cx + side * torso_w * 0.47
@@ -110,6 +115,12 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             pts = [(sx, sh_y), (sx + side * arm_len * 0.35, sh_y - arm_len * 0.55), (sx + side * arm_len * 0.45, sh_y - arm_len * 0.95)]
         elif pose == "wave" and side == 1:
             pts = [(sx, sh_y), (sx + arm_len * 0.55, sh_y - arm_len * 0.15), (sx + arm_len * 0.65, sh_y - arm_len * 0.75)]
+        elif pose == "talk_a" and side == 1:  # one open hand up, explaining
+            pts = [(sx, sh_y), (sx + arm_len * 0.42, sh_y + arm_len * 0.32), (sx + arm_len * 0.62, sh_y - arm_len * 0.12)]
+        elif pose == "talk_b":  # both hands out, palms up
+            pts = [(sx, sh_y), (sx + side * arm_len * 0.4, sh_y + arm_len * 0.45), (sx + side * arm_len * 0.78, sh_y + arm_len * 0.3)]
+        elif pose == "talk_c" and side == -1:  # hand on chest
+            pts = [(sx, sh_y), (sx - arm_len * 0.05, sh_y + arm_len * 0.55), (cx + torso_w * 0.05, sh_y + arm_len * 0.35)]
         elif pose == "point" and side == 1:
             pts = [(sx, sh_y), (sx + arm_len * 0.6, sh_y + arm_len * 0.05), (sx + arm_len * 1.05, sh_y - arm_len * 0.05)]
         else:
@@ -124,7 +135,8 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         r = limb * 0.62
         d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=skin, outline=INK, width=ow)
 
-    arm(-1, False)
+    if pose != "talk_c":
+        arm(-1, False)
     # ---- torso
     tw_top, tw_bot = torso_w * 0.5, torso_w * 0.46
     body = [(cx - tw_top, torso_top + 10 * S), (cx + tw_top, torso_top + 10 * S), (cx + tw_bot, hip_y + 4 * S), (cx - tw_bot, hip_y + 4 * S)]
@@ -142,6 +154,8 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     d.line([(cx - 26 * S, torso_top + 2 * S), (cx, torso_top + 34 * S), (cx + 26 * S, torso_top + 2 * S)], fill=INK, width=ow // 2 + 1)
     num_xy = (cx, (torso_top + hip_y) / 2 + 10 * S)
     arm(1, True)
+    if pose == "talk_c":
+        arm(-1, True)
 
     # ---- neck + head
     d.rectangle([cx - limb * 0.5, neck_y - 10 * S, cx + limb * 0.5, torso_top + 12 * S], fill=skin)
@@ -177,22 +191,28 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     # head outline again over hair edge
     d.arc([hx0, hy0, hx1, hy1], 0, 360, fill=INK, width=ow)
 
-    # ---- face
-    ey = head_cy + hr * 0.08
-    edx = hr * 0.38
-    er = hr * 0.11
+    # ---- face (big readable eyes: white + pupil, expressive brows)
+    ey = head_cy + hr * 0.06
+    edx = hr * 0.36
+    er = hr * 0.17
     for side in (-1, 1):
-        ex = cx + side * edx + hr * 0.08
-        if blink or expression == "happy":
-            d.arc([ex - er, ey - er * 0.6, ex + er, ey + er * 0.9], 200, 340, fill=INK, width=int(ow * 0.9))
+        ex = cx + side * edx + hr * 0.06
+        if blink or expression == "happy" and mouth == 0:
+            d.arc([ex - er, ey - er * 0.5, ex + er, ey + er * 0.9], 200, 340, fill=INK, width=int(ow * 1.1))
         else:
-            rr = er * (1.25 if expression == "surprised" else 1.0)
-            d.ellipse([ex - rr * 0.8, ey - rr, ex + rr * 0.8, ey + rr], fill=INK)
-            d.ellipse([ex - rr * 0.1, ey - rr * 0.65, ex + rr * 0.35, ey - rr * 0.2], fill=(255, 255, 255, 255))
+            rr = er * (1.18 if expression == "surprised" else 1.0)
+            d.ellipse([ex - rr * 0.85, ey - rr, ex + rr * 0.85, ey + rr], fill=(255, 255, 255, 255), outline=INK, width=int(ow * 0.8))
+            pr = rr * (0.42 if expression != "surprised" else 0.34)
+            px = ex + look_dir * rr * 0.38 + rr * 0.08
+            py = ey + rr * (0.12 if expression == "sad" else 0.05)
+            d.ellipse([px - pr, py - pr * 1.1, px + pr, py + pr * 1.1], fill=INK)
+            d.ellipse([px - pr * 0.15, py - pr * 0.75, px + pr * 0.4, py - pr * 0.25], fill=(255, 255, 255, 255))
+            if expression == "determined":  # upper lid
+                d.chord([ex - rr * 0.9, ey - rr * 1.05, ex + rr * 0.9, ey + rr * 0.2], 180 + (20 if side == 1 else 0), 360 - (20 if side == -1 else 0), fill=skin, outline=INK, width=int(ow * 0.8))
         # brows
-        by = ey - hr * 0.26
-        tilt = {"sad": -1, "determined": 1}.get(expression, 0) * side * hr * 0.06
-        d.line([(ex - er * 1.2, by - tilt), (ex + er * 1.2, by + tilt)], fill=shade(hair, 0.9) if style != "bald" else INK, width=int(ow * 1.1))
+        by = ey - er * 1.55 - (hr * 0.06 if expression == "surprised" else 0)
+        tilt = {"sad": 1, "determined": -1}.get(expression, 0) * side * hr * 0.07
+        d.line([(ex - er * 1.0, by - tilt), (ex + er * 1.0, by + tilt)], fill=shade(hair, 0.9) if style != "bald" else INK, width=int(ow * 1.4))
     # cheeks
     for side in (-1, 1):
         chx = cx + side * hr * 0.55 + hr * 0.08
@@ -202,19 +222,29 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     d.arc([nx - hr * 0.1, ny - hr * 0.12, nx + hr * 0.1, ny + hr * 0.08], 300, 120, fill=shade(skin, 0.6), width=int(ow * 0.8))
     if lk.get("mustache"):
         d.chord([cx - hr * 0.3 + hr * 0.08, ny + hr * 0.02, cx + hr * 0.3 + hr * 0.08, ny + hr * 0.26], 180, 360, fill=hair)
-    my = ey + hr * 0.5
+    my = ey + hr * 0.52
     mx = cx + hr * 0.08
-    if mouth:
-        mh = hr * (0.12 if mouth == 1 else 0.2)
-        d.ellipse([mx - hr * 0.16, my - mh * 0.5, mx + hr * 0.16, my + mh], fill=(120, 30, 40, 255), outline=INK, width=int(ow * 0.7))
-        d.chord([mx - hr * 0.1, my + mh * 0.2, mx + hr * 0.1, my + mh * 0.95], 0, 180, fill=(230, 100, 110, 255))
-    elif expression in ("happy", "neutral", "determined"):
-        w = hr * (0.24 if expression == "happy" else 0.18)
-        d.arc([mx - w, my - hr * 0.12, mx + w, my + hr * 0.12], 20, 160, fill=INK, width=int(ow * 0.9))
+    mw = hr * 0.26
+    red, tongue = (110, 28, 38, 255), (230, 100, 110, 255)
+    if mouth == 3:  # round "o"
+        d.ellipse([mx - mw * 0.45, my - hr * 0.06, mx + mw * 0.45, my + hr * 0.2], fill=red, outline=INK, width=int(ow * 0.8))
+    elif mouth:
+        mh = hr * (0.12 if mouth == 1 else 0.24)
+        top = my - hr * 0.04
+        d.chord([mx - mw, top - mh * 0.6, mx + mw, top + mh], 0, 180, fill=red, outline=INK, width=int(ow * 0.8))
+        d.line([(mx - mw * 0.9, top + mh * 0.2 - mh * 0.0), (mx + mw * 0.9, top + mh * 0.2)], fill=red, width=1)
+        d.rectangle([mx - mw * 0.7, top + mh * 0.18, mx + mw * 0.7, top + mh * 0.32], fill=(255, 255, 255, 255))  # teeth
+        d.chord([mx - mw * 0.45, top + mh * 0.55, mx + mw * 0.45, top + mh * 1.05], 180, 360, fill=tongue)
+    elif expression in ("happy",):
+        d.chord([mx - mw, my - hr * 0.12, mx + mw, my + hr * 0.2], 0, 180, fill=red, outline=INK, width=int(ow * 0.8))
+        d.rectangle([mx - mw * 0.7, my + hr * 0.02, mx + mw * 0.7, my + hr * 0.07], fill=(255, 255, 255, 255))
+    elif expression in ("neutral", "determined"):
+        w = mw * (0.8 if expression == "neutral" else 0.6)
+        d.arc([mx - w, my - hr * 0.12, mx + w, my + hr * 0.1], 20, 160, fill=INK, width=int(ow * 1.0))
     elif expression == "sad":
-        d.arc([mx - hr * 0.16, my, mx + hr * 0.16, my + hr * 0.2], 200, 340, fill=INK, width=int(ow * 0.9))
+        d.arc([mx - mw * 0.7, my, mx + mw * 0.7, my + hr * 0.2], 200, 340, fill=INK, width=int(ow * 1.0))
     elif expression == "surprised":
-        d.ellipse([mx - hr * 0.08, my - hr * 0.04, mx + hr * 0.08, my + hr * 0.14], fill=(120, 30, 40, 255), outline=INK, width=int(ow * 0.7))
+        d.ellipse([mx - hr * 0.09, my - hr * 0.04, mx + hr * 0.09, my + hr * 0.18], fill=red, outline=INK, width=int(ow * 0.8))
     if lk.get("glasses"):
         for side in (-1, 1):
             ex = cx + side * edx + hr * 0.08
