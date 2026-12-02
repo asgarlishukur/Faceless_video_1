@@ -101,3 +101,126 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- live progress (one message per video, edited in place)
+STEPS = [
+    ("topic", "Mövzu seçimi"),
+    ("research", "Məlumat toplama (Wikipedia)"),
+    ("script", "Ssenari"),
+    ("scenes", "Səhnə planı"),
+    ("voice", "Səsləndirmə"),
+    ("render", "Animasiya"),
+    ("mix", "Səs miksi"),
+    ("mux", "Video montaj"),
+    ("qa", "Keyfiyyət yoxlanışı"),
+    ("upload", "YouTube-a yükləmə"),
+]
+ICON = {"todo": "▫️", "run": "⏳", "done": "✅", "fail": "❌", "skip": "➖"}
+
+
+class Progress:
+    """Live checklist for one episode. Edits one Telegram message (silent), throttled. Never raises."""
+
+    def __init__(self, title: str, log=print, min_interval: float = 4.0):
+        import time
+
+        self._time = time
+        self.title, self.log, self.min_interval = title, log, min_interval
+        self.state = {k: "todo" for k, _ in STEPS}
+        self.notes: dict[str, str] = {}
+        self.msg_id: int | None = None
+        self.last = 0.0
+        self.render_total = 0
+        self.render_done = 0
+        self.ok = enabled()
+
+    def _text(self) -> str:
+        from html import escape
+
+        lines = [f"🎬 <b>{escape(self.title)}</b>"]
+        for k, label in STEPS:
+            note = f" — {escape(self.notes[k])}" if self.notes.get(k) else ""
+            lines.append(f"{ICON[self.state[k]]} {label}{note}")
+        if run_url():
+            lines.append(f'<a href="{run_url()}">Run səhifəsi</a>')
+        return "\n".join(lines)
+
+    def _push(self, force: bool = False):
+        if not self.ok:
+            return
+        now = self._time.time()
+        if not force and now - self.last < self.min_interval:
+            return
+        self.last = now
+        try:
+            cid = chat_id()
+            if not cid:
+                return
+            data = {"chat_id": cid, "text": self._text(), "parse_mode": "HTML", "disable_web_page_preview": "true"}
+            if self.msg_id is None:
+                r = requests.post(_api("sendMessage"), data={**data, "disable_notification": "true"}, timeout=20)
+                if r.ok:
+                    self.msg_id = r.json()["result"]["message_id"]
+            else:
+                r = requests.post(_api("editMessageText"), data={**data, "message_id": self.msg_id}, timeout=20)
+            if not r.ok and "not modified" not in r.text:
+                self.log(f"   telegram progress: {r.status_code} {r.text[:120]}")
+        except Exception as e:
+            self.log(f"   telegram progress: {type(e).__name__}: {e}")
+
+    def set(self, key: str, st: str, note: str | None = None, force: bool = True):
+        if key not in self.state:
+            return
+        if st == "run":  # starting a step closes every earlier running step
+            for k, _ in STEPS:
+                if k == key:
+                    break
+                if self.state[k] == "run":
+                    self.state[k] = "done"
+        self.state[key] = st
+        if note is not None:
+            self.notes[key] = note
+        self._push(force)
+
+    def done_until(self, key: str):
+        """Mark every step before `key` done (resuming an episode that already passed them)."""
+        for k, _ in STEPS:
+            if k == key:
+                break
+            if self.state[k] in ("todo", "run"):
+                self.state[k] = "done"
+
+    def fail(self, reason: str):
+        cur = next((k for k, _ in STEPS if self.state[k] == "run"), None) or next((k for k, _ in STEPS if self.state[k] == "todo"), "upload")
+        self.set(cur, "fail", reason[:120])
+
+    def wrap_log(self, log):
+        """Turns build/QA log lines into progress updates."""
+
+        def _log(msg: str = "", *a, **k):
+            log(msg, *a, **k)
+            s = str(msg).strip()
+            if s.startswith("1/5 voice-over"):
+                self.set("voice", "run", "")
+            elif s.startswith("2/5 render"):
+                self.render_done = 0
+                self.set("render", "run", "")
+            elif s.startswith("rendered "):
+                self.render_done += 1
+                tot = f"/{self.render_total}" if self.render_total else ""
+                self.set("render", "run", f"{self.render_done}{tot} səhnə", force=False)
+            elif s.startswith("3/5 audio"):
+                self.set("mix", "run")
+            elif s.startswith("4/5 mux"):
+                self.set("mux", "run")
+            elif s.startswith("5/5 technical QA"):
+                self.set("qa", "run")
+            elif s.startswith("QA round"):
+                self.set("qa", "run", s.replace("QA round", "düzəliş").replace("blocking issue(s)", "problem tapıldı"))
+            elif s.startswith("re-rendering"):
+                self.set("render", "run", "düzəlişdən sonra yenidən")
+            elif s.startswith("test mode: not uploading") or s.startswith("YouTube credentials missing"):
+                self.set("upload", "skip", "test rejimi")
+
+        return _log

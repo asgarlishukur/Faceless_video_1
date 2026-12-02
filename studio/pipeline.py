@@ -76,6 +76,13 @@ class Studio:
         self.state.data["weeks"][wk] = [e.id for e in eps]
         self.state.add_month_spend(led.total())
         self.sync()
+        from html import escape
+
+        from . import notify
+
+        lines = [f"🗓 <b>{wk} həftəsi üçün mövzular seçildi</b>"]
+        lines += [f"{'▶️' if e.role == 'main' else '↪️ ehtiyat:'} {escape(e.person)} — {escape(e.angle or '')}" for e in eps]
+        notify.send("\n".join(lines), log=self.log)
         return eps
 
     # ------------------------------------------------------------------ production
@@ -84,10 +91,17 @@ class Studio:
         d.mkdir(parents=True, exist_ok=True)
         led = self.ledger(ep)
         before = led.total()
+        from .notify import Progress
+
+        prog = Progress(f"{ep.person} — {ep.angle}" if ep.angle else ep.person, self.log)
+        plog = prog.wrap_log(self.log)
+        resume_at = {"planned": "research", "researched": "script", "scripted": "voice", "built": "voice", "qa_passed": "upload"}
+        prog.done_until(resume_at.get(ep.stage, "research"))
         try:
             if ep.stage == "planned":
                 from .research import research
 
+                prog.set("research", "run")
                 res = research(ep.person, d)
                 if not res["quality"]["ok"]:
                     raise RuntimeError(f"not enough reliable sources: {res['quality']}")
@@ -102,30 +116,41 @@ class Studio:
                     from .writer import write_scenes, write_script
 
                     res = json.loads((d / "research.json").read_text())
+                    prog.set("script", "run")
                     script = write_script(res, ep, self.cfg, led, d / "script.json")
+                    prog.set("scenes", "run")
                     write_scenes(script, res, ep, self.cfg, led, scenes)
                 ep.advance("scripted")
                 self._save(ep, led, before)
             if ep.stage in ("scripted", "built"):
                 from .qa.autofix import qa_loop
 
-                rep = qa_loop(d / "scenes.json", self.cfg, led, self.log)
+                try:
+                    prog.render_total = len(json.loads((d / "scenes.json").read_text())["scenes"])
+                except Exception:
+                    pass
+                rep = qa_loop(d / "scenes.json", self.cfg, led, plog)
                 ep.advance("built")
                 if not rep["qa_passed"]:
                     raise RuntimeError(f"QA failed after fixes: {rep.get('blocking_issues', rep['qa_issues'])[:3]}")
                 ep.advance("qa_passed")
                 self._save(ep, led, before)
             if ep.stage == "qa_passed":
-                self._publish(ep)
+                prog.set("upload", "run")
+                self._publish(ep, plog)
+                if prog.state["upload"] == "run":
+                    prog.set("upload", "done", "private" if ep.stage == "uploaded" else ("planlaşdırıldı" if ep.stage == "scheduled" else None))
                 self._save(ep, led, before)
                 self._notify_ready(ep)
         except BudgetExceeded as e:
+            prog.fail(f"büdcə limiti: {e}")
             ep.stage, ep.error = "failed", f"budget: {e}"
             self._notify_failed(ep)
             self._save(ep, led, before)
         except Exception as e:
             ep.attempts[ep.stage] = ep.attempts.get(ep.stage, 0) + 1
             ep.error = f"{type(e).__name__}: {e}"
+            prog.fail(ep.error)
             self.log(f"   ! {ep.id} at {ep.stage}: {ep.error}")
             (d / "last_error.txt").write_text(traceback.format_exc())
             if ep.attempts[ep.stage] >= self.cfg.get("max_attempts_per_stage", 2):
@@ -175,7 +200,8 @@ class Studio:
         self.state.data["month_spend"]  # noqa
         self.sync()
 
-    def _publish(self, ep: Episode):
+    def _publish(self, ep: Episode, log=None):
+        log = log or self.log
         from .publish import youtube
         from .publish.metadata import build_metadata
 
@@ -187,11 +213,11 @@ class Studio:
         (d / "youtube_metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
         production = self.cfg["mode"] == "production"
         if not youtube.available():
-            self.log("   YouTube credentials missing: dry-run (metadata written, nothing uploaded)")
+            log("   YouTube credentials missing: dry-run (metadata written, nothing uploaded)")
             ep.meta["dry_run"] = True
             return
         if not production and not self.cfg["youtube"].get("upload_in_test_mode", False):
-            self.log("   test mode: not uploading (set youtube.upload_in_test_mode: true to upload as private)")
+            log("   test mode: not uploading (set youtube.upload_in_test_mode: true to upload as private)")
             ep.meta["dry_run"] = True
             return
         publish_at = ep.slot if production else None
