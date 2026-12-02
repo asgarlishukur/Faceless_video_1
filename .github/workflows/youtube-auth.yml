@@ -1,0 +1,38 @@
+name: youtube-auth
+# One-time (or after expiry) YouTube authorization from the browser.
+# Run 1: leave the field empty -> the run summary shows a sign-in link.
+# Run 2: paste the http://localhost/?code=... address -> the token is stored in the private bucket.
+on:
+  workflow_dispatch:
+    inputs:
+      redirect_url:
+        description: "Leave empty first. Second time: paste the full http://localhost/?... address"
+        required: false
+        default: ""
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      REDIRECT_URL: ${{ inputs.redirect_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests boto3
+      - name: Check client secrets
+        run: |
+          if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ]; then
+            echo "::error::Add YT_CLIENT_ID and YT_CLIENT_SECRET as repository secrets first."; exit 1; fi
+      - name: Sign-in link
+        if: ${{ inputs.redirect_url == '' }}
+        run: python tools/youtube_auth.py url
+      - name: Store token
+        if: ${{ inputs.redirect_url != '' }}
+        run: python tools/youtube_auth.py exchange "$REDIRECT_URL"

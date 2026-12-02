@@ -1,0 +1,68 @@
+# One-time channel configuration. Everything the weekly run needs is here.
+channel:
+  name: "Mən Kiməm"            # working title; change freely
+  language: az                 # script + voice language
+  timezone: Asia/Baku
+  publish_days: [mon, wed, fri]
+  publish_time: "19:00"        # local time (Asia/Baku)
+  episodes_per_week: 3
+  backups_per_week: 2
+  target_minutes: [5, 7]
+
+mode: test                     # test | production. test never publishes publicly (uploads stay private / not uploaded).
+
+tone:
+  pace: fast            # fast = 2-4 s shots, a headline / fact ribbon every few seconds, hook in the first 3 s
+  # profanity: none | mild. mild = occasional casual swear words in the narrator's own voice (never a quote put in the
+  # hero's mouth as fact). YouTube limits ads when strong profanity is in the first seconds, in the title/thumbnail,
+  # or used a lot, so: never in the first 30 s, never in title / thumbnail / description, at most ~3 per episode, mild words only.
+  profanity: mild
+  profanity_first_safe_s: 30
+  profanity_max_per_episode: 3
+
+voice:
+  engine: auto                 # auto = azure if AZURE_SPEECH_KEY is set, else offline espeak test voice
+  azure_voice: az-AZ-BabekNeural
+  rate: "+8%"
+  espeak_voice: az
+  espeak_wpm: 180
+  roles:                       # extra voices; a scene picks one with narration.voice
+    reporter:                  # interview questions ("newspaper reporter" asking the hero)
+      azure_voice: az-AZ-BanuNeural
+      espeak_voice: az+f3
+      espeak_pitch: 70
+
+llm:
+  provider: anthropic
+  model: claude-opus-5-5
+  effort: high
+  max_repair_rounds: 3          # re-ask Claude when scenes.json fails validation
+
+images:
+  provider: none                # none (code-drawn only) | fal | openai — used only for assets missing from the catalog
+  max_new_images_per_episode: 6
+
+video_qa:
+  provider: gemini              # set GEMINI_API_KEY to enable
+  model: gemini-2.5-flash
+  max_fix_rounds: 2
+
+render:
+  burn_captions: true
+  music: true
+  workers: 4
+
+budget:
+  per_episode_usd: 2.00
+  per_month_usd: 25.00
+
+storage:
+  backend: local                # local | s3 (Cloudflare R2 / any S3). s3 needs S3_* env vars
+  local_root: data
+
+youtube:
+  category_id: "27"             # Education
+  made_for_kids: false
+  default_language: az
+  contains_synthetic_media: true   # AI voice + generated script -> disclose
+  privacy_in_test_mode: private

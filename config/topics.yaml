@@ -1,0 +1,39 @@
+# Seed list of people + story angles. The weekly selector mixes these with anniversaries and
+# live Wikipedia "most read" signals, scores them and picks 3 main + 2 backup stories.
+# category is used for performance learning (which kinds of stories work on this channel).
+- {person: "Pelé", wiki: "Pelé", category: footballer, angle: "How a boy who played with a sock ball became world champion at 17"}
+- {person: "Diego Maradona", wiki: "Diego Maradona", category: footballer, angle: "The 1986 World Cup quarter-final against England"}
+- {person: "Lionel Messi", wiki: "Lionel Messi", category: footballer, angle: "Growth hormone treatment and the move to Barcelona at 13"}
+- {person: "Cristiano Ronaldo", wiki: "Cristiano Ronaldo", category: footballer, angle: "From Madeira to Manchester United at 18"}
+- {person: "Lev Yashin", wiki: "Lev Yashin", category: footballer, angle: "The only goalkeeper to win the Ballon d'Or"}
+- {person: "Johan Cruyff", wiki: "Johan Cruyff", category: footballer, angle: "Total Football and the 1974 World Cup"}
+- {person: "Zinedine Zidane", wiki: "Zinedine Zidane", category: footballer, angle: "Two headers in the 1998 World Cup final"}
+- {person: "Ronaldo Nazário", wiki: "Ronaldo (Brazilian footballer)", category: footballer, angle: "The 1998 final mystery and the 2002 comeback"}
+- {person: "Anatoliy Banishevskiy", wiki: "Anatoliy Banishevskiy", category: footballer, angle: "Baku's football legend at the 1966 World Cup"}
+- {person: "Tofiq Bahramov", wiki: "Tofiq Bahramov", category: football_official, angle: "The linesman of the 1966 World Cup final goal"}
+- {person: "Marie Curie", wiki: "Marie Curie", category: scientist, angle: "Two Nobel Prizes in two different sciences"}
+- {person: "Albert Einstein", wiki: "Albert Einstein", category: scientist, angle: "The patent clerk's miracle year of 1905"}
+- {person: "Isaac Newton", wiki: "Isaac Newton", category: scientist, angle: "The plague years at Woolsthorpe"}
+- {person: "Nikola Tesla", wiki: "Nikola Tesla", category: scientist, angle: "The current war with Edison"}
+- {person: "Lotfi A. Zadeh", wiki: "Lotfi A. Zadeh", category: scientist, angle: "From Baku to inventing fuzzy logic"}
+- {person: "Alexander Fleming", wiki: "Alexander Fleming", category: scientist, angle: "The mould on a forgotten Petri dish"}
+- {person: "Galileo Galilei", wiki: "Galileo Galilei", category: scientist, angle: "The telescope and the moons of Jupiter"}
+- {person: "Ada Lovelace", wiki: "Ada Lovelace", category: scientist, angle: "The first published computer program"}
+- {person: "Charles Darwin", wiki: "Charles Darwin", category: scientist, angle: "Five years on HMS Beagle"}
+- {person: "Gregor Mendel", wiki: "Gregor Mendel", category: scientist, angle: "The monk and his pea plants"}
+- {person: "Nizami Ganjavi", wiki: "Nizami Ganjavi", category: historical, angle: "The poet of Ganja and his Khamsa"}
+- {person: "Uzeyir Hajibeyov", wiki: "Uzeyir Hajibeyov", category: historical, angle: "The first opera of the Muslim East"}
+- {person: "Napoleon", wiki: "Napoleon", category: historical, angle: "The escape from Elba and the Hundred Days"}
+- {person: "Genghis Khan", wiki: "Genghis Khan", category: historical, angle: "From outcast boy Temüjin to Great Khan"}
+- {person: "Leonardo da Vinci", wiki: "Leonardo da Vinci", category: historical, angle: "The notebooks full of inventions"}
+- {person: "Christopher Columbus", wiki: "Christopher Columbus", category: historical, angle: "Years of rejection before the 1492 voyage"}
+- {person: "Mahatma Gandhi", wiki: "Mahatma Gandhi", category: historical, angle: "The Salt March of 1930"}
+- {person: "Yuri Gagarin", wiki: "Yuri Gagarin", category: explorer, angle: "108 minutes around the Earth"}
+- {person: "Neil Armstrong", wiki: "Neil Armstrong", category: explorer, angle: "The last seconds before landing on the Moon"}
+- {person: "Roald Amundsen", wiki: "Roald Amundsen", category: explorer, angle: "The race to the South Pole"}
+- {person: "Muhammad Ali", wiki: "Muhammad Ali", category: athlete, angle: "The stolen bicycle that started a boxing career"}
+- {person: "Usain Bolt", wiki: "Usain Bolt", category: athlete, angle: "Beijing 2008: 9.69 with an untied shoelace"}
+- {person: "Garry Kasparov", wiki: "Garry Kasparov", category: athlete, angle: "The boy from Baku who became world chess champion at 22"}
+- {person: "Michael Jordan", wiki: "Michael Jordan", category: athlete, angle: "Cut from the varsity team"}
+- {person: "Steve Jobs", wiki: "Steve Jobs", category: entrepreneur, angle: "Fired from his own company"}
+- {person: "Walt Disney", wiki: "Walt Disney", category: entrepreneur, angle: "Losing Oswald and creating Mickey Mouse"}
