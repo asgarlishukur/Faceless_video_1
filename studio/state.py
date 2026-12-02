@@ -7,6 +7,7 @@ Episode stages (resumable, each one idempotent):
 from __future__ import annotations
 
 import json
+import os
 import time
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
@@ -101,6 +102,8 @@ class ChannelState:
 def run_lock(root: Path, stale_after_s: int = 3 * 3600):
     """Prevents two overlapping runs (GitHub Actions also uses a concurrency group)."""
     p = Path(root) / "run.lock"
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        p.unlink(missing_ok=True)  # each Actions runner is fresh; the workflow concurrency group prevents overlap
     if p.exists() and time.time() - p.stat().st_mtime < stale_after_s:
         raise SystemExit(f"another run holds {p} (started {p.read_text()})")
     p.parent.mkdir(parents=True, exist_ok=True)

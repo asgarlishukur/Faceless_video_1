@@ -11,7 +11,7 @@ import hashlib
 import os
 from pathlib import Path
 
-SKIP_PARTS = {"segments"}  # re-creatable from scenes.json + voice; keeps storage small
+SKIP_PARTS = {"segments", "run.lock"}  # segments: re-creatable; run.lock: per-machine only (a synced lock blocked later runs)
 
 
 class Storage:
@@ -49,6 +49,8 @@ class S3Storage(Storage):
 
     def pull(self, root: Path):
         for rel, etag in self._remote().items():
+            if SKIP_PARTS & set(Path(rel).parts):
+                continue
             p = root / rel
             if p.exists() and _md5(p) == etag:
                 continue
