@@ -17,7 +17,7 @@ def available() -> bool:
 
 
 def ask_json(system: str, user: str, *, model: str, effort: str = "high", ledger: CostLedger | None = None, purpose: str = "",
-             max_tokens: int = 64000, est_usd: float = 0.5):
+             max_tokens: int = 128000, est_usd: float = 0.5, _retry: bool = True):
     """One Claude call that must return a single JSON value. System prompt is cached (it is stable across episodes)."""
     import anthropic
 
@@ -41,7 +41,12 @@ def ask_json(system: str, user: str, *, model: str, effort: str = "high", ledger
     if msg.stop_reason == "refusal":
         raise LLMError(f"refused ({purpose}): {getattr(msg, 'stop_details', None)}")
     if msg.stop_reason == "max_tokens":
-        raise LLMError(f"output truncated ({purpose})")
+        # thinking tokens count toward max_tokens: retry once at a lower effort (less thinking, same output)
+        lower = {"max": "high", "xhigh": "high", "high": "medium", "medium": "low"}.get(effort)
+        if _retry and lower:
+            return ask_json(system, user, model=model, effort=lower, ledger=ledger, purpose=purpose,
+                            max_tokens=max_tokens, est_usd=est_usd, _retry=False)
+        raise LLMError(f"output truncated ({purpose}, {u.output_tokens if ledger else '?'} tokens)")
     text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
     return extract_json(text)
 

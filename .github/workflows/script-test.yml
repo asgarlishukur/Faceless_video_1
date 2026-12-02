@@ -1,0 +1,26 @@
+name: script-test
+# Writes one script + scene plan with Claude and stops (no voice/render/upload, no shared storage). ~5-10 min.
+on:
+  workflow_dispatch:
+    inputs:
+      person: {description: "Person", default: "Pelé"}
+      angle: {description: "Angle", default: "Winning the 1958 World Cup at 17"}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+      STUDIO_STOP_AFTER: scripted
+      PERSON: ${{ inputs.person }}
+      ANGLE: ${{ inputs.angle }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m studio episode "$PERSON" --angle "$ANGLE" --id script-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: script-test, path: data/episodes/, retention-days: 7}

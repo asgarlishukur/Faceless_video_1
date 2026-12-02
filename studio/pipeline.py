@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import shutil
 import traceback
 from pathlib import Path
@@ -122,6 +123,9 @@ class Studio:
                     write_scenes(script, res, ep, self.cfg, led, scenes)
                 ep.advance("scripted")
                 self._save(ep, led, before)
+                if os.environ.get("STUDIO_STOP_AFTER") == "scripted":
+                    self.log(f"   STUDIO_STOP_AFTER=scripted: stopping ({len(json.loads(scenes.read_text())['scenes'])} scenes)")
+                    return ep
             if ep.stage in ("scripted", "built"):
                 from .qa.autofix import qa_loop
 
