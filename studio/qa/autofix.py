@@ -1,0 +1,49 @@
+"""QA loop: technical QA + (optional) Gemini review -> Claude patches only the failing scenes -> re-render -> re-check.
+
+Stops when QA passes, or when max rounds / budget is reached (then the caller switches to a backup episode).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .. import llm
+from ..build import build_episode
+from ..costs import BudgetExceeded, CostLedger
+from . import video_review
+
+
+def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict:
+    rounds = cfg["video_qa"].get("max_fix_rounds", 2)
+    report = build_episode(scenes_path, log=log)
+    for rnd in range(rounds + 1):
+        doc = json.loads(scenes_path.read_text())
+        issues = [i for i in report["qa_issues"] if i["severity"] == "error"]
+        ai = None
+        if video_review.available():
+            try:
+                ai = video_review.review(Path(report["mp4"]), doc, report, cfg["video_qa"].get("model", "gemini-2.5-flash"), ledger)
+                (scenes_path.parent / f"ai_review_{rnd}.json").write_text(json.dumps(ai, ensure_ascii=False, indent=1))
+                issues += [i for i in ai.get("issues", []) if i.get("severity") == "error"]
+            except BudgetExceeded:
+                raise
+            except Exception as e:  # QA provider outage must not block the channel; technical QA still applies
+                log(f"   video review unavailable: {e}")
+        report["ai_review"] = ai
+        report["qa_round"] = rnd
+        if not issues:
+            report["qa_passed"] = True
+            return report
+        log(f"   QA round {rnd}: {len(issues)} blocking issue(s)")
+        if rnd == rounds or not llm.available():
+            report["qa_passed"] = False
+            report["blocking_issues"] = issues
+            return report
+        fixed = __import__("studio.writer", fromlist=["fix_scenes"]).fix_scenes(doc, issues, cfg, ledger)
+        changed = [s["id"] for s, o in zip(fixed["scenes"], doc["scenes"]) if s != o]
+        revoice = [s["id"] for s, o in zip(fixed["scenes"], doc["scenes"]) if s["narration"] != o["narration"]]
+        # a lexicon change alters the spoken text of affected scenes only -> their voice cache key changes automatically
+        scenes_path.write_text(json.dumps(fixed, ensure_ascii=False, indent=2))
+        log(f"   re-rendering {changed}")
+        report = build_episode(scenes_path, revoice=revoice, log=log)
+    return report

@@ -1,0 +1,4219 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "pele-1958",
+  "language": "az",
+  "title": "Pele: corab topdan dünya kubokuna | 17 yaşında çempion",
+  "question": "Corab topla oynayan uşaq 17 yaşında necə dünya çempionu oldu?",
+  "palette": {
+    "red": "#C9473A",
+    "mustard": "#EDBE55",
+    "sky": "#9CCAE4"
+  },
+  "thumbnail": {
+    "text": "17 yaşında çempion",
+    "numeral": "17",
+    "hero": "pele_final",
+    "color": "red"
+  },
+  "lexicon": {
+    "Canto": "Kanto",
+    "do": "du",
+    "Rio": "Riu",
+    "São": "San",
+    "Paulinho": "Paulinyo",
+    "Setembro": "Setembru",
+    "Minas-Jerays": "Minas Jerays",
+    "Atlétiko": "Atletiko",
+    "Solna": "Solna",
+    "Rasunda": "Rasunda",
+    "Vava": "Vava",
+    "Zagalo": "Zaqalo",
+    "SSRİ": "es es er i",
+    "Nasimentudur": "Nasimentudur",
+    "Jüst": "Jüst",
+    "Fonten": "Fonten",
+    "Qarrinça": "Qarrinça"
+  },
+  "cast": {
+    "pele_teen": {
+      "name": "Pele (17)",
+      "look": {
+        "age": "teen",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#FCD228",
+          "trim": "#148C46",
+          "number": 10
+        },
+        "pants": {
+          "color": "#2846A0"
+        },
+        "socks": "#FFFFFF",
+        "shoes": "#2B2135"
+      }
+    },
+    "pele_kid": {
+      "name": "Pele (uşaq)",
+      "look": {
+        "age": "kid",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#F2EEE4",
+          "trim": "#C9473A"
+        },
+        "pants": {
+          "color": "#6B5B4B"
+        },
+        "socks": "#7A4A2E",
+        "shoes": "#7A4A2E"
+      }
+    },
+    "dondinho": {
+      "name": "Dondinyo (ata)",
+      "look": {
+        "age": "adult",
+        "skin": "#6E4129",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "mustache": true,
+        "shirt": {
+          "color": "#FFFFFF",
+          "trim": "#2B2135",
+          "stripes": "#C9473A"
+        },
+        "pants": {
+          "color": "#2B2135"
+        },
+        "socks": "#2B2135"
+      }
+    },
+    "pele_final": {
+      "name": "Pele (1958 final)",
+      "look": {
+        "age": "teen",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#2E5DB8",
+          "trim": "#FFFFFF",
+          "number": 10
+        },
+        "pants": {
+          "color": "#FFFFFF"
+        },
+        "socks": "#FFFFFF",
+        "shoes": "#2B2135"
+      }
+    },
+    "pele_santos": {
+      "name": "Pele (Santos)",
+      "look": {
+        "age": "teen",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "close_crop",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#FFFFFF",
+          "trim": "#2B2135",
+          "number": 10
+        },
+        "pants": {
+          "color": "#FFFFFF"
+        },
+        "socks": "#FFFFFF",
+        "shoes": "#2B2135"
+      }
+    },
+    "celeste": {
+      "name": "Selesta (ana)",
+      "look": {
+        "age": "adult",
+        "skin": "#7A4A2E",
+        "hair": {
+          "style": "long",
+          "color": "#17100E"
+        },
+        "shirt": {
+          "color": "#E9A23B",
+          "trim": "#C9473A",
+          "style": "longsleeve"
+        },
+        "pants": {
+          "color": "#C9473A",
+          "style": "trousers"
+        },
+        "socks": "#7A4A2E",
+        "shoes": "#5A3A2A"
+      }
+    },
+    "de_brito": {
+      "name": "Valdemar de Brito (məşqçi)",
+      "look": {
+        "age": "adult",
+        "skin": "#C8956D",
+        "hair": {
+          "style": "side_part",
+          "color": "#3A2A20"
+        },
+        "shirt": {
+          "color": "#F6EBD3",
+          "trim": "#2B2135",
+          "style": "longsleeve"
+        },
+        "pants": {
+          "color": "#4A4A5A",
+          "style": "trousers"
+        },
+        "socks": "#2B2135",
+        "shoes": "#2B2135",
+        "hat": "cap"
+      }
+    },
+    "teammate": {
+      "name": "Komanda yoldaşı",
+      "look": {
+        "age": "adult",
+        "skin": "#A86B45",
+        "hair": {
+          "style": "short_curly",
+          "color": "#1E1614"
+        },
+        "shirt": {
+          "color": "#FCD228",
+          "trim": "#148C46",
+          "number": 7
+        },
+        "pants": {
+          "color": "#2846A0"
+        }
+      }
+    },
+    "swede": {
+      "name": "İsveç oyunçusu",
+      "look": {
+        "age": "adult",
+        "skin": "#F1C9A5",
+        "hair": {
+          "style": "side_part",
+          "color": "#E2C26A"
+        },
+        "shirt": {
+          "color": "#F7D33A",
+          "trim": "#2E5DB8"
+        },
+        "pants": {
+          "color": "#2E5DB8"
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki_pele",
+      "title": "Pelé — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pel%C3%A9",
+      "license": "CC BY-SA 4.0 (facts only, no text reused)"
+    },
+    {
+      "id": "wiki_final",
+      "title": "1958 FIFA World Cup final — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1958_FIFA_World_Cup_final",
+      "license": "CC BY-SA 4.0 (facts only)"
+    },
+    {
+      "id": "britannica",
+      "title": "Pelé | Biography, Britannica",
+      "url": "https://www.britannica.com/biography/Pele-Brazilian-athlete"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The 1958 World Cup final was played on 29 June 1958 at Råsunda Stadium in Solna, Sweden.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s01_date"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Brazil wore blue shirts in the 1958 final against hosts Sweden.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s02_teams"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Pelé was 17 at the 1958 final and scored twice in it.",
+      "sources": [
+        "wiki_pele",
+        "wiki_final"
+      ],
+      "scenes": [
+        "s03_age",
+        "s04_goals"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Born 23 October 1940 in Três Corações, Minas Gerais, Brazil.",
+      "sources": [
+        "wiki_pele",
+        "britannica"
+      ],
+      "scenes": [
+        "s06_born"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Named Edson after Thomas Edison; family nickname Dico.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s07_name"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Father Dondinho was a footballer; mother Celeste Arantes.",
+      "sources": [
+        "wiki_pele",
+        "britannica"
+      ],
+      "scenes": [
+        "s08_father"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Grew up in poverty in Bauru, São Paulo state.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s09_move",
+        "s10_poor"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Could not afford a ball; played with a sock stuffed with newspaper tied with string, or a grapefruit.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s11_sock"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "Nickname reportedly from mispronouncing local goalkeeper Bilé's name; he originally disliked it.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s12_nick",
+        "s13_dislike"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Played for amateur teams Sete de Setembro, Canto do Rio, São Paulinho.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s14_teams"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "Led Bauru Atlético Clube juniors, coached by Waldemar de Brito, to two São Paulo state youth championships.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s15_brito",
+        "s16_youth"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "In 1956 de Brito took him to Santos and told directors he would be the greatest football player in the world.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s17_santos",
+        "s18_promise"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "Signed a professional contract with Santos in 1956 at 15.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s19_contract"
+      ]
+    },
+    {
+      "id": "c14",
+      "text": "Debut 7 September 1956, scored his first goal in a 7–1 win.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s20_debut"
+      ]
+    },
+    {
+      "id": "c15",
+      "text": "Top scorer in the league in the 1957 season at 16.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s21_topscorer"
+      ]
+    },
+    {
+      "id": "c16",
+      "text": "Called up to Brazil ten months after turning professional.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s22_callup"
+      ]
+    },
+    {
+      "id": "c17",
+      "text": "International debut 7 July 1957 at the Maracanã vs Argentina, lost 1–2, scored Brazil's goal; youngest scorer for his country at 16.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s23_argentina",
+        "s24_youngest"
+      ]
+    },
+    {
+      "id": "c18",
+      "text": "Arrived at the 1958 World Cup with a knee injury; teammates insisted on his selection.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s26_injury",
+        "s27_mates"
+      ]
+    },
+    {
+      "id": "c19",
+      "text": "First World Cup match vs USSR in the third group game; Brazil won 2–0.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s28_ussr"
+      ]
+    },
+    {
+      "id": "c20",
+      "text": "Scored the only goal vs Wales in the quarter-final, youngest World Cup goalscorer.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s29_wales",
+        "s30_record"
+      ]
+    },
+    {
+      "id": "c21",
+      "text": "Hat-trick vs France in the semi-final, Brazil won 5–2.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s31_france"
+      ]
+    },
+    {
+      "id": "c22",
+      "text": "Final: Sweden scored first, Vavá scored twice, Pelé's flick over a defender and volley, Zagallo scored, Sweden pulled one back, Pelé's late header made it 5–2.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s32_final",
+        "s33_vava",
+        "s34_volley",
+        "s35_zagallo",
+        "s36_header"
+      ]
+    },
+    {
+      "id": "c23",
+      "text": "Brazil's first World Cup title.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s37_champions"
+      ]
+    },
+    {
+      "id": "c24",
+      "text": "Six goals in four matches; named best young player of the tournament.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s38_best"
+      ]
+    },
+    {
+      "id": "c25",
+      "text": "Full name Edson Arantes do Nascimento.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s06_born"
+      ]
+    },
+    {
+      "id": "c26",
+      "text": "As a child he worked to earn money for the family (tea shops/servant work).",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s10_poor"
+      ]
+    },
+    {
+      "id": "c27",
+      "text": "Santos is a coastal city; Santos FC is based there.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s17_santos"
+      ]
+    },
+    {
+      "id": "c28",
+      "text": "Became a starter for Santos in 1957.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s21_topscorer"
+      ]
+    },
+    {
+      "id": "c29",
+      "text": "Brazil's 1958 squad included Didi, Garrincha and Vavá; Didi was named best player of the tournament.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s25_sweden",
+        "s38_best"
+      ]
+    },
+    {
+      "id": "c30",
+      "text": "Pelé did not play Brazil's first two matches of the 1958 tournament.",
+      "sources": [
+        "wiki_pele"
+      ],
+      "scenes": [
+        "s27_mates"
+      ]
+    },
+    {
+      "id": "c31",
+      "text": "Just Fontaine (France) scored 13 goals at the 1958 World Cup.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s31_france"
+      ]
+    },
+    {
+      "id": "c32",
+      "text": "Sweden opened the scoring in the 4th minute of the final; both teams wore yellow, so Brazil changed to blue.",
+      "sources": [
+        "wiki_final"
+      ],
+      "scenes": [
+        "s32_final",
+        "s02_teams"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01_date",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "narration": {
+        "text": "29 iyun 1958-ci il. İsveç, Solna şəhəri, Rasunda stadionu. Tribunalar ağzına qədər doludur. Bu gün burada dünya çempionatının finalı oynanacaq."
+      },
+      "elements": [
+        {
+          "id": "date",
+          "kind": "text",
+          "text": "29 İYUN 1958",
+          "style": "tag",
+          "x": 1450,
+          "y": 360,
+          "visible": false
+        },
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": false,
+          "params": {
+            "left": "BRA",
+            "right": "SWE",
+            "score": [
+              0,
+              0
+            ],
+            "label": "FİNAL"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "date",
+          "at": {
+            "word": "29"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "board",
+          "at": {
+            "word": "finalı"
+          }
+        },
+        {
+          "do": "sfx",
+          "target": "audio",
+          "at": {
+            "word": "stadionu"
+          },
+          "params": {
+            "name": "whistle"
+          }
+        }
+      ],
+      "chapter": "Final, 1958"
+    },
+    {
+      "id": "s02_teams",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Meydanda ev sahibi İsveç və mənim komandam Braziliya var. İki komandanın da forması sarı olduğu üçün bu gün biz mavi forma geyinmişik."
+      },
+      "elements": [
+        {
+          "id": "swede",
+          "kind": "character",
+          "ref": "swede",
+          "x": 1350,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "İSVEÇ"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 560,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "BRAZİLİYA"
+          },
+          "speaker": true
+        },
+        {
+          "id": "blue",
+          "kind": "text",
+          "text": "MAVİ FORMA",
+          "style": "tag",
+          "x": 560,
+          "y": 300,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "swede",
+          "at": {
+            "word": "İsveç"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "pele",
+          "at": {
+            "word": "Braziliya"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "blue",
+          "at": {
+            "word": "mavi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_age",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "red",
+          "numeral": "17"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Mənim cəmi 17 yaşım var. Bu, həyatımın ilk dünya çempionatıdır."
+      },
+      "elements": [
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "pele",
+          "at": {
+            "word": "Mənim"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "pele",
+          "at": {
+            "word": "17"
+          },
+          "params": {
+            "expression": "determined"
+          }
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "id": "s04_goals",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Və bu finalda iki qol vuracağam. Bəs Bauru küçələrində corab topla oynayan bir uşaq bura necə gəlib çıxdı?"
+      },
+      "elements": [
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 960,
+          "y": 985,
+          "visible": true,
+          "speaker": true
+        },
+        {
+          "id": "q",
+          "kind": "text",
+          "text": "NECƏ?",
+          "style": "question",
+          "x": 1450,
+          "y": 320,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "qol"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "pele",
+          "at": {
+            "word": "qol"
+          },
+          "params": {
+            "height": 70
+          }
+        },
+        {
+          "do": "sfx",
+          "target": "audio",
+          "at": {
+            "word": "vuracağam"
+          },
+          "params": {
+            "name": "cheer"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "Bəs"
+          },
+          "params": {
+            "pose": "stand"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "q",
+          "at": {
+            "word": "necə"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_back",
+      "background": {
+        "type": "paper"
+      },
+      "transition_in": "wipe_left",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Gəlin, hər şeyə əvvəldən baxaq. Hekayəm on yeddi il əvvəl, Braziliyanın kiçik bir şəhərində başlayır."
+      },
+      "elements": [
+        {
+          "id": "tl",
+          "kind": "timeline",
+          "x": 960,
+          "y": 540,
+          "visible": false,
+          "params": {
+            "start": 1940,
+            "end": 1958
+          }
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "tl",
+          "at": {
+            "word": "Gəlin"
+          }
+        },
+        {
+          "do": "timeline_mark",
+          "target": "tl",
+          "at": {
+            "word": "kiçik"
+          },
+          "params": {
+            "year": 1940,
+            "label": "BAŞLANĞIC"
+          }
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "s06_born",
+      "background": {
+        "type": "map"
+      },
+      "transition_in": "iris",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Mən 1940-cı ilin 23 oktyabrında Braziliyada, Minas-Jerays ştatının Três Corações şəhərində doğulmuşam. Tam adım Edson Arantes du Nasimentudur."
+      },
+      "elements": [
+        {
+          "id": "map",
+          "kind": "map",
+          "params": {
+            "bbox": [
+              -66,
+              -31,
+              -34,
+              -5
+            ],
+            "focus": [
+              "BRA"
+            ],
+            "title": "BRAZİLİYA"
+          }
+        },
+        {
+          "id": "year",
+          "kind": "text",
+          "text": "1940",
+          "style": "year",
+          "x": 1600,
+          "y": 200,
+          "visible": false
+        },
+        {
+          "id": "full",
+          "kind": "text",
+          "text": "EDSON ARANTES DO NASCIMENTO",
+          "style": "tag",
+          "x": 1150,
+          "y": 860,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "year",
+          "at": {
+            "word": "1940-cı"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "phrase": "Três Corações"
+          },
+          "params": {
+            "pin": "tc",
+            "lon": -45.25,
+            "lat": -21.69,
+            "label": "Três Corações"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "full",
+          "at": {
+            "word": "Tam"
+          }
+        }
+      ],
+      "chapter": "Uşaqlıq"
+    },
+    {
+      "id": "s07_name",
+      "background": {
+        "type": "home_interior"
+      },
+      "transition_in": "wipe_right",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Valideynlərim mənə Edson adını verdilər. Bu ad amerikalı ixtiraçı Tomas Edisonun şərəfinə qoyulmuşdu. Ailədə isə məni Diko çağırırdılar."
+      },
+      "elements": [
+        {
+          "id": "mom",
+          "kind": "character",
+          "ref": "celeste",
+          "x": 1180,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "ANAM"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "dad",
+          "kind": "character",
+          "ref": "dondinho",
+          "x": 1480,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "ATAM"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 560,
+          "y": 985,
+          "visible": false,
+          "speaker": true
+        },
+        {
+          "id": "edson",
+          "kind": "text",
+          "text": "EDSON",
+          "style": "label",
+          "x": 560,
+          "y": 300,
+          "visible": false
+        },
+        {
+          "id": "edison",
+          "kind": "text",
+          "text": "TOMAS EDİSON",
+          "style": "tag",
+          "x": 870,
+          "y": 470,
+          "visible": false
+        },
+        {
+          "id": "dico",
+          "kind": "text",
+          "text": "DİKO",
+          "style": "tag",
+          "x": 560,
+          "y": 420,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "mom",
+          "at": {
+            "word": "Valideynlərim"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "dad",
+          "at": {
+            "word": "Valideynlərim"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "kid",
+          "at": {
+            "word": "mənə"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "edson",
+          "at": {
+            "word": "Edson"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "edison",
+          "at": {
+            "word": "Edisonun"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "edson",
+          "at": {
+            "word": "Ailədə"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "dico",
+          "at": {
+            "word": "Diko"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "Diko"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08_father",
+      "background": {
+        "type": "home_interior"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Bizim evdə ilk futbolçu mən deyildim. Atam Dondinyo da futbolçu idi. Anamın adı isə Selesta idi."
+      },
+      "elements": [
+        {
+          "id": "dad",
+          "kind": "character",
+          "ref": "dondinho",
+          "x": 1250,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "DONDİNYO"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "mom",
+          "kind": "character",
+          "ref": "celeste",
+          "x": 650,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "SELESTA"
+          }
+        },
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 960,
+          "y": 930,
+          "visible": false,
+          "scale": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "dad",
+          "at": {
+            "word": "Atam"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "ball",
+          "at": {
+            "word": "futbolçu",
+            "occurrence": 2
+          }
+        },
+        {
+          "do": "pose",
+          "target": "dad",
+          "at": {
+            "word": "futbolçu",
+            "occurrence": 2
+          },
+          "params": {
+            "pose": "wave"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "mom",
+          "at": {
+            "word": "Anamın"
+          },
+          "params": {
+            "from": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s09_move",
+      "background": {
+        "type": "map"
+      },
+      "transition_in": "iris",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Mən hələ balaca ikən ailəmiz San-Paulu ştatındakı Bauru şəhərinə köçdü. Uşaqlığım məhz orada keçdi."
+      },
+      "elements": [
+        {
+          "id": "map",
+          "kind": "map",
+          "params": {
+            "bbox": [
+              -66,
+              -31,
+              -34,
+              -5
+            ],
+            "focus": [
+              "BRA"
+            ],
+            "title": "BRAZİLİYA"
+          }
+        },
+        {
+          "id": "case",
+          "kind": "prop",
+          "ref": "suitcase",
+          "x": 260,
+          "y": 1000,
+          "visible": false,
+          "state": "open",
+          "scale": 0.9
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "case",
+          "at": {
+            "time": "start"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "time": "start"
+          },
+          "params": {
+            "pin": "tc",
+            "lon": -45.25,
+            "lat": -21.69,
+            "label": "Três Corações"
+          },
+          "sfx": false
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "word": "Bauru"
+          },
+          "params": {
+            "pin": "bauru",
+            "lon": -49.07,
+            "lat": -22.32,
+            "label": "Bauru"
+          }
+        },
+        {
+          "do": "set_state",
+          "target": "case",
+          "at": {
+            "word": "köçdü"
+          },
+          "params": {
+            "state": "closed"
+          }
+        },
+        {
+          "do": "map_route",
+          "target": "map",
+          "at": {
+            "word": "köçdü",
+            "offset": 0.25
+          },
+          "params": {
+            "from": "tc",
+            "to": "bauru",
+            "duration": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_poor",
+      "background": {
+        "type": "street"
+      },
+      "transition_in": "wipe_left",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Bauruda kasıb yaşayırdıq. Pul qazanmaq üçün mən də uşaq yaşlarımdan işləməli olurdum."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 820,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "BAURU"
+          },
+          "speaker": true
+        },
+        {
+          "id": "poor",
+          "kind": "text",
+          "text": "KASIBLIQ",
+          "style": "tag",
+          "x": 1350,
+          "y": 300,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "kid",
+          "at": {
+            "time": "start"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "poor",
+          "at": {
+            "word": "kasıb"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "kasıb"
+          },
+          "params": {
+            "expression": "sad"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "poor",
+          "at": {
+            "word": "Pul"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "işləməli"
+          },
+          "params": {
+            "expression": "determined"
+          }
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "id": "s11_sock",
+      "background": {
+        "type": "street"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Əsl futbol topu almağa pulumuz çatmırdı. Ona görə corabın içinə qəzet doldurub iplə bağlayırdıq. Bəzən isə qreypfrutla oynayırdıq."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 700,
+          "y": 985,
+          "visible": true,
+          "speaker": true,
+          "expression": "sad"
+        },
+        {
+          "id": "paper",
+          "kind": "prop",
+          "ref": "newspaper",
+          "x": 1250,
+          "y": 880,
+          "visible": false,
+          "scale": 0.8
+        },
+        {
+          "id": "sock",
+          "kind": "prop",
+          "ref": "sockball",
+          "x": 1100,
+          "y": 900,
+          "visible": false,
+          "scale": 0.7
+        },
+        {
+          "id": "fruit",
+          "kind": "text",
+          "text": "QREYPFRUT",
+          "style": "tag",
+          "x": 1300,
+          "y": 320,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "paper",
+          "at": {
+            "word": "qəzet"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "paper",
+          "at": {
+            "word": "bağlayırdıq",
+            "edge": "end"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "sock",
+          "at": {
+            "word": "iplə"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "iplə"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "fruit",
+          "at": {
+            "word": "qreypfrutla"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "kid",
+          "at": {
+            "word": "oynayırdıq"
+          },
+          "params": {
+            "pose": "kick"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "sock",
+          "at": {
+            "word": "oynayırdıq"
+          },
+          "params": {
+            "height": 150
+          },
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "id": "s12_nick",
+      "background": {
+        "type": "paper",
+        "params": {
+          "color": "mustard"
+        }
+      },
+      "transition_in": "wipe_right",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Pele ləqəbini məktəbdə almışam. Deyilənə görə, yerli komandanın qapıçısı Bilenin adını düzgün deyə bilmirdim."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 700,
+          "y": 985,
+          "visible": false,
+          "speaker": true
+        },
+        {
+          "id": "bile",
+          "kind": "text",
+          "text": "BİLE",
+          "style": "label",
+          "x": 1300,
+          "y": 380,
+          "visible": false
+        },
+        {
+          "id": "pele",
+          "kind": "text",
+          "text": "PELE",
+          "style": "title",
+          "x": 1300,
+          "y": 640,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "kid",
+          "at": {
+            "word": "Pele"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "bile",
+          "at": {
+            "word": "Bilenin"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "pele",
+          "at": {
+            "word": "bilmirdim"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "bilmirdim"
+          },
+          "params": {
+            "expression": "surprised"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s13_dislike",
+      "background": {
+        "type": "paper",
+        "params": {
+          "color": "mustard"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Əvvəlcə bu ləqəbi heç sevmirdim."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 700,
+          "y": 985,
+          "visible": true,
+          "speaker": true
+        },
+        {
+          "id": "pele",
+          "kind": "text",
+          "text": "PELE",
+          "style": "title",
+          "x": 1300,
+          "y": 640,
+          "visible": true
+        }
+      ],
+      "actions": [
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "sevmirdim"
+          },
+          "params": {
+            "expression": "sad"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "pele",
+          "at": {
+            "word": "sevmirdim"
+          }
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "id": "s14_teams",
+      "background": {
+        "type": "street"
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Bauruda bir neçə həvəskar komandada oynadım: Sete de Setembro, Canto do Rio və São Paulinho. Hər yeni komanda mənim üçün yeni bir məktəb idi."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 500,
+          "y": 985,
+          "visible": false,
+          "speaker": true
+        },
+        {
+          "id": "t1",
+          "kind": "text",
+          "text": "SETE DE SETEMBRO",
+          "style": "tag",
+          "x": 1250,
+          "y": 250,
+          "visible": false
+        },
+        {
+          "id": "t2",
+          "kind": "text",
+          "text": "CANTO DO RIO",
+          "style": "tag",
+          "x": 1250,
+          "y": 410,
+          "visible": false
+        },
+        {
+          "id": "t3",
+          "kind": "text",
+          "text": "SÃO PAULINHO",
+          "style": "tag",
+          "x": 1250,
+          "y": 570,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "kid",
+          "at": {
+            "time": "start"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "t1",
+          "at": {
+            "word": "Sete"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "t2",
+          "at": {
+            "word": "Canto"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "t3",
+          "at": {
+            "word": "São"
+          }
+        }
+      ],
+      "chapter": "Bauru və ilk komandalar"
+    },
+    {
+      "id": "s15_brito",
+      "background": {
+        "type": "street"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Sonra Bauru Atlétiko klubunun gənclər komandasına düşdüm. Məşqçimiz Valdemar de Brito idi."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 600,
+          "y": 985,
+          "visible": false,
+          "speaker": true
+        },
+        {
+          "id": "coach",
+          "kind": "character",
+          "ref": "de_brito",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "MƏŞQÇİ"
+          },
+          "facing": "left"
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "teen",
+          "at": {
+            "word": "Sonra"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "coach",
+          "at": {
+            "word": "Valdemar"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "coach",
+          "at": {
+            "word": "Brito"
+          },
+          "params": {
+            "pose": "point"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s16_youth",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "sky",
+          "numeral": "2",
+          "numeral_color": "cream"
+        }
+      },
+      "transition_in": "wipe_left",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Onunla birlikdə San-Paulu ştatının gənclər çempionatını iki dəfə qazandıq. Valdemar de Brito məndə böyük futbolçu görürdü."
+      },
+      "elements": [
+        {
+          "id": "cup",
+          "kind": "prop",
+          "ref": "trophy",
+          "x": 960,
+          "y": 900,
+          "visible": false,
+          "scale": 1.1
+        },
+        {
+          "id": "two",
+          "kind": "text",
+          "text": "2 DƏFƏ ÇEMPİON",
+          "style": "tag",
+          "x": 960,
+          "y": 260,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "cup",
+          "at": {
+            "word": "çempionatını"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "two",
+          "at": {
+            "word": "dəfə"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s17_santos",
+      "background": {
+        "type": "map"
+      },
+      "transition_in": "iris",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "1956-cı ildə Valdemar de Brito məni Bauru şəhərindən okean sahilindəki Santosa apardı. Orada eyni adlı futbol klubu var idi."
+      },
+      "elements": [
+        {
+          "id": "map",
+          "kind": "map",
+          "params": {
+            "bbox": [
+              -58,
+              -28,
+              -40,
+              -17
+            ],
+            "focus": [
+              "BRA"
+            ],
+            "title": "SAN-PAULU"
+          }
+        },
+        {
+          "id": "year",
+          "kind": "text",
+          "text": "1956",
+          "style": "year",
+          "x": 1600,
+          "y": 200,
+          "visible": false
+        },
+        {
+          "id": "case",
+          "kind": "prop",
+          "ref": "suitcase",
+          "x": 260,
+          "y": 1000,
+          "visible": false,
+          "state": "open",
+          "scale": 0.9
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "year",
+          "at": {
+            "word": "1956-cı"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "case",
+          "at": {
+            "word": "Valdemar"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "word": "Bauru"
+          },
+          "params": {
+            "pin": "bauru",
+            "lon": -49.07,
+            "lat": -22.32,
+            "label": "Bauru"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "word": "Santosa"
+          },
+          "params": {
+            "pin": "santos",
+            "lon": -46.33,
+            "lat": -23.96,
+            "label": "Santos"
+          }
+        },
+        {
+          "do": "set_state",
+          "target": "case",
+          "at": {
+            "word": "apardı"
+          },
+          "params": {
+            "state": "closed"
+          }
+        },
+        {
+          "do": "map_route",
+          "target": "map",
+          "at": {
+            "word": "apardı",
+            "offset": 0.2
+          },
+          "params": {
+            "from": "bauru",
+            "to": "santos",
+            "duration": 1.3
+          }
+        }
+      ],
+      "chapter": "Santos"
+    },
+    {
+      "id": "s18_promise",
+      "background": {
+        "type": "paper",
+        "params": {
+          "color": "cream"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "O, Santos klubunun rəhbərlərinə bu oğlanın dünyanın ən yaxşı futbolçusu olacağını demişdi."
+      },
+      "elements": [
+        {
+          "id": "coach",
+          "kind": "character",
+          "ref": "de_brito",
+          "x": 560,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "VALDEMAR DE BRİTO"
+          }
+        },
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_santos",
+          "x": 1340,
+          "y": 985,
+          "visible": false,
+          "facing": "left",
+          "speaker": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "coach",
+          "at": {
+            "time": "start"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "coach",
+          "at": {
+            "word": "oğlanın"
+          },
+          "params": {
+            "pose": "point"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "teen",
+          "at": {
+            "word": "oğlanın"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "yaxşı"
+          },
+          "params": {
+            "expression": "surprised"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s19_contract",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "red",
+          "numeral": "15"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Həmin il, 15 yaşımda Santosla peşəkar müqavilə imzaladım."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_santos",
+          "x": 1250,
+          "y": 985,
+          "visible": true,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "paper",
+          "kind": "prop",
+          "ref": "newspaper",
+          "x": 650,
+          "y": 820,
+          "visible": false,
+          "scale": 1.0
+        },
+        {
+          "id": "deal",
+          "kind": "text",
+          "text": "MÜQAVİLƏ",
+          "style": "tag",
+          "x": 650,
+          "y": 330,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "paper",
+          "at": {
+            "word": "müqavilə"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "deal",
+          "at": {
+            "word": "müqavilə"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "imzaladım"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s20_debut",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "7 sentyabr 1956-cı ildə ilk rəsmi oyunuma çıxdım və ilk qolumu vurdum. Komandamız 7:1 hesabı ilə qalib gəldi."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "SAN",
+            "right": "RAQ",
+            "score": [
+              0,
+              0
+            ],
+            "label": "İLK OYUN · 1956"
+          }
+        },
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_santos",
+          "x": 1350,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 1050,
+          "y": 930,
+          "visible": false,
+          "scale": 0.55
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "teen",
+          "at": {
+            "word": "ilk",
+            "occurrence": 1
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "ball",
+          "at": {
+            "word": "qolumu"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "teen",
+          "at": {
+            "word": "qolumu"
+          },
+          "params": {
+            "height": 60
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "qolumu"
+          },
+          "params": {
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "7:1"
+          },
+          "params": {
+            "score": [
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "do": "pose",
+          "target": "teen",
+          "at": {
+            "word": "qalib"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s21_topscorer",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "mustard",
+          "numeral": "16",
+          "numeral_color": "red"
+        }
+      },
+      "transition_in": "wipe_right",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Növbəti mövsüm, cəmi 16 yaşında, əsas heyətdə oynamağa başladım və liqada ən çox qol vuran oyunçu oldum."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_santos",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "top",
+          "kind": "text",
+          "text": "BOMBARDİR",
+          "style": "tag",
+          "x": 600,
+          "y": 300,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "teen",
+          "at": {
+            "word": "Növbəti"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "top",
+          "at": {
+            "word": "qol"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "teen",
+          "at": {
+            "word": "oldum"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s22_callup",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Peşəkar olandan cəmi on ay sonra məni Braziliya millisinə çağırdılar."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 700,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "MİLLİ KOMANDA"
+          },
+          "speaker": true
+        },
+        {
+          "id": "mate",
+          "kind": "character",
+          "ref": "teammate",
+          "x": 1250,
+          "y": 985,
+          "visible": false,
+          "facing": "left"
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "teen",
+          "at": {
+            "word": "Braziliya"
+          },
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "mate",
+          "at": {
+            "word": "millisinə"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "çağırdılar"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        }
+      ],
+      "chapter": "Milli komanda"
+    },
+    {
+      "id": "s23_argentina",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "İlk oyunum 7 iyul 1957-ci ildə Marakana stadionunda Argentinaya qarşı oldu. Biz 1:2 uduzduq, amma Braziliyanın yeganə qolunu mən vurdum."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "ARG",
+            "score": [
+              0,
+              0
+            ],
+            "label": "MARAKANA · 1957"
+          }
+        },
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 1300,
+          "y": 985,
+          "visible": true,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 1000,
+          "y": 930,
+          "visible": false,
+          "scale": 0.55
+        }
+      ],
+      "actions": [
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "uduzduq"
+          },
+          "params": {
+            "score": [
+              1,
+              2
+            ]
+          },
+          "sfx": false
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "uduzduq"
+          },
+          "params": {
+            "expression": "sad"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "ball",
+          "at": {
+            "word": "yeganə"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "teen",
+          "at": {
+            "word": "vurdum"
+          },
+          "params": {
+            "height": 50
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "vurdum"
+          },
+          "params": {
+            "expression": "determined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s24_youngest",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "sky",
+          "numeral": "16",
+          "numeral_color": "cream"
+        }
+      },
+      "transition_in": "wipe_left",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "O vaxt 16 yaşım vardı. Ölkəm üçün qol vuran ən gənc futbolçu oldum."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "rec",
+          "kind": "text",
+          "text": "ƏN GƏNC",
+          "style": "tag",
+          "x": 600,
+          "y": 300,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "teen",
+          "at": {
+            "word": "vaxt"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "rec",
+          "at": {
+            "word": "gənc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s25_sweden",
+      "background": {
+        "type": "map"
+      },
+      "transition_in": "iris",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "1958-ci ildə dünya çempionatı üçün İsveçə yollandıq. Komandamızda Didi, Qarrinça və Vava kimi ustad oyunçular vardı."
+      },
+      "elements": [
+        {
+          "id": "map",
+          "kind": "map",
+          "params": {
+            "bbox": [
+              -80,
+              -40,
+              40,
+              76
+            ],
+            "focus": [
+              "BRA",
+              "SWE"
+            ],
+            "title": "BRAZİLİYA → İSVEÇ"
+          }
+        },
+        {
+          "id": "case",
+          "kind": "prop",
+          "ref": "suitcase",
+          "x": 260,
+          "y": 1000,
+          "visible": false,
+          "state": "open",
+          "scale": 0.8
+        },
+        {
+          "id": "stars",
+          "kind": "text",
+          "text": "DİDİ · QARRİNÇA · VAVA",
+          "style": "tag",
+          "x": 1200,
+          "y": 860,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "case",
+          "at": {
+            "time": "start"
+          }
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "time": "start"
+          },
+          "params": {
+            "pin": "rio",
+            "lon": -43.2,
+            "lat": -22.9,
+            "label": "Braziliya"
+          },
+          "sfx": false
+        },
+        {
+          "do": "map_pin",
+          "target": "map",
+          "at": {
+            "word": "İsveçə"
+          },
+          "params": {
+            "pin": "sto",
+            "lon": 18.07,
+            "lat": 59.33,
+            "label": "İsveç"
+          }
+        },
+        {
+          "do": "set_state",
+          "target": "case",
+          "at": {
+            "word": "yollandıq"
+          },
+          "params": {
+            "state": "closed"
+          }
+        },
+        {
+          "do": "map_route",
+          "target": "map",
+          "at": {
+            "word": "yollandıq",
+            "offset": 0.2
+          },
+          "params": {
+            "from": "rio",
+            "to": "sto",
+            "duration": 1.6
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "stars",
+          "at": {
+            "word": "Didi"
+          }
+        }
+      ],
+      "chapter": "İsveç 1958",
+      "hold": 0.6
+    },
+    {
+      "id": "s26_injury",
+      "background": {
+        "type": "paper",
+        "params": {
+          "color": "cream"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Amma turnirə dizimdə zədə ilə gəlmişdim."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 800,
+          "y": 985,
+          "visible": true,
+          "speaker": true
+        },
+        {
+          "id": "inj",
+          "kind": "text",
+          "text": "DİZ ZƏDƏSİ",
+          "style": "tag",
+          "x": 1350,
+          "y": 320,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "inj",
+          "at": {
+            "word": "zədə"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "zədə"
+          },
+          "params": {
+            "expression": "sad"
+          }
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "s27_mates",
+      "background": {
+        "type": "home_interior",
+        "params": {
+          "mood": "evening"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "İlk iki oyunda meydana çıxmadım. Sonra komanda yoldaşlarım məşqçidən məni oyuna buraxmağı xahiş etdilər."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_teen",
+          "x": 560,
+          "y": 985,
+          "visible": true,
+          "speaker": true,
+          "expression": "sad"
+        },
+        {
+          "id": "m1",
+          "kind": "character",
+          "ref": "teammate",
+          "x": 1150,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "KOMANDA"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "m2",
+          "kind": "character",
+          "ref": "teammate",
+          "x": 1500,
+          "y": 985,
+          "visible": false,
+          "facing": "left"
+        }
+      ],
+      "actions": [
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "çıxmadım"
+          },
+          "params": {
+            "expression": "sad"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "m1",
+          "at": {
+            "word": "Komanda"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "m2",
+          "at": {
+            "word": "yoldaşlarım"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "m1",
+          "at": {
+            "word": "xahiş"
+          },
+          "params": {
+            "pose": "point"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "teen",
+          "at": {
+            "word": "etdilər"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s28_ussr",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "İlk oyunum qrupun üçüncü matçında Sovet İttifaqına qarşı oldu. Biz 2:0 qalib gəldik."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "SSRİ",
+            "score": [
+              0,
+              0
+            ],
+            "label": "QRUP OYUNU"
+          }
+        },
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "teen",
+          "at": {
+            "word": "İlk"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "2:0"
+          },
+          "params": {
+            "score": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "do": "pose",
+          "target": "teen",
+          "at": {
+            "word": "qalib"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s29_wales",
+      "background": {
+        "type": "pitch_topdown"
+      },
+      "transition_in": "wipe_right",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Dörddəbir finalda Uelsə qarşı çətin oyun oldu. Oyunun yeganə qolunu mən vurdum və biz yarımfinala çıxdıq."
+      },
+      "elements": [
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 960,
+          "y": 600,
+          "visible": true,
+          "scale": 0.45
+        },
+        {
+          "id": "wal",
+          "kind": "text",
+          "text": "UELS",
+          "style": "tag",
+          "x": 1500,
+          "y": 200,
+          "visible": false
+        },
+        {
+          "id": "score",
+          "kind": "text",
+          "text": "1:0",
+          "style": "year",
+          "x": 960,
+          "y": 230,
+          "visible": false
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 640,
+          "y": 820,
+          "visible": true,
+          "speaker": true,
+          "scale": 0.55
+        },
+        {
+          "id": "def1",
+          "kind": "character",
+          "ref": "swede",
+          "x": 1380,
+          "y": 800,
+          "visible": true,
+          "facing": "left",
+          "scale": 0.55
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "wal",
+          "at": {
+            "word": "Uelsə"
+          }
+        },
+        {
+          "do": "move_to",
+          "target": "ball",
+          "at": {
+            "word": "qolunu"
+          },
+          "params": {
+            "x": 1800,
+            "y": 590,
+            "duration": 0.7
+          },
+          "sfx": "whoosh"
+        },
+        {
+          "do": "pop_in",
+          "target": "score",
+          "at": {
+            "word": "vurdum"
+          }
+        },
+        {
+          "do": "shake",
+          "target": "camera",
+          "at": {
+            "word": "vurdum"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "vurdum"
+          },
+          "params": {
+            "pose": "kick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s30_record",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "red",
+          "numeral": "17"
+        }
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Bununla dünya çempionatlarında qol vuran ən gənc oyunçu oldum."
+      },
+      "elements": [
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "rec",
+          "kind": "text",
+          "text": "REKORD",
+          "style": "tag",
+          "x": 600,
+          "y": 300,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "teen",
+          "at": {
+            "word": "Bununla"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "rec",
+          "at": {
+            "word": "gənc"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "teen",
+          "at": {
+            "word": "oldum"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s31_france",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Yarımfinalda Fransaya qarşı oynadıq. Onların hücumçusu Jüst Fonten həmin turnirdə on üç qol vurmuşdu. Amma bu oyunda mən üç qol vurdum və biz 5:2 qalib gəldik."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "FRA",
+            "score": [
+              0,
+              0
+            ],
+            "label": "YARIMFİNAL"
+          }
+        },
+        {
+          "id": "teen",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "hat",
+          "kind": "text",
+          "text": "HET-TRİK",
+          "style": "tag",
+          "x": 560,
+          "y": 420,
+          "visible": false
+        },
+        {
+          "id": "font",
+          "kind": "text",
+          "text": "FONTEN · 13 QOL",
+          "style": "tag",
+          "x": 1400,
+          "y": 420,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "font",
+          "at": {
+            "word": "Fonten"
+          }
+        },
+        {
+          "do": "pop_out",
+          "target": "font",
+          "at": {
+            "word": "Amma"
+          }
+        },
+        {
+          "do": "enter",
+          "target": "teen",
+          "at": {
+            "word": "Yarımfinalda"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "hat",
+          "at": {
+            "word": "üç",
+            "occurrence": 2
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "5:2"
+          },
+          "params": {
+            "score": [
+              5,
+              2
+            ]
+          }
+        },
+        {
+          "do": "jump",
+          "target": "teen",
+          "at": {
+            "word": "qalib"
+          },
+          "params": {
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "s32_final",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Və nəhayət, final. Ev sahibi İsveç oyunun dördüncü dəqiqəsində hesabı açdı."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "SWE",
+            "score": [
+              0,
+              0
+            ],
+            "label": "FİNAL"
+          }
+        },
+        {
+          "id": "swede",
+          "kind": "character",
+          "ref": "swede",
+          "x": 1350,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "İSVEÇ"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 560,
+          "y": 985,
+          "visible": true,
+          "speaker": true
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "swede",
+          "at": {
+            "word": "İsveç"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "hesabı"
+          },
+          "params": {
+            "score": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "do": "pose",
+          "target": "swede",
+          "at": {
+            "word": "açdı"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "pele",
+          "at": {
+            "word": "açdı"
+          },
+          "params": {
+            "expression": "surprised"
+          }
+        }
+      ],
+      "chapter": "Final"
+    },
+    {
+      "id": "s33_vava",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Amma biz tez cavab verdik. Komanda yoldaşım Vava iki qol vurdu və önə keçdik."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "SWE",
+            "score": [
+              0,
+              1
+            ],
+            "label": "FİNAL"
+          }
+        },
+        {
+          "id": "vava",
+          "kind": "character",
+          "ref": "teammate",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "VAVA"
+          },
+          "facing": "left"
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 560,
+          "y": 985,
+          "visible": true,
+          "speaker": true
+        }
+      ],
+      "actions": [
+        {
+          "do": "enter",
+          "target": "vava",
+          "at": {
+            "word": "Vava"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "iki"
+          },
+          "params": {
+            "score": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "do": "pose",
+          "target": "vava",
+          "at": {
+            "word": "keçdik"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "pele",
+          "at": {
+            "word": "keçdik"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s34_volley",
+      "background": {
+        "type": "pitch_topdown"
+      },
+      "transition_in": "wipe_left",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "İkinci hissədə topu müdafiəçinin başı üzərindən aşırdım və yerə düşməmiş qapıya vurdum."
+      },
+      "elements": [
+        {
+          "id": "ball",
+          "kind": "prop",
+          "ref": "football",
+          "x": 900,
+          "y": 640,
+          "visible": true,
+          "scale": 0.45
+        },
+        {
+          "id": "score",
+          "kind": "text",
+          "text": "3:1",
+          "style": "year",
+          "x": 960,
+          "y": 230,
+          "visible": false
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 640,
+          "y": 820,
+          "visible": true,
+          "speaker": true,
+          "scale": 0.55
+        },
+        {
+          "id": "def1",
+          "kind": "character",
+          "ref": "swede",
+          "x": 1380,
+          "y": 800,
+          "visible": true,
+          "facing": "left",
+          "scale": 0.55,
+          "params": {
+            "tag": "MÜDAFİƏÇİ"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "do": "move_to",
+          "target": "ball",
+          "at": {
+            "word": "aşırdım"
+          },
+          "params": {
+            "x": 1500,
+            "y": 600,
+            "duration": 0.6
+          }
+        },
+        {
+          "do": "jump",
+          "target": "ball",
+          "at": {
+            "word": "aşırdım"
+          },
+          "params": {
+            "height": 220,
+            "duration": 0.6
+          },
+          "sfx": "whoosh"
+        },
+        {
+          "do": "move_to",
+          "target": "ball",
+          "at": {
+            "word": "vurdum"
+          },
+          "params": {
+            "x": 1820,
+            "y": 590,
+            "duration": 0.4
+          },
+          "sfx": "thud"
+        },
+        {
+          "do": "pop_in",
+          "target": "score",
+          "at": {
+            "word": "vurdum"
+          }
+        },
+        {
+          "do": "shake",
+          "target": "camera",
+          "at": {
+            "word": "vurdum"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "vurdum"
+          },
+          "params": {
+            "pose": "kick"
+          }
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "id": "s35_zagallo",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Hesab 3:1 oldu. Sonra Zagalo da qol vurdu."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "SWE",
+            "score": [
+              2,
+              1
+            ],
+            "label": "FİNAL"
+          }
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 560,
+          "y": 985,
+          "visible": true,
+          "speaker": true,
+          "pose": "cheer",
+          "expression": "happy"
+        },
+        {
+          "id": "zag",
+          "kind": "character",
+          "ref": "teammate",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "params": {
+            "tag": "ZAGALO"
+          },
+          "facing": "left"
+        }
+      ],
+      "actions": [
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "3:1"
+          },
+          "params": {
+            "score": [
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "do": "enter",
+          "target": "zag",
+          "at": {
+            "word": "Zagalo"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "vurdu"
+          },
+          "params": {
+            "score": [
+              4,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s36_header",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "İsveç bir qol da vurdu, amma son dəqiqələrdə başla vurduğum qol hesabı 5:2 etdi."
+      },
+      "elements": [
+        {
+          "id": "board",
+          "kind": "scoreboard",
+          "x": 960,
+          "y": 170,
+          "visible": true,
+          "params": {
+            "left": "BRA",
+            "right": "SWE",
+            "score": [
+              4,
+              1
+            ],
+            "label": "FİNAL"
+          }
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 960,
+          "y": 985,
+          "visible": true,
+          "speaker": true
+        }
+      ],
+      "actions": [
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "vurdu"
+          },
+          "params": {
+            "score": [
+              4,
+              2
+            ]
+          },
+          "sfx": false
+        },
+        {
+          "do": "expression",
+          "target": "pele",
+          "at": {
+            "word": "vurdu"
+          },
+          "params": {
+            "expression": "determined"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "pele",
+          "at": {
+            "word": "başla"
+          },
+          "params": {
+            "height": 90
+          }
+        },
+        {
+          "do": "score_set",
+          "target": "board",
+          "at": {
+            "word": "5:2"
+          },
+          "params": {
+            "score": [
+              5,
+              2
+            ]
+          }
+        },
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "etdi"
+          },
+          "params": {
+            "pose": "cheer"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "pele",
+          "at": {
+            "word": "etdi"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        },
+        {
+          "do": "sfx",
+          "target": "audio",
+          "at": {
+            "word": "etdi"
+          },
+          "params": {
+            "name": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s37_champions",
+      "background": {
+        "type": "stadium"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "narration": {
+        "text": "Final fiti çalındı. Braziliya tarixində ilk dəfə dünya çempionu oldu."
+      },
+      "elements": [
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1250,
+          "y": 985,
+          "visible": true,
+          "speaker": true,
+          "pose": "cheer",
+          "expression": "happy"
+        },
+        {
+          "id": "mate",
+          "kind": "character",
+          "ref": "teammate",
+          "x": 700,
+          "y": 985,
+          "visible": true,
+          "pose": "cheer",
+          "expression": "happy"
+        },
+        {
+          "id": "cup",
+          "kind": "prop",
+          "ref": "trophy",
+          "x": 960,
+          "y": 930,
+          "visible": false,
+          "scale": 0.9
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "cup",
+          "at": {
+            "word": "çempionu"
+          }
+        },
+        {
+          "do": "jump",
+          "target": "pele",
+          "at": {
+            "word": "çempionu"
+          },
+          "params": {
+            "height": 80
+          }
+        },
+        {
+          "do": "jump",
+          "target": "mate",
+          "at": {
+            "word": "çempionu"
+          },
+          "params": {
+            "height": 80
+          }
+        },
+        {
+          "do": "sfx",
+          "target": "audio",
+          "at": {
+            "word": "Braziliya"
+          },
+          "params": {
+            "name": "cheer"
+          }
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "s38_best",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "sky",
+          "numeral": "6",
+          "numeral_color": "cream"
+        }
+      },
+      "transition_in": "wipe_right",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Turnirdə dörd oyunda altı qol vurdum və turnirin ən yaxşı gənc oyunçusu seçildim. Turnirin ən yaxşı oyunçusu isə komanda yoldaşım Didi oldu."
+      },
+      "elements": [
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "speaker": true,
+          "facing": "left"
+        },
+        {
+          "id": "g",
+          "kind": "text",
+          "text": "4 OYUN · 6 QOL",
+          "style": "tag",
+          "x": 600,
+          "y": 300,
+          "visible": false
+        },
+        {
+          "id": "best",
+          "kind": "text",
+          "text": "ƏN YAXŞI GƏNC OYUNÇU",
+          "style": "tag",
+          "x": 600,
+          "y": 470,
+          "visible": false
+        },
+        {
+          "id": "didi",
+          "kind": "text",
+          "text": "DİDİ: ƏN YAXŞI OYUNÇU",
+          "style": "tag",
+          "x": 1250,
+          "y": 860,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "pele",
+          "at": {
+            "word": "Turnirdə"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "g",
+          "at": {
+            "word": "altı"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "best",
+          "at": {
+            "word": "seçildim"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "didi",
+          "at": {
+            "word": "Didi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s39_timeline",
+      "background": {
+        "type": "paper"
+      },
+      "transition_in": "fade",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Doğulduğum şəhərdən dünya kubokuna qədər yol cəmi on yeddi il çəkdi. Bauru, Santos, milli komanda və nəhayət İsveç."
+      },
+      "elements": [
+        {
+          "id": "tl",
+          "kind": "timeline",
+          "x": 960,
+          "y": 560,
+          "visible": true,
+          "params": {
+            "start": 1940,
+            "end": 1958
+          }
+        }
+      ],
+      "actions": [
+        {
+          "do": "timeline_mark",
+          "target": "tl",
+          "at": {
+            "word": "Doğulduğum"
+          },
+          "params": {
+            "year": 1940,
+            "label": "DOĞULDUM"
+          }
+        },
+        {
+          "do": "timeline_mark",
+          "target": "tl",
+          "at": {
+            "word": "kubokuna"
+          },
+          "params": {
+            "year": 1956,
+            "label": "SANTOS"
+          }
+        },
+        {
+          "do": "timeline_mark",
+          "target": "tl",
+          "at": {
+            "word": "kubokuna",
+            "offset": 0.5
+          },
+          "params": {
+            "year": 1958,
+            "label": "ÇEMPİON"
+          }
+        },
+        {
+          "do": "timeline_mark",
+          "target": "tl",
+          "at": {
+            "word": "milli"
+          },
+          "params": {
+            "year": 1957,
+            "label": "MİLLİ"
+          }
+        }
+      ],
+      "chapter": "Sonra",
+      "hold": 0.6
+    },
+    {
+      "id": "s40_then_now",
+      "background": {
+        "type": "street"
+      },
+      "transition_in": "cut",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Bauruda corab topla oynayan o uşaq artıq bütün dünyanın tanıdığı Pele idi."
+      },
+      "elements": [
+        {
+          "id": "kid",
+          "kind": "character",
+          "ref": "pele_kid",
+          "x": 600,
+          "y": 985,
+          "visible": true
+        },
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 1300,
+          "y": 985,
+          "visible": false,
+          "facing": "left",
+          "speaker": true
+        },
+        {
+          "id": "sock",
+          "kind": "prop",
+          "ref": "sockball",
+          "x": 820,
+          "y": 900,
+          "visible": true,
+          "scale": 0.6
+        }
+      ],
+      "actions": [
+        {
+          "do": "jump",
+          "target": "sock",
+          "at": {
+            "word": "corab"
+          },
+          "params": {
+            "height": 100
+          }
+        },
+        {
+          "do": "enter",
+          "target": "pele",
+          "at": {
+            "word": "tanıdığı"
+          },
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "do": "pose",
+          "target": "pele",
+          "at": {
+            "word": "idi"
+          },
+          "params": {
+            "pose": "wave"
+          }
+        },
+        {
+          "do": "expression",
+          "target": "kid",
+          "at": {
+            "word": "idi"
+          },
+          "params": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s41_end",
+      "background": {
+        "type": "poster",
+        "params": {
+          "color": "red",
+          "numeral": "10"
+        }
+      },
+      "transition_in": "iris",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "narration": {
+        "text": "Mən Peleyəm. Bu, mənim ilk dünya çempionatımın hekayəsi idi. Amma futbolda yolum hələ yenicə başlayırdı."
+      },
+      "elements": [
+        {
+          "id": "pele",
+          "kind": "character",
+          "ref": "pele_final",
+          "x": 960,
+          "y": 985,
+          "visible": false,
+          "speaker": true
+        },
+        {
+          "id": "end",
+          "kind": "text",
+          "text": "PELE · 1958",
+          "style": "label",
+          "x": 960,
+          "y": 200,
+          "visible": false
+        }
+      ],
+      "actions": [
+        {
+          "do": "pop_in",
+          "target": "pele",
+          "at": {
+            "word": "Mən"
+          }
+        },
+        {
+          "do": "pop_in",
+          "target": "end",
+          "at": {
+            "word": "Peleyəm"
+          }
+        },
+        {
+          "do": "camera_zoom",
+          "target": "camera",
+          "at": {
+            "word": "hekayəsi"
+          },
+          "params": {
+            "zoom": 1.15,
+            "x": 960,
+            "y": 600,
+            "duration": 2.0
+          }
+        }
+      ],
+      "hold": 1.5
+    }
+  ]
+}

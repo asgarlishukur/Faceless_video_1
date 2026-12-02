@@ -1,0 +1,10 @@
+# Pronunciation fixes for the TTS (display word -> how to say it).
+# Fix a mispronounced name here, then re-run with --revoice <scene_id> to redo only that scene.
+Pele: Pele
+Peleyəm: Peleyəm
+Dondinyo: Dondinyo
+Três: Tres
+Corações: Korasoyns
+Bauru: Bauru
+Bauruya: Bauruya
+Santos: Santos
