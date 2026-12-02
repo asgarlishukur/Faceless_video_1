@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -222,7 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-=======
 __pycache__/
 *.pyc
 data/
@@ -235,4 +233,3 @@ episodes/*/costs.json
 .env
 client_secret*.json
 token*.json
->>>>>>> 4cbe42dac6032bbbcd34c6310265f16f2ae17633
