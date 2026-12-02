@@ -2,6 +2,10 @@ name: youtube-auth
 # One-time (or after expiry) YouTube authorization from the browser.
 # Run 1: leave the field empty -> the run summary shows a sign-in link.
 # Run 2: paste the http://localhost/?code=... address -> the token is stored in the private bucket.
+#
+# The OAuth client ID is public (it is part of every sign-in link), so it lives here in plain text.
+# The link job must not reference any secret holding the same value: GitHub masks secret values as ***
+# in run summaries, which turned the link's client_id into *** ("The OAuth client was not found").
 on:
   workflow_dispatch:
     inputs:
@@ -9,12 +13,25 @@ on:
         description: "Leave empty first. Second time: paste the full http://localhost/?... address"
         required: false
         default: ""
+env:
+  YT_CLIENT_ID: ${{ vars.YT_CLIENT_ID || '275751580378-eskt4t1bm734chf7kfjss9d5u1tj016s.apps.googleusercontent.com' }}
 jobs:
-  auth:
+  link:
+    if: ${{ inputs.redirect_url == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - name: Sign-in link
+        run: python tools/youtube_auth.py url
+  store:
+    if: ${{ inputs.redirect_url != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
       S3_BUCKET: ${{ secrets.S3_BUCKET }}
@@ -26,13 +43,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q requests boto3
-      - name: Check client secrets
+      - name: Check client secret
         run: |
-          if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ]; then
-            echo "::error::Add YT_CLIENT_ID and YT_CLIENT_SECRET as repository secrets first."; exit 1; fi
-      - name: Sign-in link
-        if: ${{ inputs.redirect_url == '' }}
-        run: python tools/youtube_auth.py url
+          if [ -z "$YT_CLIENT_SECRET" ]; then echo "::error::Add YT_CLIENT_SECRET as a repository secret first."; exit 1; fi
       - name: Store token
-        if: ${{ inputs.redirect_url != '' }}
         run: python tools/youtube_auth.py exchange "$REDIRECT_URL"
