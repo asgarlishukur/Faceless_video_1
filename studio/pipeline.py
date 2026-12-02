@@ -153,6 +153,7 @@ class Studio:
             prog.fail(ep.error)
             self.log(f"   ! {ep.id} at {ep.stage}: {ep.error}")
             (d / "last_error.txt").write_text(traceback.format_exc())
+            self.log("     " + "     ".join(traceback.format_exc().splitlines(True)[-6:]))
             if ep.attempts[ep.stage] >= self.cfg.get("max_attempts_per_stage", 2):
                 ep.stage = "failed"
                 self._notify_failed(ep)

@@ -29,7 +29,8 @@ jobs:
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      STUDIO_MODE: ${{ vars.STUDIO_MODE }}          # set repository variable to "production" once, after the test week
+      PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
+      STUDIO_MODE: ${{ vars.STUDIO_MODE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,6 +46,8 @@ jobs:
           command -v ffmpeg && dpkg -s espeak-ng >/dev/null
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests
+      - name: preflight (one tiny call to every service)
+        run: python -m studio.preflight
       - run: python -m studio weekly ${{ github.event.inputs.week && format('--week {0}', github.event.inputs.week) || '' }}
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()

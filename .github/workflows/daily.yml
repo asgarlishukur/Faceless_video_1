@@ -25,6 +25,7 @@ jobs:
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
       STUDIO_MODE: ${{ vars.STUDIO_MODE }}
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +41,8 @@ jobs:
           done
           command -v ffmpeg && dpkg -s espeak-ng >/dev/null
       - run: pip install -r requirements.txt
+      - name: preflight (one tiny call to every service)
+        run: python -m studio.preflight
       - run: python -m studio daily
       - name: tell Telegram the run crashed
         if: failure()
