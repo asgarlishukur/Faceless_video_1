@@ -12,7 +12,9 @@ from pathlib import Path
 
 import requests
 
-UA = {"User-Agent": "faceless-studio/1.0 (automated research; contact via repository)"}
+# Wikimedia's User-Agent policy requires a contact URL or email; generic agents get HTTP 403 from the Action API.
+UA = {"User-Agent": "FacelessStudio/1.1 (https://github.com/asgarlishukur/Faceless_video_1) python-requests",
+      "Api-User-Agent": "FacelessStudio/1.1 (https://github.com/asgarlishukur/Faceless_video_1)"}
 WIKI_API = "https://{lang}.wikipedia.org/w/api.php"
 
 
@@ -22,7 +24,9 @@ def _get(url, params, retries=3):
             r = requests.get(url, params=params, headers=UA, timeout=30)
             r.raise_for_status()
             return r.json()
-        except requests.RequestException:
+        except requests.RequestException as e:
+            body = getattr(getattr(e, "response", None), "text", "") or ""
+            print(f"   research: {url} failed ({e.__class__.__name__}: {e}) {body[:200]!r}", flush=True)
             if i == retries - 1:
                 raise
             time.sleep(2 ** i)
