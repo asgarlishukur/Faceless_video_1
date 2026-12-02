@@ -25,8 +25,15 @@ from studio.publish import youtube  # noqa: E402
 REDIRECT = "http://localhost"
 
 
+def client_id() -> str:
+    cid = os.environ.get("YT_CLIENT_ID", "").strip().strip('"')
+    if not cid.endswith(".apps.googleusercontent.com") or "*" in cid or " " in cid:
+        raise SystemExit(f"YT_CLIENT_ID looks wrong (length {len(cid)}); it must end with .apps.googleusercontent.com")
+    return cid
+
+
 def auth_url() -> str:
-    q = {"client_id": os.environ["YT_CLIENT_ID"], "redirect_uri": REDIRECT, "response_type": "code",
+    q = {"client_id": client_id(), "redirect_uri": REDIRECT, "response_type": "code",
          "scope": " ".join(youtube.SCOPES), "access_type": "offline", "prompt": "consent select_account",
          "include_granted_scopes": "true"}
     return "https://accounts.google.com/o/oauth2/v2/auth?" + urlencode(q)
@@ -46,7 +53,7 @@ def exchange(text: str) -> None:
     code = extract_code(text)
     print(f"::add-mask::{code}")
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
-        "code": code, "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "code": code, "client_id": client_id(), "client_secret": os.environ["YT_CLIENT_SECRET"].strip().strip('"'),
         "redirect_uri": REDIRECT, "grant_type": "authorization_code"})
     if r.status_code != 200:
         raise SystemExit(f"Token exchange failed ({r.status_code}): {r.json().get('error_description') or r.text[:200]}\n"
