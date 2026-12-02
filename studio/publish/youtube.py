@@ -1,7 +1,9 @@
 """YouTube Data API v3 upload + scheduling with double-upload protection.
 
-Auth: a refresh token for the channel owner (created once with `python -m studio youtube-auth`).
-env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+Auth: a refresh token for the channel owner. Created once from the browser with the "youtube-auth" GitHub
+workflow (tools/youtube_auth.py), which stores it in the private S3/R2 bucket under secrets/. A YT_REFRESH_TOKEN
+env var, when set, takes precedence.
+env: YT_CLIENT_ID, YT_CLIENT_SECRET, optional YT_REFRESH_TOKEN
 
 Scheduling: upload as private with status.publishAt (UTC) -> YouTube publishes it by itself at that time,
 so no machine needs to be online at publish time.
@@ -23,14 +25,44 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googlea
           "https://www.googleapis.com/auth/yt-analytics.readonly", "https://www.googleapis.com/auth/yt-analytics-monetary.readonly"]
 
 
+TOKEN_KEY = "secrets/youtube_refresh_token"  # outside the synced studio/ prefix, never mirrored into ./data
+_token_cache: list[str | None] = []
+
+
+def _s3():
+    import boto3
+
+    return boto3.client("s3", endpoint_url=os.environ.get("S3_ENDPOINT_URL"), aws_access_key_id=os.environ["S3_ACCESS_KEY_ID"],
+                        aws_secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"], region_name=os.environ.get("S3_REGION", "auto"))
+
+
+def store_refresh_token(token: str):
+    _s3().put_object(Bucket=os.environ["S3_BUCKET"], Key=TOKEN_KEY, Body=token.encode())
+    _token_cache[:] = [token]
+
+
+def refresh_token() -> str | None:
+    if os.environ.get("YT_REFRESH_TOKEN"):
+        return os.environ["YT_REFRESH_TOKEN"]
+    if not _token_cache:
+        tok = None
+        if all(os.environ.get(k) for k in ("S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY")):
+            try:
+                tok = _s3().get_object(Bucket=os.environ["S3_BUCKET"], Key=TOKEN_KEY)["Body"].read().decode().strip() or None
+            except Exception:
+                tok = None
+        _token_cache[:] = [tok]
+    return _token_cache[0]
+
+
 def available() -> bool:
-    return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+    return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET")) and bool(refresh_token())
 
 
 def credentials():
     from google.oauth2.credentials import Credentials
 
-    return Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
+    return Credentials(None, refresh_token=refresh_token(), token_uri="https://oauth2.googleapis.com/token",
                        client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"], scopes=SCOPES)
 
 
