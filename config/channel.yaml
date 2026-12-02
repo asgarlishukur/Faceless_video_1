@@ -66,3 +66,4 @@ youtube:
   default_language: az
   contains_synthetic_media: true   # AI voice + generated script -> disclose
   privacy_in_test_mode: private
+  upload_in_test_mode: true     # test week: upload as private so you can watch it on the channel

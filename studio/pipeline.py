@@ -118,8 +118,10 @@ class Studio:
             if ep.stage == "qa_passed":
                 self._publish(ep)
                 self._save(ep, led, before)
+                self._notify_ready(ep)
         except BudgetExceeded as e:
             ep.stage, ep.error = "failed", f"budget: {e}"
+            self._notify_failed(ep)
             self._save(ep, led, before)
         except Exception as e:
             ep.attempts[ep.stage] = ep.attempts.get(ep.stage, 0) + 1
@@ -128,8 +130,43 @@ class Studio:
             (d / "last_error.txt").write_text(traceback.format_exc())
             if ep.attempts[ep.stage] >= self.cfg.get("max_attempts_per_stage", 2):
                 ep.stage = "failed"
+                self._notify_failed(ep)
             self._save(ep, led, before)
         return ep
+
+    def _notify_ready(self, ep: Episode):
+        from html import escape
+
+        from . import notify
+
+        if not notify.enabled() or ep.meta.get("notified_ready"):
+            return
+        d = self.ep_dir(ep)
+        try:
+            title = json.loads((d / "youtube_metadata.json").read_text())["title"]
+        except Exception:
+            title = ep.person
+        lines = [f"✅ <b>Video hazırdır</b>", escape(title), f"Xərc: ${ep.cost_usd:.2f}"]
+        if ep.youtube_video_id:
+            when = f"yayım vaxtı {ep.slot}" if ep.stage == "scheduled" else "private (yalnız siz görürsünüz)"
+            lines.append(f"YouTube: https://youtu.be/{ep.youtube_video_id} — {when}")
+        else:
+            lines.append("YouTube-a yüklənməyib (test rejimi). Videonu run səhifəsindən yükləyə bilərsiniz.")
+        if notify.run_url():
+            lines.append(notify.run_url())
+        if notify.send("\n".join(lines), d / "thumbnail.jpg", self.log):
+            ep.meta["notified_ready"] = True
+            self.state.put(ep)
+
+    def _notify_failed(self, ep: Episode):
+        from html import escape
+
+        from . import notify
+
+        msg = f"❌ <b>Video alınmadı</b>: {escape(ep.person)}\nSəbəb: {escape((ep.error or '')[:300])}"
+        if notify.run_url():
+            msg += "\n" + notify.run_url()
+        notify.send(msg, log=self.log)
 
     def _save(self, ep, led, before):
         ep.cost_usd = led.total()

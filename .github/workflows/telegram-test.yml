@@ -1,0 +1,23 @@
+name: telegram-test
+# Sends a test message. Before the first run: add the TELEGRAM_BOT_TOKEN secret and send any message to your bot.
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests boto3 pyyaml
+      - run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "::error::Add the TELEGRAM_BOT_TOKEN secret first."; exit 1; fi
+          python -m studio.notify "✅ Salam! Telegram bildirişləri işləyir. Hər video hazır olanda burada xəbər alacaqsınız." --strict
