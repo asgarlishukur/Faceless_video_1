@@ -57,6 +57,9 @@ def exchange(text: str) -> None:
     print(f"::add-mask::{tok['refresh_token']}")
     ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
                       headers={"Authorization": f"Bearer {tok['access_token']}"}, timeout=30).json()
+    if ch.get("error"):
+        raise SystemExit(f"YouTube API error: {ch['error'].get('message')}\n"
+                         "Check that YouTube Data API v3 is enabled in the same Google Cloud project as the OAuth client.")
     items = ch.get("items") or []
     if not items:
         raise SystemExit("This Google account has no YouTube channel. Sign in with the channel account and try again.")
