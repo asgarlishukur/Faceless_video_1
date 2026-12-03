@@ -14,9 +14,9 @@ mode: test                     # test | production. test never publishes publicl
 tone:
   pace: fast            # fast = 2-4 s shots, a headline / fact ribbon every few seconds, hook in the first 3 s
   # profanity: none | mild | medium | strong. strong = heavy comic swearing, never slurs (see prompts/script_system.md). Limits ads.
-  profanity: strong
+  profanity: mild
   profanity_first_safe_s: 30
-  profanity_max_per_episode: 15
+  profanity_max_per_episode: 3
 
 voice:
   engine: auto                 # auto = azure if AZURE_SPEECH_KEY is set, else offline espeak test voice
