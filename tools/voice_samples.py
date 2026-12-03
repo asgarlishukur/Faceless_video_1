@@ -43,6 +43,15 @@ TEXT_STYLE = ("Mən Napoleon Bonapart. Oturun, telefonu kənara qoyun, bu gün Y
               "Heç kim atmadı. Hamısı mənə qoşuldu. "
               "Kral isə Parisdən elə qaçdı ki, dalınca toz qalxdı.")
 
+TEXT_STYLE_V3 = ("[confident] Mən Napoleon Bonapart. [casual] Oturun, telefonu kənara qoyun, bu gün Yüz Günü danışıram. "
+                 "[serious] 1814-cü ildə Avropanın kralları yığışıb məni Elba adasına sürgün etdi. [smug] Kiçik ada, böyük mən. "
+                 "[sighs] Bir il dözdüm, sonra cana doydum. "
+                 "[mischievously] 1815-in fevralında gizlicə gəmiyə minib Fransaya üzdüm. "
+                 "[sarcastic] Kral Lüdovik isə elə bilirdi ki, mən adada balıq tuturam. [laughs] Gicbəsər. "
+                 "[serious] Məni tutmağa bir alay göndərdilər. [dramatic] Qabaqlarına çıxdım, dedim: imperatorunu vurmaq istəyən varsa, buyursun, buradayam. "
+                 "[pause] Heç kim atmadı. [proud] Hamısı mənə qoşuldu. "
+                 "[laughs] Kral isə Parisdən elə qaçdı ki, dalınca toz qalxdı.")
+
 OUT = Path("voice_samples")
 
 
@@ -113,6 +122,8 @@ def eleven_az_library(n=4) -> list[tuple[str, str]]:
     h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()}
     r = requests.get("https://api.elevenlabs.io/v1/shared-voices", headers=h,
                      params={"language": "az", "page_size": 30, "sort": "usage_character_count_1y"}, timeout=30)
+    if r.status_code != 200:
+        print("shared-voices failed", r.status_code, r.text[:300])
     vs = r.json().get("voices", [])
     print("az library voices:", [(v.get("name"), v.get("gender"), v.get("accent")) for v in vs][:15])
     male = [v for v in vs if v.get("gender") == "male"] or vs
@@ -141,7 +152,7 @@ def send(path: Path, caption: str):
 def main():
     OUT.mkdir(exist_ok=True)
     notify.send("🎙 <b>Səs nümunələri</b>: hər birini dinlə, ən təbiisinin nömrəsini yaz."
-                + ("\n\n<b>Mətn:</b>\n" + TEXT_STYLE if os.environ.get("SAMPLES") == "style" else ""))
+                + ("\n\n<b>Mətn:</b>\n" + TEXT_STYLE if os.environ.get("SAMPLES", "").startswith("style") else ""))
     only = os.environ.get("SAMPLES", "all")
     jobs = [
         ("1", "1) İndiki səs (Babək)", lambda n: azure(n, "az-AZ-BabekNeural", rate="+8%")),
@@ -153,17 +164,17 @@ def main():
     ]
     if only in ("eleven",):
         jobs = []
-    if only == "style":
+    if only in ("style", "style_eleven"):
         T = TEXT_STYLE
-        jobs = [
+        jobs = [] if only == "style_eleven" else [
             ("s1", "Üslub 1) Andrew HD", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True, text=T, breaks=True)),
             ("s2", "Üslub 2) Andrew HD, daha canlı", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True, text=T, breaks=True, params="temperature=1.2")),
             ("s3", "Üslub 3) Brian HD", lambda n: azure(n, "en-US-Brian:DragonHDLatestNeural", lang_wrap=True, text=T, breaks=True, params="temperature=1.1")),
             ("s4", "Üslub 4) Babək (azərbaycanlı)", lambda n: azure(n, "az-AZ-BabekNeural", rate="-3%", text=T, breaks=True)),
         ]
         if os.environ.get("ELEVENLABS_API_KEY"):
-            for k, (vid, vname) in enumerate(eleven_az_library(3)):
-                jobs.append((f"se{k}", f"Üslub E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3", T)))
+            for k, (vid, vname) in enumerate(eleven_az_library(4) + eleven_voices(2)):
+                jobs.append((f"se{k}", f"Üslub E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3", TEXT_STYLE_V3)))
     if only == "hd":
         D = TEXT_DRAMA
         jobs = [
