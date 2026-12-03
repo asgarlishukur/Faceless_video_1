@@ -20,13 +20,19 @@ TEXT = ("Mənim adım İsaak Nyutondur. Bir gün universitetimizi bağladılar, 
         "Mən də kəndə, anamın yanına qayıtdım. Hamı qorxu içindəydi... amma mən? Mən düşünürdüm. "
         "Və bir səhər bağda oturmuşdum ki, başımın üstündən bir alma düşdü.")
 
+# same story, written for the ear: short lines, questions, exclamations, a cliffhanger
+TEXT_DRAMA = ("Mənim adım İsaak Nyutondur. Və bir gün... universitetimizi bağladılar! Niyə? Çünki şəhərə taun gəlmişdi. "
+              "İnsanlar küçələrdə ölürdü! Mən qaçıb kəndə, anamın yanına qayıtdım. Hamı qorxudan titrəyirdi. Amma mən? "
+              "Mən düşünürdüm. Gecə-gündüz düşünürdüm! Və bir səhər, bağda oturmuşdum ki... başımın üstündən bir alma düşdü. "
+              "Bax, hər şey o an başladı!")
+
 OUT = Path("voice_samples")
 
 
-def azure(name: str, voice: str, rate="+0%", pitch="+0%", lang_wrap=False, breaks=False):
+def azure(name: str, voice: str, rate="+0%", pitch="+0%", lang_wrap=False, breaks=False, text=None, params=None):
     import azure.cognitiveservices.speech as sdk
 
-    body = escape(TEXT)
+    body = escape(text or TEXT)
     if breaks:  # short natural pauses after sentences, longer at the ellipsis
         body = body.replace("... ", '<break time="450ms"/> ').replace(". ", '.<break time="250ms"/> ')
     inner = f'<prosody rate="{rate}" pitch="{pitch}">{body}</prosody>'
@@ -34,7 +40,7 @@ def azure(name: str, voice: str, rate="+0%", pitch="+0%", lang_wrap=False, break
         inner = f'<lang xml:lang="az-AZ">{inner}</lang>'
     loc = "-".join(voice.split(":")[0].split("-")[:2])
     ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" '
-            f'xml:lang="{loc}"><voice name="{voice}">{inner}</voice></speak>')
+            f'xml:lang="{loc}"><voice name="{voice}"' + (f' parameters="{params}"' if params else "") + f'>{inner}</voice></speak>')
     cfg = sdk.SpeechConfig(subscription=os.environ["AZURE_SPEECH_KEY"], region=os.environ["AZURE_SPEECH_REGION"])
     cfg.set_speech_synthesis_output_format(sdk.SpeechSynthesisOutputFormat.Riff48Khz16BitMonoPcm)
     wav = OUT / f"{name}.wav"
@@ -110,6 +116,15 @@ def main():
     ]
     if only == "eleven":
         jobs = []
+    if only == "hd":
+        D = TEXT_DRAMA
+        jobs = [
+            ("h1", "A) Andrew HD, dramatik mətn", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True, text=D)),
+            ("h2", "B) Andrew HD, dramatik + daha canlı", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.2")),
+            ("h3", "C) Davis HD, dramatik", lambda n: azure(n, "en-US-Davis:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.1")),
+            ("h4", "D) Brian HD, dramatik", lambda n: azure(n, "en-US-Brian:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.1")),
+            ("h5", "E) Steffan HD, dramatik", lambda n: azure(n, "en-US-Steffan:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.1")),
+        ]
     if os.environ.get("ELEVENLABS_API_KEY"):
         for k, (vid, vname) in enumerate(eleven_voices(3)):
             jobs.append((f"e{k}", f"E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3")))
