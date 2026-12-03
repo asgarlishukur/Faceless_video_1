@@ -164,6 +164,17 @@ def main():
     ]
     if only in ("eleven",):
         jobs = []
+    if only == "engine":  # exactly what the pipeline does: production engine + Azerbaijani number spelling + word timings
+        from studio import config
+        from studio.text_norm import build_spoken
+        from studio.tts import get_engine
+
+        eng = get_engine(config.channel()["voice"])
+        spoken = build_spoken(TEXT_STYLE, {}, eng.needs_number_normalization, "az").spoken
+        res = eng.synthesize(spoken, OUT / "engine.wav")
+        print(f"engine={res.engine} voice={res.voice} dur={res.duration:.1f}s words={len(res.words)} first={res.words[:3]} last={res.words[-1:]}")
+        send(res.wav_path, f"Videoda belə olacaq: {res.voice} ({res.engine})")
+        return
     if only in ("style", "style_eleven"):
         T = TEXT_STYLE
         jobs = [] if only == "style_eleven" else [

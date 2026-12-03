@@ -62,6 +62,26 @@ def check_azure(cfg):
     return ", ".join(voices)
 
 
+def check_elevenlabs(cfg):
+    v = cfg["voice"]
+    if v.get("engine") != "elevenlabs":
+        return "istifadə olunmur"
+    import requests
+
+    from .tts.elevenlabs_engine import _key, resolve_voice
+
+    vid = resolve_voice(v.get("elevenlabs_voice", "Abbas"))
+    left = ""
+    r = requests.get("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": _key()}, timeout=30)
+    if r.status_code == 200:
+        sub = r.json()
+        rem = sub.get("character_limit", 0) - sub.get("character_count", 0)
+        left = f", qalan kredit {rem} (~{rem // 7000} video)"
+        if rem < 7000:
+            raise RuntimeError(f"ElevenLabs krediti azdır: {rem} simvol qalıb, bir video ~7000 tələb edir")
+    return f"{v.get('elevenlabs_voice')} ({vid[:6]}…){left}"
+
+
 def check_youtube(cfg):
     from .publish import youtube
 
@@ -82,6 +102,7 @@ CHECKS = [  # (name, function, required)
     ("Yaddaş (Cloudflare R2)", check_r2, True),
     ("Claude (ssenari)", check_claude, True),
     ("Azure (səs)", check_azure, True),
+    ("ElevenLabs (səs)", check_elevenlabs, True),
     ("Gemini (video yoxlanışı)", check_gemini, False),
     ("YouTube", check_youtube, True),
     ("ffmpeg", check_tools, True),

@@ -19,13 +19,17 @@ tone:
   profanity_max_per_episode: 3
 
 voice:
-  engine: auto                 # auto = azure if AZURE_SPEECH_KEY is set, else offline espeak test voice
+  engine: elevenlabs           # elevenlabs (user's choice 2026-12-03: Azerbaijani voice "Abbas"); falls back to azure, then espeak, when its key is missing
+  elevenlabs_voice: Abbas
+  elevenlabs_model: eleven_v3
+  elevenlabs_stability: 0.5    # v3: 0.0 creative/most emotional, 0.5 natural, 1.0 robust
   azure_voice: az-AZ-BabekNeural
   rate: "+8%"
   espeak_voice: az
   espeak_wpm: 180
   roles:                       # extra voices; a scene picks one with narration.voice
     reporter:                  # interview questions ("newspaper reporter" asking the hero)
+      engine: azure
       azure_voice: az-AZ-BanuNeural
       espeak_voice: az+f3
       espeak_pitch: 70

@@ -6,6 +6,7 @@ llm:
   claude-haiku-5-5:  {input_per_1m: 0.10, output_per_1m: 0.50, cache_read_per_1m: 0.01}
   default:           {input_per_1m: 4.00, output_per_1m: 20.00, cache_read_per_1m: 0.20}
 tts:
+  elevenlabs: {usd_per_1m_chars: 220.00}   # Creator plan $22 / 100k credits, eleven_v3 = 1 credit per character
   azure:  {usd_per_1m_chars: 15.00, free_chars_per_month: 500000}   # ASSUMPTION: price blank on azure.microsoft.com page; F0 free 0.5M chars/month confirmed
   espeak: {usd_per_1m_chars: 0.0}
 image:

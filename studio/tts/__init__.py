@@ -6,7 +6,7 @@ from .base import SynthesisResult, TTSEngine, WordTiming  # noqa: F401
 
 
 def get_engine(cfg: dict, role: str | None = None) -> TTSEngine:
-    """cfg = channel.yaml `voice` section. engine: auto | azure | espeak.
+    """cfg = channel.yaml `voice` section. engine: auto | elevenlabs | azure | espeak.
 
     role = a narration voice role (e.g. "reporter" for interview questions); its settings in
     `voice.roles.<role>` override the main narrator's."""
@@ -15,6 +15,13 @@ def get_engine(cfg: dict, role: str | None = None) -> TTSEngine:
     engine = cfg.get("engine", "auto")
     if engine == "auto":
         engine = "azure" if os.environ.get("AZURE_SPEECH_KEY") else "espeak"
+    if engine == "elevenlabs" and not os.environ.get("ELEVENLABS_API_KEY"):
+        engine = "azure" if os.environ.get("AZURE_SPEECH_KEY") else "espeak"
+    if engine == "elevenlabs":
+        from .elevenlabs_engine import ElevenLabsEngine
+
+        return ElevenLabsEngine(cfg.get("elevenlabs_voice", "Abbas"), cfg.get("elevenlabs_model", "eleven_v3"),
+                                cfg.get("language", "az"), float(cfg.get("elevenlabs_stability", 0.5)))
     if engine == "azure":
         from .azure_engine import AzureEngine
 
