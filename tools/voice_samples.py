@@ -38,7 +38,10 @@ def azure(name: str, voice: str, rate="+0%", pitch="+0%", lang_wrap=False, break
     cfg = sdk.SpeechConfig(subscription=os.environ["AZURE_SPEECH_KEY"], region=os.environ["AZURE_SPEECH_REGION"])
     cfg.set_speech_synthesis_output_format(sdk.SpeechSynthesisOutputFormat.Riff48Khz16BitMonoPcm)
     wav = OUT / f"{name}.wav"
-    r = sdk.SpeechSynthesizer(speech_config=cfg, audio_config=sdk.audio.AudioOutputConfig(filename=str(wav))).speak_ssml_async(ssml).get()
+    audio = sdk.audio.AudioOutputConfig(filename=str(wav))
+    synth = sdk.SpeechSynthesizer(speech_config=cfg, audio_config=audio)  # keep a reference: a freed synthesizer segfaults
+    r = synth.speak_ssml_async(ssml).get()
+    del synth
     if r.reason != sdk.ResultReason.SynthesizingAudioCompleted:
         raise RuntimeError(f"{r.reason} {getattr(r, 'cancellation_details', None) and r.cancellation_details.error_details}")
     return wav

@@ -22,6 +22,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: pip install -q requests boto3 pyyaml google-genai azure-cognitiveservices-speech
-      - run: python tools/voice_samples.py
+      - run: python -u tools/voice_samples.py
       - uses: actions/upload-artifact@v4
         with: {name: voice-samples, path: voice_samples/*.mp3, retention-days: 14}
