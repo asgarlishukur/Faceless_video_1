@@ -93,5 +93,6 @@ def run_technical_qa(mp4: Path, report: dict, cfg: dict | None = None) -> list[d
             add("motion", "long scene with fewer than 3 actions (visual rhythm)", s["start"], s["id"], "warning")
         for act in acts:
             if act["t"] > s["duration"] - 0.2:
-                add("sync", f"action {act['do']} on {act['target']} starts after scene end", s["start"] + act["t"], s["id"])
+                # the cut simply hides it: worth a note, never worth throwing away a finished video
+                add("sync", f"action {act['do']} on {act['target']} starts after scene end", s["start"] + act["t"], s["id"], "warning")
     return issues

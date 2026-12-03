@@ -77,6 +77,9 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
         cached = finished_report(ep_dir, doc, sha)
         if cached:
             log(f"   already built: reusing {Path(cached['mp4']).name} (no re-render)")
+            if cached.get("qa_round") is None:  # re-check with the current QA rules (seconds, no AI)
+                cached["qa_issues"] = run_technical_qa(Path(cached["mp4"]), cached, cfg.get("qa", {}))
+                cached["qa_passed"] = not any(i["severity"] == "error" for i in cached["qa_issues"])
             return cached
     build = ep_dir / "build"
     (build / "voice").mkdir(parents=True, exist_ok=True)
