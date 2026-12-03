@@ -9,7 +9,12 @@ from faster_whisper import WhisperModel
 files = sorted(Path(sys.argv[1] if len(sys.argv) > 1 else "ref_audio").glob("*.mp3"))
 m = WhisperModel("medium", device="cpu", compute_type="int8")
 for f in files:
-    segs, info = m.transcribe(str(f), word_timestamps=True, language=None)
+    import subprocess
+
+    import numpy as np
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    segs, info = m.transcribe(np.frombuffer(raw, np.float32), word_timestamps=True, language=None)
     segs = list(segs)
     words = [w for s in segs for w in s.words]
     dur = info.duration
