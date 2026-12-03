@@ -3,7 +3,7 @@ name: voice-samples
 on:
   workflow_dispatch:
     inputs:
-      which: {description: "all, hd or eleven", default: all}
+      which: {description: "all, hd, style or eleven", default: all}
 jobs:
   samples:
     runs-on: ubuntu-latest

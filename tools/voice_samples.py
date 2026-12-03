@@ -33,6 +33,16 @@ TEXT_V3 = ("[confident] Mənim adım İsaak Nyutondur. [pause] Və bir gün... [
            "[whispers] Mən düşünürdüm. [excited] Gecə-gündüz düşünürdüm! [slowly] Və bir səhər, bağda oturmuşdum ki... "
            "[gasps] başımın üstündən bir alma düşdü. [laughs] Bax, hər şey o an başladı!")
 
+# reference-style sample (user's favourite channel: cocky, deadpan, fact-fact-punchline, ~130 wpm)
+TEXT_STYLE = ("Mən Napoleon Bonapart. Oturun, telefonu kənara qoyun, bu gün Yüz Günü danışıram. "
+              "1814-cü ildə Avropanın kralları yığışıb məni Elba adasına sürgün etdi. Kiçik ada, böyük mən. "
+              "Bir il dözdüm, sonra cana doydum. "
+              "1815-in fevralında gizlicə gəmiyə minib Fransaya üzdüm. "
+              "Kral Lüdovik isə elə bilirdi ki, mən adada balıq tuturam. Gicbəsər. "
+              "Məni tutmağa bir alay göndərdilər. Qabaqlarına çıxdım, dedim: imperatorunu vurmaq istəyən varsa, buyursun, buradayam. "
+              "Heç kim atmadı. Hamısı mənə qoşuldu. "
+              "Kral isə Parisdən elə qaçdı ki, dalınca toz qalxdı.")
+
 OUT = Path("voice_samples")
 
 
@@ -130,7 +140,8 @@ def send(path: Path, caption: str):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    notify.send("🎙 <b>Səs nümunələri</b>: hər birini dinlə, ən təbiisinin nömrəsini yaz.")
+    notify.send("🎙 <b>Səs nümunələri</b>: hər birini dinlə, ən təbiisinin nömrəsini yaz."
+                + ("\n\n<b>Mətn:</b>\n" + TEXT_STYLE if os.environ.get("SAMPLES") == "style" else ""))
     only = os.environ.get("SAMPLES", "all")
     jobs = [
         ("1", "1) İndiki səs (Babək)", lambda n: azure(n, "az-AZ-BabekNeural", rate="+8%")),
@@ -140,8 +151,19 @@ def main():
         ("5", "5) Florian (çoxdilli)", lambda n: azure(n, "de-DE-FlorianMultilingualNeural", lang_wrap=True, breaks=True)),
         ("6", "6) Andrew HD", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True)),
     ]
-    if only == "eleven":
+    if only in ("eleven",):
         jobs = []
+    if only == "style":
+        T = TEXT_STYLE
+        jobs = [
+            ("s1", "Üslub 1) Andrew HD", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True, text=T, breaks=True)),
+            ("s2", "Üslub 2) Andrew HD, daha canlı", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True, text=T, breaks=True, params="temperature=1.2")),
+            ("s3", "Üslub 3) Brian HD", lambda n: azure(n, "en-US-Brian:DragonHDLatestNeural", lang_wrap=True, text=T, breaks=True, params="temperature=1.1")),
+            ("s4", "Üslub 4) Babək (azərbaycanlı)", lambda n: azure(n, "az-AZ-BabekNeural", rate="-3%", text=T, breaks=True)),
+        ]
+        if os.environ.get("ELEVENLABS_API_KEY"):
+            for k, (vid, vname) in enumerate(eleven_az_library(3)):
+                jobs.append((f"se{k}", f"Üslub E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3", T)))
     if only == "hd":
         D = TEXT_DRAMA
         jobs = [
@@ -151,10 +173,10 @@ def main():
             ("h4", "D) Brian HD, dramatik", lambda n: azure(n, "en-US-Brian:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.1")),
             ("h5", "E) Steffan HD, dramatik", lambda n: azure(n, "en-US-Steffan:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.1")),
         ]
-    if os.environ.get("ELEVENLABS_API_KEY"):
+    if os.environ.get("ELEVENLABS_API_KEY") and only in ("all", "eleven"):
         for k, (vid, vname) in enumerate(eleven_az_library(4) + eleven_voices(2)):
             jobs.append((f"e{k}", f"E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3", TEXT_V3)))
-    else:
+    elif not os.environ.get("ELEVENLABS_API_KEY"):
         print("ELEVENLABS_API_KEY not set: skipping ElevenLabs")
     for name, caption, fn in jobs:
         try:
