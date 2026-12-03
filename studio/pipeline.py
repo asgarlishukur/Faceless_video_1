@@ -118,7 +118,11 @@ class Studio:
 
                     res = json.loads((d / "research.json").read_text())
                     prog.set("script", "run")
-                    script = write_script(res, ep, self.cfg, led, d / "script.json")
+                    if (d / "script.json").exists():  # written in an earlier run: reuse, never pay for it twice
+                        script = json.loads((d / "script.json").read_text())
+                        self.log("   script already written: reusing script.json")
+                    else:
+                        script = write_script(res, ep, self.cfg, led, d / "script.json")
                     prog.set("scenes", "run")
                     write_scenes(script, res, ep, self.cfg, led, scenes)
                 ep.advance("scripted")
