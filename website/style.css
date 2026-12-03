@@ -1,0 +1,29 @@
+:root{--ink:#1d1a16;--paper:#fff8ec;--red:#d9472b;--mustard:#f2b632;--sky:#5fb3d9;--muted:#5d554b;--card:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--red)}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:16px 0}
+nav .brand{font-weight:800;font-size:22px;color:var(--mustard);text-decoration:none;letter-spacing:.5px}
+nav .links a{color:var(--paper);text-decoration:none;margin-left:16px;font-weight:600}
+nav .links a:hover{color:var(--mustard)}
+.hero{background:var(--mustard);border-bottom:6px solid var(--ink);padding:56px 0 48px;position:relative;overflow:hidden}
+.hero h1{font-size:44px;line-height:1.1;margin:0 0 14px;font-weight:900}
+.hero p{font-size:20px;max-width:620px;margin:0 0 24px}
+.hero .num{position:absolute;right:-20px;bottom:-70px;font-size:260px;font-weight:900;color:rgba(217,71,43,.16);pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+main{padding:40px 0 56px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:24px 0}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:18px 20px;box-shadow:5px 5px 0 var(--sky)}
+.card h3{margin:0 0 6px}
+h2{font-size:28px;margin:36px 0 8px}
+h3{font-size:20px}
+.doc h2{font-size:22px;margin-top:30px}
+.updated{color:var(--muted);font-size:15px}
+.notice{background:#fff;border-left:6px solid var(--sky);padding:12px 16px;border-radius:6px}
+footer{background:var(--ink);color:#d8cfc2;padding:24px 0;font-size:15px}
+footer a{color:var(--mustard);margin-right:16px}
+@media (max-width:600px){.hero h1{font-size:34px}.hero .num{font-size:170px}nav .links a{margin:0 14px 0 0}}
