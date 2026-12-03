@@ -55,8 +55,8 @@ render:
   workers: 4
 
 budget:
-  per_episode_usd: 2.00
-  per_month_usd: 25.00
+  per_episode_usd: 4.50          # real: ~$2.8 Claude + ~$1.4 ElevenLabs voice
+  per_month_usd: 45.00           # user raised for December 2026 (2026-12-03)
 
 storage:
   backend: local                # local | s3 (Cloudflare R2 / any S3). s3 needs S3_* env vars

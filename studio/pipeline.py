@@ -259,10 +259,13 @@ def cmd_weekly(a):
         week = dt.date.fromisoformat(a.week) if a.week else next_monday()
         if getattr(a, "retry_failed", False):
             for ep in s.state.episodes(week.isoformat()):
-                if ep.stage == "failed" and (s.ep_dir(ep) / "scenes.json").exists():
-                    s.log(f"retry: {ep.id} -> scripted (was: {ep.error})")
-                    ep.stage, ep.error, ep.attempts = "scripted", None, {}
-                    s.state.put(ep)
+                if ep.stage != "failed":
+                    continue
+                d = s.ep_dir(ep)  # resume from the last finished step, never redo it
+                to = "scripted" if (d / "scenes.json").exists() else "researched" if (d / "research.json").exists() else "planned"
+                s.log(f"retry: {ep.id} -> {to} (was: {ep.error})")
+                ep.stage, ep.error, ep.attempts = to, None, {}
+                s.state.put(ep)
             s.sync()
         s.produce_week(week)
         _report(s, week)
@@ -379,7 +382,7 @@ def cmd_youtube_auth(a):
 def register(sub):
     s = sub.add_parser("weekly", help="plan next week (3+2 topics) and produce/schedule episodes")
     s.add_argument("--week", help="week start date YYYY-MM-DD (Monday); default next Monday")
-    s.add_argument("--retry-failed", action="store_true", help="re-run failed episodes of the week that already have a scene plan (no new Claude cost)")
+    s.add_argument("--retry-failed", action="store_true", help="resume failed episodes of the week from their last finished step")
     s.set_defaults(fn=cmd_weekly)
     s = sub.add_parser("daily", help="resume unfinished episodes, update publish status + analytics")
     s.set_defaults(fn=cmd_daily)
