@@ -25,8 +25,8 @@ def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict
                 ai = video_review.review(Path(report["mp4"]), doc, report, cfg["video_qa"].get("model", "gemini-2.5-flash"), ledger)
                 (scenes_path.parent / f"ai_review_{rnd}.json").write_text(json.dumps(ai, ensure_ascii=False, indent=1))
                 issues += [i for i in ai.get("issues", []) if i.get("severity") == "error"]
-            except BudgetExceeded:
-                raise
+            except BudgetExceeded as e:  # optional AI review: never throw away a finished video over its cost
+                log(f"   video review skipped (budget): {e}")
             except Exception as e:  # QA provider outage must not block the channel; technical QA still applies
                 log(f"   video review unavailable: {e}")
         report["ai_review"] = ai

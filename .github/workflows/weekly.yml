@@ -8,6 +8,10 @@ on:
       week:
         description: "Week start (Monday, YYYY-MM-DD). Empty = next Monday"
         required: false
+      retry_failed:
+        description: "Re-run failed episodes that already have a scene plan"
+        type: boolean
+        default: false
 concurrency:
   group: studio-production      # never two production runs at once (prevents double uploads)
   cancel-in-progress: false
@@ -48,7 +52,7 @@ jobs:
       - run: python -m pytest -q tests
       - name: preflight (one tiny call to every service)
         run: python -m studio.preflight
-      - run: python -m studio weekly ${{ github.event.inputs.week && format('--week {0}', github.event.inputs.week) || '' }}
+      - run: python -m studio weekly ${{ github.event.inputs.week && format('--week {0}', github.event.inputs.week) || '' }} ${{ github.event.inputs.retry_failed == 'true' && '--retry-failed' || '' }}
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()
         uses: actions/upload-artifact@v4
