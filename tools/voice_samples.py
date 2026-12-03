@@ -1,0 +1,101 @@
+"""Make short narration samples with several voices and send them to Telegram to compare by ear.
+
+python tools/voice_samples.py      (needs AZURE_SPEECH_*, optional GEMINI_API_KEY, TELEGRAM_BOT_TOKEN)
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import wave
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from studio import notify  # noqa: E402
+
+TEXT = ("Mənim adım İsaak Nyutondur. Bir gün universitetimizi bağladılar, çünki şəhərə taun gəlmişdi. "
+        "Mən də kəndə, anamın yanına qayıtdım. Hamı qorxu içindəydi... amma mən? Mən düşünürdüm. "
+        "Və bir səhər bağda oturmuşdum ki, başımın üstündən bir alma düşdü.")
+
+OUT = Path("voice_samples")
+
+
+def azure(name: str, voice: str, rate="+0%", pitch="+0%", lang_wrap=False, breaks=False):
+    import azure.cognitiveservices.speech as sdk
+
+    body = escape(TEXT)
+    if breaks:  # short natural pauses after sentences, longer at the ellipsis
+        body = body.replace("... ", '<break time="450ms"/> ').replace(". ", '.<break time="250ms"/> ')
+    inner = f'<prosody rate="{rate}" pitch="{pitch}">{body}</prosody>'
+    if lang_wrap:
+        inner = f'<lang xml:lang="az-AZ">{inner}</lang>'
+    loc = "-".join(voice.split(":")[0].split("-")[:2])
+    ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" '
+            f'xml:lang="{loc}"><voice name="{voice}">{inner}</voice></speak>')
+    cfg = sdk.SpeechConfig(subscription=os.environ["AZURE_SPEECH_KEY"], region=os.environ["AZURE_SPEECH_REGION"])
+    cfg.set_speech_synthesis_output_format(sdk.SpeechSynthesisOutputFormat.Riff48Khz16BitMonoPcm)
+    wav = OUT / f"{name}.wav"
+    r = sdk.SpeechSynthesizer(speech_config=cfg, audio_config=sdk.audio.AudioOutputConfig(filename=str(wav))).speak_ssml_async(ssml).get()
+    if r.reason != sdk.ResultReason.SynthesizingAudioCompleted:
+        raise RuntimeError(f"{r.reason} {getattr(r, 'cancellation_details', None) and r.cancellation_details.error_details}")
+    return wav
+
+
+def gemini(name: str, voice: str):
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    models = [m.name.split("/")[-1] for m in client.models.list() if "tts" in m.name]
+    print("gemini tts models:", models)
+    model = next((m for m in models if "pro" not in m), None) or (models[0] if models else "gemini-2.5-flash-preview-tts")
+    prompt = ("Say in Azerbaijani, as a warm, lively storyteller telling his own life story to a friend, "
+              "natural pace with real pauses and emotion, not like a robot: " + TEXT)
+    r = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(
+        response_modalities=["AUDIO"],
+        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice)))))
+    pcm = r.candidates[0].content.parts[0].inline_data.data
+    wav = OUT / f"{name}.wav"
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(24000), w.writeframes(pcm)
+    return wav, model
+
+
+def send(path: Path, caption: str):
+    mp3 = path.with_suffix(".mp3")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-b:a", "128k", str(mp3)], check=True)
+    cid = notify.chat_id()
+    with open(mp3, "rb") as f:
+        r = requests.post(notify._api("sendAudio"), data={"chat_id": cid, "caption": caption, "title": caption.split(":")[0]},
+                          files={"audio": (mp3.name, f, "audio/mpeg")}, timeout=60)
+    print(caption, r.status_code, r.text[:200])
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    notify.send("🎙 <b>Səs nümunələri</b>: hər birini dinlə, ən təbiisinin nömrəsini yaz.")
+    jobs = [
+        ("1", "1) İndiki səs (Babək)", lambda n: azure(n, "az-AZ-BabekNeural", rate="+8%")),
+        ("2", "2) Babək, yavaş + fasilələr", lambda n: azure(n, "az-AZ-BabekNeural", rate="-4%", pitch="-3%", breaks=True)),
+        ("3", "3) Andrew (çoxdilli)", lambda n: azure(n, "en-US-AndrewMultilingualNeural", lang_wrap=True, breaks=True)),
+        ("4", "4) Brian (çoxdilli)", lambda n: azure(n, "en-US-BrianMultilingualNeural", lang_wrap=True, breaks=True)),
+        ("5", "5) Florian (çoxdilli)", lambda n: azure(n, "de-DE-FlorianMultilingualNeural", lang_wrap=True, breaks=True)),
+        ("6", "6) Andrew HD", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True)),
+    ]
+    if os.environ.get("GEMINI_API_KEY"):
+        jobs += [("7", "7) Gemini — Charon", lambda n: gemini(n, "Charon")),
+                 ("8", "8) Gemini — Puck", lambda n: gemini(n, "Puck"))]
+    for name, caption, fn in jobs:
+        try:
+            res = fn(name)
+            wav = res[0] if isinstance(res, tuple) else res
+            send(wav, caption)
+        except Exception as e:
+            print(f"FAIL {caption}: {type(e).__name__}: {e}")
+
+
+if __name__ == "__main__":
+    main()
