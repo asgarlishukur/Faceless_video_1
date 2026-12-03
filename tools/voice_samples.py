@@ -173,7 +173,7 @@ def main():
             ("s4", "Üslub 4) Babək (azərbaycanlı)", lambda n: azure(n, "az-AZ-BabekNeural", rate="-3%", text=T, breaks=True)),
         ]
         if os.environ.get("ELEVENLABS_API_KEY"):
-            for k, (vid, vname) in enumerate(eleven_az_library(4) + eleven_voices(2)):
+            for k, (vid, vname) in enumerate(eleven_az_library(5)):
                 jobs.append((f"se{k}", f"Üslub E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3", TEXT_STYLE_V3)))
     if only == "hd":
         D = TEXT_DRAMA
