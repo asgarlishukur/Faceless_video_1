@@ -143,3 +143,19 @@ def test_short_render_end_to_end(tmp_path):
     assert Path(rep["mp4"]).exists()
     assert rep["qa_passed"], rep["qa_issues"]
     assert any(a["do"] == "enter" and a["target"] == "father" for a in rep["timeline"][0]["render"]["actions"])
+
+
+def test_finished_video_is_reused(tmp_path):
+    import json
+
+    from studio.build import finished_report, scenes_sha
+
+    doc = {"episode_id": "ep1", "scenes": [{"id": "s1"}, {"id": "s2"}]}
+    sp = tmp_path / "scenes.json"
+    sp.write_text(json.dumps(doc))
+    assert finished_report(tmp_path, doc, scenes_sha(sp)) is None
+    (tmp_path / "ep1.mp4").write_bytes(b"0" * 2_000_000)
+    (tmp_path / "build_report.json").write_text(json.dumps({"timeline": [{"id": "s1"}, {"id": "s2"}], "preview": False}))
+    assert finished_report(tmp_path, doc, scenes_sha(sp))["scenes_sha"] == scenes_sha(sp)  # legacy report
+    (tmp_path / "build_report.json").write_text(json.dumps({"timeline": [], "scenes_sha": "other"}))
+    assert finished_report(tmp_path, doc, scenes_sha(sp)) is None  # scenes changed -> rebuild

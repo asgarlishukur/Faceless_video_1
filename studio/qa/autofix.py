@@ -13,9 +13,20 @@ from ..costs import BudgetExceeded, CostLedger
 from . import video_review
 
 
+def _checkpoint(scenes_path: Path, report: dict):
+    """Remember that this exact video passed QA, so a re-run neither re-renders nor re-reviews it."""
+    try:
+        (scenes_path.parent / "build_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    except Exception:
+        pass
+
+
 def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict:
     rounds = cfg["video_qa"].get("max_fix_rounds", 2)
     report = build_episode(scenes_path, log=log)
+    if report.get("qa_passed") and report.get("qa_round") is not None:
+        log("   QA already passed for this video earlier: skipping")
+        return report
     for rnd in range(rounds + 1):
         doc = json.loads(scenes_path.read_text())
         issues = [i for i in report["qa_issues"] if i["severity"] == "error"]
@@ -33,6 +44,7 @@ def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict
         report["qa_round"] = rnd
         if not issues:
             report["qa_passed"] = True
+            _checkpoint(scenes_path, report)
             return report
         log(f"   QA round {rnd}: {len(issues)} blocking issue(s)")
         if rnd == rounds or not llm.available():

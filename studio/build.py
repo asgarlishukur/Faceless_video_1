@@ -5,6 +5,7 @@ continues from what is already done, and `--scene/--revoice` touch only one scen
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -33,6 +34,34 @@ def _render_job(args):
     return rep
 
 
+def scenes_sha(scenes_path: Path) -> str:
+    return hashlib.sha256(Path(scenes_path).read_bytes()).hexdigest()
+
+
+def finished_report(ep_dir: Path, doc: dict, sha: str) -> dict | None:
+    """The final video of an earlier run, if it was built from exactly this scenes.json."""
+    rp = ep_dir / "build_report.json"
+    if not rp.exists():
+        return None
+    try:
+        rep = json.loads(rp.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    mp4 = ep_dir / f"{doc['episode_id']}.mp4"
+    if rep.get("preview") or not mp4.exists() or mp4.stat().st_size < 1_000_000:
+        return None
+    if rep.get("scenes_sha"):
+        ok = rep["scenes_sha"] == sha
+    else:  # reports written before scenes_sha existed: same scene ids in the same order
+        ok = [t.get("id") for t in rep.get("timeline", [])] == [s["id"] for s in doc["scenes"]]
+        if ok:
+            rep["scenes_sha"] = sha
+    if not ok:
+        return None
+    rep["mp4"], rep["srt"], rep["thumbnail"] = str(mp4), str(ep_dir / f"{doc['episode_id']}.az.srt"), str(ep_dir / "thumbnail.jpg")
+    return rep
+
+
 def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bool = False, revoice: list[str] | None = None,
                   only_scenes: list[str] | None = None, workers: int | None = None, log=print) -> dict:
     cfg = config.channel()
@@ -43,6 +72,12 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
     if not rep.ok:
         raise SystemExit("scenes.json invalid:\n  " + "\n  ".join(rep.errors))
     ep_dir = Path(out_dir or Path(scenes_path).parent)
+    sha = scenes_sha(scenes_path)
+    if not (preview or revoice or only_scenes):
+        cached = finished_report(ep_dir, doc, sha)
+        if cached:
+            log(f"   already built: reusing {Path(cached['mp4']).name} (no re-render)")
+            return cached
     build = ep_dir / "build"
     (build / "voice").mkdir(parents=True, exist_ok=True)
     (build / "segments").mkdir(parents=True, exist_ok=True)
@@ -111,7 +146,8 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
     log("5/5 technical QA")
     report = {"episode_id": doc["episode_id"], "mp4": str(final), "srt": str(srt), "thumbnail": str(thumb),
               "timeline": [{k: v for k, v in tl.items() if k not in ("timing",)} | {"words": tl["timing"]["words"]} for tl in timeline],
-              "cost_usd": ledger.total(), "render_minutes": round(render_minutes, 2), "preview": preview}
+              "cost_usd": ledger.total(), "render_minutes": round(render_minutes, 2), "preview": preview,
+              "scenes_sha": sha}
     issues = run_technical_qa(final, report, cfg.get("qa", {}))
     report["qa_issues"] = issues
     report["qa_passed"] = not any(i["severity"] == "error" for i in issues)
