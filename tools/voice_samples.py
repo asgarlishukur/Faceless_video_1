@@ -26,6 +26,13 @@ TEXT_DRAMA = ("Mənim adım İsaak Nyutondur. Və bir gün... universitetimizi b
               "Mən düşünürdüm. Gecə-gündüz düşünürdüm! Və bir səhər, bağda oturmuşdum ki... başımın üstündən bir alma düşdü. "
               "Bax, hər şey o an başladı!")
 
+# eleven_v3 audio tags steer emotion; they are not spoken
+TEXT_V3 = ("[confident] Mənim adım İsaak Nyutondur. [pause] Və bir gün... [dramatic] universitetimizi bağladılar! "
+           "[curious] Niyə? [serious] Çünki şəhərə taun gəlmişdi. İnsanlar küçələrdə ölürdü! "
+           "[sad] Mən kəndə, anamın yanına qayıtdım. Hamı qorxudan titrəyirdi. [mischievously] Amma mən? "
+           "[whispers] Mən düşünürdüm. [excited] Gecə-gündüz düşünürdüm! [slowly] Və bir səhər, bağda oturmuşdum ki... "
+           "[gasps] başımın üstündən bir alma düşdü. [laughs] Bax, hər şey o an başladı!")
+
 OUT = Path("voice_samples")
 
 
@@ -73,10 +80,10 @@ def gemini(name: str, voice: str):
     return wav, model
 
 
-def eleven(name: str, voice_id: str, model: str):
+def eleven(name: str, voice_id: str, model: str, text: str | None = None):
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
                       headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()},
-                      json={"text": TEXT, "model_id": model, "language_code": "az"}, timeout=120)
+                      json={"text": text or TEXT, "model_id": model, "language_code": "az"}, timeout=120)
     if r.status_code != 200:
         raise RuntimeError(f"{r.status_code} {r.text[:300]}")
     mp3 = OUT / f"{name}.mp3"
@@ -89,6 +96,25 @@ def eleven_voices(n=3) -> list[tuple[str, str]]:
     vs = r.json().get("voices", [])
     male = [v for v in vs if (v.get("labels") or {}).get("gender") == "male"] or vs
     return [(v["voice_id"], v["name"]) for v in male[:n]]
+
+
+def eleven_az_library(n=4) -> list[tuple[str, str]]:
+    """Voices native Azerbaijani speakers shared in the ElevenLabs Voice Library, added to this account so the API can use them."""
+    h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()}
+    r = requests.get("https://api.elevenlabs.io/v1/shared-voices", headers=h,
+                     params={"language": "az", "page_size": 30, "sort": "usage_character_count_1y"}, timeout=30)
+    vs = r.json().get("voices", [])
+    print("az library voices:", [(v.get("name"), v.get("gender"), v.get("accent")) for v in vs][:15])
+    male = [v for v in vs if v.get("gender") == "male"] or vs
+    out = []
+    for v in male[:n]:
+        a = requests.post(f"https://api.elevenlabs.io/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", headers=h,
+                          json={"new_name": f"az-{v['name']}"[:40]}, timeout=30)
+        if a.status_code == 200:
+            out.append((a.json()["voice_id"], v["name"]))
+        else:
+            print("could not add", v["name"], a.status_code, a.text[:200])
+    return out
 
 
 def send(path: Path, caption: str):
@@ -126,8 +152,8 @@ def main():
             ("h5", "E) Steffan HD, dramatik", lambda n: azure(n, "en-US-Steffan:DragonHDLatestNeural", lang_wrap=True, text=D, params="temperature=1.1")),
         ]
     if os.environ.get("ELEVENLABS_API_KEY"):
-        for k, (vid, vname) in enumerate(eleven_voices(3)):
-            jobs.append((f"e{k}", f"E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3")))
+        for k, (vid, vname) in enumerate(eleven_az_library(4) + eleven_voices(2)):
+            jobs.append((f"e{k}", f"E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3", TEXT_V3)))
     else:
         print("ELEVENLABS_API_KEY not set: skipping ElevenLabs")
     for name, caption, fn in jobs:
