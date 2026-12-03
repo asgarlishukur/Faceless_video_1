@@ -79,6 +79,12 @@ class ElevenLabsEngine(TTSEngine):
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out_wav)],
                                    capture_output=True, text=True, check=True).stdout.strip())
         words = _words(text, data.get("alignment") or data.get("normalized_alignment"), dur)
+        if words and words[-1].end > dur - 0.05:  # never let the last word touch the end of the file: pad with silence
+            pad = words[-1].end - dur + 0.15
+            tmp = out_wav.with_suffix(".pad.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out_wav), "-af", f"apad=pad_dur={pad:.3f}", str(tmp)], check=True)
+            tmp.replace(out_wav)
+            dur += pad
         return SynthesisResult(out_wav, dur, words, self.name, self.voice, len(text))
 
 

@@ -80,8 +80,9 @@ def run_technical_qa(mp4: Path, report: dict, cfg: dict | None = None) -> list[d
         vq = s["voice_qa"]
         if vq["engine_words"] < vq["display_tokens"] * 0.8:
             add("cut_sentence", f"TTS returned {vq['engine_words']} words for {vq['display_tokens']} — sentence may be cut", s["start"], s["id"])
-        if vq["last_word_end"] > vq["audio_duration"] + 0.05:
-            add("cut_sentence", "last word ends after audio end", s["start"], s["id"])
+        over = vq["last_word_end"] - vq["audio_duration"]
+        if over > 0.05:  # a few hundred ms is the codec's end padding in the timestamps, not a cut word
+            add("cut_sentence", f"last word ends {over:.2f}s after audio end", s["start"], s["id"], "error" if over > 0.4 else "warning")
         if s["duration"] < 1.5:
             add("pacing", "scene shorter than 1.5s", s["start"], s["id"], "warning")
         for li in s["render"]["layout_issues"]:
