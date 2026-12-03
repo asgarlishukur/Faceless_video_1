@@ -1,0 +1,16 @@
+name: analyze-reference
+# Transcribes reference narration clips in ref_audio/ (on the chosen branch) and describes the delivery.
+on:
+  workflow_dispatch:
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q faster-whisper google-genai
+      - run: python -u tools/analyze_reference.py ref_audio
