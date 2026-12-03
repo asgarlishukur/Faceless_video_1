@@ -67,9 +67,28 @@ def gemini(name: str, voice: str):
     return wav, model
 
 
+def eleven(name: str, voice_id: str, model: str):
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()},
+                      json={"text": TEXT, "model_id": model, "language_code": "az"}, timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+    mp3 = OUT / f"{name}.mp3"
+    mp3.write_bytes(r.content)
+    return mp3
+
+
+def eleven_voices(n=3) -> list[tuple[str, str]]:
+    r = requests.get("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()}, timeout=30)
+    vs = r.json().get("voices", [])
+    male = [v for v in vs if (v.get("labels") or {}).get("gender") == "male"] or vs
+    return [(v["voice_id"], v["name"]) for v in male[:n]]
+
+
 def send(path: Path, caption: str):
     mp3 = path.with_suffix(".mp3")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-b:a", "128k", str(mp3)], check=True)
+    if path.suffix != ".mp3":
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-b:a", "128k", str(mp3)], check=True)
     cid = notify.chat_id()
     with open(mp3, "rb") as f:
         r = requests.post(notify._api("sendAudio"), data={"chat_id": cid, "caption": caption, "title": caption.split(":")[0]},
@@ -80,6 +99,7 @@ def send(path: Path, caption: str):
 def main():
     OUT.mkdir(exist_ok=True)
     notify.send("🎙 <b>Səs nümunələri</b>: hər birini dinlə, ən təbiisinin nömrəsini yaz.")
+    only = os.environ.get("SAMPLES", "all")
     jobs = [
         ("1", "1) İndiki səs (Babək)", lambda n: azure(n, "az-AZ-BabekNeural", rate="+8%")),
         ("2", "2) Babək, yavaş + fasilələr", lambda n: azure(n, "az-AZ-BabekNeural", rate="-4%", pitch="-3%", breaks=True)),
@@ -88,9 +108,13 @@ def main():
         ("5", "5) Florian (çoxdilli)", lambda n: azure(n, "de-DE-FlorianMultilingualNeural", lang_wrap=True, breaks=True)),
         ("6", "6) Andrew HD", lambda n: azure(n, "en-US-Andrew:DragonHDLatestNeural", lang_wrap=True)),
     ]
-    if os.environ.get("GEMINI_API_KEY"):
-        jobs += [("7", "7) Gemini — Charon", lambda n: gemini(n, "Charon")),
-                 ("8", "8) Gemini — Puck", lambda n: gemini(n, "Puck"))]
+    if only == "eleven":
+        jobs = []
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        for k, (vid, vname) in enumerate(eleven_voices(3)):
+            jobs.append((f"e{k}", f"E{k + 1}) ElevenLabs — {vname}", lambda n, vid=vid: eleven(n, vid, "eleven_v3")))
+    else:
+        print("ELEVENLABS_API_KEY not set: skipping ElevenLabs")
     for name, caption, fn in jobs:
         try:
             res = fn(name)

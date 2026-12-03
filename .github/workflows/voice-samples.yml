@@ -2,6 +2,8 @@ name: voice-samples
 # Sends short narration samples (several voices) to Telegram for comparison.
 on:
   workflow_dispatch:
+    inputs:
+      which: {description: "all or eleven", default: all}
 jobs:
   samples:
     runs-on: ubuntu-latest
@@ -10,6 +12,8 @@ jobs:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      SAMPLES: ${{ inputs.which }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
