@@ -13,12 +13,12 @@ mode: test                     # test | production. test never publishes publicl
 
 tone:
   pace: fast            # fast = 2-4 s shots, a headline / fact ribbon every few seconds, hook in the first 3 s
-  # profanity: none | mild | medium. medium = crude comic street words, never slurs or sexual insults (see prompts/script_system.md).
+  # profanity: none | mild | medium | strong. strong = heavy comic swearing, never slurs (see prompts/script_system.md). Limits ads.
   # hero's mouth as fact). YouTube limits ads when strong profanity is in the first seconds, in the title/thumbnail,
   # or used a lot, so: never in the first 30 s, never in title / thumbnail / description, at most ~3 per episode, mild words only.
-  profanity: medium
+  profanity: strong
   profanity_first_safe_s: 30
-  profanity_max_per_episode: 8
+  profanity_max_per_episode: 15
 
 voice:
   engine: auto                 # auto = azure if AZURE_SPEECH_KEY is set, else offline espeak test voice

@@ -28,6 +28,11 @@ Return ONE JSON object, no prose, with this shape:
 ## Pace and tone (read `tone` in the input)
 - `tone.pace = fast`: open with the single most surprising moment in the first sentence (no greeting, no "today we…").
   Short sentences (6–14 words). A new fact, turn or image every 1–2 sentences. Cut background that does not move the story.
+- `tone.profanity = strong` (user's choice, 2026-12-03, matching their reference channel): heavy Azerbaijani street swearing
+  for comic effect is allowed, including mother-insults and crude sexual swear words used as exclamations or insults
+  toward rivals, up to `tone.profanity_max_per_episode`. The punchline still has to be funny, not just a swear word.
+  NEVER slurs about sexuality, ethnicity, nationality-as-insult, religion or disability, and never aimed at real living
+  private people. Not in the first `tone.profanity_first_safe_s` seconds, not in title/description/thumbnail.
 - `tone.profanity = medium`: crude, street-level Azerbaijani words and insults for comic effect (e.g. "dədəsi yandı",
   "gicbəsər", "eşşək kimi", "dalı-qabağı dağıldı", "siktir olub getdilər"), up to `tone.profanity_max_per_episode`.
   NEVER slurs about sexuality, ethnicity, religion or disability, never sexual acts, never mother/family-sexual insults.
