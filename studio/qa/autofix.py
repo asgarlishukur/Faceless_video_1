@@ -33,7 +33,7 @@ def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict
         ai = None
         if video_review.available():
             try:
-                ai = video_review.review(Path(report["mp4"]), doc, report, cfg["video_qa"].get("model", "gemini-2.5-flash"), ledger)
+                ai = video_review.review(Path(report["mp4"]), doc, report, cfg["video_qa"].get("model", "gemini-3.5-flash-lite"), ledger)
                 (scenes_path.parent / f"ai_review_{rnd}.json").write_text(json.dumps(ai, ensure_ascii=False, indent=1))
                 issues += [i for i in ai.get("issues", []) if i.get("severity") == "error"]
             except BudgetExceeded as e:  # optional AI review: never throw away a finished video over its cost
@@ -47,6 +47,8 @@ def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict
             _checkpoint(scenes_path, report)
             return report
         log(f"   QA round {rnd}: {len(issues)} blocking issue(s)")
+        for i in issues[:6]:
+            log(f"     - {i.get('kind', i.get('type', '?'))} {i.get('scene') or ''} {i.get('time') or ''}: {str(i.get('msg', i.get('message', i)))[:200]}")
         if rnd == rounds or not llm.available():
             report["qa_passed"] = False
             report["blocking_issues"] = issues

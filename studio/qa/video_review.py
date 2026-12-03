@@ -40,7 +40,7 @@ def plan_summary(doc: dict, report: dict) -> list[dict]:
     return out
 
 
-def review(mp4: Path, doc: dict, report: dict, model: str = "gemini-2.5-flash", ledger=None) -> dict:
+def review(mp4: Path, doc: dict, report: dict, model: str = "gemini-3.5-flash-lite", ledger=None) -> dict:
     from google import genai
     from google.genai import types
 

@@ -44,7 +44,7 @@ images:
 
 video_qa:
   provider: gemini              # set GEMINI_API_KEY to enable
-  model: gemini-2.5-flash
+  model: gemini-3.5-flash-lite
   max_fix_rounds: 2
 
 render:

@@ -13,7 +13,7 @@ image:
   fal:  {usd_per_image: 0.003}     # ASSUMPTION: FLUX schnell ~$0.003/megapixel
   openai: {usd_per_image: 0.011}   # ASSUMPTION: gpt-image-1-mini, low quality 1024px
 video_qa:
-  gemini-2.5-flash: {tokens_per_second: 290, input_per_1m: 0.30, output_per_1m: 2.50}   # ai.google.dev/gemini-api/docs/pricing; ~258 video + 32 audio tokens/s (audio billed $1.00/1M, folded in conservatively below)
+  gemini-3.5-flash-lite: {tokens_per_second: 290, input_per_1m: 0.30, output_per_1m: 2.50}   # rates kept from gemini-2.5-flash as a conservative upper bound; ai.google.dev/gemini-api/docs/pricing; ~258 video + 32 audio tokens/s (audio billed $1.00/1M, folded in conservatively below)
   default:          {tokens_per_second: 290, input_per_1m: 0.40, output_per_1m: 2.50}
 compute:
   github_actions: {usd_per_minute: 0.0}      # public repo: free. Private repo: 2,000 free min/month, then ~$0.008/min (ASSUMPTION)

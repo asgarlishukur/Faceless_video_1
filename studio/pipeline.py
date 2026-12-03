@@ -349,7 +349,7 @@ def cmd_estimate(a):
     rows.append(("Voice (Azure neural, %d chars; repeats for fixes ~10%%)" % A["narration_chars"], tts_paid * 1.1))
     img = A["new_images"] * pr["image"]["fal"]["usd_per_image"]
     rows.append(("Images (%d new assets; code-drawn catalog is free)" % A["new_images"], img))
-    vq = pr["video_qa"]["gemini-2.5-flash"]
+    vq = pr["video_qa"]["gemini-3.5-flash-lite"]
     qa = A["qa_passes"] * (A["minutes"] * 60 * vq["tokens_per_second"] * vq["input_per_1m"] + 2000 * vq["output_per_1m"]) / 1e6
     rows.append(("Video QA (Gemini 2.5 Flash, %d passes)" % A["qa_passes"], qa))
     rows.append(("Render (GitHub Actions, %d min; free on public repo)" % A["render_minutes"], A["render_minutes"] * pr["compute"]["github_actions"]["usd_per_minute"]))

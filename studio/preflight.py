@@ -43,7 +43,7 @@ def check_claude(cfg):
 def check_gemini(cfg):
     from google import genai
 
-    model = cfg["video_qa"].get("model", "gemini-2.5-flash")
+    model = cfg["video_qa"].get("model", "gemini-3.5-flash-lite")
     client = genai.Client()  # keep a reference: a temporary client is closed before the request is sent
     r = client.models.generate_content(model=model, contents="Reply with the single word OK.")
     assert r.text and "OK" in r.text.upper(), r.text
