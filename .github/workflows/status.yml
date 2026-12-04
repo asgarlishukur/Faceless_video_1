@@ -2,6 +2,8 @@ name: status
 # Prints every episode's stage and cost (no Claude calls).
 on:
   workflow_dispatch:
+    inputs:
+      since: {description: "UTC time, e.g. 2026-12-03T21:40", default: "2026-12-01"}
 jobs:
   status:
     runs-on: ubuntu-latest
@@ -15,13 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q -r requirements.txt
-      - run: |
-          python -m studio status
-          python - <<'PY'
-          import json, glob
-          for f in sorted(glob.glob("data/episodes/*/costs.json")):
-              d = json.load(open(f)); items = d.get("items", d.get("entries", []))
-              llm = [i for i in items if i.get("kind") == "llm"]
-              print(f.split("/")[2], "llm calls:", [(i.get("meta", {}).get("purpose"), round(i.get("usd", 0), 2), i.get("ts", "")[:16]) for i in llm][-6:])
-          PY
+      - run: pip install -q boto3
+      - run: python -u tools/spend_since.py "${{ inputs.since }}"
