@@ -1,0 +1,27 @@
+name: status
+# Prints every episode's stage and cost (no Claude calls).
+on:
+  workflow_dispatch:
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python -m studio status
+          python - <<'PY'
+          import json, glob
+          for f in sorted(glob.glob("data/episodes/*/costs.json")):
+              d = json.load(open(f)); items = d.get("items", d.get("entries", []))
+              llm = [i for i in items if i.get("kind") == "llm"]
+              print(f.split("/")[2], "llm calls:", [(i.get("meta", {}).get("purpose"), round(i.get("usd", 0), 2), i.get("ts", "")[:16]) for i in llm][-6:])
+          PY
