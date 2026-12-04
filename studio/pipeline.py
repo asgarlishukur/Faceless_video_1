@@ -88,6 +88,10 @@ class Studio:
 
     # ------------------------------------------------------------------ production
     def run_episode(self, ep: Episode) -> Episode:
+        if getattr(self, "no_new_writing", False) and ep.stage in ("planned", "researched"):
+            # daily maintenance never starts Claude work: scripts are written only by the weekly run (or by hand)
+            self.log(f"   skipped: needs a new script (only the weekly run writes scripts)")
+            return ep
         d = self.ep_dir(ep)
         d.mkdir(parents=True, exist_ok=True)
         led = self.ledger(ep)
@@ -278,9 +282,13 @@ def cmd_weekly(a):
 
 def cmd_daily(a):
     s = Studio()
+    s.no_new_writing = True
     with run_lock(s.root):
-        # resume anything unfinished for the current and next week
+        # finish (render/upload) anything already scripted for the current and next week; never write new scripts here
+        today = dt.date.today()
         for wk in sorted(s.state.data["weeks"])[-2:]:
+            if dt.date.fromisoformat(wk) + dt.timedelta(days=7) < today:
+                continue  # stale week: its slots are in the past
             s.produce_week(dt.date.fromisoformat(wk))
         from .publish import youtube
 

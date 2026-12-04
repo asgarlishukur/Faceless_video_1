@@ -12,6 +12,14 @@ class LLMError(RuntimeError):
     pass
 
 
+RUN_SPENT = {"usd": 0.0, "calls": 0}  # Claude spend of this process (one GitHub Actions run)
+
+
+def run_cap_usd() -> float:
+    """Hard ceiling on Claude spend per run, whatever the episode/month budgets say (user lost money to a stale run, 2026-12-04)."""
+    return float(os.environ.get("STUDIO_RUN_CLAUDE_CAP_USD", "6"))
+
+
 def available() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
@@ -21,6 +29,10 @@ def ask_json(system: str, user: str, *, model: str, effort: str = "high", ledger
     """One Claude call that must return a single JSON value. System prompt is cached (it is stable across episodes)."""
     import anthropic
 
+    from .costs import BudgetExceeded
+
+    if RUN_SPENT["usd"] + est_usd > run_cap_usd():
+        raise BudgetExceeded(f"run Claude cap {run_cap_usd()}$ reached ({RUN_SPENT['usd']:.2f}$ in {RUN_SPENT['calls']} calls this run)")
     if ledger:
         ledger.check(est_usd, f"LLM {purpose}")
     client = anthropic.Anthropic()
@@ -34,8 +46,15 @@ def ask_json(system: str, user: str, *, model: str, effort: str = "high", ledger
         messages=[{"role": "user", "content": user}],
     ) as stream:
         msg = stream.get_final_message()
+    u = msg.usage
+    from .costs import pricing
+
+    p = pricing()["llm"].get(model) or pricing()["llm"]["default"]
+    RUN_SPENT["calls"] += 1
+    RUN_SPENT["usd"] += ((u.input_tokens + (u.cache_creation_input_tokens or 0)) * p["input_per_1m"] + u.output_tokens * p["output_per_1m"]
+                         + (u.cache_read_input_tokens or 0) * p.get("cache_read_per_1m", 0)) / 1e6
+    print(f"   Claude {purpose}: run total ${RUN_SPENT['usd']:.2f} ({RUN_SPENT['calls']} calls)", flush=True)
     if ledger:
-        u = msg.usage
         ledger.record_llm(model, u.input_tokens + (u.cache_creation_input_tokens or 0), u.output_tokens, purpose,
                           cached_input_tokens=u.cache_read_input_tokens or 0)
     if msg.stop_reason == "refusal":
@@ -46,7 +65,7 @@ def ask_json(system: str, user: str, *, model: str, effort: str = "high", ledger
         if _retry and lower:
             return ask_json(system, user, model=model, effort=lower, ledger=ledger, purpose=purpose,
                             max_tokens=max_tokens, est_usd=est_usd, _retry=False)
-        raise LLMError(f"output truncated ({purpose}, {u.output_tokens if ledger else '?'} tokens)")
+        raise LLMError(f"output truncated ({purpose}, {u.output_tokens} tokens)")
     text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
     return extract_json(text)
 
