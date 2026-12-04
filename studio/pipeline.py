@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from . import config, llm
 from .costs import BudgetExceeded, CostLedger
-from .state import ChannelState, Episode, run_lock
+from .state import STAGES, ChannelState, Episode, run_lock
 
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 
@@ -45,6 +45,16 @@ class Studio:
     def sync(self):
         self.state.save()
         self.storage.push(self.root)
+
+    def duplicate_of(self, ep: Episode) -> str | None:
+        """Another episode about the same person that already has a script or a video: never make a second one."""
+        me = (ep.person or "").casefold().replace("_", " ")
+        for o in self.state.episodes():
+            if o.id == ep.id or (o.person or "").casefold().replace("_", " ") != me:
+                continue
+            if o.youtube_video_id or (o.at_least("scripted")):
+                return o.id
+        return None
 
     def ep_dir(self, ep: Episode) -> Path:
         return self.root / "episodes" / ep.id
@@ -88,6 +98,12 @@ class Studio:
 
     # ------------------------------------------------------------------ production
     def run_episode(self, ep: Episode) -> Episode:
+        dup = self.duplicate_of(ep) if not ep.at_least("scripted") else None
+        if dup:
+            self.log(f"   skipped: duplicate of {dup} (same person already has a script/video)")
+            ep.stage, ep.error = "failed", f"duplicate of {dup}"
+            self.state.put(ep)
+            return ep
         if getattr(self, "no_new_writing", False) and ep.stage in ("planned", "researched"):
             # daily maintenance never starts Claude work: scripts are written only by the weekly run (or by hand)
             self.log(f"   skipped: needs a new script (only the weekly run writes scripts)")

@@ -72,6 +72,9 @@ def select_week(state, analytics: dict, cfg: dict, week_start: dt.date, ledger=N
         key = s.get("wiki", s["person"])
         if state.is_used(key, s["angle"]):
             continue
+        if any((e.person or "").casefold() == key.casefold() and (e.youtube_video_id or e.at_least("scripted"))
+               for e in state.episodes()):
+            continue  # this person already has a video or a script: no duplicates
         views = pageviews(key)
         art = None
         try:
