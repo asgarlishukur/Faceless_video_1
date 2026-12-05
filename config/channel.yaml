@@ -22,7 +22,11 @@ voice:
   engine: elevenlabs           # elevenlabs (user's choice 2026-12-03: Azerbaijani voice "Abbas"); falls back to azure, then espeak, when its key is missing
   elevenlabs_voice: Abbas
   elevenlabs_model: eleven_v3
-  elevenlabs_stability: 0.5    # v3: 0.0 creative/most emotional, 0.5 natural, 1.0 robust
+  elevenlabs_stability: 0.0    # v3: 0.0 creative/most emotional, 0.5 natural, 1.0 robust (user 2026-12-05: more emotion)
+  pacing:                      # applied after synthesis, also to cached audio (no new TTS cost)
+    max_gap: 0.12              # longest pause kept between words (s)
+    max_sentence_gap: 0.22     # longest pause kept after . ! ?
+    tempo: 1.15                # speed-up, pitch preserved
   azure_voice: az-AZ-BabekNeural
   rate: "+8%"
   espeak_voice: az

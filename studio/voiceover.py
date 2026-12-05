@@ -11,7 +11,7 @@ from .render.engine import SceneTiming
 from .text_norm import build_spoken, map_timings_to_tokens
 from .tts import get_engine
 
-LEAD, TAIL = 0.12, 0.22  # tight: fast pacing, no dead air between scenes
+LEAD, TAIL = 0.06, 0.10  # tight: fast pacing, no dead air between scenes
 
 
 def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_dir: Path, ledger: CostLedger | None = None,
@@ -42,6 +42,12 @@ def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_di
     from .tts.base import WordTiming
 
     words = [WordTiming(**{k: w[k] for k in ("text", "char_start", "char_end", "start", "end")}) for w in meta["words"]]
+    # pacing pass (free: runs on cached audio too): cut long pauses, then speed up a little
+    pace = voice_cfg.get("pacing") or {}
+    if pace and words:
+        wav, words, new_dur = tighten(wav, words, meta["duration"], float(pace.get("max_gap", 0.16)),
+                                      float(pace.get("max_sentence_gap", 0.28)), float(pace.get("tempo", 1.0)), spoken)
+        meta = {**meta, "duration": new_dur}
     if spoken_override:
         # proportional spread when the spoken text is not char-aligned with the display text
         total = (words[-1].end if words else meta["duration"])
@@ -64,6 +70,46 @@ def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_di
           "display_tokens": expected, "engine_words": reported, "audio_duration": meta["duration"],
           "last_word_end": words[-1].end if words else 0}
     return timing, wav, qa
+
+
+def tighten(wav: Path, words, dur: float, max_gap: float, max_sentence_gap: float, tempo: float, text: str = ""):
+    """Remove silence between words beyond max_gap (max_sentence_gap after . ! ?), trim lead-in/out,
+    then apply tempo (pitch kept). Word timings are remapped exactly. Output cached next to the source."""
+    import subprocess
+
+    from .tts.base import WordTiming
+
+    tag = f"{max_gap:.2f}_{max_sentence_gap:.2f}_{tempo:.2f}"
+    out = wav.with_name(f"{wav.stem}.pace{tag}.wav")
+    keep = []  # (a, b) segments of the source to keep
+    cur = max(0.0, words[0].start - 0.04)
+    for i, w in enumerate(words[:-1]):
+        nxt = words[i + 1]
+        gap = nxt.start - w.end
+        after = text[w.char_end:w.char_end + 3] if text else w.text[-1:]
+        lim = max_sentence_gap if any(c in ".!?…" for c in after + w.text[-1:]) else max_gap
+        if gap > lim:
+            keep.append((cur, w.end + lim / 2))
+            cur = nxt.start - lim / 2
+    keep.append((cur, min(dur, words[-1].end + 0.12)))
+
+    def remap(t: float) -> float:
+        acc = 0.0
+        for a, b in keep:
+            if t <= b:
+                return (acc + max(0.0, t - a)) / tempo
+            acc += b - a
+        return acc / tempo
+
+    new_words = [WordTiming(w.text, w.char_start, w.char_end, round(remap(w.start), 3), round(remap(w.end), 3)) for w in words]
+    new_dur = sum(b - a for a, b in keep) / tempo
+    if not out.exists():
+        sel = "+".join(f"between(t,{a:.4f},{b:.4f})" for a, b in keep)
+        af = f"aselect='{sel}',asetpts=N/SR/TB"
+        if abs(tempo - 1) > 0.001:
+            af += f",atempo={tempo:.3f}"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", af, "-ac", "1", "-ar", "48000", str(out)], check=True)
+    return out, new_words, round(new_dur, 3)
 
 
 def _extend_punct(text: str, end: int) -> int:

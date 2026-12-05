@@ -54,8 +54,8 @@ Return ONE JSON object, no prose, with this shape:
 Measured from the user's favourite channel (first-person animated history, comedic):
 - Opens with the hero introducing himself in one line, then a fourth-wall instruction to the viewer in his own words
   (e.g. "Mən Napoleon Bonapart. Oturun, telefonu kənara qoyun, bu gün Yüz Günü danışıram."). Write a fresh line every episode.
-- Every sentence is one beat = one picture: 5–12 words, statement, past tense, hero's point of view. About 125–135 words
-  per minute with short pauses between sentences; the joke lands at the END of the sentence.
+- Every sentence is one beat = one picture: 5–12 words, statement, past tense, hero's point of view. About 150–165 words
+  per minute, barely any pause between sentences (user 2026-12-05: too slow before); the joke lands at the END of the sentence.
 - Rhythm: fact, fact, punchline. Roughly every second or third sentence has a twist: a sarcastic nickname for a rival
   ("bu inadkar Çörçil"), a modern-slang comparison ("komandamla Fransaya yürüş etdik"), a deadpan understatement
   ("Fransanın dalı-qabağı dağıldı."), or casual swagger ("Kiçik ada, böyük mən.").
@@ -63,3 +63,8 @@ Measured from the user's favourite channel (first-person animated history, comed
 - Dates and places are said plainly and often ("1 sentyabr 1939-da..."), because they appear as big titles on screen.
 - No rhetorical Q&A. Direct address is fine only as imperatives / asides to the viewer.
 - End each part on a cliffhanger statement that sets up the next event.
+
+## Energy (user feedback 2026-12-05: "too slow, no emotion")
+- Write for an excited storyteller, not a calm narrator: lots of "!" on turns and punchlines, interjections
+  ("Bax!", "Təsəvvür edin!", "Vay!"), quick back-to-back short sentences. Never two calm, long sentences in a row.
+- Cut filler and connective padding ("sonra isə", "beləliklə", "qeyd etmək lazımdır ki").
