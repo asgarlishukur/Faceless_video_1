@@ -22,6 +22,50 @@ def _numeral(im: Image.Image, text: str, fill, x=None, y=None, size=900):
     d.text((x if x is not None else W / 2, y if y is not None else H * 0.52), text, font=f, fill=fill, anchor="mm")
 
 
+def sunset_sky(horizon: int = 640) -> Image.Image:
+    """Neon sunset: purple -> magenta -> orange sky, striped retro sun, palm silhouettes."""
+    from .style import theme  # noqa: F401
+
+    top, mid, low = (36, 16, 63, 255), (255, 46, 136, 255), (255, 170, 80, 255)
+    a = _vgrad(top, mid, W, horizon // 2 + 40)
+    b = _vgrad(mid, low, W, horizon - horizon // 2 + 40)
+    im = Image.new("RGBA", (W, H), low)
+    im.paste(a, (0, 0))
+    im.paste(b, (0, horizon // 2))
+    d = ImageDraw.Draw(im)
+    rng = random.Random(7)
+    for _ in range(70):  # stars in the upper sky
+        x, y = rng.randint(0, W), rng.randint(0, horizon // 3)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(255, 230, 250, 200))
+    # sun with horizontal cut stripes
+    cx, cy, r = W * 0.5, horizon - 40, 260
+    sun = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sun)
+    sd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 214, 90, 255))
+    for i in range(7):
+        y0 = cy - 20 + i * 34
+        sd.rectangle([0, y0, W, y0 + 6 + i * 3], fill=(0, 0, 0, 0))
+    sun = sun.crop((0, 0, W, horizon))
+    im.alpha_composite(sun, (0, 0))
+    for px, sc in ((150, 1.0), (330, 0.75), (1650, 1.05), (1800, 0.8)):
+        _palm(d, px, horizon + 10, sc)
+    return im
+
+
+def _palm(d, x, base, s):
+    ink = (36, 16, 63, 255)
+    pts = [(x + 6 * s * k, base - 60 * s * k - 4 * s * k * k) for k in range(8)]
+    for i in range(len(pts) - 1):
+        d.line([pts[i], pts[i + 1]], fill=ink, width=int(22 * s - i * 1.5 * s))
+    tx, ty = pts[-1]
+    import math
+    for ang in (-160, -130, -100, -70, -40, -15, 10):
+        a = math.radians(ang)
+        ex, ey = tx + math.cos(a) * 190 * s, ty + math.sin(a) * 110 * s + 60 * s
+        mx, my = (tx + ex) / 2, min(ty, ey) - 30 * s
+        d.line([(tx, ty), (mx, my), (ex, ey)], fill=ink, width=int(16 * s), joint="curve")
+
+
 def poster(color="red", numeral=None, numeral_color="mustard") -> Image.Image:
     im = Image.new("RGBA", (W, H), P(color))
     if numeral:
@@ -33,6 +77,9 @@ def stadium(time="day", crowd=True, seed=3) -> Image.Image:
     rng = random.Random(seed)
     night = time == "night"
     im = _vgrad(P("ink") if night else P("sky"), shade(P("sky_dark"), 0.6) if night else P("cream"))
+    from .style import theme
+    if theme().get("sunset"):
+        im = sunset_sky(400)
     d = ImageDraw.Draw(im)
     d.polygon([(0, 280), (W, 250), (W, 610), (0, 640)], fill=P("red"))
     d.rectangle([0, 600, W, 650], fill=P("red_dark"))
@@ -88,6 +135,9 @@ def street(time="day", road="dirt", seed=5) -> Image.Image:
     rng = random.Random(seed)
     ev = time == "evening"
     im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    from .style import theme
+    if theme().get("sunset"):
+        im = sunset_sky(760)
     d = ImageDraw.Draw(im)
     d.ellipse([1500, 90, 1680, 270], fill=P("cream") if not ev else P("red"))
     cols = [P("cream"), P("red"), P("mustard"), P("sky_dark"), P("cream_dark")]

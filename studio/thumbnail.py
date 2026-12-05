@@ -12,7 +12,7 @@ from .render.style import P, cel_shade, set_palette_override
 
 
 def make_thumbnail(doc: dict, out: Path, text: str | None = None, numeral: str | None = None, hero: str | None = None):
-    set_palette_override(doc.get("palette"))
+    set_palette_override(doc.get("palette"), doc.get("theme"))
     th = doc.get("thumbnail", {})
     text = text or th.get("text") or doc.get("title", "")
     numeral = numeral or th.get("numeral")

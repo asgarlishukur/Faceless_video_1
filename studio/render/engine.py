@@ -543,22 +543,28 @@ def style_pace() -> str:
 def segment_hash(doc: dict, scene: dict, timing: SceneTiming, burn: bool) -> str:
     from .style import style
 
-    blob = json.dumps({"v": RENDER_VERSION, "scene": scene, "cast": doc["cast"], "palette": doc.get("palette"), "timing": timing.__dict__, "burn": burn,
+    blob = json.dumps({"v": RENDER_VERSION, "scene": scene, "cast": doc["cast"], "palette": doc.get("palette"), "theme": doc.get("theme"), "timing": timing.__dict__, "burn": burn,
                        "style": style()}, sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+# VHS look: slight colour bleed, chroma offset, scanlines, film noise, soft glow
+VHS = ("rgbashift=rh=4:bh=-4,eq=saturation=1.25:contrast=1.05,"
+       "drawgrid=w=iw:h=4:t=1:c=black@0.18,noise=alls=7:allf=t,unsharp=5:5:-0.3")
 
 
 def render_segment(doc: dict, scene: dict, timing: SceneTiming, out: Path, burn_captions=True, preview=False) -> dict:
     """Render one scene to a silent H.264 segment. Returns render report."""
     from .style import set_palette_override
 
-    set_palette_override(doc.get("palette"))
+    set_palette_override(doc.get("palette"), doc.get("theme"))
+    from .style import theme
     r = SceneRenderer(doc, scene, timing, burn_captions)
     n = max(1, int(round(timing.duration * FPS)))
     out.parent.mkdir(parents=True, exist_ok=True)
     size = (W // 2, H // 2) if preview else (W, H)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[0]}x{size[1]}", "-r", str(FPS),
-           "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if not preview else "ultrafast", "-crf", "19",
+           "-i", "-"] + (["-vf", VHS] if theme().get("vhs") else []) + ["-c:v", "libx264", "-preset", "veryfast" if not preview else "ultrafast", "-crf", "19",
            "-pix_fmt", "yuv420p", "-g", "60", "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     blank_frames = 0

@@ -17,11 +17,29 @@ def style() -> dict:
 
 
 _override: dict = {}
+_theme = {"name": None}
+
+THEMES = {
+    # 80s Miami neon (original: own palette + sunset/palms/VHS; no game assets, logos or fonts)
+    "neon80s": {
+        "palette": {"red": "#FF2E88", "red_dark": "#C2186A", "mustard": "#FFC94A", "mustard_dark": "#FF8A3D",
+                    "sky": "#29D3E0", "sky_dark": "#1A9BB8", "cream": "#FFE3F1", "cream_dark": "#F2B6D6",
+                    "ink": "#24103F", "grass": "#2BB59A", "grass_dark": "#1E8F7B", "brown": "#7A3B8F"},
+        "sunset": True, "vhs": True,
+    },
+}
 
 
-def set_palette_override(pal: dict | None) -> None:
-    """Per-episode palette (scenes.json `palette`): colours change, the drawing style stays."""
+def theme() -> dict:
+    return THEMES.get(_theme["name"] or "", {})
+
+
+def set_palette_override(pal: dict | None, theme_name: str | None = None) -> None:
+    """Per-episode palette (scenes.json `palette`): colours change, the drawing style stays.
+    theme_name (scenes.json `theme`) adds a whole look: palette + sky/backdrop + film effect."""
     _override.clear()
+    _theme["name"] = theme_name
+    _override.update(THEMES.get(theme_name or "", {}).get("palette", {}))
     _override.update(pal or {})
     from . import backgrounds, characters, mapview, props, widgets  # noqa: F401  (clear sprite caches)
     for mod in (backgrounds, mapview, props, widgets):
