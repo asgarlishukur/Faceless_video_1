@@ -31,7 +31,11 @@ def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_di
     key = hashlib.sha256(json.dumps([engine.name, getattr(engine, "voice", ""), getattr(engine, "rate_wpm", getattr(engine, "rate", "")), getattr(engine, "pitch", ""), spoken]).encode()).hexdigest()[:16]
     wav = cache_dir / f"{scene['id']}_{key}.wav"
     meta_p = wav.with_suffix(".json")
-    if meta_p.exists() and wav.exists() and not force:
+    old = None if force or meta_p.exists() else _reuse_cached(cache_dir, scene["id"], engine.name, spoken)
+    if old:  # same text voiced earlier with other settings (e.g. stability): reuse it, re-voicing costs money
+        wav, meta_p = old
+        meta = json.loads(meta_p.read_text())
+    elif meta_p.exists() and wav.exists() and not force:
         meta = json.loads(meta_p.read_text())
     else:
         res = engine.synthesize(spoken, wav)
@@ -70,6 +74,21 @@ def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_di
           "display_tokens": expected, "engine_words": reported, "audio_duration": meta["duration"],
           "last_word_end": words[-1].end if words else 0}
     return timing, wav, qa
+
+
+def _reuse_cached(cache_dir: Path, scene_id: str, engine: str, spoken: str):
+    want = " ".join(spoken.split())
+    for mp in sorted(cache_dir.glob(f"{scene_id}_*.json")):
+        if ".pace" in mp.name:
+            continue
+        try:
+            m = json.loads(mp.read_text())
+        except Exception:
+            continue
+        w = mp.with_suffix(".wav")
+        if m.get("engine") == engine and w.exists() and " ".join(x["text"] for x in m.get("words", [])) == want:
+            return w, mp
+    return None
 
 
 def tighten(wav: Path, words, dur: float, max_gap: float, max_sentence_gap: float, tempo: float, text: str = ""):
