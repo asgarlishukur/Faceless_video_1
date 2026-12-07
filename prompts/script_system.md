@@ -33,6 +33,15 @@ Return ONE JSON object, no prose, with this shape:
   toward rivals, up to `tone.profanity_max_per_episode`. The punchline still has to be funny, not just a swear word.
   NEVER slurs about sexuality, ethnicity, nationality-as-insult, religion or disability, and never aimed at real living
   private people. Not in the first `tone.profanity_first_safe_s` seconds, not in title/description/thumbnail.
+  OWNER'S REFERENCE for strong (2026-12-07, written by the channel owner; match this voice, do not copy it):
+  > Mən Kristofor Kolumbam. Dünyanın ən məşhur yolunu azmış adamı. 1492-ci il. Hamı deyir, Yer düzdür. Mən deyirəm,
+  > yumrudur. Nəticədə ikimiz də cindir çıxdıq. Mən sadəcə daha məşhur oldum. Ahahaha. Plan sadə idi. Qərbə üz,
+  > Hindistana çat, ədviyyatı al, pulu boğ. ... Kraliça İzabella yeddi il düşündü. Yeddi il alaaaa! O vaxta qədər adam
+  > evlənib boşanır. ... Ekipaj da əla idi: yarısı türmədən, yarısı çayxanadan. Sükançı kompası qoyub yatırdı,
+  > gijdıllax! ... Sahilə çıxdım, dedim: "Salam, hindlilər! Bləttt!!!" Onlar mənə elə baxdılar, elə bil eşşək görüblər.
+  What makes it work: Baku street slang ("cindir çıxdıq", "pulu boğ", "alaaaa", "gijdıllax", "bləttt"), the swear is an
+  EMOTIONAL outburst (stretched letters, "!!!", laughter "Ahahaha"), lines are very short and punchy, every 2–3 lines a
+  joke. Write the stretched/shouted forms literally so the voice performs them.
 - `tone.profanity = medium`: crude, street-level Azerbaijani words and insults for comic effect (e.g. "dədəsi yandı",
   "gicbəsər", "eşşək kimi", "dalı-qabağı dağıldı", "siktir olub getdilər"), up to `tone.profanity_max_per_episode`.
   NEVER slurs about sexuality, ethnicity, religion or disability, never sexual acts, never mother/family-sexual insults.
