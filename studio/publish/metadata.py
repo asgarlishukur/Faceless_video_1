@@ -33,11 +33,11 @@ def build_metadata(doc: dict, report: dict, lang: str, trending_tags: list[str] 
     L = LABELS.get(lang, LABELS["en"])
     title = doc.get("title", doc["episode_id"])[:100]
     lines = [doc.get("question", ""), ""]
+    if doc.get("description"):  # fun teaser written with the script goes right under the hook, above the chapters
+        lines += [doc["description"], ""]
     ch = chapters(doc, report)
     if ch:
         lines += [L["chapters"] + ":"] + [f"{_ts(t)} {name}" for t, name in ch] + [""]
-    if doc.get("description"):  # fun teaser written with the script, if the scene plan has one
-        lines += [doc["description"], ""]
     lines += [L["sources"] + ":"] + [f"• {s['title']}: {s['url']}" for s in doc.get("sources", [])][:3] + [""]
     # No long AI/credits text (owner, 2026-12-07). AI voice is disclosed via YouTube's own containsSyntheticMedia flag.
     people = [c["name"].split(" (")[0] for c in doc["cast"].values()]
