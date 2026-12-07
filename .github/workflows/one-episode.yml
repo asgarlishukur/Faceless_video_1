@@ -1,0 +1,70 @@
+name: one-episode
+# Produce ONE episode now (outside the weekly plan), e.g. a special. Respects the budget and the one-video-at-a-time rule.
+on:
+  workflow_dispatch:
+    inputs:
+      person: {description: "Person (e.g. Christopher Columbus)", required: true}
+      angle: {description: "Story angle", required: true}
+      profanity: {description: "none | mild | medium | strong (this episode only)", required: false, default: "mild"}
+      profanity_max: {description: "Max swear words in this episode", required: false, default: "3"}
+concurrency:
+  group: studio-production      # never two production runs at once (prevents double uploads)
+  cancel-in-progress: false
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
+      STUDIO_MODE: ${{ vars.STUDIO_MODE }}
+      STUDIO_PROFANITY: ${{ github.event.inputs.profanity }}
+      STUDIO_PROFANITY_MAX: ${{ github.event.inputs.profanity_max }}
+      EP_PERSON: ${{ github.event.inputs.person }}
+      EP_ANGLE: ${{ github.event.inputs.angle }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: install ffmpeg + espeak-ng (retries; a stuck mirror once hung this step for 15 min)
+        timeout-minutes: 12
+        run: |
+          for i in 1 2 3; do
+            timeout 180 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -q &&
+            timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y -q --no-install-recommends ffmpeg espeak-ng && break
+            echo "apt attempt $i failed, retrying"; sleep 10
+          done
+          command -v ffmpeg && dpkg -s espeak-ng >/dev/null
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: preflight (one tiny call to every service)
+        run: python -m studio.preflight
+      - run: python -m studio episode "$EP_PERSON" --angle "$EP_ANGLE"
+      - name: keep the week's outputs as a build artifact (14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ github.run_id }}
+          path: |
+            data/reports/
+            data/episodes/*/*.mp4
+            data/episodes/*/thumbnail.jpg
+            data/episodes/*/build_report.json
+          retention-days: 14
+      - name: tell Telegram the run crashed
+        if: failure()
+        run: |
+          python -m studio.notify "❌ <b>${{ github.workflow }}</b> işi dayandı. Bax: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

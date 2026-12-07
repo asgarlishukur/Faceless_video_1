@@ -15,6 +15,10 @@ def channel() -> dict:
     cfg = yaml.safe_load(p.read_text())
     if os.environ.get("STUDIO_MODE") in ("test", "production"):
         cfg["mode"] = os.environ["STUDIO_MODE"]
+    if os.environ.get("STUDIO_PROFANITY") in ("none", "mild", "medium", "strong"):  # one-off episode override
+        cfg["tone"]["profanity"] = os.environ["STUDIO_PROFANITY"]
+        if os.environ.get("STUDIO_PROFANITY_MAX"):
+            cfg["tone"]["profanity_max_per_episode"] = int(os.environ["STUDIO_PROFANITY_MAX"])
     if os.environ.get("S3_BUCKET"):
         cfg["storage"]["backend"] = "s3"
     return cfg

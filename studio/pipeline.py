@@ -406,7 +406,9 @@ def cmd_episode(a):
         if ep.stage == "planned":
             ep.advance("scripted", "scenes.json supplied")
     s.state.put(ep)
+    s.refresh_published()
     ep = s.run_episode(ep)
+    s.sync()
     print(f"{ep.id}: {ep.stage} {ep.error or ''}")
 
 
