@@ -65,7 +65,7 @@ production:
 
 budget:
   per_episode_usd: 4.50          # real: ~$2.8 Claude + ~$1.4 ElevenLabs voice
-  per_month_usd: 57.00           # raised 2026-12-07 for the Magellan special (user)
+  per_month_usd: 65.00           # 2026-12-07: pre-call estimates are conservative; real Magellan cost ~$4.6 (month ends ~$55)
 
 storage:
   backend: local                # local | s3 (Cloudflare R2 / any S3). s3 needs S3_* env vars
