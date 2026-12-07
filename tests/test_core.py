@@ -125,7 +125,8 @@ def test_upload_is_idempotent(tmp_path, monkeypatch):
 def test_metadata_has_sources_disclosure_and_marker():
     report = {"timeline": [{"id": s["id"], "start": i * 10.0, "duration": 10.0} for i, s in enumerate(PILOT["scenes"])]}
     m = build_metadata(PILOT, report, "az")
-    assert "wikipedia.org" in m["description"] and "süni intellekt" in m["description"]
+    assert "wikipedia.org" in m["description"] and "süni intellekt" not in m["description"]
+    assert 3 < len(m["hashtags"]) <= 15
     assert "ep-pele-pilot" in m["tags"] and len(m["title"]) <= 100
 
 

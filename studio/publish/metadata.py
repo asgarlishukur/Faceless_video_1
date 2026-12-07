@@ -1,4 +1,4 @@
-"""Title, description (hook, chapters, sources, attribution, AI disclosure), tags and hashtags."""
+"""Title, description (hook, teaser, chapters, sources), tags and hashtags."""
 from __future__ import annotations
 
 from ..text_norm import upper_az
@@ -36,19 +36,23 @@ def build_metadata(doc: dict, report: dict, lang: str, trending_tags: list[str] 
     ch = chapters(doc, report)
     if ch:
         lines += [L["chapters"] + ":"] + [f"{_ts(t)} {name}" for t, name in ch] + [""]
-    lines += [L["sources"] + ":"] + [f"• {s['title']}: {s['url']}" for s in doc.get("sources", [])] + [""]
-    credits = ["Map data: Natural Earth (public domain)", "Fonts: Baloo 2, Nunito (SIL Open Font License)"]
-    credits += [f"{a['title']} — {a['author']} ({a['license']})" for a in doc.get("archive_assets", [])]
-    credits += extra_credits or []
-    lines += [L["credits"] + ":"] + [f"• {c}" for c in credits] + [""]
-    lines += [DISCLOSURE.get(lang, DISCLOSURE["en"]), ""]
+    if doc.get("description"):  # fun teaser written with the script, if the scene plan has one
+        lines += [doc["description"], ""]
+    lines += [L["sources"] + ":"] + [f"• {s['title']}: {s['url']}" for s in doc.get("sources", [])][:3] + [""]
+    # No long AI/credits text (owner, 2026-12-07). AI voice is disclosed via YouTube's own containsSyntheticMedia flag.
     people = [c["name"].split(" (")[0] for c in doc["cast"].values()]
     hero = people[0] if people else ""
-    base_tags = [hero, "biography", "animation", "tarix", "bioqrafiya"] + [p for p in people[1:3]]
-    # Hashtags: topic-derived only. Live trend tags are added only when a real trend source returned them.
-    hashtags = ["#" + "".join(w.capitalize() for w in hero.split()) if hero else None, "#bioqrafiya", "#animasiya"]
-    hashtags += [f"#{t}" for t in (trending_tags or [])][:2]
-    hashtags = [h for h in hashtags if h][:5]
+    base_tags = [hero, "biography", "animation", "tarix", "bioqrafiya", "komediya", "maraqlı faktlar", "azərbaycanca",
+                 "tarixi şəxsiyyətlər", "animasiya", "history", "funny history"] + [p for p in people[1:4]]
+
+    def tag(name: str) -> str:
+        return "#" + "".join(w[:1].upper() + w[1:] for w in name.replace("-", " ").split())
+
+    # Many hashtags (owner, 2026-12-07) but at most 15: YouTube ignores ALL hashtags on a video with more than 15.
+    hashtags = [tag(hero) if hero else None] + [tag(p) for p in people[1:3]] + [
+        "#tarix", "#bioqrafiya", "#animasiya", "#komediya", "#maraqlıfaktlar", "#tarixifaktlar", "#azərbaycanca",
+        "#funhistory", "#history"] + [f"#{t}" for t in (trending_tags or [])]
+    hashtags = list(dict.fromkeys(h for h in hashtags if h))[:15]
     lines.append(" ".join(hashtags))
     desc = "\n".join(lines)[:4900]
     tags, total = [], 0

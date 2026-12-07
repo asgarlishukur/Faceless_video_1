@@ -31,3 +31,5 @@ Return ONLY the scenes.json object.
 - Use `headline` text (big poster words, 1–3 words, e.g. "DÜNYA FİNALI!") for the key idea of a scene (statements, not questions) at x 960, y 115,
   and `fact` ribbons for facts ("ATASI: DONDİNYO"). Do not put a headline and a name tag in the same spot.
 - Prefer transitions whip_left / whip_right / flash / punch; the renderer auto-cuts close-ups inside each scene.
+
+- Top-level `description`: 2–4 short, funny teaser lines for the YouTube description in the hero's first-person voice and the episode's slang (no swear words, no spoilers of the ending, no mention of AI).

@@ -405,6 +405,10 @@
         },
         "additionalProperties": false
       }
+    },
+    "description": {
+      "type": "string",
+      "description": "2-4 short, funny teaser lines for the YouTube description, in the hero's voice, no profanity"
     }
   }
 }
