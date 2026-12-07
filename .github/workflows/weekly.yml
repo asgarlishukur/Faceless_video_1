@@ -56,6 +56,7 @@ jobs:
       - run: python -m studio weekly ${{ github.event.inputs.week && format('--week {0}', github.event.inputs.week) || '' }} ${{ github.event.inputs.retry_failed == 'true' && '--retry-failed' || '' }}
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()
+        continue-on-error: true   # artifact storage quota must never fail a production run
         uses: actions/upload-artifact@v4
         with:
           name: week-${{ github.run_id }}

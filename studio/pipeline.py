@@ -103,9 +103,11 @@ class Studio:
             from .publish import youtube
 
             if not youtube.available():
+                self.log("   publish-status check skipped: YouTube credentials not available")
                 return
             ids = [e.youtube_video_id for e in self.state.episodes() if e.youtube_video_id and e.stage != "published"]
             st = youtube.video_status(ids) if ids else {}
+            self.log(f"   publish status: " + ", ".join(f"{i}={st.get(i, {}).get('privacy', 'missing')}" for i in ids))
             for e in self.state.episodes():
                 if e.youtube_video_id and st.get(e.youtube_video_id, {}).get("privacy") == "public" and e.stage != "published":
                     e.advance("published")
@@ -122,15 +124,25 @@ class Studio:
 
     def waiting_videos(self, exclude: str | None = None) -> list[Episode]:
         """Every finished video that is not public yet: rendered, or on YouTube but still private/scheduled."""
-        return [e for e in self.state.episodes() if e.id != exclude and e.stage != "published"
-                and (e.stage in ("built", "qa_passed", "uploaded", "scheduled") or e.youtube_video_id)]
+        eps = self.state.episodes()
+        posted = {e.person for e in eps if e.stage == "published"}
+        out = []
+        for e in eps:
+            if e.id == exclude or e.stage == "published":
+                continue
+            if not (e.stage in ("built", "qa_passed", "uploaded", "scheduled") or e.youtube_video_id):
+                continue
+            if e.person in posted:  # a copy of a person whose video is already public (e.g. the Newton duplicate)
+                continue
+            out.append(e)
+        return out
 
     # ------------------------------------------------------------------ production
     def run_episode(self, ep: Episode) -> Episode:
         if not ep.at_least("built"):
             blocker = self.awaiting_post(exclude=ep.id)
             if blocker:  # checked before any paid step (script, voice, render)
-                self.log(f"   paused: waiting until {blocker.id} ({blocker.person}) is posted publicly")
+                self.log(f"   paused: waiting until {blocker.id} ({blocker.person}, stage {blocker.stage}, video {blocker.youtube_video_id}) is posted publicly")
                 return ep
         dup = self.duplicate_of(ep) if not ep.at_least("scripted") else None
         if dup:

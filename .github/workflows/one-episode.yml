@@ -55,6 +55,7 @@ jobs:
       - run: python -m studio episode "$EP_PERSON" --angle "$EP_ANGLE"
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()
+        continue-on-error: true   # artifact storage quota must never fail a production run
         uses: actions/upload-artifact@v4
         with:
           name: episode-${{ github.run_id }}
