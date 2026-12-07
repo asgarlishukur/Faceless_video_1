@@ -416,6 +416,11 @@ def cmd_episode(a):
                  category=a.category, slot=None)
     if ep.id in s.state.data["episodes"]:
         ep = s.state.episode(ep.id)
+        if ep.stage == "failed":  # resume from the last finished step, never redo (or re-pay for) it
+            d = s.ep_dir(ep)
+            to = "scripted" if (d / "scenes.json").exists() else "researched" if (d / "research.json").exists() else "planned"
+            s.log(f"resume: {ep.id} -> {to} (was: {ep.error})")
+            ep.stage, ep.error, ep.attempts = to, None, {}
     if a.scenes:
         d = s.ep_dir(ep)
         d.mkdir(parents=True, exist_ok=True)
