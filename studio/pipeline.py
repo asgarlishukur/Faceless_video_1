@@ -127,10 +127,13 @@ class Studio:
     def waiting_videos(self, exclude: str | None = None) -> list[Episode]:
         """Every finished video that is not public yet: rendered, or on YouTube but still private/scheduled."""
         eps = self.state.episodes()
+        rejected = set(self.cfg.get("production", {}).get("rejected_videos", []))
         posted = {e.person for e in eps if e.stage == "published"}
         out = []
         for e in eps:
             if e.id == exclude or e.stage == "published":
+                continue
+            if e.youtube_video_id in rejected or e.id in rejected:  # owner disliked it and made it private on purpose
                 continue
             if not (e.stage in ("built", "qa_passed", "uploaded", "scheduled") or e.youtube_video_id):
                 continue

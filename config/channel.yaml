@@ -60,6 +60,8 @@ render:
 
 production:
   wait_until_previous_published: true   # owner rule 2026-12-07: make the next video only after the previous one is public
+  # Owner made these private on purpose (disliked, 2026-12-07): never re-publish, and they do not block new videos.
+  rejected_videos: [y2Bjl60AW-A, Ectj2nJEhlM, USzjj6F5yko, YuSHj_w_8ck, OToO7e3TwBA]
 
 budget:
   per_episode_usd: 4.50          # real: ~$2.8 Claude + ~$1.4 ElevenLabs voice
