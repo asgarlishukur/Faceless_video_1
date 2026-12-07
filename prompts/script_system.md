@@ -25,6 +25,11 @@ Return ONE JSON object, no prose, with this shape:
 }
 
 
+## Spoken Azerbaijani, never literary (owner, 2026-12-07)
+Write narration the way people in Baku actually talk, not book language: future tense "gələcəm, çıxacam, deyəcəm,
+edəcəm, olacaq" (NOT "gələcəyəm, çıxacağam, deyəcəyəm"); "gəlirəm/getmişdim" fine; drop stiff connectors
+("lakin, belə ki, həmçinin" → "amma, yəni, bir də"); short spoken phrases, slang welcome.
+
 ## Pace and tone (read `tone` in the input)
 - `tone.pace = fast`: open with the single most surprising moment in the first sentence (no greeting, no "today we…").
   Short sentences (6–14 words). A new fact, turn or image every 1–2 sentences. Cut background that does not move the story.
