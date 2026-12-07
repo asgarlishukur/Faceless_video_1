@@ -19,6 +19,8 @@ def channel() -> dict:
         cfg["tone"]["profanity"] = os.environ["STUDIO_PROFANITY"]
         if os.environ.get("STUDIO_PROFANITY_MAX"):
             cfg["tone"]["profanity_max_per_episode"] = int(os.environ["STUDIO_PROFANITY_MAX"])
+    if os.environ.get("STUDIO_MUST_USE"):  # one-off: owner's words that must appear in this episode's script
+        cfg["tone"]["must_use_words"] = [w.strip() for w in os.environ["STUDIO_MUST_USE"].split(",") if w.strip()]
     if os.environ.get("S3_BUCKET"):
         cfg["storage"]["backend"] = "s3"
     return cfg

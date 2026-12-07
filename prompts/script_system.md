@@ -42,6 +42,10 @@ Return ONE JSON object, no prose, with this shape:
   What makes it work: Baku street slang ("cindir çıxdıq", "pulu boğ", "alaaaa", "gijdıllax", "bləttt"), the swear is an
   EMOTIONAL outburst (stretched letters, "!!!", laughter "Ahahaha"), lines are very short and punchy, every 2–3 lines a
   joke. Write the stretched/shouted forms literally so the voice performs them.
+- `tone.must_use_words` (if present): the owner's own list. EVERY word/phrase in it MUST appear in the narration at least
+  once, spelled exactly as given (after the first `tone.profanity_first_safe_s` seconds), each as a loud, emotional outburst
+  that lands a joke: stretched letters and "!!!" ("blaaaa!!!", "aydaaaa!!!"), so the voice shouts it with full energy.
+  Spread them across the whole episode, never two in one line.
 - `tone.profanity = medium`: crude, street-level Azerbaijani words and insults for comic effect (e.g. "dədəsi yandı",
   "gicbəsər", "eşşək kimi", "dalı-qabağı dağıldı", "siktir olub getdilər"), up to `tone.profanity_max_per_episode`.
   NEVER slurs about sexuality, ethnicity, religion or disability, never sexual acts, never mother/family-sexual insults.

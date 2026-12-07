@@ -65,7 +65,7 @@ production:
 
 budget:
   per_episode_usd: 4.50          # real: ~$2.8 Claude + ~$1.4 ElevenLabs voice
-  per_month_usd: 52.00           # raised by user 2026-12-07 for one special (Columbus, strong profanity)
+  per_month_usd: 57.00           # raised 2026-12-07 for the Magellan special (user)
 
 storage:
   backend: local                # local | s3 (Cloudflare R2 / any S3). s3 needs S3_* env vars

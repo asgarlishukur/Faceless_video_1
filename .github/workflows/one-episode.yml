@@ -7,6 +7,7 @@ on:
       angle: {description: "Story angle", required: true}
       profanity: {description: "none | mild | medium | strong (this episode only)", required: false, default: "mild"}
       profanity_max: {description: "Max swear words in this episode", required: false, default: "3"}
+      must_use: {description: "Comma-separated words the script must use (this episode only)", required: false, default: ""}
       ignore_wait: {description: "Owner approved: make this episode even though finished videos are still not public", type: boolean, default: false}
 concurrency:
   group: studio-production      # never two production runs at once (prevents double uploads)
@@ -34,6 +35,7 @@ jobs:
       STUDIO_MODE: ${{ vars.STUDIO_MODE }}
       STUDIO_PROFANITY: ${{ github.event.inputs.profanity }}
       STUDIO_PROFANITY_MAX: ${{ github.event.inputs.profanity_max }}
+      STUDIO_MUST_USE: ${{ github.event.inputs.must_use }}
       STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
       EP_PERSON: ${{ github.event.inputs.person }}
       EP_ANGLE: ${{ github.event.inputs.angle }}
