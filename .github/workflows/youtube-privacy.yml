@@ -6,6 +6,7 @@ on:
       video_id: {description: "YouTube video id (empty = skip)", default: ""}
       share_episode: {description: "episode id: send a download link to Telegram (empty = skip)", default: ""}
       privacy: {description: "public, unlisted or private", default: public}
+      refresh_metadata: {description: "episode id: rewrite its YouTube title/description/hashtags with the current template (empty = skip)", default: ""}
 jobs:
   set:
     runs-on: ubuntu-latest
@@ -28,3 +29,5 @@ jobs:
         run: python -u tools/share_video.py "${{ inputs.share_episode }}"
       - if: inputs.video_id != ''
         run: python -u tools/youtube_privacy.py "${{ inputs.video_id }}" "${{ inputs.privacy }}"
+      - if: inputs.refresh_metadata != ''
+        run: python -u tools/update_metadata.py "${{ inputs.refresh_metadata }}"
