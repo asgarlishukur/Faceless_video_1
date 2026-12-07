@@ -159,7 +159,8 @@ class Progress:
                 return
             data = {"chat_id": cid, "text": self._text(), "parse_mode": "HTML", "disable_web_page_preview": "true"}
             if self.msg_id is None:
-                r = requests.post(_api("sendMessage"), data={**data, "disable_notification": "true"}, timeout=20)
+                # first message rings (owner wants to see that a build started); later edits are silent
+                r = requests.post(_api("sendMessage"), data=data, timeout=20)
                 if r.ok:
                     self.msg_id = r.json()["result"]["message_id"]
             else:
