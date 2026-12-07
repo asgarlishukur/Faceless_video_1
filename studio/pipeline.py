@@ -119,6 +119,8 @@ class Studio:
         """Owner's rule (2026-12-07): no new video is made until the previous finished one is posted publicly."""
         if not self.cfg.get("production", {}).get("wait_until_previous_published", True):
             return None
+        if os.environ.get("STUDIO_IGNORE_WAIT") == "true":  # owner explicitly approved this one run despite waiting videos
+            return None
         waiting = self.waiting_videos(exclude)
         return waiting[0] if waiting else None
 
