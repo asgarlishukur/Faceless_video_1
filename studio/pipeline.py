@@ -117,10 +117,13 @@ class Studio:
         """Owner's rule (2026-12-07): no new video is made until the previous finished one is posted publicly."""
         if not self.cfg.get("production", {}).get("wait_until_previous_published", True):
             return None
-        for e in self.state.episodes():
-            if e.id != exclude and e.stage in ("built", "qa_passed", "uploaded", "scheduled"):
-                return e
-        return None
+        waiting = self.waiting_videos(exclude)
+        return waiting[0] if waiting else None
+
+    def waiting_videos(self, exclude: str | None = None) -> list[Episode]:
+        """Every finished video that is not public yet: rendered, or on YouTube but still private/scheduled."""
+        return [e for e in self.state.episodes() if e.id != exclude and e.stage != "published"
+                and (e.stage in ("built", "qa_passed", "uploaded", "scheduled") or e.youtube_video_id)]
 
     # ------------------------------------------------------------------ production
     def run_episode(self, ep: Episode) -> Episode:
@@ -292,7 +295,8 @@ class Studio:
         blocker = self.awaiting_post()
         if blocker and week_start.isoformat() not in self.state.data["weeks"]:
             # do not even plan topics (an LLM call) while a finished video waits to be posted
-            msg = f"⏸ Yeni video hazırlanmır: əvvəlcə «{blocker.person}» videosu public olmalıdır."
+            names = ", ".join(dict.fromkeys(e.person for e in self.waiting_videos()))
+            msg = f"⏸ Yeni video hazırlanmır. Əvvəlcə hazır videolar public olmalıdır: {names}."
             self.log(msg)
             if not getattr(self, "no_new_writing", False):
                 from . import notify
