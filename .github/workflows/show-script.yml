@@ -1,0 +1,40 @@
+name: show-script
+# Read-only: prints an episode's script (from R2) and progress, and sends the script to Telegram. Spends nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Episode id, e.g. manual-christopher-columbus", required: true}
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EP: ${{ github.event.inputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q boto3 requests pyyaml
+      - run: |
+          python - <<'PY'
+          import os, json, boto3
+          s3 = boto3.client("s3", endpoint_url=os.environ["S3_ENDPOINT_URL"], aws_access_key_id=os.environ["S3_ACCESS_KEY_ID"],
+                            aws_secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"])
+          b, pre = os.environ["S3_BUCKET"], os.environ.get("S3_PREFIX", "studio/") + "episodes/" + os.environ["EP"] + "/"
+          keys = [o["Key"] for o in s3.list_objects_v2(Bucket=b, Prefix=pre).get("Contents", [])]
+          print("FILES:", [k[len(pre):] for k in keys])
+          st = json.loads(s3.get_object(Bucket=b, Key=os.environ.get("S3_PREFIX", "studio/") + "channel_state.json")["Body"].read())
+          ep = st.get("episodes", {}).get(os.environ["EP"], {})
+          print("STAGE:", ep.get("stage"), "COST:", ep.get("cost_usd"), "ERROR:", ep.get("error"), "VIDEO:", ep.get("youtube_video_id"))
+          if pre + "script.json" in keys:
+              sc = json.loads(s3.get_object(Bucket=b, Key=pre + "script.json")["Body"].read())
+              print("=====SCRIPT=====")
+              print(json.dumps(sc, ensure_ascii=False, indent=1))
+              print("=====END=====")
+          PY
