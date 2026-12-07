@@ -159,3 +159,19 @@ def test_finished_video_is_reused(tmp_path):
     assert finished_report(tmp_path, doc, scenes_sha(sp))["scenes_sha"] == scenes_sha(sp)  # legacy report
     (tmp_path / "build_report.json").write_text(json.dumps({"timeline": [], "scenes_sha": "other"}))
     assert finished_report(tmp_path, doc, scenes_sha(sp)) is None  # scenes changed -> rebuild
+
+
+def test_one_video_at_a_time(tmp_path, monkeypatch):
+    from studio.pipeline import Studio
+    from studio.state import ChannelState, Episode
+
+    s = Studio.__new__(Studio)
+    s.cfg, s.log = {"production": {"wait_until_previous_published": True}}, lambda *a: None
+    s.state = ChannelState(tmp_path)
+    s.state.put(Episode(id="a", person="Napoleon", qid=None, angle="", question="", category="x", slot=None, stage="uploaded"))
+    new = Episode(id="b", person="Gandhi", qid=None, angle="", question="", category="x", slot=None, stage="planned")
+    s.state.put(new)
+    assert s.awaiting_post(exclude="b").id == "a"
+    assert s.run_episode(new).stage == "planned"  # paused before any paid step
+    a = s.state.episode("a"); a.stage = "published"; s.state.put(a)
+    assert s.awaiting_post(exclude="b") is None

@@ -58,6 +58,9 @@ render:
   music: true
   workers: 4
 
+production:
+  wait_until_previous_published: true   # owner rule 2026-12-07: make the next video only after the previous one is public
+
 budget:
   per_episode_usd: 4.50          # real: ~$2.8 Claude + ~$1.4 ElevenLabs voice
   per_month_usd: 45.00           # user raised for December 2026 (2026-12-03)

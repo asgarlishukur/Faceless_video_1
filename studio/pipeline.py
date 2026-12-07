@@ -96,8 +96,39 @@ class Studio:
         notify.send("\n".join(lines), log=self.log)
         return eps
 
+    # ------------------------------------------------------------------ one video at a time
+    def refresh_published(self):
+        """Mark episodes whose YouTube video is now public as published (cheap videos.list call)."""
+        try:
+            from .publish import youtube
+
+            if not youtube.available():
+                return
+            ids = [e.youtube_video_id for e in self.state.episodes() if e.youtube_video_id and e.stage != "published"]
+            st = youtube.video_status(ids) if ids else {}
+            for e in self.state.episodes():
+                if e.youtube_video_id and st.get(e.youtube_video_id, {}).get("privacy") == "public" and e.stage != "published":
+                    e.advance("published")
+                    self.state.put(e)
+        except Exception as e:  # never block production on a status check failure; the gate below stays closed
+            self.log(f"   publish-status check failed: {e}")
+
+    def awaiting_post(self, exclude: str | None = None) -> Episode | None:
+        """Owner's rule (2026-12-07): no new video is made until the previous finished one is posted publicly."""
+        if not self.cfg.get("production", {}).get("wait_until_previous_published", True):
+            return None
+        for e in self.state.episodes():
+            if e.id != exclude and e.stage in ("built", "qa_passed", "uploaded", "scheduled"):
+                return e
+        return None
+
     # ------------------------------------------------------------------ production
     def run_episode(self, ep: Episode) -> Episode:
+        if not ep.at_least("built"):
+            blocker = self.awaiting_post(exclude=ep.id)
+            if blocker:  # checked before any paid step (script, voice, render)
+                self.log(f"   paused: waiting until {blocker.id} ({blocker.person}) is posted publicly")
+                return ep
         dup = self.duplicate_of(ep) if not ep.at_least("scripted") else None
         if dup:
             self.log(f"   skipped: duplicate of {dup} (same person already has a script/video)")
@@ -257,6 +288,16 @@ class Studio:
         self.state.mark_used(ep)
 
     def produce_week(self, week_start: dt.date):
+        self.refresh_published()
+        blocker = self.awaiting_post()
+        if blocker and week_start.isoformat() not in self.state.data["weeks"]:
+            # do not even plan topics (an LLM call) while a finished video waits to be posted
+            msg = f"⏸ Yeni video hazırlanmır: əvvəlcə «{blocker.person}» videosu public olmalıdır."
+            self.log(msg)
+            if not getattr(self, "no_new_writing", False):
+                from . import notify
+                notify.send(msg, log=self.log)
+            return
         eps = self.plan_week(week_start)
         mains = [e for e in eps if e.role == "main"]
         backups = [e for e in eps if e.role == "backup"]
