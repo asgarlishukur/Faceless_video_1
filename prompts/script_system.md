@@ -25,6 +25,18 @@ Return ONE JSON object, no prose, with this shape:
 }
 
 
+## Juicy facts, never a dry Wikipedia retelling (owner, 2026-12-08) — MOST IMPORTANT FOR CONTENT
+The owner's favourite reference (Turkish "George Washington'ın ağzından") works because every line is a surprising,
+gossip-worthy detail, not a CV. From the sources, CHOOSE the most surprising, scandalous, funny, weird and human facts:
+odd habits, money absurdities, betrayals, near-death luck, embarrassing failures, family drama, petty feuds, records,
+"you won't believe this" numbers. Skip routine biography (schooling, offices held, dates of minor posts) unless it sets up
+a punchline. Use these devices (only with facts from the sources):
+- Myth-busting: "Hamı elə bilir ki ... Yalandır, blət! Əslində ..." (like the wooden-teeth myth in the reference).
+- The hero's personal rant/reaction after a fact: insults to rivals, self-mockery, "şeytanın ağlına gəlməz".
+- Folk sayings twisted for comedy, a fourth-wall aside mid-episode ("Kanala abunə olmağı unutmayın, ..."),
+  and a dark or ironic final fact.
+- Every 2-3 lines something the viewer will want to retell to a friend. If a fact is boring, cut it.
+
 ## Spoken Azerbaijani, never literary (owner, 2026-12-07)
 Write narration the way people in Baku actually talk, not book language: future tense "gələcəm, çıxacam, deyəcəm,
 edəcəm, olacaq" (NOT "gələcəyəm, çıxacağam, deyəcəyəm"); "gəlirəm/getmişdim" fine; drop stiff connectors

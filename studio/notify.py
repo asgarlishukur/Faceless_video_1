@@ -179,10 +179,15 @@ class Progress:
                     break
                 if self.state[k] == "run":
                     self.state[k] = "done"
+        announce = st in ("run", "fail") and self.state.get(key) != st
         self.state[key] = st
         if note is not None:
             self.notes[key] = note
         self._push(force)
+        if announce and self.ok:  # owner 2026-12-08: a separate (ringing) message per stage, not only silent edits
+            label = dict(STEPS).get(key, key)
+            send(("❌ " if st == "fail" else "⏳ ") + f"{self.title[:60]}: {label}" + (f" — {note}" if note and st == "fail" else ""),
+                 log=self.log)
 
     def done_until(self, key: str):
         """Mark every step before `key` done (resuming an episode that already passed them)."""
