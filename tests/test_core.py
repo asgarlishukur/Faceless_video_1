@@ -166,6 +166,7 @@ def test_one_video_at_a_time(tmp_path, monkeypatch):
     from studio.pipeline import Studio
     from studio.state import ChannelState, Episode
 
+    monkeypatch.delenv("STUDIO_IGNORE_WAIT", raising=False)  # the one-episode workflow may set it for the real run
     s = Studio.__new__(Studio)
     s.cfg, s.log = {"production": {"wait_until_previous_published": True}}, lambda *a: None
     s.state = ChannelState(tmp_path)
