@@ -24,6 +24,9 @@ class LocalStorage(Storage):
     pass
 
 
+MEDIA = {".mp4", ".wav", ".mp3", ".m4a", ".jpg", ".png", ".srt"}
+
+
 class S3Storage(Storage):
     def __init__(self):
         import boto3
@@ -48,8 +51,12 @@ class S3Storage(Storage):
             token = r["NextContinuationToken"]
 
     def pull(self, root: Path):
+        focus = os.environ.get("STUDIO_FOCUS_EP")  # one-episode run: skip other episodes' big media (was ~9 min per run)
         for rel, etag in self._remote().items():
             if SKIP_PARTS & set(Path(rel).parts):
+                continue
+            parts = Path(rel).parts
+            if focus and len(parts) > 2 and parts[0] == "episodes" and parts[1] != focus and Path(rel).suffix.lower() in MEDIA:
                 continue
             p = root / rel
             if p.exists() and _md5(p) == etag:

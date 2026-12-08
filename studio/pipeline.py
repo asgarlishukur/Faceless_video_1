@@ -450,6 +450,7 @@ def cmd_episode(a):
     """Produce one episode for a person/angle right now (outside the weekly plan)."""
     from .topics import slug
 
+    os.environ.setdefault("STUDIO_FOCUS_EP", a.id or f"manual-{slug(a.person)}")
     s = Studio()
     ep = Episode(id=a.id or f"manual-{slug(a.person)}", person=a.person, qid=None, angle=a.angle, question=a.question or a.angle,
                  category=a.category, slot=None)
