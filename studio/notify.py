@@ -8,6 +8,7 @@ because Telegram keeps getUpdates history only ~24 h.
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 
 import requests
@@ -134,6 +135,23 @@ class Progress:
         self.render_total = 0
         self.render_done = 0
         self.ok = enabled()
+        self.started = time.time()
+        hb = float(os.environ.get("STUDIO_HEARTBEAT_S", "300"))
+        if self.ok and hb > 0:  # owner 2026-12-08: "every 5 minutes tell me it is still working"
+            import threading
+
+            threading.Thread(target=self._heartbeat, args=(hb,), daemon=True).start()
+
+    def _heartbeat(self, every: float):
+        while True:
+            self._time.sleep(every)
+            if any(v == "fail" for v in self.state.values()) or all(v in ("done", "skip") for v in self.state.values()):
+                return
+            cur = next((k for k, _ in STEPS if self.state[k] == "run"), None)
+            label = dict(STEPS).get(cur, "hazırlıq") if cur else "hazırlıq"
+            note = f" ({self.notes[cur]})" if cur and self.notes.get(cur) else ""
+            mins = int((self._time.time() - self.started) / 60)
+            send(f"💓 İşləyir — {self.title[:50]}: {label}{note}, {mins} dəq", log=self.log)
 
     def _text(self) -> str:
         from html import escape

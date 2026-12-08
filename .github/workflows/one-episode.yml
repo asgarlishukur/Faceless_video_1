@@ -9,6 +9,10 @@ on:
       profanity_max: {description: "Max swear words (empty = channel default)", required: false, default: ""}
       must_use: {description: "Comma-separated words the script must use (empty = channel list)", required: false, default: ""}
       ignore_wait: {description: "Owner approved: make this episode even though finished videos are still not public", type: boolean, default: false}
+      attempt: {description: "Auto-resume attempt (set by the workflow itself)", required: false, default: "1"}
+permissions:
+  contents: read
+  actions: write   # the auto-resume step re-starts this workflow after a failure
 concurrency:
   group: studio-production      # never two production runs at once (prevents double uploads)
   cancel-in-progress: false
@@ -59,7 +63,9 @@ jobs:
       - run: python -m pytest -q tests
       - name: preflight (one tiny call to every service)
         run: python -m studio.preflight
-      - run: python -m studio episode "$EP_PERSON" --angle "$EP_ANGLE"
+      - name: produce the episode (Telegram heartbeat every 5 min)
+        timeout-minutes: 240
+        run: python -m studio episode "$EP_PERSON" --angle "$EP_ANGLE" 2>&1 | tee run.log; exit ${PIPESTATUS[0]}
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()
         continue-on-error: true   # artifact storage quota must never fail a production run
@@ -72,7 +78,23 @@ jobs:
             data/episodes/*/thumbnail.jpg
             data/episodes/*/build_report.json
           retention-days: 14
-      - name: tell Telegram the run crashed
+      - name: auto-resume after a failure (from the last finished step, max 3 attempts)
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+          IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
         run: |
-          python -m studio.notify "❌ <b>${{ github.workflow }}</b> işi dayandı. Bax: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
+          [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$ATTEMPT" -lt 3 ]; then
+            NEXT=$((ATTEMPT+1))
+            python -m studio.notify "🔧 $EP_PERSON: xəta — $CAUSE. Avtomatik davam edir, yarıda qaldığı yerdən (cəhd $NEXT/3). $RUN" || true
+            sleep 20
+            gh workflow run one-episode.yml --ref "${{ github.ref_name }}" -f person="$EP_PERSON" -f angle="$EP_ANGLE" \
+              -f profanity="${{ github.event.inputs.profanity }}" -f profanity_max="${{ github.event.inputs.profanity_max }}" \
+              -f must_use="${{ github.event.inputs.must_use }}" -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT"
+          else
+            python -m studio.notify "❌ $EP_PERSON: 3 cəhddən sonra dayandı — $CAUSE. Claude-a yazın. $RUN" || true
+          fi

@@ -471,6 +471,9 @@ def cmd_episode(a):
     ep = s.run_episode(ep)
     s.sync()
     print(f"{ep.id}: {ep.stage} {ep.error or ''}")
+    if ep.stage == "failed" or ep.error:  # let the workflow's auto-resume step see it
+        Path("last_error.txt").write_text(f"{ep.stage}: {ep.error or ''}"[:400])
+        raise SystemExit(1)
 
 
 def cmd_estimate(a):
