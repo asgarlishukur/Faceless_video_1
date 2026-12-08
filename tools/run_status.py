@@ -29,5 +29,5 @@ if e.get("error"):
     msg += f"\nXəta: {escape(e['error'][:200])}"
 if files:
     msg += "\nSon fayl: " + escape(files[-1][1]) + " (" + files[-1][0].strftime("%H:%M UTC") + ")"
-if os.environ.get("SEND", "1") == "1":
+if os.environ.get("SEND", "0") == "1":  # off by default: state is only saved between stages, so it can look stale
     notify.send(msg)
