@@ -1,0 +1,22 @@
+name: analyze-short
+# Style analysis of a reference YouTube video (cuts, motion, text, captions, sound). Prints to the log + uploads frames.
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "YouTube URL", required: true}
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: pip install -q -U yt-dlp google-genai
+      - run: python -u tools/analyze_short.py "${{ inputs.url }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ref-short, path: ref_short/, if-no-files-found: ignore}
