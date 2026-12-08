@@ -27,6 +27,14 @@ THEMES = {
                     "ink": "#24103F", "grass": "#2BB59A", "grass_dark": "#1E8F7B", "brown": "#7A3B8F"},
         "sunset": True, "vhs": True,
     },
+    # cut-paper look (style reference from owner, 2026-12-08): muted earth palette, whole frame printed on textured
+    # paper, slightly desaturated, hard cuts only (no wipes/whips/flashes)
+    "paper": {
+        "palette": {"red": "#B4523A", "red_dark": "#8E3F2C", "mustard": "#D6A552", "mustard_dark": "#B5833A",
+                    "sky": "#A8C6C8", "sky_dark": "#86A9AD", "cream": "#EADCC2", "cream_dark": "#D6C29F",
+                    "ink": "#2E2420", "grass": "#8E9A5A", "grass_dark": "#717D45", "brown": "#7E5236"},
+        "paper": True, "desaturate": 0.18, "cuts_only": True,
+    },
 }
 
 

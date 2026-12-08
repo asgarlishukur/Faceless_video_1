@@ -9,9 +9,11 @@ import hashlib
 import json
 import math
 import subprocess
+from functools import lru_cache
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from ..schema import find_anchor_token
@@ -22,7 +24,7 @@ from .characters import sprite as char_sprite
 from .draw import H, W, back_out, clamp01, ease_in, ease_in_out, ease_out, lerp
 from .mapview import Projection, base_map, draw_pin, draw_route, route_points
 from .props import prop_sprite
-from .style import P, cel_shade
+from .style import P, cel_shade, theme
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
 RENDER_VERSION = "r7"  # bump to invalidate segment caches after renderer changes
@@ -450,6 +452,8 @@ class SceneRenderer:
             world = _crop(world, z, fx, fy)
         for im, x, y in ui:
             paste(world, im, x, y)
+        if theme().get("paper"):
+            world = paper_finish(world, float(theme().get("desaturate", 0)))
         if self.burn_captions:
             self._draw_caption(world, t)
         self._transition(world, t)
@@ -494,7 +498,7 @@ class SceneRenderer:
                 return
 
     def _transition(self, world: Image.Image, t: float):
-        kind = self.scene.get("transition_in", "cut")
+        kind = "cut" if theme().get("cuts_only") else self.scene.get("transition_in", "cut")
         dur = 0.24 if kind in ("whip_left", "whip_right", "flash", "punch") else 0.4
         if kind == "cut" or t >= dur:
             return
@@ -536,6 +540,23 @@ class SceneRenderer:
             ov = Image.new("RGBA", (W, H), P("ink"))
             ov.putalpha(mask)
             world.alpha_composite(ov)
+
+
+@lru_cache(maxsize=1)
+def _paper_sheet():
+    from .draw import paper_sheet
+
+    return paper_sheet(W, H)
+
+
+def paper_finish(world: Image.Image, desat: float = 0.0) -> Image.Image:
+    """Multiply the finished frame (before captions) by a paper sheet; optional slight desaturation."""
+    a = np.asarray(world.convert("RGB"), np.float32)
+    if desat > 0:
+        g = a.mean(axis=2, keepdims=True)
+        a = a * (1 - desat) + g * desat
+    a = a * _paper_sheet()
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGB").convert("RGBA")
 
 
 def _crop(im: Image.Image, z: float, fx: float, fy: float) -> Image.Image:

@@ -1,0 +1,47 @@
+name: style-sample
+# ~45 s style sample cut from an already written episode (no Claude/Gemini). Re-voices with VOICE via ElevenLabs
+# (prepaid quota). Commits samples/style-sample.mp4 to the chosen branch and sends it to Telegram.
+on:
+  workflow_dispatch:
+    inputs:
+      source: {description: "Episode id substring", default: magellan}
+      seconds: {description: "Target length (s)", default: "45"}
+      theme: {description: "paper | neon80s | (empty = channel look)", default: paper}
+      voice: {description: "ElevenLabs voice id/name (empty = channel voice, reuses paid audio)", default: ""}
+      stability: {description: "ElevenLabs stability (0.0 creative)", default: "0.0"}
+      out_branch: {description: "Branch to commit the mp4 to", default: claude/project-thread-7roqru}
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"
+      SOURCE: ${{ inputs.source }}
+      SECONDS: ${{ inputs.seconds }}
+      THEME: ${{ inputs.theme }}
+      VOICE: ${{ inputs.voice }}
+      STABILITY: ${{ inputs.stability }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: timeout 300 sudo apt-get install -y -q ffmpeg espeak-ng || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng)
+      - run: pip install -q -r requirements.txt
+      - run: python -u tools/style_sample.py
+      - name: commit sample to branch
+        env: {OUT_BRANCH: "${{ inputs.out_branch }}"}
+        run: |
+          cp samples/style-sample.mp4 /tmp/s.mp4
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git fetch origin "$OUT_BRANCH" && git checkout -B "$OUT_BRANCH" FETCH_HEAD || git checkout -B "$OUT_BRANCH"
+          mkdir -p samples && cp /tmp/s.mp4 samples/style-sample.mp4
+          git add -f samples/style-sample.mp4 && git commit -m "style sample $(date -u +%FT%TZ)" && git push origin "$OUT_BRANCH"

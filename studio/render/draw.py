@@ -129,3 +129,31 @@ def paper_texture(w: int, h: int, seed: int = 7, strength: int = 10) -> Image.Im
 
 def arc_points(cx, cy, r, a0, a1, n=24):
     return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+
+def paper_sheet(w: int, h: int, seed: int = 11):
+    """Full-frame printed-paper look (multiply layer): soft blotches, fibres, fine grain, warm tint, light vignette.
+    float32 HxWx3 in ~0.75..1.0, multiplied over the whole frame (characters too) like cut-paper animation."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+
+    def octave(div, blur):
+        n = rng.normal(0, 1, (max(2, h // div), max(2, w // div))).astype("float32")
+        im = Image.fromarray(((n * 40) + 128).clip(0, 255).astype("uint8"), "L").resize((w, h), Image.BICUBIC)
+        return (np.asarray(im.filter(ImageFilter.GaussianBlur(blur)), np.float32) - 128) / 40
+
+    blotch = octave(90, 6) * 0.6 + octave(30, 3) * 0.4
+    grain = rng.normal(0, 1, (h, w)).astype("float32")
+    fib = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(fib)
+    for _ in range(int(w * h / 2300)):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        a, ln = rng.uniform(0, math.pi), rng.uniform(8, 40)
+        d.line([(x, y), (x + math.cos(a) * ln, y + math.sin(a) * ln)], fill=int(rng.uniform(40, 110)), width=1)
+    fib = np.asarray(fib.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255
+    yy, xx = np.mgrid[0:h, 0:w].astype("float32")
+    vig = ((xx / w - 0.5) ** 2 + (yy / h - 0.5) ** 2) * 0.22
+    lum = 0.955 + blotch * 0.025 + grain * 0.02 - fib * 0.07 - vig
+    tint = np.array([1.0, 0.972, 0.92], np.float32)  # warm, slightly yellowed paper
+    return (lum[..., None] * tint).clip(0.6, 1.0).astype("float32")
