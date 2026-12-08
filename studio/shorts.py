@@ -119,7 +119,7 @@ def short_metadata(doc: dict, info: dict, main_video_id: str | None, lang: str =
     hero = next(iter(doc["cast"].values()))["name"].split(" (")[0] if doc.get("cast") else ""
     head = (info["headline"] or doc.get("title", "")).strip().rstrip("!") or hero
     title = f"{hero}: {head.capitalize() if head.isupper() else head}"[:90] + " #shorts"
-    base = build_metadata(doc, {"timeline": []}, lang)
+    base = build_metadata(doc, {"timeline": [{"id": s["id"], "start": 0.0} for s in doc["scenes"]]}, lang)
     lines = [doc.get("title", "")]
     if main_video_id:
         lines.append(f"Tam video: https://youtu.be/{main_video_id}")
