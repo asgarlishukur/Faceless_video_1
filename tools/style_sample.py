@@ -49,9 +49,10 @@ work = Path("samples/work")
 work.mkdir(parents=True, exist_ok=True)
 doc = json.loads(s3.get_object(Bucket=bucket, Key=key)["Body"].read())
 
-# re-use already paid voice-overs when the voice is the channel one (no VOICE given)
-if not VOICE:
-    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix + f"episodes/{ep_src}/build/voice/"):
+# re-use already paid voice-overs: the episode's own (channel voice) and earlier samples (any voice)
+VOICE_CACHE = prefix + "samples/voice/"
+for pre in ([] if VOICE else [prefix + f"episodes/{ep_src}/build/voice/"]) + [VOICE_CACHE]:
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=pre):
         for o in page.get("Contents", []):
             dst = work / "build" / "voice" / o["Key"].split("/")[-1]
             dst.parent.mkdir(parents=True, exist_ok=True)
@@ -85,7 +86,10 @@ doc["scenes"] = keep
 doc["claims"] = [c | {"scenes": [x for x in c["scenes"] if x in ids]} for c in doc.get("claims", []) if set(c["scenes"]) & ids]
 doc["episode_id"] = "style-sample"
 doc["theme"] = THEME
-doc.pop("palette", None)
+from studio.render.style import THEMES  # noqa: E402
+
+# the theme's colours win, but custom colour names the episode invented (e.g. "sea") must stay defined
+doc["palette"] = {k: v for k, v in (doc.get("palette") or {}).items() if k not in THEMES.get(THEME, {}).get("palette", {})}
 (work / "scenes.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 
 cfg = config.channel()
@@ -98,6 +102,8 @@ cfg["budget"]["per_episode_usd"] = 1.0  # ElevenLabs only; Claude is never calle
 from studio.build import build_episode  # noqa: E402
 
 rep = build_episode(work / "scenes.json", work, workers=4)
+for f in (work / "build" / "voice").glob("*"):
+    s3.upload_file(str(f), bucket, VOICE_CACHE + f.name)
 out = Path("samples/style-sample.mp4")
 shutil.copy(rep["mp4"], out)
 print("done:", out, out.stat().st_size, "bytes; qa issues:", rep.get("qa_issues"))
