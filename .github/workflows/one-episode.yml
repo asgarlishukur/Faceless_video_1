@@ -54,7 +54,8 @@ jobs:
           command -v ffmpeg && dpkg -s espeak-ng >/dev/null
       - run: pip install -r requirements.txt
       - name: tell Telegram the run started
-        run: python -m studio.notify "▶️ Başladı: $EP_PERSON (run ${{ github.run_id }})" || true
+        run: |
+          python -m studio.notify "▶️ Başladı — $EP_PERSON (run ${{ github.run_id }})" || true
       - run: python -m pytest -q tests
       - name: preflight (one tiny call to every service)
         run: python -m studio.preflight
