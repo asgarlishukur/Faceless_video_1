@@ -13,9 +13,10 @@ jobs:
     timeout-minutes: 10
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      VOICE_NAME: "Shukur (owner clone v2 clean)"
-      CLEAN: "1"
-      OUT_DIR: assets/voice_clone/samples_v2
+      VOICE_NAME: "Shukur (owner clone v3 quiet room)"
+      CLEAN: "light"
+      SRC_GLOB: "owner_tr_02.m4a"
+      OUT_DIR: assets/voice_clone/samples_v3
     steps:
       - uses: actions/checkout@v4
       - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)

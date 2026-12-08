@@ -18,9 +18,10 @@ API = "https://api.elevenlabs.io/v1"
 KEY = os.environ["ELEVENLABS_API_KEY"].strip()
 H = {"xi-api-key": KEY}
 VOICE_NAME = os.environ.get("VOICE_NAME", "Shukur (owner clone)")
-SRC = sorted(Path("assets/voice_clone").glob("owner_*.m4a"))
+SRC = sorted(Path("assets/voice_clone").glob(os.environ.get("SRC_GLOB", "owner_*.m4a")))
 OUT = Path(os.environ.get("OUT_DIR", "voice_clone_out"))
-CLEAN = os.environ.get("CLEAN") == "1"  # isolate the voice (strip room echo/noise) before cloning
+CLEAN = os.environ.get("CLEAN") == "1"
+LIGHT = os.environ.get("CLEAN") == "light"  # quiet recording: only rumble cut + loudness  # isolate the voice (strip room echo/noise) before cloning
 OUT.mkdir(exist_ok=True)
 
 TEXT = ("[excited] Mən Fernan Magellanam, okeana adını qoyan adam! [casual] Telefonu kənara qoyun, çayınızı süzün. "
@@ -50,6 +51,11 @@ def main() -> int:
         for p in SRC:
             mp3 = OUT / (p.stem + ".mp3")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-ac", "1", "-ar", "44100", "-b:a", "192k", str(mp3)], check=True)
+            if LIGHT:
+                light = OUT / (p.stem + "_light.mp3")
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af", "highpass=f=70,loudnorm=I=-16:TP=-1.5",
+                                "-ac", "1", "-ar", "44100", "-b:a", "192k", str(light)], check=True)
+                mp3 = light
             if CLEAN:
                 src = mp3
                 r = requests.post(f"{API}/audio-isolation", headers=H, timeout=180,
