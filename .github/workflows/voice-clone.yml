@@ -1,21 +1,27 @@
 name: voice-clone
 # Clones the owner's voice (ElevenLabs Instant Voice Clone) and makes Azerbaijani test samples.
+# Results are committed back to the branch (artifacts can't be fetched from the agent sandbox).
 on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-p5xv57]
-    paths: [assets/voice_clone/**, tools/voice_clone.py, .github/workflows/voice-clone.yml]
+    paths: [tools/voice_clone.py, .github/workflows/voice-clone.yml]
+permissions: {contents: write}
 jobs:
   clone:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      VOICE_NAME: "Shukur (owner clone v2 clean)"
+      CLEAN: "1"
+      OUT_DIR: assets/voice_clone/samples_v2
     steps:
       - uses: actions/checkout@v4
       - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: pip install -q requests
       - run: python -u tools/voice_clone.py
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: {name: voice-clone, path: voice_clone_out/*, retention-days: 14}
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add assets/voice_clone && git commit -m "voice clone v2 samples" && git push || true

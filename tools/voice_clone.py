@@ -19,7 +19,8 @@ KEY = os.environ["ELEVENLABS_API_KEY"].strip()
 H = {"xi-api-key": KEY}
 VOICE_NAME = os.environ.get("VOICE_NAME", "Shukur (owner clone)")
 SRC = sorted(Path("assets/voice_clone").glob("owner_*.m4a"))
-OUT = Path("voice_clone_out")
+OUT = Path(os.environ.get("OUT_DIR", "voice_clone_out"))
+CLEAN = os.environ.get("CLEAN") == "1"  # isolate the voice (strip room echo/noise) before cloning
 OUT.mkdir(exist_ok=True)
 
 TEXT = ("[excited] Mən Fernan Magellanam, okeana adını qoyan adam! [casual] Telefonu kənara qoyun, çayınızı süzün. "
@@ -49,6 +50,18 @@ def main() -> int:
         for p in SRC:
             mp3 = OUT / (p.stem + ".mp3")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-ac", "1", "-ar", "44100", "-b:a", "192k", str(mp3)], check=True)
+            if CLEAN:
+                r = requests.post(f"{API}/audio-isolation", headers=H, timeout=180,
+                                  files={"audio": (mp3.name, mp3.read_bytes(), "audio/mpeg")})
+                print("audio-isolation", r.status_code, "" if r.ok else r.text[:300])
+                if not r.ok:
+                    return 1
+                iso = OUT / (p.stem + "_isolated.mp3")
+                iso.write_bytes(r.content)
+                # gentle cleanup: cut rumble, tame boomy room low-mids, normalise loudness
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(iso), "-af",
+                                "highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,loudnorm=I=-16:TP=-1.5",
+                                "-ac", "1", "-ar", "44100", "-b:a", "192k", str(mp3)], check=True)
             files.append(("files", (mp3.name, mp3.read_bytes(), "audio/mpeg")))
         r = requests.post(f"{API}/voices/add", headers=H, timeout=180, files=files,
                           data={"name": VOICE_NAME, "remove_background_noise": "false",
