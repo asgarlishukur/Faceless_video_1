@@ -35,7 +35,7 @@ SCHEMA = {
         "title": {"type": "string"},
         "question": {"type": "string"},
         "lexicon": {"type": "object", "additionalProperties": {"type": "string"}},
-        "theme": {"enum": ["neon80s"]},
+        "theme": {"enum": ["neon80s", "paper"]},
         "palette": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}},
         "cast": {
             "type": "object",
