@@ -1,0 +1,21 @@
+name: voice-clone
+# Clones the owner's voice (ElevenLabs Instant Voice Clone) and makes Azerbaijani test samples.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-p5xv57]
+    paths: [assets/voice_clone/**, tools/voice_clone.py, .github/workflows/voice-clone.yml]
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: pip install -q requests
+      - run: python -u tools/voice_clone.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: voice-clone, path: voice_clone_out/*, retention-days: 14}
