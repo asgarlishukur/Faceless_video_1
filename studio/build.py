@@ -17,7 +17,7 @@ from . import config
 from .audio import mix_episode
 from .costs import CostLedger
 from .qa.technical import run_technical_qa
-from .render.engine import SceneTiming, render_segment, resolve_actions, segment_hash
+from .render.engine import SceneTiming, keep_sfx, render_segment, resolve_actions, segment_hash
 from .schema import validate
 from .subtitles import write_srt
 from .thumbnail import make_thumbnail
@@ -124,10 +124,11 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
     # 3. audio mix
     log("3/5 audio mix")
     sfx_tracks = []
+    sfx_mode = cfg["render"].get("sfx", "story")
     for sc, tl in zip(doc["scenes"], timeline):
         acts = resolve_actions(sc, SceneTiming(**tl["timing"]))
         sfx_tracks.append({"start": tl["start"], "duration": tl["duration"], "voice_wav": tl["voice_wav"], "lead": tl["timing"]["lead"],
-                           "sfx": [(a.t0, a.sfx) for a in acts if a.sfx],
+                           "sfx": [(a.t0, a.sfx) for a in acts if keep_sfx(a, sfx_mode)],
                            "ambience": "crowd" if sc["background"]["type"] == "stadium" else None})
     mix_wav = build / "mix.wav"
     mix_episode(sfx_tracks, mix_wav, music=cfg["render"].get("music", True))

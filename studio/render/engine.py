@@ -35,6 +35,20 @@ AUTO_SFX = {"enter": "whoosh", "exit": "whoosh", "pop_in": "pop", "score_set": "
             "timeline_mark": "tick", "set_state": "suitcase", "jump": None}
 
 
+# Sounds that play on every movement/cut ("fış fış"). Owner disliked them (2026-12-08): reference Shorts use none.
+TRANSITION_SFX = {"whoosh", "pop", "ding", "tick", "click", "suitcase", "paper"}
+
+
+def keep_sfx(action, mode: str = "story") -> bool:
+    """render.sfx in channel.yaml: all = every sound, story = only deliberate story sounds (whistle, cheer, thud...)
+    from explicit `sfx` actions, never transition sounds; none = silence apart from voice/music."""
+    if not action.sfx or mode == "none":
+        return False
+    if mode == "all":
+        return True
+    return action.do == "sfx" and action.sfx not in TRANSITION_SFX
+
+
 @dataclass
 class ResolvedAction:
     do: str
