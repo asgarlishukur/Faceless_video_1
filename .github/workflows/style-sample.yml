@@ -40,7 +40,7 @@ jobs:
       - name: commit sample to branch
         env: {OUT_BRANCH: "${{ inputs.out_branch }}"}
         run: |
-          cp samples/style-sample.mp4 /tmp/s.mp4
+          cp samples/style-sample.mp4 /tmp/s.mp4 && rm -rf samples
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           git fetch origin "$OUT_BRANCH" && git checkout -B "$OUT_BRANCH" FETCH_HEAD || git checkout -B "$OUT_BRANCH"
           mkdir -p samples && cp /tmp/s.mp4 samples/style-sample.mp4
