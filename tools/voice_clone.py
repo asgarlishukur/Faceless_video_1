@@ -51,20 +51,24 @@ def main() -> int:
             mp3 = OUT / (p.stem + ".mp3")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-ac", "1", "-ar", "44100", "-b:a", "192k", str(mp3)], check=True)
             if CLEAN:
+                src = mp3
                 r = requests.post(f"{API}/audio-isolation", headers=H, timeout=180,
                                   files={"audio": (mp3.name, mp3.read_bytes(), "audio/mpeg")})
-                print("audio-isolation", r.status_code, "" if r.ok else r.text[:300])
-                if not r.ok:
-                    return 1
-                iso = OUT / (p.stem + "_isolated.mp3")
-                iso.write_bytes(r.content)
-                # gentle cleanup: cut rumble, tame boomy room low-mids, normalise loudness
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(iso), "-af",
-                                "highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,loudnorm=I=-16:TP=-1.5",
-                                "-ac", "1", "-ar", "44100", "-b:a", "192k", str(mp3)], check=True)
+                print("audio-isolation", r.status_code, "" if r.ok else r.text[:200])
+                if r.ok:  # needs the key's audio_isolation permission; otherwise local cleanup + ElevenLabs noise removal on add
+                    src = OUT / (p.stem + "_isolated.mp3")
+                    src.write_bytes(r.content)
+                clean = OUT / (p.stem + "_clean.mp3")
+                # cut rumble and boomy room low-mids, denoise, and a soft gate that shortens echo tails between words
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af",
+                                "highpass=f=90,afftdn=nr=12:nf=-40,equalizer=f=250:t=q:w=1.0:g=-4,"
+                                "equalizer=f=3500:t=q:w=1.5:g=2,agate=threshold=0.03:ratio=2.5:attack=3:release=60,"
+                                "loudnorm=I=-16:TP=-1.5",
+                                "-ac", "1", "-ar", "44100", "-b:a", "192k", str(clean)], check=True)
+                mp3 = clean
             files.append(("files", (mp3.name, mp3.read_bytes(), "audio/mpeg")))
         r = requests.post(f"{API}/voices/add", headers=H, timeout=180, files=files,
-                          data={"name": VOICE_NAME, "remove_background_noise": "false",
+                          data={"name": VOICE_NAME, "remove_background_noise": "true" if CLEAN else "false",
                                 "description": "Channel owner's own voice (instant clone) for first-person narration",
                                 "labels": json.dumps({"gender": "male", "use_case": "narration"})})
         print("voices/add", r.status_code, r.text[:400])
