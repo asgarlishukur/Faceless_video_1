@@ -6,7 +6,8 @@ on:
     inputs:
       source: {description: "Episode id substring", default: magellan}
       seconds: {description: "Target length (s)", default: "45"}
-      theme: {description: "paper | neon80s | (empty = channel look)", default: paper}
+      theme: {description: "paper | neon80s | (empty = channel look)", default: ""}
+      shorts: {description: "Also cut this many Shorts from the sample (0 = none)", default: "0"}
       voice: {description: "ElevenLabs voice id/name (empty = channel voice, reuses paid audio)", default: ""}
       stability: {description: "ElevenLabs stability (0.0 creative)", default: "0.0"}
       out_branch: {description: "Branch to commit the mp4 to", default: claude/project-thread-7roqru}
@@ -30,6 +31,7 @@ jobs:
       THEME: ${{ inputs.theme }}
       VOICE: ${{ inputs.voice }}
       STABILITY: ${{ inputs.stability }}
+      SHORTS: ${{ inputs.shorts != '0' && inputs.shorts || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,8 +42,8 @@ jobs:
       - name: commit sample to branch
         env: {OUT_BRANCH: "${{ inputs.out_branch }}"}
         run: |
-          cp samples/style-sample.mp4 /tmp/s.mp4 && rm -rf samples
+          mkdir -p /tmp/s && cp samples/*.mp4 /tmp/s/ && rm -rf samples
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           git fetch origin "$OUT_BRANCH" && git checkout -B "$OUT_BRANCH" FETCH_HEAD || git checkout -B "$OUT_BRANCH"
-          mkdir -p samples && cp /tmp/s.mp4 samples/style-sample.mp4
-          git add -f samples/style-sample.mp4 && git commit -m "style sample $(date -u +%FT%TZ)" && git push origin "$OUT_BRANCH"
+          mkdir -p samples && cp /tmp/s/*.mp4 samples/
+          git add -f samples/*.mp4 && git commit -m "style sample $(date -u +%FT%TZ)" && git push origin "$OUT_BRANCH"

@@ -146,6 +146,35 @@ def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg:
     return vid
 
 
+def upload_short(mp4: Path, meta: dict, cfg: dict, marker: str, log=print) -> str:
+    """Upload one vertical Short (private, like the main video until the API audit allows public uploads).
+    Idempotent: a video already tagged ep-<marker> is adopted instead of uploading twice."""
+    from googleapiclient.http import MediaFileUpload
+
+    yt = client()
+    found = find_existing(yt, marker)
+    if found:
+        log(f"   short already on YouTube: {found}")
+        return found
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(cfg["youtube"].get("made_for_kids", False)),
+              "containsSyntheticMedia": bool(cfg["youtube"].get("contains_synthetic_media", True)), "embeddable": True}
+    body = {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
+                        "categoryId": cfg["youtube"].get("category_id", "27"), "defaultLanguage": cfg["youtube"].get("default_language", "az"),
+                        "defaultAudioLanguage": cfg["youtube"].get("default_language", "az")}, "status": status}
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(mp4), chunksize=8 * 1024 * 1024, resumable=True))
+    resp, retry = None, 0
+    while resp is None:
+        try:
+            _, resp = req.next_chunk()
+        except (ConnectionError, TimeoutError, OSError):
+            if retry >= 6:
+                raise
+            retry += 1
+            time.sleep(2 ** retry)
+    log(f"   uploaded short {resp['id']}")
+    return resp["id"]
+
+
 def video_status(video_ids: list[str]) -> dict:
     yt = client()
     out = {}

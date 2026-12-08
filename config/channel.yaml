@@ -14,13 +14,29 @@ mode: test                     # test | production. test never publishes publicl
 tone:
   pace: fast            # fast = 2-4 s shots, a headline / fact ribbon every few seconds, hook in the first 3 s
   # profanity: none | mild | medium | strong. strong = heavy comic swearing, never slurs (see prompts/script_system.md). Limits ads.
-  profanity: mild
+  profanity: strong     # owner 2026-12-08: full swearing ("full söyüşlü") is the channel default now
   profanity_first_safe_s: 30
-  profanity_max_per_episode: 3
+  profanity_max_per_episode: 30
+  must_use_words:       # owner's own list (2026-12-08): every one appears in each episode, shouted; similar ones welcome
+    - içinə bəhməz
+    - içinə gül düzüm
+    - zibilə qalmış
+    - göt yığını
+    - cındırlar
+    - şəlpəqulaq
+    - pətənəylər
+    - içini sikdiyim
+    - götvərənlər
+    - blət
+    - Skim
+    - ay pox
+    - aydaaaa
+    - ala gijdillax
+    - dalbayoblar
 
 voice:
-  engine: elevenlabs           # elevenlabs (user's choice 2026-12-03: Azerbaijani voice "Abbas"); falls back to azure, then espeak, when its key is missing
-  elevenlabs_voice: Abbas
+  engine: elevenlabs           # falls back to azure, then espeak, when its key is missing
+  elevenlabs_voice: WRSvXybLtJXts0mRPBJJ   # owner's own cloned voice "Shukur (owner clone v4 long)", approved 2026-12-08 (was library "Abbas")
   elevenlabs_model: eleven_v3
   elevenlabs_stability: 0.0    # v3: 0.0 creative/most emotional, 0.5 natural, 1.0 robust (user 2026-12-05: more emotion)
   pacing:                      # applied after synthesis, also to cached audio (no new TTS cost)
@@ -56,8 +72,12 @@ video_qa:
 render:
   burn_captions: true
   music: true
+  theme: paper                  # owner approved 2026-12-08: cut-paper texture, earth palette, hard cuts only (studio/render/style.py THEMES)
   sfx: story                    # all | story | none. 2026-12-08 owner: no whoosh/pop transition sounds; story = only deliberate sounds (whistle, cheer)
   workers: 4
+
+shorts:
+  per_episode: 3              # owner 2026-12-08: 3 vertical Shorts cut from every episode (free, ffmpeg only), uploaded after the main video
 
 production:
   wait_until_previous_published: true   # owner rule 2026-12-07: make the next video only after the previous one is public

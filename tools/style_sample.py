@@ -24,7 +24,7 @@ from studio import config, notify  # noqa: E402
 
 SOURCE = os.environ.get("SOURCE") or "magellan"
 SECONDS = float(os.environ.get("SECONDS") or 45)
-THEME = os.environ.get("THEME") or "paper"
+THEME = os.environ.get("THEME") or ""
 VOICE = os.environ.get("VOICE") or ""
 STAB = float(os.environ.get("STABILITY") or 0.0)
 CHARS_PER_S = 16.0  # measured on our tightened ElevenLabs narration (~150-165 wpm, tempo 1.15)
@@ -85,14 +85,15 @@ keep[0]["transition_in"] = "cut"
 doc["scenes"] = keep
 doc["claims"] = [c | {"scenes": [x for x in c["scenes"] if x in ids]} for c in doc.get("claims", []) if set(c["scenes"]) & ids]
 doc["episode_id"] = "style-sample"
-doc["theme"] = THEME
+cfg = config.channel()
+THEME = THEME or cfg["render"].get("theme") or ""  # empty = exactly what the automation would use
+doc["theme"] = THEME or None
 from studio.render.style import THEMES  # noqa: E402
 
 # the theme's colours win, but custom colour names the episode invented (e.g. "sea") must stay defined
 doc["palette"] = {k: v for k, v in (doc.get("palette") or {}).items() if k not in THEMES.get(THEME, {}).get("palette", {})}
 (work / "scenes.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 
-cfg = config.channel()
 if VOICE:
     cfg["voice"]["engine"] = "elevenlabs"
     cfg["voice"]["elevenlabs_voice"] = VOICE
@@ -107,6 +108,12 @@ for f in (work / "build" / "voice").glob("*"):
 out = Path("samples/style-sample.mp4")
 shutil.copy(rep["mp4"], out)
 print("done:", out, out.stat().st_size, "bytes; qa issues:", rep.get("qa_issues"))
+if os.environ.get("SHORTS"):
+    from studio.shorts import make_shorts, short_metadata  # noqa: E402
+
+    for info in make_shorts(work, int(os.environ["SHORTS"]), print):
+        shutil.copy(info["mp4"], f"samples/short{info['n']}.mp4")
+        print("short meta:", short_metadata(doc, info, None))
 if notify.enabled() and notify.chat_id():
     with open(out, "rb") as f:
         r = requests.post(notify._api("sendVideo"), data={"chat_id": notify.chat_id(), "caption": f"Stil nümunəsi ({THEME}, {SOURCE})",

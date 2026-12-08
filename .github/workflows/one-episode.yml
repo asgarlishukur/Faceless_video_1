@@ -5,9 +5,9 @@ on:
     inputs:
       person: {description: "Person (e.g. Christopher Columbus)", required: true}
       angle: {description: "Story angle", required: true}
-      profanity: {description: "none | mild | medium | strong (this episode only)", required: false, default: "mild"}
-      profanity_max: {description: "Max swear words in this episode", required: false, default: "3"}
-      must_use: {description: "Comma-separated words the script must use (this episode only)", required: false, default: ""}
+      profanity: {description: "none | mild | medium | strong (empty = channel default)", required: false, default: ""}
+      profanity_max: {description: "Max swear words (empty = channel default)", required: false, default: ""}
+      must_use: {description: "Comma-separated words the script must use (empty = channel list)", required: false, default: ""}
       ignore_wait: {description: "Owner approved: make this episode even though finished videos are still not public", type: boolean, default: false}
 concurrency:
   group: studio-production      # never two production runs at once (prevents double uploads)

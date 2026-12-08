@@ -71,6 +71,8 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
         log(f"  warning: {w}")
     if not rep.ok:
         raise SystemExit("scenes.json invalid:\n  " + "\n  ".join(rep.errors))
+    if cfg["render"].get("theme") and not doc.get("theme"):  # channel look (render.theme), unless the episode picks one
+        doc["theme"] = cfg["render"]["theme"]
     ep_dir = Path(out_dir or Path(scenes_path).parent)
     sha = scenes_sha(scenes_path)
     if not (preview or revoice or only_scenes):

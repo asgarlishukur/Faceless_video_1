@@ -27,8 +27,11 @@ from .props import prop_sprite
 from .style import P, cel_shade, theme
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
-RENDER_VERSION = "r7"  # bump to invalidate segment caches after renderer changes
+RENDER_VERSION = "r8"  # bump to invalidate segment caches after renderer changes
 FPS = 30
+SAFE_X, SAFE_Y = 60, 40  # text elements are kept inside this margin
+SAFE_W = W - 2 * SAFE_X
+BIG_TEXT = ("headline", "year", "title")
 
 DEFAULT_DUR = {"enter": 0.6, "exit": 0.5, "pop_in": 0.45, "pop_out": 0.35, "fade_in": 0.4, "fade_out": 0.4, "move_to": 0.8,
                "jump": 0.5, "pose": 0.01, "expression": 0.01, "set_state": 0.5, "score_set": 0.5, "map_pin": 0.7,
@@ -408,6 +411,7 @@ class SceneRenderer:
         parallax = self.pace == "fast" and self.map_el is None
         world = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if parallax else self.bg.copy()
         ui = []
+        placed = []
         for el in self.els:
             st = self.element_state(el, t)
             if el["kind"] == "map":
@@ -425,8 +429,18 @@ class SceneRenderer:
             amp = 6 if self.pace == "fast" else 3
             bob = math.sin(t * 2.6 + hash(el["id"]) % 7) * amp if el["kind"] == "character" else 0
             anchor_bottom = el["kind"] in ("character", "prop")
+            if el["kind"] == "text" and im.width > SAFE_W:  # long headline/year: shrink to fit, never run off screen
+                im = im.resize((SAFE_W, max(1, int(im.height * SAFE_W / im.width))), Image.LANCZOS)
             x = st["x"] + st["dx"] - im.width / 2
             y = (st["y"] + st["dy"] + bob - im.height) if anchor_bottom else (st["y"] + st["dy"] - im.height / 2)
+            if el["kind"] == "text":
+                x = min(max(x, SAFE_X), W - SAFE_X - im.width)
+                y = min(max(y, SAFE_Y), H - SAFE_Y - im.height)
+                if el.get("style") in BIG_TEXT:  # two big texts never sit on top of each other: stack the later one below
+                    for (px, py, pw, ph) in placed:
+                        if x < px + pw and px < x + im.width and y < py + ph and py < y + im.height:
+                            y = py + ph + 10
+                    placed.append((x, y, im.width, im.height))
             layer = el.get("layer") or ("ui" if el["kind"] in ("text", "scoreboard", "timeline") else "world")
             target = ui if layer == "ui" else None
             if target is not None:

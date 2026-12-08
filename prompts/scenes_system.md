@@ -30,6 +30,8 @@ Return ONLY the scenes.json object.
 - Something must happen at least every ~1.5 s: an element enters, pops, changes expression or pose, a score/pin/mark updates.
 - Use `headline` text (big poster words, 1–3 words, e.g. "DÜNYA FİNALI!") for the key idea of a scene (statements, not questions) at x 960, y 115,
   and `fact` ribbons for facts ("ATASI: DONDİNYO"). Do not put a headline and a name tag in the same spot.
-- Prefer transitions whip_left / whip_right / flash / punch; the renderer auto-cuts close-ups inside each scene.
+- Use `transition_in: "cut"` for every scene (owner 2026-12-08: simple hard cuts, no wipes/whips/flashes, no transition sounds).
+  Do not add `sfx` to movements; only use an explicit `sfx` action for a real story sound (whistle, cheer, thud).
+- Headlines/years: max ~14 characters so they fit (e.g. "OKT 1520" not "OKTYABR 1520"); never two big texts at the same spot.
 
 - Top-level `description`: 2–4 short, funny teaser lines for the YouTube description in the hero's first-person voice and the episode's slang (no swear words, no spoilers of the ending, no mention of AI).

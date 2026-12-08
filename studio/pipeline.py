@@ -221,6 +221,8 @@ class Studio:
                     prog.set("upload", "done", "private" if ep.stage == "uploaded" else ("planlaşdırıldı" if ep.stage == "scheduled" else None))
                 self._save(ep, led, before)
                 self._notify_ready(ep)
+            if ep.stage in ("uploaded", "scheduled") or (ep.stage == "qa_passed" and ep.meta.get("dry_run")):
+                self._shorts(ep, plog)
         except BudgetExceeded as e:
             prog.fail(f"büdcə limiti: {e}")
             ep.stage, ep.error = "failed", f"budget: {e}"
@@ -238,6 +240,43 @@ class Studio:
                 self._notify_failed(ep)
             self._save(ep, led, before)
         return ep
+
+    def _shorts(self, ep: Episode, log=None):
+        """N vertical Shorts from the finished video (ffmpeg only, free). Never fails the episode; resumes where it stopped."""
+        log = log or self.log
+        n = int(self.cfg.get("shorts", {}).get("per_episode", 0))
+        done = ep.meta.setdefault("shorts", {})
+        if n <= 0 or len(done) >= n:
+            return
+        from html import escape
+
+        from . import notify
+        from .shorts import make_shorts, short_metadata
+
+        d = self.ep_dir(ep)
+        try:
+            shorts = make_shorts(d, n, log)
+            if ep.meta.get("dry_run") or not ep.youtube_video_id:
+                log(f"   {len(shorts)} shorts made (not uploaded: main video was not uploaded)")
+                return
+            from .publish import youtube
+
+            doc = json.loads((d / "scenes.json").read_text())
+            for info in shorts:
+                key = str(info["n"])
+                if key in done:
+                    continue
+                meta = short_metadata(doc, info, ep.youtube_video_id, self.cfg["channel"]["language"])
+                done[key] = youtube.upload_short(Path(info["mp4"]), meta, self.cfg, f"{ep.id}-short{info['n']}", log)
+                self.state.put(ep)
+                self.sync()
+                notify.send(f"🎬 <b>Short {info['n']}/{n}</b> yükləndi (private): {escape(meta['title'])}\n"
+                            f"https://youtube.com/shorts/{done[key]} ({info['duration']:.0f} san)", log=log)
+        except Exception as e:
+            log(f"   ! shorts: {type(e).__name__}: {e}")
+            notify.send(f"⚠️ Shorts alınmadı ({escape(ep.person)}): {escape(str(e)[:200])}. Növbəti işə salınmada davam edəcək.", log=log)
+        self.state.put(ep)
+        self.sync()
 
     def _notify_ready(self, ep: Episode):
         from html import escape
