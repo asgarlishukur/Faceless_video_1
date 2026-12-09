@@ -6,6 +6,7 @@ on:
       episode: {description: "Episode id", required: true}
       text: {description: "Hook text (2-4 words)", default: ""}
       numeral: {description: "Big number (optional)", default: ""}
+      apply: {description: "true = set on YouTube; false = preview only (Telegram + branch)", default: "true"}
 permissions:
   contents: write
 jobs:
@@ -24,6 +25,7 @@ jobs:
       EPISODE: ${{ inputs.episode }}
       TEXT: ${{ inputs.text }}
       NUMERAL: ${{ inputs.numeral }}
+      APPLY: ${{ inputs.apply }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

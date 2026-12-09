@@ -22,10 +22,11 @@ doc.setdefault("theme", config.channel()["render"].get("theme"))
 out = Path("samples/thumbnail.jpg")
 out.parent.mkdir(exist_ok=True)
 make_thumbnail(doc, out, text=text, numeral=numeral)
-s3.upload_file(str(out), b, pre + f"episodes/{ep}/thumbnail.jpg")
+if os.environ.get("APPLY", "true") == "true":
+    s3.upload_file(str(out), b, pre + f"episodes/{ep}/thumbnail.jpg")
 vid = state["episodes"].get(ep, {}).get("youtube_video_id")
-note = "YouTube-a qoyulmadı (video hələ yüklənməyib)"
-if vid:
+note = "Önizləmə (YouTube-a qoyulmayıb)" if os.environ.get("APPLY", "true") != "true" else "YouTube-a qoyulmadı (video hələ yüklənməyib)"
+if vid and os.environ.get("APPLY", "true") == "true":
     from googleapiclient.http import MediaFileUpload
 
     from studio.publish import youtube
