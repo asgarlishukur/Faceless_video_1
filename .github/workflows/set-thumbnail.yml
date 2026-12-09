@@ -1,0 +1,39 @@
+name: set-thumbnail
+# Free: re-make an episode's thumbnail with a custom hook text, set it on YouTube if allowed, send to Telegram.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Episode id", required: true}
+      text: {description: "Hook text (2-4 words)", default: ""}
+      numeral: {description: "Big number (optional)", default: ""}
+permissions:
+  contents: write
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EPISODE: ${{ inputs.episode }}
+      TEXT: ${{ inputs.text }}
+      NUMERAL: ${{ inputs.numeral }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: python -u tools/set_thumbnail.py
+      - name: keep a copy on the sample branch
+        run: |
+          cp samples/thumbnail.jpg /tmp/t.jpg && rm -rf samples
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git fetch origin claude/project-thread-7roqru && git checkout -B claude/project-thread-7roqru FETCH_HEAD
+          mkdir -p samples && cp /tmp/t.jpg "samples/thumb-$EPISODE.jpg"
+          git add -f samples/*.jpg && git commit -m "thumbnail $EPISODE" && git push origin claude/project-thread-7roqru
