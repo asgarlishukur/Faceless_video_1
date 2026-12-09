@@ -76,3 +76,21 @@ report = {"channel": {"title": ch["snippet"]["title"], "description": ch["snippe
 print("=== REPORT JSON START ===")
 print(json.dumps(report, ensure_ascii=False))
 print("=== REPORT JSON END ===")
+
+# Contact sheet of current thumbnails (long videos first, then Shorts), so they can be reviewed side by side.
+try:
+    from PIL import Image, ImageDraw
+
+    vids = [r for r in report["videos"] if r["privacy"] == "public"] + [r for r in report["videos"] if r["privacy"] != "public"]
+    W, H = 640, 360
+    sheet = Image.new("RGB", (W * 4, H * ((len(vids) + 3) // 4)), "white")
+    for k, r in enumerate(vids):
+        p = out / "thumbs" / f"{r['id']}.jpg"
+        if not p.exists():
+            continue
+        im = Image.open(p).convert("RGB").resize((W, H))
+        ImageDraw.Draw(im).text((8, 8), f"{r['views']}v {r['privacy'][:3]} {r['title'][:40]}", fill="red")
+        sheet.paste(im, ((k % 4) * W, (k // 4) * H))
+    sheet.save(out / "sheet.jpg", quality=85)
+except Exception as ex:  # noqa: BLE001
+    print("sheet failed", ex)

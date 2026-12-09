@@ -2,6 +2,8 @@ name: channel-report
 # Free and read-only: lists every upload with titles, descriptions, stats, analytics and thumbnails. Changes nothing on YouTube.
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -17,7 +19,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests boto3 pyyaml google-api-python-client google-auth
+      - run: pip install -q requests boto3 pyyaml google-api-python-client google-auth pillow
       - run: python -u tools/channel_report.py channel_report
       - uses: actions/upload-artifact@v4
         with: {name: channel-report, path: channel_report}
+      - name: Save report to branch channel-report (for review)
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          mkdir -p /tmp/cr && cp -r channel_report/* /tmp/cr/
+          git checkout --orphan channel-report-out && git rm -rqf . && cp -r /tmp/cr/* . && git add -A
+          git commit -qm "channel report $(date -u +%FT%TZ)" && git push -qf origin HEAD:channel-report-out
