@@ -10,6 +10,7 @@ on:
       must_use: {description: "Comma-separated words the script must use (empty = channel list)", required: false, default: ""}
       ignore_wait: {description: "Owner approved: make this episode even though finished videos are still not public", type: boolean, default: false}
       attempt: {description: "Auto-resume attempt (set by the workflow itself)", required: false, default: "1"}
+      stop_after: {description: "scripted = stop after the script (e.g. to choose the voice first); empty = full run", required: false, default: ""}
 permissions:
   contents: read
   actions: write   # the auto-resume step re-starts this workflow after a failure
@@ -41,6 +42,7 @@ jobs:
       STUDIO_PROFANITY_MAX: ${{ github.event.inputs.profanity_max }}
       STUDIO_MUST_USE: ${{ github.event.inputs.must_use }}
       STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
+      STUDIO_STOP_AFTER: ${{ github.event.inputs.stop_after }}
       EP_PERSON: ${{ github.event.inputs.person }}
       EP_ANGLE: ${{ github.event.inputs.angle }}
     steps:
