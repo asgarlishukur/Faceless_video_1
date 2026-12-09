@@ -90,8 +90,8 @@ jobs:
           CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
           [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          if grep -q "budget" last_error.txt 2>/dev/null; then
-            python -m studio.notify "💰 $EP_PERSON: büdcə limiti — $CAUSE. Avtomatik davam etmir (pul məsələsi), Claude-a yazın. $RUN" || true
+          if grep -qiE "budget|credit balance" last_error.txt 2>/dev/null; then
+            python -m studio.notify "💰 $EP_PERSON: büdcə və ya Anthropic balansı bitdi — $CAUSE. Avtomatik davam etmir (pul məsələsi; balansı artırın: https://console.anthropic.com/settings/billing), Claude-a yazın. $RUN" || true
           elif [ "$ATTEMPT" -lt 3 ]; then
             NEXT=$((ATTEMPT+1))
             python -m studio.notify "🔧 $EP_PERSON: xəta — $CAUSE. Avtomatik davam edir, yarıda qaldığı yerdən (cəhd $NEXT/3). $RUN" || true
