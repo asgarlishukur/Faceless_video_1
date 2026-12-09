@@ -27,7 +27,7 @@ from .props import prop_sprite
 from .style import P, cel_shade, theme
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
-RENDER_VERSION = "r8"  # bump to invalidate segment caches after renderer changes
+RENDER_VERSION = "r9"  # bump to invalidate segment caches after renderer changes
 FPS = 30
 SAFE_X, SAFE_Y = 60, 40  # text elements are kept inside this margin
 SAFE_W = W - 2 * SAFE_X
@@ -270,14 +270,14 @@ class SceneRenderer:
             if tc - last < min_len or tc > dur - 0.8:
                 continue
             k += 1
-            z = {"character": 1.42, "prop": 1.5, "text": 1.25, "scoreboard": 1.0, "pin": 1.3, "timeline": 1.0}.get(kind, 1.3)
+            z = {"character": 1.22, "prop": 1.25, "text": 1.15, "scoreboard": 1.0, "pin": 1.2, "timeline": 1.0}.get(kind, 1.2)  # was up to 1.5: blurry
             if kind == "prop":
                 # never crop a nearby character's head to show a prop on the ground: frame them together
                 near = [e for e in self.els if e["kind"] == "character" and abs(e.get("x", W / 2) - x) < 520
                         and self.element_state(e, tc + 0.3)["opacity"] > 0.5]
                 if near:
                     f = self._focus_of(near[0]["id"], tc)
-                    x, y, z = (f[0] + x) / 2, f[1] + 40, 1.25
+                    x, y, z = (f[0] + x) / 2, f[1] + 40, 1.15
             if z <= 1.0:  # big info widgets read best in a wide shot with everyone else
                 x, y = W / 2, H / 2
             shots.append({"t": tc, "z": z, "x": x, "y": y, "snap": k % 2 == 1})
@@ -289,13 +289,13 @@ class SceneRenderer:
             prev = filled[-1]
             gap_t = prev["t"] + max_len
             while sh["t"] - gap_t > min_len and gap_t < dur - 1.0:
-                wide = prev["z"] > 1.15
+                wide = prev["z"] > 1.1
                 if wide:
                     nz, nx, ny = 1.0, W / 2, H / 2
                 else:
                     f = self._focus_of(speaker["id"], gap_t) if speaker else None
                     nx, ny = (f[0], f[1]) if f else (W / 2 + (180 if len(filled) % 2 else -180), H / 2)
-                    nz = 1.28
+                    nz = 1.18
                 prev = {"t": gap_t, "z": nz, "x": nx, "y": ny, "snap": not wide}
                 filled.append(prev)
                 gap_t = prev["t"] + max_len
@@ -459,7 +459,7 @@ class SceneRenderer:
             # background moves at ~half the camera's speed -> depth
             bz = 1.0 + (z - 1.0) * 0.5 + 0.03
             bfx, bfy = W / 2 + (fx - W / 2) * 0.5, H / 2 + (fy - H / 2) * 0.5
-            out = _crop(self.bg, bz, bfx, bfy)
+            out = _crop(self.bg, bz, bfx, bfy, hq=False)
             out.alpha_composite(_crop(world, z, fx, fy))
             world = out
         else:
@@ -573,14 +573,19 @@ def paper_finish(world: Image.Image, desat: float = 0.0) -> Image.Image:
     return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGB").convert("RGBA")
 
 
-def _crop(im: Image.Image, z: float, fx: float, fy: float) -> Image.Image:
+def _crop(im: Image.Image, z: float, fx: float, fy: float, hq: bool = True) -> Image.Image:
     if abs(z - 1) <= 0.002 and abs(fx - W / 2) < 0.5 and abs(fy - H / 2) < 0.5:
         return im.copy()
     z = max(z, 1.0)
     cw, ch = W / z, H / z
     x0 = min(max(fx - cw / 2, 0), W - cw)
     y0 = min(max(fy - ch / 2, 0), H - ch)
-    return im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+    out = im.resize((W, H), Image.LANCZOS if hq else Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    if hq and z > 1.06:  # owner 2026-12-09: zoomed shots looked blurry; Lanczos + light sharpening keeps outlines crisp
+        from PIL import ImageFilter
+
+        out = out.filter(ImageFilter.UnsharpMask(radius=1.6, percent=int(min(110, 60 + (z - 1) * 200)), threshold=1))
+    return out
 
 
 def style_pace() -> str:
