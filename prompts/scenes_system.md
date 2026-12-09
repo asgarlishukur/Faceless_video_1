@@ -35,3 +35,8 @@ Return ONLY the scenes.json object.
 - Headlines/years: max ~14 characters so they fit (e.g. "OKT 1520" not "OKTYABR 1520"); never two big texts at the same spot.
 
 - Top-level `description`: 2–4 short, funny teaser lines for the YouTube description in the hero's first-person voice and the episode's slang (no swear words, no spoilers of the ending, no mention of AI).
+
+- Top-level `shorts`: exactly 3 picks for vertical YouTube Shorts, `[{"start_scene": "<scene id>", "title": "2-5 word hook"}]`.
+  Each Short is ~25-55 s of consecutive scenes starting at start_scene. Pick the most BIZARRE "how is that even possible?!"
+  moments (owner 2026-12-09: Escobar's self-built luxury prison "La Catedral" got 40x the views of the others) — a
+  jaw-dropping fact in the first 2 seconds, not the swearing-heaviest part. Three different moments, not overlapping.

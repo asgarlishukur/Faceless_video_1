@@ -36,6 +36,8 @@ SCHEMA = {
         "question": {"type": "string"},
         "lexicon": {"type": "object", "additionalProperties": {"type": "string"}},
         "theme": {"enum": ["neon80s", "paper"]},
+        "shorts": {"type": "array", "maxItems": 5, "items": {"type": "object", "required": ["start_scene"],
+                   "properties": {"start_scene": {"type": "string"}, "title": {"type": "string"}}}},
         "palette": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}},
         "cast": {
             "type": "object",

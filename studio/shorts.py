@@ -21,6 +21,20 @@ ENERGY = re.compile(r"!!!|!|ahaha|ayda+|bla+|bl[əe]t+|pox|skim|siktir|sikdiyim|
 
 def pick_windows(doc: dict, report: dict, n: int = 3, min_s: float = 25, max_s: float = 58) -> list[tuple[int, int]]:
     tl = report["timeline"]
+    ids = [t["id"] for t in tl]
+    picked: list[tuple[int, int]] = []
+    for sh in doc.get("shorts") or []:  # the writer's "how is that possible?!" picks come first
+        if sh.get("start_scene") not in ids:
+            continue
+        i = ids.index(sh["start_scene"])
+        j, dur = i, tl[i]["duration"]
+        while j + 1 < len(tl) and dur + tl[j + 1]["duration"] <= max_s and (dur < min_s or dur + tl[j + 1]["duration"] <= 45):
+            j += 1
+            dur += tl[j]["duration"]
+        if all(j < a or i > b for a, b in picked):
+            picked.append((i, j))
+    if len(picked) >= n:
+        return sorted(picked[:n])
     texts = {s["id"]: s["narration"]["text"] for s in doc["scenes"]}
     score = [len(ENERGY.findall(texts.get(t["id"], ""))) for t in tl]
     cands = []
@@ -34,7 +48,7 @@ def pick_windows(doc: dict, report: dict, n: int = 3, min_s: float = 25, max_s: 
             if dur >= min_s:
                 cands.append((sc / dur, i, j))
     cands.sort(reverse=True)
-    out: list[tuple[int, int]] = []
+    out: list[tuple[int, int]] = list(picked)
     for _, i, j in cands:
         if all(j < a or i > b for a, b in out):
             out.append((i, j))
@@ -93,7 +107,8 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
     for k, (i, j) in enumerate(pick_windows(doc, report, n), 1):
         ids = [t["id"] for t in tl[i:j + 1]]
         start, dur = tl[i]["start"], sum(t["duration"] for t in tl[i:j + 1])
-        headline = _headline_of(doc, ids)
+        titles = {sh.get("start_scene"): sh.get("title") for sh in doc.get("shorts") or []}
+        headline = (titles.get(ids[0]) or "").upper() or _headline_of(doc, ids)
         dst = out_dir / f"short{k}.mp4"
         info = {"n": k, "mp4": str(dst), "start": round(start, 2), "duration": round(dur, 2), "scenes": ids, "headline": headline,
                 "text": " ".join(s["narration"]["text"] for s in doc["scenes"] if s["id"] in ids)}
