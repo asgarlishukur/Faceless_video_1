@@ -29,5 +29,13 @@ if e.get("error"):
     msg += f"\nXəta: {escape(e['error'][:200])}"
 if files:
     msg += "\nSon fayl: " + escape(files[-1][1]) + " (" + files[-1][0].strftime("%H:%M UTC") + ")"
+vid = e.get("youtube_video_id")
+if vid and os.environ.get("YT_CLIENT_ID"):
+    try:
+        from studio.publish import youtube
+
+        print("youtube:", vid, youtube.video_status([vid]).get(vid))
+    except Exception as ex:  # noqa: BLE001
+        print("youtube status failed:", ex)
 if os.environ.get("SEND", "0") == "1":  # off by default: state is only saved between stages, so it can look stale
     notify.send(msg)
