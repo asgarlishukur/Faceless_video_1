@@ -16,6 +16,8 @@ def make_thumbnail(doc: dict, out: Path, text: str | None = None, numeral: str |
     th = doc.get("thumbnail", {})
     text = text or th.get("text") or doc.get("title", "")
     numeral = numeral or th.get("numeral")
+    if numeral and len(str(numeral)) > 4:  # a giant word gets cut off by the frame; only short numbers/years work
+        numeral = None
     hero = hero or th.get("hero") or next(iter(doc["cast"]))
     im = poster(th.get("color", "red"), numeral, th.get("numeral_color", "mustard")).convert("RGBA")
     look = doc["cast"][hero]["look"]
@@ -42,5 +44,11 @@ def make_thumbnail(doc: dict, out: Path, text: str | None = None, numeral: str |
         d.rounded_rectangle([80, y - 10, 80 + bw + 60, y + 190], radius=24, fill=P("cream"), outline=INK, width=10)
         d.text((110, y + 90), ln, font=f, fill=P("ink"), anchor="lm")
         y += 220
+    from .render.style import theme
+
+    if theme().get("paper"):
+        from .render.engine import paper_finish
+
+        im = paper_finish(im, float(theme().get("desaturate", 0)))
     im.convert("RGB").resize((1280, 720), Image.LANCZOS).save(out, quality=92)
     return out
