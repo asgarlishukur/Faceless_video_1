@@ -59,9 +59,26 @@ class Studio:
     def ep_dir(self, ep: Episode) -> Path:
         return self.root / "episodes" / ep.id
 
+    def real_month_spend(self, exclude: str | None = None) -> float:
+        """This month's spend from the cost ledgers themselves (the state counter double-counted resumed runs)."""
+        import glob
+        import time as _t
+
+        month, tot = _t.strftime("%Y-%m"), 0.0
+        files = glob.glob(str(self.root / "episodes" / "*" / "costs.json")) + glob.glob(str(self.root / "weekly_costs" / "*.json"))
+        for f in files:
+            if exclude and Path(f).parent.name == exclude:
+                continue
+            try:
+                d = json.loads(Path(f).read_text())
+            except Exception:
+                continue
+            tot += sum(e.get("usd", 0) for e in (d if isinstance(d, list) else d.get("entries", [])) if str(e.get("ts", "")).startswith(month))
+        return round(tot, 2)
+
     def ledger(self, ep: Episode) -> CostLedger:
         return CostLedger(self.ep_dir(ep) / "costs.json", ep.id, self.cfg["budget"]["per_episode_usd"],
-                          self.state.month_spend(), self.cfg["budget"]["per_month_usd"])
+                          self.real_month_spend(exclude=ep.id), self.cfg["budget"]["per_month_usd"])
 
     # ------------------------------------------------------------------ planning
     def plan_week(self, week_start: dt.date) -> list[Episode]:
