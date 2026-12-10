@@ -132,6 +132,35 @@ def clip(sc, png, mp3, k):
     return mp4
 
 
+def video_clip(sc, mp3, picks):
+    """Pexels clips for one scene: joined, cut to the narration, slowed (up to 1.6x) if too short."""
+    dur = duration(mp3) + 0.5
+    ov = OUT / f"{sc['id']}_ov.png"
+    overlay(sc, ov)
+    srcs = []
+    for k, link in enumerate(picks):
+        f = OUT / f"_{sc['id']}_src{k}.mp4"
+        if not f.exists():
+            f.write_bytes(requests.get(link, timeout=300).content)
+        srcs.append(f)
+    total = sum(duration(f) for f in srcs)
+    slow = min(1.6, max(1.0, dur / total))
+    ins, chain = [], []
+    for k, f in enumerate(srcs):
+        ins += ["-i", str(f)]
+        chain.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,setpts={slow:.3f}*(PTS-STARTPTS)[v{k}]")
+    n = len(srcs)
+    vf = ";".join(chain) + ";" + "".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0,tpad=stop_mode=clone:stop_duration=10,eq=saturation=1.05[bg];[bg][{n}:v]overlay=0:0:enable='gte(t,0.3)'[v]"
+    mp4 = OUT / f"_{sc['id']}.mp4"
+    sh("ffmpeg", "-y", "-loglevel", "error", *ins, "-i", str(ov), "-i", str(mp3),
+       "-filter_complex", vf, "-map", "[v]", "-map", f"{n + 1}:a", "-af", "apad=pad_dur=0.5",
+       "-t", f"{dur:.2f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", str(mp4))
+    for f in srcs:
+        f.unlink()
+    return mp4
+
+
 def main():
     cfg = json.loads((HERE / "scenes.json").read_text())
     OUT.mkdir(exist_ok=True)
@@ -139,10 +168,10 @@ def main():
         for sc in cfg["scenes"]:
             voice(sc, cfg)
         return
+    picks = json.loads((HERE / "picks.json").read_text())
     clips = []
     for k, sc in enumerate(cfg["scenes"]):
-        mp3, png = voice(sc, cfg), image(sc, cfg)
-        clips.append(clip(sc, png, mp3, k))
+        clips.append(video_clip(sc, voice(sc, cfg), picks[sc["id"]]))
     lst = OUT / "_list.txt"
     lst.write_text("".join(f"file '{c.name}'\n" for c in clips))
     final = OUT / "kran-numune.mp4"
