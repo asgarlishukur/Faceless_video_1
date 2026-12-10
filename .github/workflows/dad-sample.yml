@@ -3,7 +3,7 @@ name: dad-sample
 on:
   push:
     branches: [claude/project-thread-oq3t2i]
-    paths: [tools/dad_sample/build.py, tools/dad_sample/queries.json, tools/dad_sample/picks.json, tools/dad_sample/scenes.json, .github/workflows/dad-sample.yml]
+    paths: [tools/dad_sample/build.py, tools/dad_sample/queries.json, tools/dad_sample/picks.json, tools/dad_sample/pexels_queries.json, tools/dad_sample/pexels.py, tools/dad_sample/scenes.json, .github/workflows/dad-sample.yml]
 permissions:
   contents: write
 jobs:
@@ -13,6 +13,7 @@ jobs:
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,7 +22,10 @@ jobs:
       - run: pip install -q requests pillow
       - name: Search free photos (until picks.json exists), else build
         run: |
-          if [ -f tools/dad_sample/picks.json ]; then python -u tools/dad_sample/build.py; else python -u tools/dad_sample/search.py; fi
+          python -u tools/dad_sample/build.py voice
+          if [ -f tools/dad_sample/picks.json ]; then python -u tools/dad_sample/build.py
+          elif [ -n "$PEXELS_API_KEY" ]; then python -u tools/dad_sample/pexels.py
+          else echo "No PEXELS_API_KEY secret yet: voice only"; fi
       - name: Commit results back (also partial ones, so a re-run never pays twice)
         if: always()
         run: |

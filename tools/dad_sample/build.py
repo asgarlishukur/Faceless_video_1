@@ -135,6 +135,10 @@ def clip(sc, png, mp3, k):
 def main():
     cfg = json.loads((HERE / "scenes.json").read_text())
     OUT.mkdir(exist_ok=True)
+    if sys.argv[1:] == ["voice"]:
+        for sc in cfg["scenes"]:
+            voice(sc, cfg)
+        return
     clips = []
     for k, sc in enumerate(cfg["scenes"]):
         mp3, png = voice(sc, cfg), image(sc, cfg)
