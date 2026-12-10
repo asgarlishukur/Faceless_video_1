@@ -162,7 +162,7 @@ def video_clip(sc, mp3, picks):
 
 
 def main():
-    cfg = json.loads((HERE / "scenes.json").read_text())
+    cfg = json.loads((HERE / os.environ.get("SCENES", "scenes.json")).read_text())
     OUT.mkdir(exist_ok=True)
     if sys.argv[1:] == ["voice"]:
         for sc in cfg["scenes"]:

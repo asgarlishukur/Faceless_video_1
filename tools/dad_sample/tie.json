@@ -1,0 +1,11 @@
+{
+  "voice_id": "WRSvXybLtJXts0mRPBJJ",
+  "stability": 0.5,
+  "scenes": [
+    {"id": "t1", "text": "[warmly] Gəl bura, oğlum. Bu gün sənə qalstuk bağlamağı öyrədəcəm. Bir gün lazım olacaq, görərsən."},
+    {"id": "t2", "text": "Birinci addım. Qalstuku boynuna at. Enli ucu sağda olsun, həm də uzun."},
+    {"id": "t3", "text": "İkinci addım. Enli ucu dar ucun üstündən keçir, sonra arxadan bir dəfə dolandır."},
+    {"id": "t4", "text": "Üçüncü addım. İndi onu boynun altından yuxarı çıxart və qabaqdakı ilmədən aşağı sal."},
+    {"id": "t5", "text": "Dördüncü addım. Düyünü yavaş-yavaş yuxarı çək, yaxana qədər. [warmly] Afərin, oğlum. Lap kişi olmusan."}
+  ]
+}
