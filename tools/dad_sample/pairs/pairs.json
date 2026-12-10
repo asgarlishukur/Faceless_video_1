@@ -1,0 +1,17 @@
+[
+ {"name":"Ayı ata", "dad_desc":"Ata: iri, qalın saqqal, damalı köynək", "son_desc":"Oğul (7): kepka, sarı köynək", "bg":["#FFE6BF","#F4B97A"], "ink":"#5A3218",
+  "dad":{"skin":"#EDB98E","hair":"#4A2E1E","hairstyle":"short","beard":"full","beard_c":"#5A3A24","shirt":"#C8443A","plaid":"#8E2A22","pants":"#2F4A7A","happy_eyes":true},
+  "son":{"skin":"#EDB98E","hair":"#4A2E1E","hairstyle":"short","cap":"#2D6CDF","shirt":"#F2B632","pants":"#3C6E58","shoes":"#F2F2F2"}},
+ {"name":"Müdrik baba-ata", "dad_desc":"Ata (55): ağ bığ, eynək, jilet", "son_desc":"Oğul (10): səliqəli saç, zolaqlı köynək", "bg":["#E9F2E6","#A9C9A4"], "ink":"#2D4A2E",
+  "dad":{"skin":"#E8B48F","hair":"#D9D9D9","hairstyle":"side","mustache":true,"beard_c":"#E6E6E6","brow":"#BDBDBD","glasses":"#5A4636","wrinkles":true,"shirt":"#F4F1E8","vest":"#7A5A3A","collar":"#FFFFFF","pants":"#4C4C55","sleeve":"#F4F1E8"},
+  "son":{"skin":"#E8B48F","hair":"#2A1A10","hairstyle":"side","shirt":"#FFFFFF","stripes":"#3F7FD6","pants":"#C9A66B","shoes":"#7A4A2E"}},
+ {"name":"Gənc ata", "dad_desc":"Ata (30): qısa saqqal, kapüşonlu", "son_desc":"Oğul (6): dağınıq saç, böyük gülüş", "bg":["#E3ECFF","#9DB4F0"], "ink":"#1E2E5A",
+  "dad":{"skin":"#C98B5E","hair":"#1E1410","hairstyle":"short","beard":"short","beard_c":"#1E1410","shirt":"#3D4A5C","hoodie":true,"pants":"#2A2F3A","shoes":"#F2F2F2"},
+  "son":{"skin":"#C98B5E","hair":"#1E1410","hairstyle":"messy","shirt":"#E8553B","pants":"#2F4A7A","shoes":"#F2B632"}},
+ {"name":"Usta ata", "dad_desc":"Ata: dazbaş, tük-saqqal, iş kombinezonu", "son_desc":"Oğul (12): qulaqcıq, yaşıl köynək", "bg":["#FFF0D6","#F2C35E"], "ink":"#5A3A0A",
+  "dad":{"skin":"#F0C29C","hair":"#6B4A32","hairstyle":"bald","beard":"stubble","beard_c":"#6B4A32","shirt":"#9AB8D8","overalls":"#2F5F8F","pants":"#2F5F8F","happy_eyes":true},
+  "son":{"skin":"#F0C29C","hair":"#8A5A32","hairstyle":"side","headphones":"#E8553B","shirt":"#3E9B5A","pants":"#2A2F3A","shoes":"#E8553B"}},
+ {"name":"Mehriban qıvrım", "dad_desc":"Ata: qıvrım saç, dəyirmi eynək, sviter", "son_desc":"Oğul (8): qıvrım saç, şapka", "bg":["#FBE3E8","#E9A3B5"], "ink":"#5A1E2E",
+  "dad":{"skin":"#A8714C","hair":"#2A1A10","hairstyle":"curly","glasses":"#2A1A10","beard":"stubble","beard_c":"#2A1A10","shirt":"#E07A5F","collar":"#F4E9D8","pants":"#3D405B"},
+  "son":{"skin":"#A8714C","hair":"#2A1A10","hairstyle":"curly","beanie":"#2A9D8F","shirt":"#F2CC8F","pants":"#3D405B","shoes":"#E07A5F"}}
+]
