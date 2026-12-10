@@ -1,0 +1,31 @@
+{
+  "voice_id": "WRSvXybLtJXts0mRPBJJ",
+  "stability": 0.5,
+  "style": "Photorealistic, warm natural light, cozy modest home, shallow depth of field, shot on a 35mm lens, documentary stock-footage look, no text, no logos, no faces",
+  "scenes": [
+    {"id": "s1", "step": "", "title": "Damcılayan kran", "tool": "",
+     "image": "Close-up of a chrome kitchen faucet with a single water drop falling into a white ceramic sink, soft morning window light, cozy kitchen",
+     "text": "[warmly] Salam, balam. Gəl, otur yanımda. Bu gün sənə damcılayan kranı necə düzəltməyi göstərəcəm. Narahat olma, çətin deyil. Birlikdə edəcəyik."},
+    {"id": "s2", "step": "", "title": "Lazım olacaq", "tool": "Tənzimlənən açar · Otvyortka · Parça · Yeni prokladka",
+     "image": "Top-down view of tools neatly laid on a wooden kitchen counter: an adjustable wrench, a flathead and a Phillips screwdriver, a folded cotton cloth, and a few new black rubber faucet washers",
+     "text": "Bizə lazım olacaq: bir açar, bir otvyortka, bir parça, bir də yeni rezin prokladka."},
+    {"id": "s3", "step": "1", "title": "Suyu bağla", "tool": "Lavabonun altındakı ventil",
+     "image": "Under a kitchen sink cabinet, close-up of a small chrome water shut-off valve on a pipe, a man's hand gripping the valve handle to turn it, warm light",
+     "text": "Birinci addım. Lavabonun altındakı kiçik ventili tap və bağla. Suyu kəsmədən heç vaxt başlama, yoxsa hər yer su olar. [chuckles]"},
+    {"id": "s4", "step": "2", "title": "Deşiyi ört", "tool": "Parça",
+     "image": "A folded cotton cloth placed over the drain hole of a white kitchen sink, close-up, soft light",
+     "text": "İkinci addım. Lavabonun deşiyini parça ilə ört. Kiçik vintlər düşüb itməsin."},
+    {"id": "s5", "step": "3", "title": "Qulpu çıxart", "tool": "Otvyortka",
+     "image": "Close-up of a screwdriver removing the screw on top of a chrome faucet handle, the small decorative cap already removed and lying on the counter",
+     "text": "Üçüncü addım. Kranın qulpunun üstündəki qapağı götür. Altındakı vinti otvyortka ilə aç və qulpu çıxart."},
+    {"id": "s6", "step": "4", "title": "Köhnə prokladkanı çıxart", "tool": "Tənzimlənən açar",
+     "image": "Macro shot of an old, worn, cracked black rubber faucet washer held in an open palm next to a disassembled faucet valve stem on a wooden counter",
+     "text": "Dördüncü addım. İçəridəki hissəni açarla burax və köhnə prokladkanı çıxart. Bax, gördün? Köhnəlib, sərtləşib. Damcının səbəbi budur."},
+    {"id": "s7", "step": "5", "title": "Təzəsini tax", "tool": "Yeni prokladka",
+     "image": "Close-up of a brand new black rubber washer being fitted onto a faucet valve stem, clean metal parts, warm light",
+     "text": "Beşinci addım. Köhnəni mağazaya apar, eynisini al. Təzəsini yerinə tax və hər şeyi tərsinə yığ."},
+    {"id": "s8", "step": "", "title": "Hazırdır!", "tool": "",
+     "image": "A clean chrome kitchen faucet with no water dripping, dry white sink, a small plant on the windowsill, golden hour sunlight, peaceful mood",
+     "text": "Axırda ventili aç və yoxla. Damcı yoxdur? [warmly] Afərin sənə. Gördün? Bacardın. Mən səninlə fəxr edirəm."}
+  ]
+}

@@ -1,0 +1,29 @@
+name: dad-sample
+# One-off sample for a possible "Dad, how do I?" channel. Runs only on its own branch; does not touch the main pipeline.
+on:
+  push:
+    branches: [claude/project-thread-oq3t2i]
+    paths: [tools/dad_sample/build.py, tools/dad_sample/scenes.json, .github/workflows/dad-sample.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: pip install -q requests pillow
+      - run: python -u tools/dad_sample/build.py
+      - name: Commit results back (also partial ones, so a re-run never pays twice)
+        if: always()
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -f tools/dad_sample/out || true
+          git commit -m "dad-sample: results" || exit 0
+          git push
