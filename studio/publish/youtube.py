@@ -85,6 +85,24 @@ def find_existing(yt, episode_id: str, max_items: int = 50) -> str | None:
     return None
 
 
+CUSTOM_THUMBS = Path(__file__).resolve().parents[2] / "assets" / "custom_thumbnails"
+
+
+def custom_thumbnail(text: str) -> Path | None:
+    """Owner-made thumbnail whose keywords (assets/custom_thumbnails/map.json) appear in `text`, else None."""
+    import json
+
+    try:
+        mapping = json.loads((CUSTOM_THUMBS / "map.json").read_text())
+    except (OSError, ValueError):
+        return None
+    low = (text or "").lower()
+    for name, words in mapping.items():
+        if not name.startswith("_") and any(w in low for w in words) and (CUSTOM_THUMBS / name).exists():
+            return CUSTOM_THUMBS / name
+    return None
+
+
 def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg: dict, publish_at_utc: str | None, log=print) -> str:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -132,6 +150,10 @@ def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg:
     ep.youtube_video_id = vid
     state.put(ep)
     log(f"   uploaded {vid} ({'scheduled ' + publish_at_utc if status.get('publishAt') else 'private'})")
+    custom = custom_thumbnail(ep.person)
+    if custom:
+        log(f"   using owner-made thumbnail {custom.name}")
+        thumb = custom
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
     except HttpError as e:  # custom thumbnails need a verified channel (phone verification)

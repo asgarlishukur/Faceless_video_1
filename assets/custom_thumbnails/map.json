@@ -1,0 +1,7 @@
+{
+  "_doc": "Hand-made thumbnails from the channel owner (1280x720 JPG). Keywords are matched (lowercase) against the episode person / video title. The upload step uses these instead of the generated thumbnail; tools/apply_custom_thumbnails.py sets them on videos already on YouTube.",
+  "escobar.jpg": ["escobar", "eskobar"],
+  "el-chapo.jpg": ["chapo", "çapo", "guzman", "guzmán"],
+  "griselda.jpg": ["griselda", "qriselda"],
+  "magellan.jpg": ["magellan", "macellan", "magelan", "magalhães", "magallanes"]
+}
