@@ -66,9 +66,9 @@ def close(step, t, dur):
     z=lerp(1.0,1.06,ease(t/dur))
     o=[collar()]
     if step==1:   # tie drops on neck
-        k=ease(t/1.6); dy=lerp(-700,0,k)
+        k=ease(t/1.2); dy=lerp(-380,0,k)
         o+= [neck_band() if k>.95 else '', narrow_end(1030,330+dy,-4), wide_end(890,330+dy,4,700), collar_flaps()]
-        a=ease((t-1.8)/.5)
+        a=ease((t-1.3)/.4)
         o.append(f'<g opacity="{a}" font-family="Nunito" font-weight="800" font-size="40"><text x="560" y="780" fill="#2B4C9B">Enli uc →</text><text x="1110" y="640" fill="#2B4C9B">← Dar uc</text></g>')
     elif step==2: # cross over then wrap behind
         k1=ease(t/2.0); k2=ease((t-2.4)/2.0)
