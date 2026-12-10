@@ -1,6 +1,7 @@
 import sys, math, json, subprocess
 sys.path.insert(0,'.')
 import chars
+import tie2
 from chars import svg, DAD, dark
 from gen_lib import head
 W,H=1920,1080
@@ -112,8 +113,10 @@ def frame(name, t, dur, idx):
         tt=t-(dur-3.2)
         return wide(tt,3.2,ties=True,zoom=(1.12,1.0))
     step=idx
-    body=close(step,t,dur)
-    a=ease(t/.4)
+    cd=dur-3.2 if name=='t5' else dur
+    z=lerp(1.42,1.5,ease(t/dur))
+    body=f'<g transform="translate(960 560) scale({z}) translate(-960 -600)">'+tie2.frame(step,t,cd)+'</g>'+son_inset(t)
+    a=ease((t-.3)/.3)
     return body+BADGE(step,STEPS[step-1][1],a)+pill('Alət: qalstuk, güzgü' if step==1 else 'Yavaş-yavaş, tələsmə', a)
 
 if __name__=='__main__':
