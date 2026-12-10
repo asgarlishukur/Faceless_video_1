@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/></pattern>
+ <pattern id="grid2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/></pattern>
+ <filter id="chalk"><feTurbulence baseFrequency=".8" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+ <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#FFD166"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#123A63"/>
+<rect width="1920" height="1080" fill="url(#grid)"/><rect width="1920" height="1080" fill="url(#grid2)"/>
+<g filter="url(#chalk)" fill="none" stroke="#EAF4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <!-- exploded faucet, vertical axis -->
+ <path d="M960 150 V1000" stroke-dasharray="14 14" stroke-opacity=".35" stroke-width="3"/>
+ <!-- handle -->
+ <rect x="860" y="170" width="200" height="60" rx="18"/><path d="M900 200 H1020" stroke-opacity=".4"/>
+ <!-- screw -->
+ <path d="M960 270 V350"/><path d="M940 270 H980"/><path d="M950 290 L970 300 M950 310 L970 320 M950 330 L970 340" stroke-width="3"/>
+ <!-- stem / cartridge -->
+ <rect x="915" y="390" width="90" height="170" rx="10"/><path d="M915 430 H1005 M915 470 H1005 M915 510 H1005" stroke-width="3"/><rect x="935" y="370" width="50" height="20"/>
+ <!-- washer highlighted -->
+ <ellipse cx="960" cy="610" rx="70" ry="22" stroke="#FFD166" stroke-width="7"/><ellipse cx="960" cy="610" rx="26" ry="8" stroke="#FFD166"/>
+ <!-- body -->
+ <path d="M880 680 H1040 V900 H880Z"/><path d="M1040 720 H1260 Q1320 720 1320 780 V820" /><path d="M1040 780 H1240 Q1260 780 1260 800 V820"/>
+ <path d="M860 900 H1060 V940 H860Z"/>
+ <path d="M1290 860 q-14 26 0 36 q14 -10 0 -36Z" stroke="#7FD4FF"/>
+</g>
+<!-- labels -->
+<g font-family="Nunito" font-weight="800" fill="#EAF4FF" font-size="38">
+ <path d="M1070 200 H1300" stroke="#FFD166" stroke-width="3" marker-end="url(#ar)" transform="rotate(180 1185 200)"/><text x="1310" y="212">A · Qulp</text>
+ <path d="M990 310 H1300" stroke="#FFD166" stroke-width="3" marker-end="url(#ar)" transform="rotate(180 1145 310)"/><text x="1310" y="322">B · Vint</text>
+ <path d="M1015 470 H1300" stroke="#FFD166" stroke-width="3" marker-end="url(#ar)" transform="rotate(180 1157 470)"/><text x="1310" y="482">C · Kartuş / mil</text>
+ <path d="M1040 610 H1300" stroke="#FFD166" stroke-width="3" marker-end="url(#ar)" transform="rotate(180 1170 610)"/><text x="1310" y="622" fill="#FFD166">D · Rezin prokladka</text>
+ <text x="1310" y="665" font-size="28" font-weight="600" fill="#FFD166">← damcının səbəbi budur</text>
+</g>
+<!-- dad character, line-art pointer -->
+<g fill="none" stroke="#EAF4FF" stroke-width="6" stroke-linecap="round" filter="url(#chalk)" transform="translate(300 300)">
+ <circle cx="150" cy="120" r="70"/><path d="M120 150 Q150 172 180 150"/><circle cx="125" cy="110" r="5" fill="#EAF4FF"/><circle cx="175" cy="110" r="5" fill="#EAF4FF"/>
+ <path d="M90 90 Q150 30 210 90" stroke-width="10"/>
+ <path d="M150 190 V480"/><path d="M95 260 Q150 230 205 260 L215 470 H85Z" stroke-opacity=".55"/><path d="M150 300 L330 200"/><path d="M150 300 L70 420"/><path d="M150 480 L90 640 M150 480 L210 640"/>
+ <path d="M330 200 L520 150" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 10" marker-end="url(#ar)"/>
+ 
+</g>
+<g font-family="Nunito" font-weight="800">
+ <rect x="70" y="60" width="760" height="150" rx="16" fill="none" stroke="#FFD166" stroke-width="4"/>
+ <text x="100" y="118" font-size="38" fill="#FFD166">4-CÜ ADDIM</text>
+ <text x="100" y="180" font-size="56" fill="#EAF4FF">Köhnə prokladkanı çıxart</text>
+ <text x="100" y="1020" font-size="38" fill="#EAF4FF">Alət: <tspan fill="#FFD166">tənzimlənən açar</tspan></text>
+ <text x="1860" y="1050" font-size="30" fill="#EAF4FF" opacity=".6" text-anchor="end">Üslub 3 · Mavi çertyoj (izah sxemi)</text>
+</g>
+</svg>

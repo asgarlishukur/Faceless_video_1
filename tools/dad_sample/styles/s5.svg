@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+ <radialGradient id="skin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFD9B8"/><stop offset=".6" stop-color="#F0AE82"/><stop offset="1" stop-color="#C97A52"/></radialGradient>
+ <radialGradient id="skin2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E7B48C"/><stop offset=".6" stop-color="#B8784F"/><stop offset="1" stop-color="#7F4D30"/></radialGradient>
+ <radialGradient id="beard" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#B07A52"/><stop offset="1" stop-color="#5E3B22"/></radialGradient>
+ <radialGradient id="shirt" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#7FB6FF"/><stop offset="1" stop-color="#2C5FB8"/></radialGradient>
+ <radialGradient id="hood" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#E0A21B"/></radialGradient>
+ <radialGradient id="valve" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF9A8A"/><stop offset=".5" stop-color="#E5483B"/><stop offset="1" stop-color="#9E2219"/></radialGradient>
+ <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E99A3"/><stop offset=".4" stop-color="#F4F7FA"/><stop offset="1" stop-color="#6B7680"/></linearGradient>
+ <linearGradient id="pipeh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E99A3"/><stop offset=".4" stop-color="#F4F7FA"/><stop offset="1" stop-color="#6B7680"/></linearGradient>
+ <radialGradient id="inside" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#5A4636"/><stop offset="1" stop-color="#1E1610"/></radialGradient>
+ <radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#inside)"/>
+<!-- pipes -->
+<rect x="1180" y="0" width="70" height="560" fill="url(#pipe)"/>
+<path d="M1215 560 Q1215 660 1320 660 H1920" stroke="url(#pipeh)" stroke-width="70" fill="none"/>
+<rect x="1420" y="0" width="56" height="900" fill="url(#pipe)"/>
+<!-- valve -->
+<g filter="url(#soft)">
+ <rect x="1160" y="460" width="110" height="80" rx="20" fill="url(#pipe)"/>
+ <ellipse cx="1215" cy="430" rx="110" ry="80" fill="url(#valve)"/>
+ <ellipse cx="1190" cy="400" rx="40" ry="18" fill="#fff" opacity=".45"/>
+</g>
+<!-- flashlight beam -->
+<path d="M620 760 L1500 250 L1600 700Z" fill="url(#beam)"/>
+<!-- DAD: chubby, bald, big round beard, lying under sink, arm up -->
+<g filter="url(#soft)">
+ <ellipse cx="1050" cy="980" rx="430" ry="200" fill="url(#shirt)"/>
+ <path d="M1180 860 Q1240 700 1200 520" stroke="url(#shirt)" stroke-width="120" fill="none" stroke-linecap="round"/>
+ <circle cx="1205" cy="500" r="64" fill="url(#skin)"/>
+ <circle cx="900" cy="700" r="190" fill="url(#skin)"/>
+ <ellipse cx="900" cy="830" rx="200" ry="150" fill="url(#beard)"/>
+ <ellipse cx="860" cy="560" rx="70" ry="22" fill="#fff" opacity=".35"/>
+ <ellipse cx="840" cy="700" rx="16" ry="22" fill="#2A1A10"/><ellipse cx="960" cy="700" rx="16" ry="22" fill="#2A1A10"/>
+ <circle cx="846" cy="692" r="5" fill="#fff"/><circle cx="966" cy="692" r="5" fill="#fff"/>
+ <path d="M810 655 q30 -18 60 0 M930 655 q30 -18 60 0" stroke="#5E3B22" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <ellipse cx="900" cy="750" rx="34" ry="28" fill="#E59570"/>
+ <path d="M860 800 Q900 830 940 800" stroke="#3A2414" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <circle cx="780" cy="770" r="24" fill="#FF8C7A" opacity=".35"/><circle cx="1020" cy="770" r="24" fill="#FF8C7A" opacity=".35"/>
+</g>
+<!-- KID: small, hoodie, holding flashlight, left -->
+<g filter="url(#soft)" transform="translate(300 520)">
+ <ellipse cx="200" cy="480" rx="230" ry="170" fill="url(#hood)"/>
+ <circle cx="200" cy="230" r="170" fill="url(#hood)"/>
+ <circle cx="200" cy="250" r="130" fill="url(#skin2)"/>
+ <path d="M80 220 Q100 110 200 110 Q300 110 320 220 Q270 160 200 165 Q130 160 80 220Z" fill="#2A1A10"/>
+ <ellipse cx="160" cy="260" rx="14" ry="19" fill="#1A0F08"/><ellipse cx="250" cy="255" rx="14" ry="19" fill="#1A0F08"/>
+ <circle cx="165" cy="252" r="5" fill="#fff"/><circle cx="255" cy="247" r="5" fill="#fff"/>
+ <path d="M180 320 Q205 340 230 318" stroke="#4A2614" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <rect x="330" y="200" width="70" height="140" rx="20" fill="#3D3D44" transform="rotate(-60 365 270)"/>
+ <ellipse cx="320" cy="240" rx="16" ry="30" fill="#FFF6C8" transform="rotate(30 320 240)"/>
+ <circle cx="310" cy="330" r="40" fill="url(#skin2)"/>
+</g>
+<!-- rotate arrow -->
+<path d="M1340 360 A130 110 0 0 1 1330 520" stroke="#FFE07A" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M1300 520 L1335 545 L1355 505Z" fill="#FFE07A"/>
+<g font-family="Baloo">
+ <circle cx="140" cy="130" r="62" fill="url(#valve)"/><text x="140" y="160" font-size="80" fill="#fff" text-anchor="middle">1</text>
+ <text x="230" y="115" font-size="42" fill="#FFE07A">1-Cİ ADDIM</text>
+ <text x="230" y="180" font-size="70" fill="#fff">Ventili sağa çevir</text>
+ <rect x="1420" y="900" width="430" height="80" rx="40" fill="#000" opacity=".55"/><text x="1635" y="955" font-size="44" fill="#fff" text-anchor="middle">Lazım: əl fənəri 🔦</text>
+ <text x="80" y="1050" font-family="Nunito" font-weight="800" font-size="30" fill="#fff" opacity=".6">Üslub 5 · Yumşaq 3D / plastilin</text>
+</g>
+</svg>

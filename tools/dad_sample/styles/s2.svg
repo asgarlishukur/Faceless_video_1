@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+ <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="10" stdDeviation="7" flood-color="#3b2a1a" flood-opacity=".35"/></filter>
+ <filter id="rough"><feTurbulence baseFrequency=".03" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+</defs>
+<g filter="url(#paper)">
+<rect width="1920" height="1080" fill="#F3E6CF"/>
+<g filter="url(#rough)">
+<!-- tile wall layers -->
+<g filter="url(#sh)" fill="#CFE3DA">
+ <rect x="0" y="0" width="1920" height="700"/></g>
+<g fill="#BFD8CD" filter="url(#sh)">
+ <rect x="40" y="40" width="200" height="140" rx="6"/><rect x="260" y="40" width="200" height="140" rx="6"/><rect x="1460" y="40" width="200" height="140" rx="6"/><rect x="1680" y="40" width="200" height="140" rx="6"/>
+ <rect x="150" y="200" width="200" height="140" rx="6"/><rect x="1570" y="200" width="200" height="140" rx="6"/><rect x="40" y="360" width="200" height="140" rx="6"/><rect x="1680" y="360" width="200" height="140" rx="6"/></g>
+<!-- sink basin big close-up -->
+<path d="M200 760 Q960 640 1720 760 L1640 1080 H280Z" fill="#FBFBF7" filter="url(#sh)"/>
+<path d="M330 800 Q960 720 1590 800 L1530 1080 H390Z" fill="#E3E7E6"/>
+<!-- faucet big -->
+<g filter="url(#sh)">
+ <rect x="880" y="420" width="160" height="380" rx="30" fill="#B9C3C9"/>
+ <rect x="905" y="420" width="40" height="380" rx="20" fill="#E9EEF0"/>
+ <path d="M960 450 Q960 300 1150 300 H1260 Q1320 300 1320 360 V420" stroke="#B9C3C9" stroke-width="110" fill="none" stroke-linecap="round"/>
+ <path d="M940 420 Q950 330 1140 330 H1230" stroke="#E9EEF0" stroke-width="26" fill="none" stroke-linecap="round"/>
+ <!-- handle (removed, lying) -->
+ <rect x="1420" y="720" width="240" height="70" rx="35" fill="#C76B4A" transform="rotate(-12 1540 755)"/>
+ <ellipse cx="960" cy="410" rx="110" ry="40" fill="#9AA6AD"/>
+ <rect x="935" y="360" width="50" height="60" rx="10" fill="#7C878E"/><rect x="948" y="345" width="24" height="24" rx="4" fill="#5A6369"/>
+</g>
+<path d="M1320 470 q-22 40 0 56 q22 -16 0 -56Z" fill="#5FA8D3" filter="url(#sh)"/>
+<!-- dad's hand with screwdriver (close-up, cut-out) -->
+<g filter="url(#sh)">
+ <path d="M500 250 L860 330 L870 400 L480 360Z" fill="#6E8B5E"/>
+ <path d="M520 260 L560 270 L540 370 L500 365Z" fill="#5C764E"/>
+ <path d="M860 300 q60 -10 80 30 q10 40 -30 70 l-60 -10Z" fill="#E0A982"/>
+ <rect x="880" y="320" width="80" height="22" rx="10" fill="#E0A982" transform="rotate(20 900 330)"/>
+ <rect x="900" y="230" width="34" height="110" rx="14" fill="#F2C14E" transform="rotate(25 917 285)"/>
+ <rect x="938" y="320" width="10" height="70" fill="#8D969C" transform="rotate(25 917 285)"/>
+</g>
+<!-- girl peeking, right side (pigtails) -->
+<g filter="url(#sh)" transform="translate(1500 380)">
+ <circle cx="180" cy="120" r="115" fill="#8B5A3C"/>
+ <circle cx="62" cy="40" r="42" fill="#2C1C14"/><circle cx="298" cy="40" r="42" fill="#2C1C14"/>
+ <path d="M70 110 Q80 10 180 8 Q280 10 290 110 Q240 60 180 62 Q120 60 70 110Z" fill="#2C1C14"/>
+ <circle cx="140" cy="130" r="13" fill="#1E120C"/><circle cx="220" cy="130" r="13" fill="#1E120C"/>
+ <circle cx="145" cy="125" r="4" fill="#fff"/><circle cx="225" cy="125" r="4" fill="#fff"/>
+ <ellipse cx="180" cy="180" rx="18" ry="22" fill="#5A2E1E"/>
+ <circle cx="110" cy="165" r="16" fill="#C9705A" opacity=".5"/><circle cx="250" cy="165" r="16" fill="#C9705A" opacity=".5"/>
+ <path d="M60 230 Q180 200 300 230 V320 H60Z" fill="#E07A5F"/>
+</g>
+<!-- screw lying on sink -->
+<g filter="url(#sh)"><rect x="700" y="860" width="60" height="16" rx="6" fill="#8D969C" transform="rotate(-20 730 868)"/><circle cx="690" cy="875" r="14" fill="#6E777C"/></g>
+</g>
+<!-- labels as paper tags -->
+<g filter="url(#sh)"><rect x="70" y="70" width="560" height="190" rx="10" fill="#FFF8EA" transform="rotate(-2 350 165)"/></g>
+<text x="110" y="140" font-family="Baloo" font-size="56" fill="#C76B4A" transform="rotate(-2 350 165)">3-cü addım</text>
+<text x="110" y="215" font-family="Baloo" font-size="66" fill="#3B2A1A" transform="rotate(-2 350 165)">Qulpu çıxart</text>
+<g filter="url(#sh)"><rect x="90" y="930" width="420" height="90" rx="10" fill="#F2C14E" transform="rotate(2 300 975)"/></g>
+<text x="130" y="992" font-family="Baloo" font-size="50" fill="#3B2A1A" transform="rotate(2 300 975)">🪛 Otvyortka</text>
+<text x="1860" y="1050" font-family="Nunito" font-weight="800" font-size="30" fill="#3B2A1A" opacity=".6" text-anchor="end">Üslub 2 · Kağız kəsmə (yaxın kadr)</text>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="4" fill="#264653" opacity=".22"/></pattern>
+ <pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3" fill="#fff" opacity=".25"/></pattern>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2"/><feColorMatrix values="0 0 0 0 .15 0 0 0 0 .27 0 0 0 0 .33 0 0 0 .12 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="#F4E9D8"/>
+<!-- sunburst -->
+<g transform="translate(1250 520)" fill="#E9C46A" opacity=".55">
+ <path d="M0 0 L-80 -700 L80 -700Z"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(30)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(60)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(90)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(120)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(150)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(180)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(210)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(240)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(270)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(300)"/><path d="M0 0 L-80 -700 L80 -700Z" transform="rotate(330)"/>
+</g>
+<circle cx="1250" cy="520" r="300" fill="#2A9D8F"/><circle cx="1250" cy="520" r="300" fill="url(#dots2)"/>
+<rect x="0" y="880" width="1920" height="200" fill="#264653"/><rect x="0" y="880" width="1920" height="200" fill="url(#dots2)"/>
+<!-- DAD medium shot -->
+<g transform="translate(1000 230)">
+ <path d="M40 650 Q250 520 460 650 V660 H40Z" fill="#E76F51"/>
+ <path d="M60 520 Q250 440 440 520 L470 660 H30Z" fill="#E76F51"/><path d="M60 520 Q250 440 440 520 L470 660 H30Z" fill="url(#dots)"/>
+ <path d="M170 480 L250 640 L330 480Z" fill="#F4E9D8"/><path d="M230 520 h40 l-10 120 h-20z" fill="#264653"/>
+ <!-- apron straps -->
+ <path d="M150 500 L190 660 M350 500 L310 660" stroke="#264653" stroke-width="22"/>
+ <!-- raised arm holding washer -->
+ <path d="M420 520 Q520 420 520 260" stroke="#E76F51" stroke-width="90" fill="none" stroke-linecap="round"/>
+ <path d="M520 360 Q540 300 520 260" stroke="#E2A57A" stroke-width="70" fill="none" stroke-linecap="round"/>
+ <circle cx="520" cy="200" r="56" fill="none" stroke="#264653" stroke-width="26"/>
+ <circle cx="520" cy="230" r="44" fill="#E2A57A"/>
+ <g stroke="#E9C46A" stroke-width="8" stroke-linecap="round"><path d="M520 110 V80 M600 140 L625 120 M440 140 L415 120 M610 205 H640 M400 205 H430"/></g>
+ <!-- head -->
+ <rect x="215" y="380" width="70" height="80" fill="#D6956A"/>
+ <path d="M150 260 Q150 160 250 160 Q350 160 350 260 V330 Q350 440 250 440 Q150 440 150 330Z" fill="#E2A57A"/>
+ <path d="M150 260 V200 Q150 130 250 130 Q350 130 350 200 V260 H330 V200 H170 V260Z" fill="#264653"/>
+ <rect x="150" y="125" width="200" height="40" fill="#264653"/>
+ <ellipse cx="140" cy="300" rx="20" ry="34" fill="#D6956A"/>
+ <path d="M275 280 q30 -16 50 0" stroke="#264653" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M190 280 q30 -16 50 0" stroke="#264653" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <path d="M190 360 Q250 330 320 360 Q300 384 255 372 Q215 384 190 360Z" fill="#264653"/>
+ <path d="M215 395 Q255 418 295 395" stroke="#9C4A33" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <path d="M255 290 Q245 330 262 336" stroke="#C47E55" stroke-width="7" fill="none" stroke-linecap="round"/>
+</g>
+<!-- TEEN with glasses, left, looking up -->
+<g transform="translate(520 470)">
+ <path d="M30 420 Q170 330 310 420 V420 H30Z" fill="#2A9D8F"/><path d="M40 330 Q170 280 300 330 L320 420 H20Z" fill="#2A9D8F"/><path d="M40 330 Q170 280 300 330 L320 420 H20Z" fill="url(#dots)"/>
+ <rect x="140" y="230" width="60" height="70" fill="#8A5A3B"/>
+ <ellipse cx="170" cy="170" rx="105" ry="120" fill="#A56C47"/>
+ <path d="M65 150 Q60 40 170 40 Q280 40 275 150 Q250 90 200 100 Q140 70 65 150Z" fill="#1F2E33"/>
+ <g fill="none" stroke="#264653" stroke-width="9"><circle cx="135" cy="170" r="30"/><circle cx="220" cy="165" r="30"/><path d="M165 168 H190"/></g>
+ <circle cx="140" cy="160" r="8" fill="#264653"/><circle cx="225" cy="155" r="8" fill="#264653"/>
+ <ellipse cx="180" cy="240" rx="16" ry="12" fill="#6E3B24"/>
+</g>
+<g filter="url(#grain)"><rect width="1920" height="1080" fill="#fff"/></g>
+<!-- type -->
+<g font-family="Baloo">
+ <rect x="80" y="70" width="110" height="110" fill="#E76F51"/><text x="135" y="160" font-size="92" fill="#F4E9D8" text-anchor="middle">5</text>
+ <text x="215" y="115" font-size="44" fill="#E76F51">5-Cİ ADDIM</text>
+ <text x="215" y="180" font-size="74" fill="#264653">Təzəsini tax!</text>
+ <text x="80" y="1000" font-size="52" fill="#E9C46A">YENİ REZİN PROKLADKA</text>
+ <text x="1860" y="1050" font-family="Nunito" font-weight="800" font-size="30" fill="#F4E9D8" opacity=".7" text-anchor="end">Üslub 4 · Retro afişa (60-cı illər)</text>
+</g>
+</svg>

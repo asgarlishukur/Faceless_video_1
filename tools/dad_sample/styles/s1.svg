@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B8"/><stop offset="1" stop-color="#F7C98B"/></linearGradient>
+ <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3F4"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient>
+ <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA7B4"/><stop offset=".5" stop-color="#F2F6FA"/><stop offset="1" stop-color="#7D8A97"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#wall)"/>
+<!-- window -->
+<rect x="1060" y="120" width="520" height="380" rx="20" fill="#E8A65D"/>
+<rect x="1080" y="140" width="480" height="340" rx="10" fill="url(#win)"/>
+<circle cx="1440" cy="230" r="50" fill="#FFF3C4"/>
+<path d="M1080 420 Q1200 360 1320 410 T1560 400 V480 H1080Z" fill="#7BC47F"/>
+<rect x="1314" y="140" width="12" height="340" fill="#E8A65D"/><rect x="1080" y="304" width="480" height="12" fill="#E8A65D"/>
+<!-- plant -->
+<rect x="1110" y="470" width="60" height="50" rx="8" fill="#D9653B"/>
+<path d="M1140 470 C1100 420 1110 390 1140 380 C1170 390 1180 420 1140 470Z" fill="#3E9B5A"/><path d="M1140 470 C1180 440 1200 420 1215 430 C1200 465 1170 475 1140 470Z" fill="#56B06C"/>
+<!-- counter -->
+<rect x="0" y="600" width="1920" height="40" fill="#5B3A29"/>
+<rect x="0" y="640" width="1920" height="440" fill="#8C5A3C"/>
+<g fill="#7A4D33"><rect x="80" y="690" width="380" height="330" rx="16"/><rect x="520" y="690" width="380" height="330" rx="16"/><rect x="1500" y="690" width="380" height="330" rx="16"/></g>
+<g fill="#D7A86E"><rect x="430" y="830" width="14" height="60" rx="7"/><rect x="536" y="830" width="14" height="60" rx="7"/><rect x="1516" y="830" width="14" height="60" rx="7"/></g>
+<!-- open cabinet under sink -->
+<rect x="960" y="690" width="480" height="330" rx="16" fill="#2E1D14"/>
+<rect x="1150" y="690" width="40" height="200" fill="#B8C2CC"/><path d="M1150 890 q20 60 60 40 h120" stroke="#B8C2CC" stroke-width="40" fill="none"/>
+<circle cx="1260" cy="930" r="34" fill="#E2463C"/><rect x="1240" y="890" width="40" height="20" fill="#B8C2CC"/>
+<!-- sink + faucet -->
+<rect x="940" y="580" width="520" height="30" rx="12" fill="#DDE6EE"/>
+<rect x="1150" y="440" width="40" height="150" rx="16" fill="url(#chrome)"/>
+<path d="M1170 450 q0 -60 70 -60 h40 q20 0 20 30 v20" stroke="#C5D0DA" stroke-width="34" fill="none" stroke-linecap="round"/>
+<path d="M1300 470 q-14 26 0 36 q14 -10 0 -36Z" fill="#4FB3F0"/>
+<path d="M1300 530 q-10 18 0 26 q10 -8 0 -26Z" fill="#4FB3F0" opacity=".7"/>
+<!-- dad (wide shot, kneeling-ish, back-3/4) -->
+<g transform="translate(560 250)">
+ <ellipse cx="200" cy="740" rx="230" ry="26" fill="#000" opacity=".15"/>
+ <rect x="110" y="520" width="80" height="230" rx="30" fill="#2F4A7A"/><rect x="210" y="520" width="80" height="230" rx="30" fill="#2F4A7A"/>
+ <rect x="90" y="720" width="110" height="40" rx="18" fill="#3B2A20"/><rect x="200" y="720" width="110" height="40" rx="18" fill="#3B2A20"/>
+ <path d="M70 260 Q200 200 330 260 L350 560 H50Z" fill="#C8443A"/>
+ <g stroke="#9E2F28" stroke-width="10" opacity=".7"><path d="M110 240 V560 M200 215 V560 M290 240 V560 M60 330 H340 M55 430 H345"/></g>
+ <path d="M330 280 Q420 360 430 440" stroke="#C8443A" stroke-width="64" fill="none" stroke-linecap="round"/>
+ <circle cx="438" cy="452" r="30" fill="#E8B58C"/>
+ <path d="M440 440 l60 -40" stroke="#6C7A88" stroke-width="16" stroke-linecap="round"/><circle cx="508" cy="394" r="16" fill="none" stroke="#6C7A88" stroke-width="10"/>
+ <path d="M75 290 Q0 380 40 470" stroke="#C8443A" stroke-width="64" fill="none" stroke-linecap="round"/>
+ <rect x="170" y="170" width="60" height="70" rx="20" fill="#E8B58C"/>
+ <circle cx="200" cy="120" r="88" fill="#E8B58C"/>
+ <path d="M112 120 Q118 30 200 28 Q282 30 288 110 Q250 70 200 72 Q150 70 112 120Z" fill="#4A3426"/>
+ <path d="M118 130 Q130 240 200 245 Q270 240 282 130 Q260 175 200 178 Q140 175 118 130Z" fill="#5C4030"/>
+ <circle cx="168" cy="118" r="9" fill="#2B1D14"/><circle cx="232" cy="118" r="9" fill="#2B1D14"/>
+ <path d="M175 160 Q200 175 225 160" stroke="#E8B58C" stroke-width="8" fill="none" stroke-linecap="round"/>
+</g>
+<!-- kid -->
+<g transform="translate(250 470)">
+ <ellipse cx="120" cy="520" rx="130" ry="18" fill="#000" opacity=".15"/>
+ <rect x="70" y="350" width="50" height="160" rx="22" fill="#3C6E58"/><rect x="130" y="350" width="50" height="160" rx="22" fill="#3C6E58"/>
+ <rect x="60" y="495" width="70" height="28" rx="12" fill="#F2F2F2"/><rect x="125" y="495" width="70" height="28" rx="12" fill="#F2F2F2"/>
+ <path d="M50 200 Q125 160 200 200 L210 370 H40Z" fill="#F2B632"/>
+ <path d="M200 215 Q260 230 290 190" stroke="#F2B632" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="296" cy="184" r="20" fill="#C98B5E"/>
+ <path d="M52 215 Q20 290 50 340" stroke="#F2B632" stroke-width="40" fill="none" stroke-linecap="round"/>
+ <circle cx="125" cy="110" r="70" fill="#C98B5E"/>
+ <path d="M55 100 Q60 30 125 30 Q195 30 200 95 L240 100 Q240 80 200 75 Q180 20 125 22 Q60 22 50 100Z" fill="#2D6CDF"/>
+ <circle cx="150" cy="115" r="8" fill="#2B1D14"/><circle cx="195" cy="112" r="8" fill="#2B1D14"/>
+ <path d="M165 148 Q180 160 196 146" stroke="#7A4A2E" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+<!-- overlay -->
+<circle cx="142" cy="132" r="62" fill="#F5A623"/><text x="142" y="155" font-family="Nunito" font-weight="800" font-size="64" fill="#fff" text-anchor="middle">1</text>
+<text x="234" y="120" font-family="Nunito" font-weight="800" font-size="38" fill="#B5650B">1-Cİ ADDIM</text>
+<text x="234" y="172" font-family="Nunito" font-weight="800" font-size="50" fill="#3A2416">Suyu bağla</text>
+<rect x="80" y="960" width="560" height="76" rx="38" fill="#3A2416" opacity=".85"/><circle cx="124" cy="998" r="14" fill="#F5A623"/><text x="156" y="1012" font-family="Nunito" font-weight="600" font-size="38" fill="#fff">Lavabonun altındakı ventil</text>
+<text x="1860" y="1050" font-family="Nunito" font-weight="800" font-size="30" fill="#fff" opacity=".7" text-anchor="end">Üslub 1 · İsti düz vektor</text>
+</svg>
