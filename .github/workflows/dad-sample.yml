@@ -3,7 +3,7 @@ name: dad-sample
 on:
   push:
     branches: [claude/project-thread-oq3t2i]
-    paths: [tools/dad_sample/build.py, tools/dad_sample/scenes.json, .github/workflows/dad-sample.yml]
+    paths: [tools/dad_sample/build.py, tools/dad_sample/queries.json, tools/dad_sample/picks.json, tools/dad_sample/scenes.json, .github/workflows/dad-sample.yml]
 permissions:
   contents: write
 jobs:
@@ -19,11 +19,13 @@ jobs:
         with: {python-version: "3.12"}
       - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: pip install -q requests pillow
-      - run: python -u tools/dad_sample/build.py
+      - name: Search free photos (until picks.json exists), else build
+        run: |
+          if [ -f tools/dad_sample/picks.json ]; then python -u tools/dad_sample/build.py; else python -u tools/dad_sample/search.py; fi
       - name: Commit results back (also partial ones, so a re-run never pays twice)
         if: always()
         run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -f tools/dad_sample/out || true
+          git add -f tools/dad_sample/out ':!tools/dad_sample/out/cands/*_full.jpg' || true
           git commit -m "dad-sample: results" || exit 0
           git push
