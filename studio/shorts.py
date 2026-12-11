@@ -1,8 +1,11 @@
 """Vertical Shorts (1080x1920) cut from a finished episode: no new script, voice or render, only ffmpeg (free).
 
-Picks the N non-overlapping runs of whole scenes (25-58 s) with the most energy (swearing, "!!!", laughter), crops the
-16:9 video to 4:3 in the middle of a paper-textured vertical frame, puts the scene's headline on top and the hero's
-name below. Files are cached in <episode>/shorts/, so a re-run never redoes finished work.
+Picks the N non-overlapping runs of whole scenes (25-58 s): the writer's "how is that possible?!" picks first, else the
+most energetic runs. Owner rule 2026-12-11: every Short is one self-contained moment (whole scenes, never cut mid-thought,
+never "part 1 / part 2"), it ends where the viewer still wants the payoff, and it closes with a "the rest is in the full
+video" teaser (banner over the last seconds + a short end card). Crops the 16:9 video to 4:3 in the middle of a
+paper-textured vertical frame, puts the hook on top and the hero's name below. Files are cached in <episode>/shorts/,
+so a re-run never redoes finished work.
 """
 from __future__ import annotations
 
@@ -17,25 +20,47 @@ from PIL import Image
 SW, SH = 1080, 1920
 ENERGY = re.compile(r"!!!|!|ahaha|ayda+|bla+|bl[əe]t+|pox|skim|siktir|sikdiyim|göt|gijd[ıi]llax|dalbayob|pətənəy|"
                     r"şəlpəqulaq|cındır|zibil|bəhməz|gül düzüm", re.I)
+# a scene that ends on an open question / "but..." is a good place to stop: the payoff is in the full video
+CLIFF = re.compile(r"(\?|\.\.\.|…|:)\s*$|\b(amma|ancaq|lakin|sonra nə oldu|bilirsiz nə oldu|təsəvvür edin)\b[^.!?]*[.!?…]*\s*$", re.I)
+TEASER = "DAVAMI TAM VİDEODA!"
+TEASER_SUB = "KANALDA İZLƏ"
+BANNER_S = 3.0   # teaser banner over the last seconds of the clip
+TAIL_S = 1.6     # frozen end card after the clip
+
+
+def _cliff(text: str) -> bool:
+    return bool(CLIFF.search(text.strip()))
 
 
 def pick_windows(doc: dict, report: dict, n: int = 3, min_s: float = 25, max_s: float = 58) -> list[tuple[int, int]]:
     tl = report["timeline"]
     ids = [t["id"] for t in tl]
+    texts = {s["id"]: s["narration"]["text"] for s in doc["scenes"]}
+    last = len(tl) - 1
+
+    def best_end(i: int, fixed: int | None = None) -> int | None:
+        """Whole scenes from i; among the lengths that fit, end on a cliffhanger, never on the episode's last scene."""
+        if fixed is not None and fixed >= i and sum(t["duration"] for t in tl[i:fixed + 1]) <= max_s:
+            return fixed
+        dur, ends = 0.0, []
+        for j in range(i, len(tl)):
+            dur += tl[j]["duration"]
+            if dur > max_s:
+                break
+            if dur >= min_s and j < last:
+                ends.append((_cliff(texts.get(ids[j], "")), -abs(dur - 40), j))
+        return max(ends)[2] if ends else None
+
     picked: list[tuple[int, int]] = []
     for sh in doc.get("shorts") or []:  # the writer's "how is that possible?!" picks come first
         if sh.get("start_scene") not in ids:
             continue
         i = ids.index(sh["start_scene"])
-        j, dur = i, tl[i]["duration"]
-        while j + 1 < len(tl) and dur + tl[j + 1]["duration"] <= max_s and (dur < min_s or dur + tl[j + 1]["duration"] <= 45):
-            j += 1
-            dur += tl[j]["duration"]
-        if all(j < a or i > b for a, b in picked):
+        j = best_end(i, ids.index(sh["end_scene"]) if sh.get("end_scene") in ids else None)
+        if j is not None and all(j < a or i > b for a, b in picked):
             picked.append((i, j))
     if len(picked) >= n:
         return sorted(picked[:n])
-    texts = {s["id"]: s["narration"]["text"] for s in doc["scenes"]}
     score = [len(ENERGY.findall(texts.get(t["id"], ""))) for t in tl]
     cands = []
     for i in range(len(tl)):
@@ -45,8 +70,8 @@ def pick_windows(doc: dict, report: dict, n: int = 3, min_s: float = 25, max_s: 
             sc += score[j]
             if dur > max_s:
                 break
-            if dur >= min_s:
-                cands.append((sc / dur, i, j))
+            if dur >= min_s and j < last:
+                cands.append((sc / dur + (0.05 if _cliff(texts.get(ids[j], "")) else 0), i, j))
     cands.sort(reverse=True)
     out: list[tuple[int, int]] = list(picked)
     for _, i, j in cands:
@@ -70,7 +95,8 @@ def _headline_of(doc: dict, ids: list[str]) -> str:
     return ""
 
 
-def _frame_png(doc: dict, headline: str, hero: str, out: Path):
+def _frame_png(doc: dict, headline: str, hero: str, out: Path, teaser: bool = False):
+    """Background frame. teaser=True: same frame, but the bottom name tag becomes the 'DAVAMI TAM VİDEODA' banner."""
     from .render.draw import paper_sheet
     from .render.style import P, set_palette_override
     from .render.widgets import text_label
@@ -86,9 +112,27 @@ def _frame_png(doc: dict, headline: str, hero: str, out: Path):
 
     if headline:
         put(text_label(headline, "headline"), 330)
-    if hero:
+    if teaser:
+        put(text_label(TEASER, "headline"), 1540, SW - 80)
+        put(text_label(TEASER_SUB, "tag"), 1720)
+    elif hero:
         put(text_label(hero.upper(), "tag"), 1560)
     bg.save(out)
+
+
+def _end_card_png(doc: dict, hero: str, out: Path):
+    """Transparent overlay for the frozen last frame: dark veil + big teaser in the middle."""
+    from .render.style import set_palette_override
+    from .render.widgets import text_label
+
+    set_palette_override(doc.get("palette"), doc.get("theme"))
+    im = Image.new("RGBA", (SW, SH), (0, 0, 0, 150))
+    for txt, style_name, cy in (("DAVAMI", "headline", 820), ("TAM VİDEODA!", "headline", 980), (TEASER_SUB, "tag", 1160)):
+        lab = text_label(txt, style_name)
+        if lab.width > SW - 80:
+            lab = lab.resize((SW - 80, int(lab.height * (SW - 80) / lab.width)), Image.LANCZOS)
+        im.alpha_composite(lab, (int((SW - lab.width) / 2), int(cy - lab.height / 2)))
+    im.save(out)
 
 
 def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
@@ -109,19 +153,25 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
         start, dur = tl[i]["start"], sum(t["duration"] for t in tl[i:j + 1])
         titles = {sh.get("start_scene"): sh.get("title") for sh in doc.get("shorts") or []}
         headline = (titles.get(ids[0]) or "").upper() or _headline_of(doc, ids)
-        dst = out_dir / f"short{k}.mp4"
-        info = {"n": k, "mp4": str(dst), "start": round(start, 2), "duration": round(dur, 2), "scenes": ids, "headline": headline,
+        dst = out_dir / f"short{k}-teaser.mp4"  # new name: Shorts cut before the 2026-12-11 teaser rule are not reused
+        info = {"n": k, "mp4": str(dst), "start": round(start, 2), "duration": round(dur + TAIL_S, 2), "scenes": ids, "headline": headline,
                 "text": " ".join(s["narration"]["text"] for s in doc["scenes"] if s["id"] in ids)}
         if not (dst.exists() and dst.stat().st_size > 200_000):
-            png = out_dir / f"short{k}_frame.png"
+            png, tpng, card = (out_dir / f"short{k}_{x}.png" for x in ("frame", "teaser", "card"))
             _frame_png(doc, headline, hero, png)
-            fade = max(0.0, dur - 0.35)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(png), "-ss", f"{start:.3f}", "-t", f"{dur:.3f}",
-                            "-i", str(mp4), "-filter_complex",
-                            "[1:v]crop=1440:1080:240:0,scale=1080:810[v];[0:v][v]overlay=0:560:shortest=1,format=yuv420p[o];"
-                            f"[1:a]afade=t=out:st={fade:.2f}:d=0.35[a]",
+            _frame_png(doc, headline, hero, tpng, teaser=True)
+            _end_card_png(doc, hero, card)
+            fade, ban = max(0.0, dur - 0.35), max(0.0, dur - BANNER_S)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(png), "-loop", "1", "-i", str(tpng),
+                            "-loop", "1", "-i", str(card), "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(mp4), "-filter_complex",
+                            "[3:v]crop=1440:1080:240:0,scale=1080:810,fps=30,setpts=PTS-STARTPTS[v];"
+                            f"[0:v][1:v]overlay=0:0:enable='gte(t,{ban:.2f})'[bg];"
+                            "[bg][v]overlay=0:560:shortest=1,format=yuv420p,"
+                            f"tpad=stop_mode=clone:stop_duration={TAIL_S}[c];"
+                            f"[c][2:v]overlay=0:0:enable='gte(t,{dur:.2f})',format=yuv420p[o];"
+                            f"[3:a]afade=t=out:st={fade:.2f}:d=0.35,apad=pad_dur={TAIL_S}[a]",
                             "-map", "[o]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                            "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(dst)], check=True)
+                            "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)], check=True)
             log(f"   short {k}: {dur:.0f}s from {start:.0f}s ({ids[0]}..{ids[-1]}) {headline!r}")
         shorts.append(info)
     (out_dir / "shorts.json").write_text(json.dumps(shorts, ensure_ascii=False, indent=1))
@@ -133,11 +183,14 @@ def short_metadata(doc: dict, info: dict, main_video_id: str | None, lang: str =
 
     hero = next(iter(doc["cast"].values()))["name"].split(" (")[0] if doc.get("cast") else ""
     head = (info["headline"] or doc.get("title", "")).strip().rstrip("!") or hero
-    title = f"{hero}: {head.capitalize() if head.isupper() else head}"[:90] + " #shorts"
+    if head.isupper():  # Azerbaijani-aware lower case: I -> ı, İ -> i (str.lower gave "qaçiş")
+        low = head.replace("I", "ı").replace("İ", "i").lower()
+        head = ("İ" if low[0] == "i" else "I" if low[0] == "ı" else low[0].upper()) + low[1:]
+    title = f"{hero}: {head}"[:90] + " #shorts"
     base = build_metadata(doc, {"timeline": [{"id": s["id"], "start": 0.0} for s in doc["scenes"]]}, lang)
     lines = [doc.get("title", "")]
     if main_video_id:
-        lines.append(f"Tam video: https://youtu.be/{main_video_id}")
+        lines.append(f"👉 Davamı tam videoda: https://youtu.be/{main_video_id}")
     lines += ["", " ".join(["#shorts"] + base["hashtags"][:10])]
     tags = [t for t in base["tags"] if not t.startswith("ep-")][:12] + ["shorts", f"ep-{doc['episode_id']}-short{info['n']}"]
     return {"title": title, "description": "\n".join(lines), "tags": tags}

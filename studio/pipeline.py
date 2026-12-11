@@ -287,8 +287,11 @@ class Studio:
                 done[key] = youtube.upload_short(Path(info["mp4"]), meta, self.cfg, f"{ep.id}-short{info['n']}", log)
                 self.state.put(ep)
                 self.sync()
+                youtube.comment_link(done[key], f"👉 Davamı tam videoda: https://youtu.be/{ep.youtube_video_id}", log)
                 notify.send(f"🎬 <b>Short {info['n']}/{n}</b> yükləndi (private): {escape(meta['title'])}\n"
-                            f"https://youtube.com/shorts/{done[key]} ({info['duration']:.0f} san)", log=log)
+                            f"https://youtube.com/shorts/{done[key]} ({info['duration']:.0f} san)\n"
+                            f"🔗 Related video (əl ilə, 10 san): https://studio.youtube.com/video/{done[key]}/edit → "
+                            f"\"Related video\" → https://youtu.be/{ep.youtube_video_id}", log=log)
         except Exception as e:
             log(f"   ! shorts: {type(e).__name__}: {e}")
             notify.send(f"⚠️ Shorts alınmadı ({escape(ep.person)}): {escape(str(e)[:200])}. Növbəti işə salınmada davam edəcək.", log=log)
