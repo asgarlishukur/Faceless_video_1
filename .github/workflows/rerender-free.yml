@@ -6,6 +6,8 @@ on:
       episode: {description: "Episode id (e.g. manual-jackie-chan)", required: true}
       eyes: {description: "Hero eye shape (almond | empty = unchanged)", default: "almond"}
       look: {description: "Hero look overrides (JSON)", default: '{"nose": "wide", "hair": {"style": "bowl"}}'}
+      hero_match: {description: "Patch every cast entry whose id/name contains this (empty = hero id prefix)", default: ""}
+      dry_run: {description: "true = only list the cast, change nothing", default: "false"}
       delete_old: {description: "Delete the old private uploads after the new render passed", default: "true"}
 concurrency:
   group: studio-production
@@ -32,6 +34,8 @@ jobs:
       EPISODE: ${{ inputs.episode }}
       EYES: ${{ inputs.eyes }}
       LOOK_JSON: ${{ inputs.look }}
+      HERO_MATCH: ${{ inputs.hero_match }}
+      DRY_RUN: ${{ inputs.dry_run }}
       DELETE_OLD: ${{ inputs.delete_old }}
     steps:
       - uses: actions/checkout@v4

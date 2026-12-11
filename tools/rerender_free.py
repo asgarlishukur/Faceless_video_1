@@ -16,20 +16,29 @@ from studio import notify  # noqa: E402
 from studio.pipeline import Studio  # noqa: E402
 from studio.qa.autofix import qa_loop  # noqa: E402
 
-notify.send(f"🔁 Pulsuz yenidən render başladı: {EP} (Claude/səs xərci yoxdur)")
+if os.environ.get("DRY_RUN") != "true":
+    notify.send(f"🔁 Pulsuz yenidən render başladı: {EP} (Claude/səs xərci yoxdur)")
 s = Studio()
 ep = s.state.episode(EP)
 d = s.ep_dir(ep)
 sp = d / "scenes.json"
 doc = json.loads(sp.read_text())
 hero_key = next(iter(doc["cast"]))
-look = doc["cast"][hero_key].setdefault("look", {})
+match = (os.environ.get("HERO_MATCH") or hero_key.split("_")[0]).casefold()  # every cast entry of the hero (kid, adult, old)
+over = json.loads(os.environ.get("LOOK_JSON") or "{}")
 if os.environ.get("EYES"):
-    look["eyes"] = os.environ["EYES"]
-for k, v in json.loads(os.environ.get("LOOK_JSON") or "{}").items():  # e.g. {"hair": {"style": "bowl"}, "nose": "wide"}
-    look[k] = {**look.get(k, {}), **v} if isinstance(v, dict) and isinstance(look.get(k), dict) else v
+    over["eyes"] = os.environ["EYES"]
+for key, c in doc["cast"].items():
+    if match not in key.casefold() and match not in (c.get("name") or "").casefold():
+        print("cast (unchanged):", key, c.get("name"))
+        continue
+    look = c.setdefault("look", {})
+    for k, v in over.items():
+        look[k] = {**look.get(k, {}), **v} if isinstance(v, dict) and isinstance(look.get(k), dict) else v
+    print("cast (patched):", key, c.get("name"), look)
+if os.environ.get("DRY_RUN") == "true":
+    raise SystemExit("dry run: nothing changed")
 sp.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
-print("hero:", hero_key, doc["cast"][hero_key].get("name"), "look:", look)
 
 old = [v for v in [ep.youtube_video_id, *ep.meta.get("shorts", {}).values()] if v]
 print("old uploads:", old)
@@ -46,6 +55,18 @@ if not rep.get("qa_passed"):
 s.sync()
 
 notify.send("✅ Render hazırdır. Köhnə gizli videolar silinir, yeniləri yüklənir...")
+ep.meta.setdefault("replaced_videos", []).extend(old)
+ep.youtube_video_id, ep.upload_token, ep.meta["shorts"] = None, None, {}
+ep.stage, ep.error, ep.attempts = "qa_passed", None, {}
+s.state.put(ep)
+s.sync()
+s._publish(ep, print)  # new main video first: if YouTube refuses (daily limit), the old uploads stay untouched
+s.state.put(ep)
+s.sync()
+if not ep.youtube_video_id:
+    notify.send("⚠️ Yeni video yüklənmədi (YouTube limiti?). Köhnə videolar yerində qalır; sabah təkrar edin.")
+    raise SystemExit("main upload failed")
+notify.send(f"📤 Yeni əsas video yükləndi: https://studio.youtube.com/video/{ep.youtube_video_id}/edit")
 if old and os.environ.get("DELETE_OLD", "true") == "true":
     from studio.publish import youtube
     yt = youtube.client()
@@ -55,12 +76,7 @@ if old and os.environ.get("DELETE_OLD", "true") == "true":
             print("deleted old", vid)
         except Exception as e:  # noqa: BLE001
             print("could not delete", vid, e)
-ep.meta.setdefault("replaced_videos", []).extend(old)
-ep.youtube_video_id, ep.upload_token, ep.meta["shorts"] = None, None, {}
-ep.stage, ep.error, ep.attempts = "qa_passed", None, {}
-s.state.put(ep)
-s.sync()
-ep = s.run_episode(ep)  # upload (owner thumbnail from assets/custom_thumbnails) + Shorts
+s._shorts(ep, print)
 s.sync()
 print(f"{ep.id}: {ep.stage} main={ep.youtube_video_id} shorts={ep.meta.get('shorts')}")
 # owner-made Shorts thumbnail on the new Shorts (upload_short does not set one)
