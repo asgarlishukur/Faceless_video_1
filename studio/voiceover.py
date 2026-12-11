@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from .costs import CostLedger
@@ -38,6 +39,8 @@ def voice_scene(doc: dict, scene: dict, voice_cfg: dict, lexicon: dict, cache_di
     elif meta_p.exists() and wav.exists() and not force:
         meta = json.loads(meta_p.read_text())
     else:
+        if os.environ.get("STUDIO_NO_PAID") == "1":  # free re-render: never pay for a new voice-over
+            raise RuntimeError(f"no-paid mode: voice for {scene['id']} is not cached (would cost money)")
         res = engine.synthesize(spoken, wav)
         meta = res.to_json()
         meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1))

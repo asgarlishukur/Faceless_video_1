@@ -182,6 +182,18 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     elif style == "side_part":
         d.chord([hx0 - 4, hy0 - hr * 0.1, hx1 + 4, head_cy + hr * 0.5], 180, 360, fill=hair)
         d.polygon([(cx - hr * 0.2, hy0 + hr * 0.05), (hx1, hy0 + hr * 0.3), (hx1, head_cy - hr * 0.05)], fill=hair)
+    elif style == "bowl":  # 1980s shaggy mop with a jagged fringe (e.g. Jackie Chan)
+        d.chord([hx0 - 8 * S, hy0 - hr * 0.12, hx1 + 8 * S, head_cy + hr * 0.1], 180, 360, fill=hair)
+        for side in (-1, 1):  # shaggy sides over the ears, tapering to a point
+            ox, ix = (hx0 - 8 * S, hx0 + hr * 0.2) if side == -1 else (hx1 + 8 * S, hx1 - hr * 0.2)
+            d.polygon([(ox, head_cy - hr * 0.55), (ix, head_cy - hr * 0.55), (ix, head_cy - hr * 0.05),
+                       ((ox + ix) / 2, head_cy + hr * 0.38), (ox, head_cy + hr * 0.12)], fill=hair)
+        n = 7
+        for i in range(n):  # fringe spikes down to the brows
+            x0 = hx0 + hr * 0.1 + i * (hx1 - hx0 - hr * 0.2) / n
+            x1 = x0 + (hx1 - hx0 - hr * 0.2) / n
+            tip = head_cy - hr * (0.3 if i % 2 else 0.36)
+            d.polygon([(x0 - hr * 0.03, head_cy - hr * 0.56), (x1 + hr * 0.03, head_cy - hr * 0.56), ((x0 + x1) / 2 + hr * 0.03, tip)], fill=hair)
     elif style == "bald":
         pass
     elif style == "long":
@@ -224,7 +236,12 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.ellipse([chx - hr * 0.12, ey + hr * 0.2, chx + hr * 0.12, ey + hr * 0.34], fill=(235, 120, 110, 90))
     # nose
     nx, ny = cx + hr * 0.14, ey + hr * 0.22
-    d.arc([nx - hr * 0.1, ny - hr * 0.12, nx + hr * 0.1, ny + hr * 0.08], 300, 120, fill=shade(skin, 0.6), width=int(ow * 0.8))
+    if lk.get("nose") == "wide":  # broad nose: wider base with two nostril curves
+        d.arc([nx - hr * 0.17, ny - hr * 0.02, nx - hr * 0.01, ny + hr * 0.12], 90, 270, fill=shade(skin, 0.55), width=int(ow * 0.8))
+        d.arc([nx + hr * 0.01, ny - hr * 0.02, nx + hr * 0.17, ny + hr * 0.12], 270, 90, fill=shade(skin, 0.55), width=int(ow * 0.8))
+        d.line([(nx - hr * 0.08, ny + hr * 0.12), (nx + hr * 0.08, ny + hr * 0.12)], fill=shade(skin, 0.55), width=int(ow * 0.7))
+    else:
+        d.arc([nx - hr * 0.1, ny - hr * 0.12, nx + hr * 0.1, ny + hr * 0.08], 300, 120, fill=shade(skin, 0.6), width=int(ow * 0.8))
     if lk.get("mustache"):
         d.chord([cx - hr * 0.3 + hr * 0.08, ny + hr * 0.02, cx + hr * 0.3 + hr * 0.08, ny + hr * 0.26], 180, 360, fill=hair)
     my = ey + hr * 0.52

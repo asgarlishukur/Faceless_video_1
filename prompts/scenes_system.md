@@ -15,8 +15,8 @@ Visual language of the channel (keep it consistent):
 - Tags (`params.tag` on characters, or `text` with style `tag`) are short, UPPERCASE, in the channel language.
 - Keep labels inside x 96..1824, y 54..900 (captions use the bottom band).
 - Cast looks must stay identical across the whole episode: define each person once per age in `cast`, reuse the id.
-  Look keys: age (kid|teen|adult|elder), skin (hex), hair {style: short_curly|close_crop|side_part|bald|long, color}, shirt {color, trim, number, stripes, style: tshirt|longsleeve},
-  pants {color, style: shorts|trousers}, socks, shoes, mustache, beard, glasses, hat (null|cap), eyes (null|almond: use almond for East Asian heroes, e.g. Jackie Chan, Bruce Lee). Do not try to reproduce a real person's face; use simple period-appropriate clothing.
+  Look keys: age (kid|teen|adult|elder), skin (hex), hair {style: short_curly|close_crop|side_part|bald|long|bowl, color}, shirt {color, trim, number, stripes, style: tshirt|longsleeve},
+  pants {color, style: shorts|trousers}, socks, shoes, mustache, beard, glasses, hat (null|cap), eyes (null|almond: use almond for East Asian heroes, e.g. Jackie Chan, Bruce Lee), nose (null|wide). Extra hair style: bowl (shaggy 1980s mop with fringe). Do not try to reproduce a real person's face; use simple period-appropriate clothing.
 - Every scene's narration.text must be the script text (you may split beats into several scenes, not rewrite facts).
 - Anchors: {"word": "..."} must be a word exactly as written in that scene's narration (case-insensitive, punctuation ignored).
   Use {"phrase": "..."} for multi-word anchors and "occurrence" when the word repeats. {"time": "start"} for things present from the start.
