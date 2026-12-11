@@ -1,5 +1,5 @@
 """Set the owner-made thumbnails (assets/custom_thumbnails/) on matching MAIN videos already on the channel.
-Free (thumbnails.set costs 50 quota units). Shorts (<= 3 min, vertical) are skipped.
+Free (thumbnails.set costs 50 quota units). Files named *-short.jpg go on the Shorts (<= 3 min); the rest on main videos.
 A thumbnail with no matching video yet is reported; the normal upload step will use it later.
 env: APPLY=true|false (false = only list what would change)"""
 import json
@@ -42,7 +42,8 @@ for v in videos:
 mapping = {k: v for k, v in json.loads((CUSTOM_THUMBS / "map.json").read_text()).items() if not k.startswith("_")}
 lines = []
 for name, words in mapping.items():
-    hits = [v for v in videos if seconds(v["contentDetails"]["duration"]) > 180
+    is_short = "-short" in name
+    hits = [v for v in videos if (seconds(v["contentDetails"]["duration"]) <= 180) == is_short
             and any(w in (v["snippet"]["title"] + " " + " ".join(v["snippet"].get("tags", []))).lower() for w in words)]
     if not hits:
         lines.append(f"⏳ {name}: video hələ kanalda yoxdur — yüklənəndə avtomatik qoyulacaq")

@@ -98,7 +98,7 @@ def custom_thumbnail(text: str) -> Path | None:
         return None
     low = (text or "").lower()
     for name, words in mapping.items():
-        if not name.startswith("_") and any(w in low for w in words) and (CUSTOM_THUMBS / name).exists():
+        if not name.startswith("_") and "-short" not in name and any(w in low for w in words) and (CUSTOM_THUMBS / name).exists():
             return CUSTOM_THUMBS / name
     return None
 
