@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from .text_norm import upper_az
 
 SW, SH = 1080, 1920
 ENERGY = re.compile(r"!!!|!|ahaha|ayda+|bla+|bl[əe]t+|pox|skim|siktir|sikdiyim|göt|gijd[ıi]llax|dalbayob|pətənəy|"
@@ -152,9 +153,10 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
         ids = [t["id"] for t in tl[i:j + 1]]
         start, dur = tl[i]["start"], sum(t["duration"] for t in tl[i:j + 1])
         titles = {sh.get("start_scene"): sh.get("title") for sh in doc.get("shorts") or []}
-        headline = (titles.get(ids[0]) or "").upper() or _headline_of(doc, ids)
+        src_title = (titles.get(ids[0]) or "").strip()
+        headline = upper_az(src_title) if src_title else _headline_of(doc, ids)  # str.upper() turned i into dotless I
         dst = out_dir / f"short{k}-teaser.mp4"  # new name: Shorts cut before the 2026-12-11 teaser rule are not reused
-        info = {"n": k, "mp4": str(dst), "start": round(start, 2), "duration": round(dur + TAIL_S, 2), "scenes": ids, "headline": headline,
+        info = {"n": k, "mp4": str(dst), "start": round(start, 2), "duration": round(dur + TAIL_S, 2), "scenes": ids, "headline": headline, "title_src": src_title,
                 "text": " ".join(s["narration"]["text"] for s in doc["scenes"] if s["id"] in ids)}
         if not (dst.exists() and dst.stat().st_size > 200_000):
             png, tpng, card = (out_dir / f"short{k}_{x}.png" for x in ("frame", "teaser", "card"))
@@ -182,7 +184,7 @@ def short_metadata(doc: dict, info: dict, main_video_id: str | None, lang: str =
     from .publish.metadata import build_metadata
 
     hero = next(iter(doc["cast"].values()))["name"].split(" (")[0] if doc.get("cast") else ""
-    head = (info["headline"] or doc.get("title", "")).strip().rstrip("!") or hero
+    head = (info.get("title_src") or info["headline"] or doc.get("title", "")).strip().rstrip("!") or hero
     if head.isupper():  # Azerbaijani-aware lower case: I -> ı, İ -> i (str.lower gave "qaçiş")
         low = head.replace("I", "ı").replace("İ", "i").lower()
         head = ("İ" if low[0] == "i" else "I" if low[0] == "ı" else low[0].upper()) + low[1:]
