@@ -201,12 +201,17 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.arc([ex - er, ey - er * 0.5, ex + er, ey + er * 0.9], 200, 340, fill=INK, width=int(ow * 1.1))
         else:
             rr = er * (1.18 if expression == "surprised" else 1.0)
-            d.ellipse([ex - rr * 0.85, ey - rr, ex + rr * 0.85, ey + rr], fill=(255, 255, 255, 255), outline=INK, width=int(ow * 0.8))
-            pr = rr * (0.42 if expression != "surprised" else 0.34)
+            almond = lk.get("eyes") == "almond"  # East Asian heroes: narrower almond eyes with a lid line (respectful, not a slit)
+            eh = 0.6 if almond else 1.0
+            d.ellipse([ex - rr * (1.0 if almond else 0.85), ey - rr * eh, ex + rr * (1.0 if almond else 0.85), ey + rr * eh * (0.85 if almond else 1)],
+                      fill=(255, 255, 255, 255), outline=INK, width=int(ow * 0.8))
+            pr = rr * (0.42 if expression != "surprised" else 0.34) * (0.88 if almond else 1)
             px = ex + look_dir * rr * 0.38 + rr * 0.08
             py = ey + rr * (0.12 if expression == "sad" else 0.05)
             d.ellipse([px - pr, py - pr * 1.1, px + pr, py + pr * 1.1], fill=INK)
             d.ellipse([px - pr * 0.15, py - pr * 0.75, px + pr * 0.4, py - pr * 0.25], fill=(255, 255, 255, 255))
+            if almond:  # heavier upper lid, outer corner slightly raised
+                d.arc([ex - rr * 1.05, ey - rr * eh * 1.05, ex + rr * 1.05, ey + rr * eh * 1.2], 195, 345, fill=INK, width=int(ow * 1.3))
             if expression == "determined":  # upper lid
                 d.chord([ex - rr * 0.9, ey - rr * 1.05, ex + rr * 0.9, ey + rr * 0.2], 180 + (20 if side == 1 else 0), 360 - (20 if side == -1 else 0), fill=skin, outline=INK, width=int(ow * 0.8))
         # brows
