@@ -3,12 +3,6 @@ from __future__ import annotations
 
 from ..text_norm import upper_az
 
-DISCLOSURE = {
-    "az": "Bu video mənbələrə əsaslanan bədii nəqldir: qəhrəmanın adından danışılır, lakin səs süni intellektlə yaradılmış kanal səsidir, "
-          "real şəxsin səsi deyil. Ssenari AI köməyi ilə hazırlanıb və mənbələrlə yoxlanılıb. Təsvirlər orijinal animasiyadır.",
-    "en": "Source-based dramatised narration told in the first person. The voice is the channel's AI narrator, not the real person's voice. "
-          "Script prepared with AI assistance and checked against the sources below. Illustrations are original animation.",
-}
 LABELS = {"az": {"chapters": "Bölmələr", "sources": "Mənbələr", "credits": "Müəllif qeydləri"},
           "en": {"chapters": "Chapters", "sources": "Sources", "credits": "Credits"}}
 
@@ -39,7 +33,7 @@ def build_metadata(doc: dict, report: dict, lang: str, trending_tags: list[str] 
     if ch:
         lines += [L["chapters"] + ":"] + [f"{_ts(t)} {name}" for t, name in ch] + [""]
     lines += [L["sources"] + ":"] + [f"• {s['title']}: {s['url']}" for s in doc.get("sources", [])][:3] + [""]
-    # No long AI/credits text (owner, 2026-12-07). AI voice is disclosed via YouTube's own containsSyntheticMedia flag.
+    # Never mention AI in titles/descriptions (owner, 2026-12-07 and 2026-12-11); the YouTube AI label is off too.
     people = [c["name"].split(" (")[0] for c in doc["cast"].values()]
     hero = people[0] if people else ""
     base_tags = [hero, "biography", "animation", "tarix", "bioqrafiya", "komediya", "maraqlı faktlar", "azərbaycanca",

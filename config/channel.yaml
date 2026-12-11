@@ -96,6 +96,6 @@ youtube:
   category_id: "27"             # Education
   made_for_kids: false
   default_language: az
-  contains_synthetic_media: true   # AI voice + generated script -> disclose
+  contains_synthetic_media: false  # owner 2026-12-11: no AI label (code-drawn flat animation, not realistic). If realistic footage of a real person is ever added, ask the owner first.
   privacy_in_test_mode: private
   upload_in_test_mode: true     # test week: upload as private so you can watch it on the channel

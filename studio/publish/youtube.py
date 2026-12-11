@@ -123,7 +123,7 @@ def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg:
 
     production = cfg["mode"] == "production"
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(cfg["youtube"].get("made_for_kids", False)),
-              "containsSyntheticMedia": bool(cfg["youtube"].get("contains_synthetic_media", True)), "embeddable": True}
+              "containsSyntheticMedia": bool(cfg["youtube"].get("contains_synthetic_media", False)), "embeddable": True}
     if production and publish_at_utc:
         status["publishAt"] = publish_at_utc  # YouTube flips it to public at this time
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
@@ -179,7 +179,7 @@ def upload_short(mp4: Path, meta: dict, cfg: dict, marker: str, log=print) -> st
         log(f"   short already on YouTube: {found}")
         return found
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(cfg["youtube"].get("made_for_kids", False)),
-              "containsSyntheticMedia": bool(cfg["youtube"].get("contains_synthetic_media", True)), "embeddable": True}
+              "containsSyntheticMedia": bool(cfg["youtube"].get("contains_synthetic_media", False)), "embeddable": True}
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
                         "categoryId": cfg["youtube"].get("category_id", "27"), "defaultLanguage": cfg["youtube"].get("default_language", "az"),
                         "defaultAudioLanguage": cfg["youtube"].get("default_language", "az")}, "status": status}

@@ -6,6 +6,7 @@ on:
       video_id: {description: "YouTube video id (empty = skip)", default: ""}
       share_episode: {description: "episode id: send a download link to Telegram (empty = skip)", default: ""}
       privacy: {description: "public, unlisted or private", default: public}
+      clear_ai_flag: {description: "comma-separated video ids: turn OFF the AI/synthetic label (empty = skip)", default: ""}
       refresh_metadata: {description: "episode id: rewrite its YouTube title/description/hashtags with the current template (empty = skip)", default: ""}
 jobs:
   set:
@@ -31,3 +32,5 @@ jobs:
         run: python -u tools/youtube_privacy.py "${{ inputs.video_id }}" "${{ inputs.privacy }}"
       - if: inputs.refresh_metadata != ''
         run: python -u tools/update_metadata.py "${{ inputs.refresh_metadata }}"
+      - if: inputs.clear_ai_flag != ''
+        run: python -u tools/clear_ai_flag.py "${{ inputs.clear_ai_flag }}"
