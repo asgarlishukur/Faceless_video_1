@@ -183,7 +183,10 @@ def short_metadata(doc: dict, info: dict, main_video_id: str | None, lang: str =
 
     hero = next(iter(doc["cast"].values()))["name"].split(" (")[0] if doc.get("cast") else ""
     head = (info["headline"] or doc.get("title", "")).strip().rstrip("!") or hero
-    title = f"{hero}: {head.capitalize() if head.isupper() else head}"[:90] + " #shorts"
+    if head.isupper():  # Azerbaijani-aware lower case: I -> ı, İ -> i (str.lower gave "qaçiş")
+        low = head.replace("I", "ı").replace("İ", "i").lower()
+        head = ("İ" if low[0] == "i" else "I" if low[0] == "ı" else low[0].upper()) + low[1:]
+    title = f"{hero}: {head}"[:90] + " #shorts"
     base = build_metadata(doc, {"timeline": [{"id": s["id"], "start": 0.0} for s in doc["scenes"]]}, lang)
     lines = [doc.get("title", "")]
     if main_video_id:
