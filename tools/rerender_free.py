@@ -28,7 +28,12 @@ match = (os.environ.get("HERO_MATCH") or hero_key.split("_")[0]).casefold()  # e
 over = json.loads(os.environ.get("LOOK_JSON") or "{}")
 if os.environ.get("EYES"):
     over["eyes"] = os.environ["EYES"]
+eyes_only = [t.strip().casefold() for t in (os.environ.get("EYES_ONLY_MATCH") or "").split(",") if t.strip()]
 for key, c in doc["cast"].items():
+    if over.get("eyes") and any(t in key.casefold() for t in eyes_only) and match not in key.casefold():
+        c.setdefault("look", {})["eyes"] = over["eyes"]  # other East Asian characters: same eye shape, own look
+        print("cast (eyes):", key, c.get("name"))
+        continue
     if match not in key.casefold() and match not in (c.get("name") or "").casefold():
         print("cast (unchanged):", key, c.get("name"))
         continue
