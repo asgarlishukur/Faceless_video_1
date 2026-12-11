@@ -36,7 +36,11 @@ Return ONLY the scenes.json object.
 
 - Top-level `description`: 2–4 short, funny teaser lines for the YouTube description in the hero's first-person voice and the episode's slang (no swear words, no spoilers of the ending, no mention of AI).
 
-- Top-level `shorts`: exactly 3 picks for vertical YouTube Shorts, `[{"start_scene": "<scene id>", "title": "2-5 word hook"}]`.
+- Top-level `shorts`: exactly 3 picks for vertical YouTube Shorts, `[{"start_scene": "<scene id>", "end_scene": "<scene id>", "title": "2-5 word hook"}]`.
+  Each Short is ONE self-contained moment (owner 2026-12-11): it starts on a whole thought and ends on a whole thought,
+  never mid-sentence and never "part 1 → part 2". end_scene is the last scene of the Short: pick it so the viewer is
+  left curious (the question is open, the payoff happens later in the full video). A "the rest is in the full video"
+  card is added automatically, so do not write that line into the narration.
   Each Short is ~25-55 s of consecutive scenes starting at start_scene. Pick the most BIZARRE "how is that even possible?!"
   moments (owner 2026-12-09: Escobar's self-built luxury prison "La Catedral" got 40x the views of the others) — a
   jaw-dropping fact in the first 2 seconds, not the swearing-heaviest part. Three different moments, not overlapping.

@@ -197,6 +197,20 @@ def upload_short(mp4: Path, meta: dict, cfg: dict, marker: str, log=print) -> st
     return resp["id"]
 
 
+def comment_link(video_id: str, text: str, log=print) -> bool:
+    """Best effort: a channel comment under the Short pointing to the full video. The API cannot pin it and cannot set
+    the Shorts 'Related video' field (Data API v3 has no such property, checked 2026-12-11), so that link is set by hand
+    in Studio. Private videos may refuse comments; never fails the run."""
+    try:
+        client().commentThreads().insert(part="snippet", body={"snippet": {"videoId": video_id, "topLevelComment": {
+            "snippet": {"textOriginal": text}}}}).execute()
+        log(f"   comment added under {video_id}")
+        return True
+    except Exception as e:  # noqa: BLE001
+        log(f"   (comment not added under {video_id}: {type(e).__name__}: {str(e)[:120]})")
+        return False
+
+
 def video_status(video_ids: list[str]) -> dict:
     yt = client()
     out = {}
