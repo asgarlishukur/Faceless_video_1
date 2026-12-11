@@ -16,6 +16,7 @@ from studio import notify  # noqa: E402
 from studio.pipeline import Studio  # noqa: E402
 from studio.qa.autofix import qa_loop  # noqa: E402
 
+notify.send(f"🔁 Pulsuz yenidən render başladı: {EP} (Claude/səs xərci yoxdur)")
 s = Studio()
 ep = s.state.episode(EP)
 d = s.ep_dir(ep)
@@ -34,11 +35,17 @@ old = [v for v in [ep.youtube_video_id, *ep.meta.get("shorts", {}).values()] if 
 print("old uploads:", old)
 shutil.rmtree(d / "shorts", ignore_errors=True)  # old cuts have the old look
 
-rep = qa_loop(sp, s.cfg, s.ledger(ep), print)  # renders; voice comes from the cache only (STUDIO_NO_PAID)
+notify.send("🎨 Yeni personajla render gedir (~30-40 dəq)...")
+try:
+    rep = qa_loop(sp, s.cfg, s.ledger(ep), print)
+except Exception as e:  # noqa: BLE001
+    notify.send(f"❌ Render alınmadı, köhnə videolar toxunulmadı: {str(e)[:200]}")
+    raise  # renders; voice comes from the cache only (STUDIO_NO_PAID)
 if not rep.get("qa_passed"):
     raise SystemExit(f"QA failed: {rep.get('qa_issues', [])[:3]}")
 s.sync()
 
+notify.send("✅ Render hazırdır. Köhnə gizli videolar silinir, yeniləri yüklənir...")
 if old and os.environ.get("DELETE_OLD", "true") == "true":
     from studio.publish import youtube
     yt = youtube.client()
@@ -56,4 +63,20 @@ s.sync()
 ep = s.run_episode(ep)  # upload (owner thumbnail from assets/custom_thumbnails) + Shorts
 s.sync()
 print(f"{ep.id}: {ep.stage} main={ep.youtube_video_id} shorts={ep.meta.get('shorts')}")
-notify.send(f"🔁 Yenidən render (pulsuz): {ep.person}\nhttps://youtu.be/{ep.youtube_video_id}")
+# owner-made Shorts thumbnail on the new Shorts (upload_short does not set one)
+from studio.publish.youtube import CUSTOM_THUMBS, client, custom_thumbnail  # noqa: E402
+from googleapiclient.http import MediaFileUpload  # noqa: E402
+lines = []
+main_thumb = custom_thumbnail(ep.person)
+if main_thumb:
+    short_thumb = main_thumb.with_name(main_thumb.stem + "-short.jpg")
+    if short_thumb.exists():
+        for vid in ep.meta.get("shorts", {}).values():
+            try:
+                client().thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(short_thumb), mimetype="image/jpeg")).execute()
+                lines.append(f"🖼 Shorts thumbnail ✅ https://youtube.com/shorts/{vid}")
+            except Exception as e:  # noqa: BLE001
+                lines.append(f"🖼 Shorts thumbnail ❌ {vid}: {str(e)[:120]}")
+n_sh = len(ep.meta.get("shorts", {}))
+notify.send(f"🏁 Hazırdır (pulsuz): {ep.person}\nƏsas video: https://studio.youtube.com/video/{ep.youtube_video_id}/edit\n"
+            f"Shorts: {n_sh}/3" + ("" if n_sh >= 3 else " (qalanı YouTube limiti səbəbindən sabah)") + "\n" + "\n".join(lines))
