@@ -1,7 +1,8 @@
 """Set the owner-made thumbnails (assets/custom_thumbnails/) on matching MAIN videos already on the channel.
 Free (thumbnails.set costs 50 quota units). Files named *-short.jpg go on the Shorts (<= 3 min); the rest on main videos.
 A thumbnail with no matching video yet is reported; the normal upload step will use it later.
-env: APPLY=true|false (false = only list what would change)"""
+map.json "_by_id" {video_id: file} sets an exact file on one video (wins over keywords).
+env: APPLY=true|false (false = only list what would change); ONLY_BY_ID=true skips the keyword pass."""
 import json
 import os
 import re
@@ -39,24 +40,39 @@ print(f"{len(videos)} uploads on the channel")
 for v in videos:
     print(f"  {v['id']}  {seconds(v['contentDetails']['duration']):>5}s  {v['status']['privacyStatus']:<8} {v['snippet']['title']}")
 
-mapping = {k: v for k, v in json.loads((CUSTOM_THUMBS / "map.json").read_text()).items() if not k.startswith("_")}
+raw = json.loads((CUSTOM_THUMBS / "map.json").read_text())
+mapping = {k: v for k, v in raw.items() if not k.startswith("_")}
+by_id = {k: v for k, v in raw.get("_by_id", {}).items() if not k.startswith("_")}
+only_by_id = os.environ.get("ONLY_BY_ID", "false") == "true"
+titles = {v["id"]: v["snippet"]["title"] for v in videos}
 lines = []
-for name, words in mapping.items():
+
+
+def set_thumb(vid, name):
+    if not apply:
+        lines.append(f"👀 {name} → {vid} ({titles.get(vid, '?')}) [preview only]")
+        return
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(CUSTOM_THUMBS / name), mimetype="image/jpeg")).execute()
+        lines.append(f"✅ {name} → https://youtu.be/{vid} ({titles.get(vid, '?')})")
+    except Exception as e:  # noqa: BLE001
+        lines.append(f"❌ {name} → {vid}: {str(e)[:200]}")
+
+
+for vid, name in by_id.items():
+    if vid not in titles:
+        lines.append(f"⏳ {name}: {vid} kanalda tapılmadı")
+    else:
+        set_thumb(vid, name)
+for name, words in ({} if only_by_id else mapping).items():
     is_short = "-short" in name
-    hits = [v for v in videos if (seconds(v["contentDetails"]["duration"]) <= 180) == is_short
+    hits = [v for v in videos if v["id"] not in by_id and (seconds(v["contentDetails"]["duration"]) <= 180) == is_short
             and any(w in (v["snippet"]["title"] + " " + " ".join(v["snippet"].get("tags", []))).lower() for w in words)]
     if not hits:
         lines.append(f"⏳ {name}: video hələ kanalda yoxdur — yüklənəndə avtomatik qoyulacaq")
         continue
     for v in hits:
-        if apply:
-            try:
-                yt.thumbnails().set(videoId=v["id"], media_body=MediaFileUpload(str(CUSTOM_THUMBS / name), mimetype="image/jpeg")).execute()
-                lines.append(f"✅ {name} → https://youtu.be/{v['id']} ({v['snippet']['title']})")
-            except Exception as e:  # noqa: BLE001
-                lines.append(f"❌ {name} → {v['id']}: {str(e)[:200]}")
-        else:
-            lines.append(f"👀 {name} → {v['id']} ({v['snippet']['title']}) [preview only]")
+        set_thumb(v["id"], name)
 msg = "🖼 Öz thumbnail-ləriniz:\n" + "\n".join(lines)
 print(msg)
 Path("thumbs_result.txt").write_text(msg)
