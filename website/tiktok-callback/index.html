@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FunHistory Studio - TikTok sign-in</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main style="max-width:640px;margin:40px auto;padding:0 16px">
+<h1>TikTok sign-in</h1>
+<p id="msg">Copy the code below and paste it into the <b>tiktok-auth</b> workflow (second run).</p>
+<textarea id="code" readonly rows="4" style="width:100%;font-size:16px"></textarea>
+<p><button id="copy" style="font-size:18px;padding:10px 20px">Copy</button></p>
+<p style="color:#666">The code works once and expires in a few minutes. This page stores nothing.</p>
+</main>
+<script>
+var q = new URLSearchParams(location.search);
+var box = document.getElementById("code");
+if (q.get("error")) {
+  document.getElementById("msg").textContent = "TikTok returned an error: " + q.get("error") + " " + (q.get("error_description") || "");
+} else {
+  box.value = q.get("code") || "";
+}
+document.getElementById("copy").onclick = function () {
+  box.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(box.value) : Promise.reject()).catch(function () { document.execCommand("copy"); });
+  this.textContent = "Copied";
+};
+</script>
+</body>
+</html>
