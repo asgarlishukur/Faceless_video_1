@@ -1,10 +1,12 @@
 name: apply-custom-thumbnails
-# Free: set the owner-made thumbnails in assets/custom_thumbnails/ on the matching main videos.
+# Free: set the owner-made thumbnails in assets/custom_thumbnails/ on matching videos, each video only once (ledger in R2).
 on:
   workflow_dispatch:
     inputs:
       apply: {description: "true = set on YouTube; false = only list matches", default: "true"}
       only_by_id: {description: "true = only the exact per-video entries (map.json _by_id)", default: "false"}
+      force: {description: "true = re-set thumbnails on ALL matching videos, also old ones (normally false: each video is set only once)", default: "false"}
+      seed: {description: "one-time: mark the current state as already applied, change nothing", default: "false"}
 jobs:
   thumbs:
     runs-on: ubuntu-latest
@@ -20,6 +22,8 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       APPLY: ${{ inputs.apply }}
       ONLY_BY_ID: ${{ inputs.only_by_id }}
+      FORCE: ${{ inputs.force }}
+      SEED: ${{ inputs.seed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
