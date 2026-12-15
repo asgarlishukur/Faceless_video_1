@@ -10,6 +10,7 @@ on:
       must_use: {description: "Comma-separated words the script must use (empty = channel list)", required: false, default: ""}
       ignore_wait: {description: "Owner approved: make this episode even though finished videos are still not public", type: boolean, default: false}
       attempt: {description: "Auto-resume attempt (set by the workflow itself)", required: false, default: "1"}
+      shorts: {description: "How many Shorts (empty = channel default)", required: false, default: ""}
       stop_after: {description: "scripted = stop after the script (e.g. to choose the voice first); empty = full run", required: false, default: ""}
 permissions:
   contents: read
@@ -43,6 +44,7 @@ jobs:
       STUDIO_MUST_USE: ${{ github.event.inputs.must_use }}
       STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
       STUDIO_STOP_AFTER: ${{ github.event.inputs.stop_after }}
+      STUDIO_SHORTS_N: ${{ github.event.inputs.shorts }}
       EP_PERSON: ${{ github.event.inputs.person }}
       EP_ANGLE: ${{ github.event.inputs.angle }}
     steps:
@@ -98,7 +100,8 @@ jobs:
             sleep 20
             gh workflow run one-episode.yml --ref "${{ github.ref_name }}" -f person="$EP_PERSON" -f angle="$EP_ANGLE" \
               -f profanity="${{ github.event.inputs.profanity }}" -f profanity_max="${{ github.event.inputs.profanity_max }}" \
-              -f must_use="${{ github.event.inputs.must_use }}" -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT"
+              -f must_use="${{ github.event.inputs.must_use }}" -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" \
+              -f shorts="${{ github.event.inputs.shorts }}"
           else
             python -m studio.notify "❌ $EP_PERSON: 3 cəhddən sonra dayandı — $CAUSE. Claude-a yazın. $RUN" || true
           fi

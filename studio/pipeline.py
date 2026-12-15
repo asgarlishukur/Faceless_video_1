@@ -261,7 +261,7 @@ class Studio:
     def _shorts(self, ep: Episode, log=None):
         """N vertical Shorts from the finished video (ffmpeg only, free). Never fails the episode; resumes where it stopped."""
         log = log or self.log
-        n = int(self.cfg.get("shorts", {}).get("per_episode", 0))
+        n = int(os.environ.get("STUDIO_SHORTS_N") or self.cfg.get("shorts", {}).get("per_episode", 0))  # owner may ask for fewer per episode
         done = ep.meta.setdefault("shorts", {})
         if n <= 0 or len(done) >= n:
             return
