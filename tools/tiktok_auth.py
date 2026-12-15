@@ -52,7 +52,11 @@ def extract_code(text: str) -> str:
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "url":
         url = auth_url()
-        summary("### Step 1: open this link and sign in with the channel's TikTok account\n\n"
+        key = os.environ.get("TIKTOK_CLIENT_KEY", "").strip().strip('"')
+        diag = (f"Key check: {len(key)} characters, starts with `{key[:2]}`, "
+                f"{'only letters/digits' if key.isalnum() else 'CONTAINS OTHER CHARACTERS (dots/spaces?)'}, "
+                f"{'Sandbox key (sb...)' if key.startswith('sb') else 'NOT a Sandbox key'}.\n\n")
+        summary(diag + "### Step 1: open this link and sign in with the channel's TikTok account\n\n"
                 f"[Sign in with TikTok]({url})\n\nPress **Allow**. The next page shows a code with a **Copy** button. "
                 "Then run this workflow again and paste the code.")
     elif len(sys.argv) >= 3 and sys.argv[1] == "exchange":
