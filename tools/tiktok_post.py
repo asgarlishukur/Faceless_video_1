@@ -87,6 +87,51 @@ def plan():
 POSTED_KEY = "tiktok/posted.json"
 
 
+GAP_S = 90  # seconds between uploads, so the TikTok inbox order matches the numbering
+
+
+def guide(idx: int, tag: str, cap: str, mp4: Path, log=print):
+    """Telegram: one message per video with its first frame (what the TikTok inbox shows), number and caption."""
+    import subprocess
+    from html import escape
+
+    from studio import notify
+
+    png = mp4.with_suffix(".jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=540:-2", str(png)],
+                   check=False)
+    ep, which = tag.split("/")
+    text = (f"🎵 <b>TikTok #{idx}</b>: {escape(ep.replace('manual-', '').replace('-', ' ').title())}, Short {which[-1]}\n"
+            f"TikTok inbox-da bu kadrla açılan video. Yazını kopyalayın:\n\n<code>{escape(cap)}</code>")
+    notify.send(text, photo=png if png.exists() else None, log=log)
+
+
+def _short_file(s3, bucket, pre, tag):
+    ep, which = tag.split("/")
+    base = f"{pre}episodes/{ep}/"
+    doc = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}scenes.json")["Body"].read())
+    infos = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}shorts/shorts.json")["Body"].read())
+    info = next(i for i in infos if f"short{i['n']}" == which)
+    return doc, info, f"{base}shorts/{Path(info['mp4']).name}"
+
+
+def resend_guides():
+    """Re-sends the Telegram guide for everything already sent to TikTok, in sending order (no upload)."""
+    s3, bucket = tiktok._s3(), os.environ["S3_BUCKET"]
+    pre = os.environ.get("S3_PREFIX", "studio/")
+    posted = json.loads(s3.get_object(Bucket=bucket, Key=POSTED_KEY)["Body"].read())
+    state = json.loads(s3.get_object(Bucket=bucket, Key=f"{pre}channel_state.json")["Body"].read())
+    work = Path("tiktok_work")
+    work.mkdir(exist_ok=True)
+    for idx, (tag, v) in enumerate(sorted(posted.items(), key=lambda kv: kv[1].get("ts", "")), 1):
+        doc, info, key = _short_file(s3, bucket, pre, tag)
+        cap = v.get("caption") or tt_caption(doc, info, (state["episodes"].get(tag.split("/")[0]) or {}).get("youtube_video_id"))
+        mp4 = work / f"{tag.replace('/', '-')}.mp4"
+        s3.download_file(bucket, key, str(mp4))
+        guide(idx, tag, cap, mp4)
+        print(f"guide #{idx} {tag}")
+
+
 def daily(n: int | None = None):
     """Posts the next N Shorts of the plan (oldest first) that are not posted yet. Resumable: posted.json in R2."""
     from html import escape
@@ -115,17 +160,21 @@ def daily(n: int | None = None):
         mp4 = work / f"{r['episode']}-{r['which']}.mp4"
         s3.download_file(bucket, key, str(mp4))
         print(f"== {r['episode']} {r['which']} ({mp4.stat().st_size / 1e6:.1f} MB)\n{r['caption']}")
+        if lines:
+            time.sleep(GAP_S)
         pid = tiktok.post_video(mp4, r["caption"], mode)
         st = tiktok.wait_status(pid)
         ok = st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX")
         if ok:
-            posted[f"{r['episode']}/{r['which']}"] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            posted[f"{r['episode']}/{r['which']}"] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                                      "caption": r["caption"]}
             s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
+            guide(len(posted), f"{r['episode']}/{r['which']}", r["caption"], mp4)
         lines.append(f"{'✅' if ok else '❌'} {'' if ok else st.get('fail_reason') or st.get('status')}\n<code>{escape(r['caption'])}</code>")
         if not ok:
             break
     left = sum(1 for r in rows if f"{r['episode']}/{r['which']}" not in posted)
-    notify.send("🎵 <b>TikTok</b>: videolar tətbiqdə bildirişdə gözləyir. Yazını kopyalayıb (üstünə basın) paylaşın:\n\n" + "\n\n".join(lines) + f"\n\nNövbədə qalıb: {left}")
+    notify.send(f"🎵 TikTok: bu gün {len(lines)} video göndərildi, növbədə qalıb: {left}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("\n## Posted today\n\n" + "\n".join(f"- {x}" for x in lines) + "\n")
@@ -137,6 +186,8 @@ def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "plan":
         plan()
         return
+    if len(sys.argv) >= 2 and sys.argv[1] == "guides":
+        return resend_guides()
     if len(sys.argv) >= 2 and sys.argv[1] == "daily":
         return daily(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].strip() else None)
     if len(sys.argv) < 4:
@@ -192,18 +243,18 @@ def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
         mp4 = work / f"{e['id']}-{w}.mp4"
         s3.download_file(bucket, key, str(mp4))
         print(f"== {tag} ({mp4.stat().st_size / 1e6:.1f} MB)\n{cap}")
+        if lines:
+            time.sleep(GAP_S)
         pid = tiktok.post_video(mp4, cap, mode)
         st = tiktok.wait_status(pid)
         ok = st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX")
         if ok:
-            posted[tag] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            posted[tag] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "caption": cap}
             s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
+            guide(len(posted), tag, cap, mp4)
         lines.append(f"{'✅' if ok else '❌ ' + str(st.get('fail_reason') or st.get('status'))}\n<code>{escape(cap)}</code>")
         if not ok:
             break
-    if lines:
-        notify.send("🎵 <b>TikTok</b>: videolar tətbiqdə bildirişdə gözləyir. Yazını kopyalayıb (üstünə basın) paylaşın:\n\n"
-                    + "\n\n".join(lines))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n\n".join(lines) or "nothing sent")
     if any(x.startswith("❌") for x in lines):
