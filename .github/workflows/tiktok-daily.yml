@@ -1,0 +1,33 @@
+name: tiktok-daily
+# Posts the next Shorts (oldest first) to TikTok as "Only me". Free: files come from the bucket.
+# Count per day: config/tiktok.yaml per_day. Progress is kept in the bucket (tiktok/posted.json), so nothing repeats.
+on:
+  schedule:
+    - cron: "0 15 * * *"   # 19:00 Baku
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many to post now (empty = per_day from config)"
+        required: false
+        default: ""
+concurrency: tiktok-post
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      COUNT: ${{ inputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: python tools/tiktok_post.py daily "$COUNT"

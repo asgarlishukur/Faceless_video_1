@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -21,12 +22,22 @@ TT_TAGS = ["#tarix", "#azərbaycan", "#maraqlı", "#bilirdinmi", "#fyp", "#keşf
 CHANNEL_HINT = "Tam video YouTube-da: FunHistory"
 
 
+def tt_cfg() -> dict:
+    import yaml
+
+    p = Path(__file__).resolve().parents[1] / "config" / "tiktok.yaml"
+    return yaml.safe_load(p.read_text()) if p.exists() else {}
+
+
 def tt_caption(doc: dict, info: dict, main_id: str | None) -> str:
     """Short hook title + where the full video is + hashtags (TikTok captions: links are NOT clickable)."""
     from studio.publish.metadata import build_metadata
     from studio.shorts import short_metadata
 
     title = short_metadata(doc, info, None)["title"].replace(" #shorts", "")
+    cfg = tt_cfg()
+    for a, b in {**(cfg.get("name_fix") or {}), **(cfg.get("text_fix") or {})}.items():
+        title = title.replace(a, b)
     base = build_metadata(doc, {"timeline": [{"id": x["id"], "start": 0.0} for x in doc["scenes"]]}, "az")
     tags = list(dict.fromkeys(base["hashtags"][:3] + TT_TAGS))[:8]
     hint = CHANNEL_HINT + (f" (youtu.be/{main_id})" if main_id else "")
@@ -69,11 +80,64 @@ def plan():
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("## TikTok plan (nothing posted)\n\n" + text + "\n")
+    return rows
+
+
+POSTED_KEY = "tiktok/posted.json"
+
+
+def daily(n: int | None = None):
+    """Posts the next N Shorts of the plan (oldest first) that are not posted yet. Resumable: posted.json in R2."""
+    from html import escape
+
+    from studio import notify
+
+    cfg = tt_cfg()
+    n = n or int(cfg.get("per_day", 3))
+    mode = cfg.get("mode", "private")
+    s3, bucket = tiktok._s3(), os.environ["S3_BUCKET"]
+    try:
+        posted = json.loads(s3.get_object(Bucket=bucket, Key=POSTED_KEY)["Body"].read())
+    except Exception:
+        posted = {}
+    rows = plan()
+    todo = [r for r in rows if f"{r['episode']}/{r['which']}" not in posted][:n]
+    if not todo:
+        print("Nothing left to post")
+        return
+    pre = os.environ.get("S3_PREFIX", "studio/")
+    work = Path("tiktok_work")
+    work.mkdir(exist_ok=True)
+    lines = []
+    for r in todo:
+        key = f"{pre}episodes/{r['episode']}/shorts/{r['which']}-teaser.mp4"
+        mp4 = work / f"{r['episode']}-{r['which']}.mp4"
+        s3.download_file(bucket, key, str(mp4))
+        print(f"== {r['episode']} {r['which']} ({mp4.stat().st_size / 1e6:.1f} MB)\n{r['caption']}")
+        pid = tiktok.post_video(mp4, r["caption"], mode)
+        st = tiktok.wait_status(pid)
+        ok = st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX")
+        if ok:
+            posted[f"{r['episode']}/{r['which']}"] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
+        lines.append(f"{'✅' if ok else '❌'} {escape(r['caption'].splitlines()[0])} {'' if ok else st.get('fail_reason') or st.get('status')}")
+        if not ok:
+            break
+    left = sum(1 for r in rows if f"{r['episode']}/{r['which']}" not in posted)
+    notify.send("🎵 <b>TikTok</b> (Only me, tətbiqdə açıq edin):\n" + "\n".join(lines) + f"\nNövbədə qalıb: {left}")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("\n## Posted today\n\n" + "\n".join(f"- {x}" for x in lines) + "\n")
+    if any(x.startswith("❌") for x in lines):
+        raise SystemExit(1)
 
 
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "plan":
-        return plan()
+        plan()
+        return
+    if len(sys.argv) >= 2 and sys.argv[1] == "daily":
+        return daily(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].strip() else None)
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
     want, which, mode = sys.argv[1].strip().lower(), sys.argv[2].strip().lower(), sys.argv[3].strip().lower()

@@ -1,0 +1,14 @@
+# TikTok posting (tools/tiktok_post.py, workflows tiktok-daily / tiktok-post / tiktok-plan).
+per_day: 3            # owner 2026-12-15: 3 Shorts a day, oldest first
+mode: private         # unaudited app: posts are "Only me"; owner makes them public in the app
+# Caption fixes (owner approved 2026-12-15): famous name instead of childhood name, and old dotless-ı headlines.
+name_fix:
+  "Norma Cin": "Merilin Monro"
+  "Lilibet": "Kraliça Elizabet"
+text_fix:
+  "Qardaşım ıçkı polısı oldu": "Qardaşım içki polisi oldu"
+  "Vəkıl sübutu poçtla göndərdı": "Vəkil sübutu poçtla göndərdi"
+  "Alkatrazda banjo çalan kral": "Alkatrazda banjo çalan kral"
+  "Sıyanıd ışləmədı?": "Siyanid işləmədi?"
+  "Tüpürcək terapıyası": "Tüpürcək terapiyası"
+  "Ölmək bılməyən kəndlı": "Ölmək bilməyən kəndli"
