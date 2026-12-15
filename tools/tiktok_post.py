@@ -17,7 +17,63 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from studio.publish import tiktok  # noqa: E402
 
 
+TT_TAGS = ["#tarix", "#azərbaycan", "#maraqlı", "#bilirdinmi", "#fyp", "#keşfet"]
+CHANNEL_HINT = "Tam video YouTube-da: FunHistory"
+
+
+def tt_caption(doc: dict, info: dict, main_id: str | None) -> str:
+    """Short hook title + where the full video is + hashtags (TikTok captions: links are NOT clickable)."""
+    from studio.publish.metadata import build_metadata
+    from studio.shorts import short_metadata
+
+    title = short_metadata(doc, info, None)["title"].replace(" #shorts", "")
+    base = build_metadata(doc, {"timeline": [{"id": x["id"], "start": 0.0} for x in doc["scenes"]]}, "az")
+    tags = list(dict.fromkeys(base["hashtags"][:3] + TT_TAGS))[:8]
+    hint = CHANNEL_HINT + (f" (youtu.be/{main_id})" if main_id else "")
+    return f"{title}\n{hint}\n{' '.join(tags)}"
+
+
+def plan():
+    """Lists every episode's Shorts, oldest first, with the TikTok caption. Posts nothing (free)."""
+    import yaml
+
+    s3, bucket = tiktok._s3(), os.environ["S3_BUCKET"]
+    pre = os.environ.get("S3_PREFIX", "studio/")
+    state = json.loads(s3.get_object(Bucket=bucket, Key=f"{pre}channel_state.json")["Body"].read())
+    rejected = set((yaml.safe_load(Path("config/channel.yaml").read_text()).get("production") or {}).get("rejected_videos", []))
+    eps = [e for e in state["episodes"].values() if e.get("youtube_video_id") and e["youtube_video_id"] not in rejected
+           and (e.get("meta") or {}).get("shorts")]
+    def uploaded_at(e):  # when the main video went to YouTube (falls back to the last history entry)
+        h = [x for x in e.get("history") or [] if isinstance(x, dict)]
+        up = [x["ts"] for x in h if str(x.get("stage", "")).startswith(("upload", "schedul", "publish"))]
+        return (up or [x.get("ts", "") for x in h[-1:]] or [""])[0]
+
+    eps.sort(key=uploaded_at)
+    rows, out = [], ["| # | Epizod | Short | YouTube | TikTok yazısı |", "|---|---|---|---|---|"]
+    for e in eps:
+        base = f"{pre}episodes/{e['id']}/"
+        try:
+            doc = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}scenes.json")["Body"].read())
+            infos = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}shorts/shorts.json")["Body"].read())
+        except Exception as ex:
+            print(f"skip {e['id']}: {type(ex).__name__}")
+            continue
+        for info in infos:
+            if str(info["n"]) not in e["meta"]["shorts"]:
+                continue
+            cap = tt_caption(doc, info, e["youtube_video_id"])
+            rows.append({"episode": e["id"], "which": f"short{info['n']}", "caption": cap})
+            out.append(f"| {len(rows)} | {e['person']} | {info['n']} | youtu.be/{e['youtube_video_id']} | {cap.replace(chr(10), ' / ')} |")
+    s3.put_object(Bucket=bucket, Key="tiktok/plan.json", Body=json.dumps(rows, ensure_ascii=False, indent=1).encode())
+    text = "\n".join(out)
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("## TikTok plan (nothing posted)\n\n" + text + "\n")
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "plan":
+        return plan()
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
     want, which, mode = sys.argv[1].strip().lower(), sys.argv[2].strip().lower(), sys.argv[3].strip().lower()
@@ -53,15 +109,14 @@ def main():
     print(f"Episode {ep}: {key} ({mp4.stat().st_size / 1e6:.1f} MB)")
     if not caption:
         doc = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}scenes.json")["Body"].read())
-        title = doc.get("title", ep)
+        caption = f"{doc.get('title', ep)}\n{CHANNEL_HINT}\n{' '.join(TT_TAGS)}"
         if which != "main" and f"{base}shorts/shorts.json" in keys:
-            from studio.shorts import short_metadata
-
             infos = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}shorts/shorts.json")["Body"].read())
             info = next((i for i in infos if str(i["n"]) == which.replace("short", "")), None)
+            state = json.loads(s3.get_object(Bucket=bucket, Key=f"{os.environ.get('S3_PREFIX', 'studio/')}channel_state.json")["Body"].read())
+            main_id = (state["episodes"].get(ep) or {}).get("youtube_video_id")
             if info:
-                title = short_metadata(doc, info, None).get("title", title).replace(" #shorts", "")
-        caption = f"{title}\n#tarix #azərbaycan #fyp #history"
+                caption = tt_caption(doc, info, main_id)
     print("Caption:\n" + caption)
     pid = tiktok.post_video(mp4, caption, mode)
     st = tiktok.wait_status(pid)
