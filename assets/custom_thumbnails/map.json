@@ -47,6 +47,12 @@
     "jackie",
     "ceki"
   ],
+  "marilyn-monroe.jpg": [
+    "marilyn",
+    "merilin",
+    "monroe",
+    "monro"
+  ],
   "_by_id": {
     "_doc": "Exact video id -> file. Wins over keyword matching. Used to give each Short its own thumbnail (one Short per person keeps the keyword *-short.jpg / original).",
     "rdvRLvBsy2Y": "rasputin-short-3.jpg",
