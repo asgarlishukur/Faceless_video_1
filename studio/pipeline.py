@@ -477,6 +477,10 @@ def cmd_episode(a):
     from .topics import slug
 
     os.environ.setdefault("STUDIO_FOCUS_EP", a.id or f"manual-{slug(a.person)}")
+    import faulthandler
+    import sys as _sys
+    faulthandler.dump_traceback_later(1500, repeat=True, file=_sys.stderr)  # silent hangs (2026-12-15): print where every 25 min
+    print("   loading state from storage...", flush=True)
     s = Studio()
     ep = Episode(id=a.id or f"manual-{slug(a.person)}", person=a.person, qid=None, angle=a.angle, question=a.question or a.angle,
                  category=a.category, slot=None)

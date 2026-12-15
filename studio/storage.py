@@ -30,11 +30,14 @@ MEDIA = {".mp4", ".wav", ".mp3", ".m4a", ".jpg", ".png", ".srt"}
 class S3Storage(Storage):
     def __init__(self):
         import boto3
+        from botocore.config import Config
 
         self.bucket = os.environ["S3_BUCKET"]
         self.s3 = boto3.client("s3", endpoint_url=os.environ.get("S3_ENDPOINT_URL"),
                                aws_access_key_id=os.environ["S3_ACCESS_KEY_ID"],
-                               aws_secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"], region_name=os.environ.get("S3_REGION", "auto"))
+                               aws_secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"], region_name=os.environ.get("S3_REGION", "auto"),
+                               # 2026-12-15: two runs hung silently for 17-50 min inside R2 transfers: never wait forever
+                               config=Config(connect_timeout=20, read_timeout=120, retries={"max_attempts": 8, "mode": "adaptive"}))
         self.prefix = os.environ.get("S3_PREFIX", "studio/")
 
     def _remote(self) -> dict[str, str]:
@@ -62,6 +65,7 @@ class S3Storage(Storage):
             if p.exists() and _md5(p) == etag:
                 continue
             p.parent.mkdir(parents=True, exist_ok=True)
+            print(f"   R2 pull: {rel}", flush=True)
             self.s3.download_file(self.bucket, self.prefix + rel, str(p))
 
     def push(self, root: Path, paths: list[Path] | None = None):
@@ -73,6 +77,7 @@ class S3Storage(Storage):
                 continue
             if remote.get(rel) == _md5(p):
                 continue
+            print(f"   R2 push: {rel}", flush=True)
             self.s3.upload_file(str(p), self.bucket, self.prefix + rel)
 
 
