@@ -73,7 +73,8 @@ def plan():
             if str(info["n"]) not in e["meta"]["shorts"]:
                 continue
             cap = tt_caption(doc, info, e["youtube_video_id"])
-            rows.append({"episode": e["id"], "which": f"short{info['n']}", "caption": cap})
+            rows.append({"episode": e["id"], "which": f"short{info['n']}", "caption": cap,
+                         "file": Path(info.get("mp4") or f"short{info['n']}-teaser.mp4").name})
             out.append(f"| {len(rows)} | {e['person']} | {info['n']} | youtu.be/{e['youtube_video_id']} | {cap.replace(chr(10), ' / ')} |")
     s3.put_object(Bucket=bucket, Key="tiktok/plan.json", Body=json.dumps(rows, ensure_ascii=False, indent=1).encode())
     text = "\n".join(out)
@@ -110,7 +111,7 @@ def daily(n: int | None = None):
     work.mkdir(exist_ok=True)
     lines = []
     for r in todo:
-        key = f"{pre}episodes/{r['episode']}/shorts/{r['which']}-teaser.mp4"
+        key = f"{pre}episodes/{r['episode']}/shorts/{r.get('file') or r['which'] + '-teaser.mp4'}"
         mp4 = work / f"{r['episode']}-{r['which']}.mp4"
         s3.download_file(bucket, key, str(mp4))
         print(f"== {r['episode']} {r['which']} ({mp4.stat().st_size / 1e6:.1f} MB)\n{r['caption']}")
