@@ -1,0 +1,38 @@
+name: extra-shorts
+# Free: cut extra Shorts from moments the owner picks in a finished episode and upload them (private).
+on:
+  workflow_dispatch:
+    inputs:
+      source: {description: "Episode id substring (e.g. diana)", required: true}
+      windows: {description: "start words..end words|TITLE ; ... (words = a piece of the scene narration)", required: true}
+      first_k: {description: "Number of the first extra Short", default: "4"}
+      upload: {description: "true = upload to YouTube (private); false = only cut", default: "true"}
+concurrency:
+  group: studio-production
+  cancel-in-progress: false
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"
+      SOURCE: ${{ inputs.source }}
+      WINDOWS: ${{ inputs.windows }}
+      FIRST_K: ${{ inputs.first_k }}
+      UPLOAD: ${{ inputs.upload }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: pip install -q -r requirements.txt
+      - run: python -u tools/extra_shorts.py

@@ -136,7 +136,10 @@ def _end_card_png(doc: dict, hero: str, out: Path):
     im.save(out)
 
 
-def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
+def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, int, str]] | None = None, first_k: int = 1,
+                manifest: str = "shorts.json") -> list[dict]:
+    """windows: explicit (first scene index, last scene index, title) runs chosen by the owner instead of the automatic pick;
+    they are numbered from first_k (e.g. 4, 5 for extra Shorts after the 3 automatic ones)."""
     doc = json.loads((ep_dir / "scenes.json").read_text())
     report = json.loads((ep_dir / "build_report.json").read_text())
     if not doc.get("theme"):
@@ -149,11 +152,12 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
     hero = next(iter(doc["cast"].values()))["name"].split(" (")[0] if doc.get("cast") else ""
     tl = report["timeline"]
     shorts = []
-    for k, (i, j) in enumerate(pick_windows(doc, report, n), 1):
+    runs = windows if windows is not None else [(i, j, "") for i, j in pick_windows(doc, report, n)]
+    for k, (i, j, forced_title) in enumerate(runs, first_k):
         ids = [t["id"] for t in tl[i:j + 1]]
         start, dur = tl[i]["start"], sum(t["duration"] for t in tl[i:j + 1])
         titles = {sh.get("start_scene"): sh.get("title") for sh in doc.get("shorts") or []}
-        src_title = (titles.get(ids[0]) or "").strip()
+        src_title = (forced_title or titles.get(ids[0]) or "").strip()
         headline = upper_az(src_title) if src_title else _headline_of(doc, ids)  # str.upper() turned i into dotless I
         dst = out_dir / f"short{k}-teaser.mp4"  # new name: Shorts cut before the 2026-12-11 teaser rule are not reused
         info = {"n": k, "mp4": str(dst), "start": round(start, 2), "duration": round(dur + TAIL_S, 2), "scenes": ids, "headline": headline, "title_src": src_title,
@@ -176,7 +180,7 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print) -> list[dict]:
                             "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)], check=True)
             log(f"   short {k}: {dur:.0f}s from {start:.0f}s ({ids[0]}..{ids[-1]}) {headline!r}")
         shorts.append(info)
-    (out_dir / "shorts.json").write_text(json.dumps(shorts, ensure_ascii=False, indent=1))
+    (out_dir / manifest).write_text(json.dumps(shorts, ensure_ascii=False, indent=1))
     return shorts
 
 
