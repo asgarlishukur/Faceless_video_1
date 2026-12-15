@@ -70,3 +70,4 @@ Return ONLY the scenes.json object.
   Each Short is ~25-55 s of consecutive scenes starting at start_scene. Pick the most BIZARRE "how is that even possible?!"
   moments (owner 2026-12-09: Escobar's self-built luxury prison "La Catedral" got 40x the views of the others) — a
   jaw-dropping fact in the first 2 seconds, not the swearing-heaviest part. Three different moments, not overlapping.
+  Take the 3 Shorts from three DIFFERENT periods of the hero's life (owner 2026-12-15: e.g. young, middle, old), so each Short shows another outfit.
