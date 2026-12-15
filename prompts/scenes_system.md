@@ -14,9 +14,35 @@ Visual language of the channel (keep it consistent):
   pitch_topdown for match situations, poster with a giant numeral for ages/years/numbers. Never use the same background type more than twice in a row.
 - Tags (`params.tag` on characters, or `text` with style `tag`) are short, UPPERCASE, in the channel language.
 - Keep labels inside x 96..1824, y 54..900 (captions use the bottom band).
-- Cast looks must stay identical across the whole episode: define each person once per age in `cast`, reuse the id.
-  Look keys: age (kid|teen|adult|elder), skin (hex), hair {style: short_curly|close_crop|side_part|bald|long|bowl, color}, shirt {color, trim, number, stripes, style: tshirt|longsleeve},
-  pants {color, style: shorts|trousers}, socks, shoes, mustache, beard, glasses, hat (null|cap), eyes (null|almond: use almond for East Asian heroes, e.g. Jackie Chan, Bruce Lee), nose (null|wide). Extra hair style: bowl (shaggy 1980s mop with fringe). Do not try to reproduce a real person's face; use simple period-appropriate clothing.
+- Cast looks must stay identical within an era: define each person once per LIFE ERA in `cast` (e.g. `elizabeth_ats_1945`,
+  `elizabeth_coronation_1953`, `elizabeth_queen_1970s`, `elizabeth_elder_2010s`) and reuse that id in every scene of that era.
+- WARDROBE + LIKENESS (owner 2026-12-15: plain t-shirt characters feel "dry"). The hero must look like the real person and
+  wear what they really wore in each period of their life: the hero needs 3–6 era entries whose outfits CHANGE with the story
+  (childhood clothes, school/army uniform, work clothes, wedding/coronation, famous signature outfits, old age). Use the
+  person's most famous looks whenever the story reaches them (Marilyn: white halter dress `halter_dress` + platinum `curly_bob`,
+  red lips, lashes, beauty_mark; Elizabeth II: ATS `uniform` + `military_cap` in 1945, `robe` + `crown` + orb/sceptre at the
+  coronation, bright single-colour `coat_dress` with matching `ladies_hat`, pearls, brooch, handbag, gloves later, `headscarf` at
+  Balmoral; Capone: pinstripe `suit` + `fedora` + cigar). Hair style and colour must match the real person in that era and
+  turn grey/white with age (age elder). Side characters also get period clothes (suits, uniforms, dresses), never all t-shirts.
+  Likeness comes only from these signature features (hair, colours, outfits, accessories, facial hair, glasses), not a realistic face.
+  Look keys:
+  age (kid|teen|adult|elder), skin (hex), eye_color (hex, optional),
+  hair {style, color}: short_curly|close_crop|side_part|bald|receding|long|long_wavy|bowl|set_curls (compact set waves, e.g. Queen
+    Elizabeth II)|curly_bob (big fluffy curls, e.g. Marilyn)|waved_bob (1940s side-parted waves rolled at the jaw)|updo (bun)|
+    slick_back (1920s combed back)|pompadour,
+  outfit {style, color, trim, pattern, length, sleeves, bottom, cape, shirt, tie, pants} — style: dress|gown (floor, jewelled
+    embroidery)|halter_dress|coat_dress (knee coat-dress with buttons)|long_coat (men's knee coat/cassock over trousers)|robe
+    (gown + velvet `cape` + ermine, for coronations/kings)|uniform (military: pockets, belt, tie; bottom skirt|trousers)|suit
+    (lapels + tie in `trim`)|skirt_suit|overalls; pattern: pinstripe|pleats|embroidered|polka; length: knee|midi|floor;
+    sleeves: none|short|long; cape: hex (adds a cape behind any outfit). Without `outfit` the old keys apply:
+    shirt {color, trim, number, stripes, style: tshirt|longsleeve}, pants {color, style: shorts|trousers}, socks.
+  shoes, heels (bool), mustache (true|pencil|toothbrush), beard (true|full|long|goatee|stubble), brows (bushy), brow_color,
+  glasses (true|round|square|sunglasses), lips (hex lipstick), lashes (bool), beauty_mark (bool), wrinkles (bool, auto for elder),
+  hat: null | style string | {style, color}: cap|crown|tiara|military_cap|side_cap|headscarf (+ hat_pattern hex)|fedora|top_hat|
+    ladies_hat|beret|turban,
+  accessories: list of pearls|necklace|earrings|brooch|sash|medals|handbag|gloves|orb|sceptre|cigar|microphone
+    (or {"item": name, "color": hex}), eyes (null|almond: East Asian heroes), nose (null|wide|long).
+  Use `tag` on the hero to name the era when the outfit changes (e.g. "ƏSGƏR 1945", "TAC 1953").
 - Every scene's narration.text must be the script text (you may split beats into several scenes, not rewrite facts).
 - Anchors: {"word": "..."} must be a word exactly as written in that scene's narration (case-insensitive, punctuation ignored).
   Use {"phrase": "..."} for multi-word anchors and "occurrence" when the word repeats. {"time": "start"} for things present from the start.

@@ -27,7 +27,7 @@ from .props import prop_sprite
 from .style import P, cel_shade, theme
 from .widgets import caption_image, chunk_words, scoreboard, text_label, timeline
 
-RENDER_VERSION = "r9"  # bump to invalidate segment caches after renderer changes
+RENDER_VERSION = "r10"  # bump to invalidate segment caches after renderer changes
 FPS = 30
 SAFE_X, SAFE_Y = 60, 40  # text elements are kept inside this margin
 SAFE_W = W - 2 * SAFE_X
