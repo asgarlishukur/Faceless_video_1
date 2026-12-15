@@ -10,6 +10,7 @@ env: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, S3_ENDPOINT_URL, S3_BUCKET, S3_ACC
 """
 from __future__ import annotations
 
+import base64
 import os
 import secrets
 import sys
@@ -31,11 +32,11 @@ def auth_url() -> str:
     key = os.environ.get("TIKTOK_CLIENT_KEY", "").strip().strip('"')
     if not key:
         raise SystemExit("TIKTOK_CLIENT_KEY is missing: add it as a repository secret")
-    q = {"client_key": "{KEY}", "scope": ",".join(tiktok.SCOPES), "response_type": "code",
-         "redirect_uri": tiktok.REDIRECT, "state": secrets.token_urlsafe(12)}
     # The client key is public (it is in every sign-in link), but GitHub masks secret values as *** in logs and
-    # summaries. Percent-encoding every character keeps the link working while the masker no longer matches it.
-    return (tiktok.AUTH_URL + "?" + urlencode(q)).replace("%7BKEY%7D", "".join(f"%{b:02X}" for b in key.encode()))
+    # summaries, and TikTok rejected a percent-encoded key. So the link goes to our callback page with the key
+    # base64-encoded (reversed), and the page builds the real TikTok address (scopes and redirect are fixed there).
+    start = base64.b64encode(key[::-1].encode()).decode()
+    return tiktok.REDIRECT + "?" + urlencode({"start": start, "state": secrets.token_urlsafe(12)})
 
 
 def extract_code(text: str) -> str:

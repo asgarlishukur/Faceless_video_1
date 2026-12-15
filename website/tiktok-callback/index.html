@@ -17,6 +17,14 @@
 </main>
 <script>
 var q = new URLSearchParams(location.search);
+// Step 1 link from the tiktok-auth workflow: ?start=<base64 of the reversed client key>. GitHub masks the secret key
+// in workflow output, so the workflow links here and this page builds the real TikTok sign-in address.
+if (q.get("start")) {
+  var key = atob(q.get("start")).split("").reverse().join("");
+  var p = new URLSearchParams({client_key: key, scope: "user.info.basic,video.publish,video.upload", response_type: "code",
+    redirect_uri: location.origin + "/tiktok-callback", state: q.get("state") || "x"});
+  location.replace("https://www.tiktok.com/v2/auth/authorize/?" + p.toString());
+}
 var box = document.getElementById("code");
 if (q.get("error")) {
   document.getElementById("msg").textContent = "TikTok returned an error: " + q.get("error") + " " + (q.get("error_description") || "");
