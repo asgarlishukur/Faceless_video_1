@@ -271,7 +271,11 @@ class Studio:
         from .shorts import make_shorts, short_metadata
 
         d = self.ep_dir(ep)
+        import faulthandler
+        import sys as _sys
+        faulthandler.dump_traceback_later(600, repeat=True, file=_sys.stderr)  # a silent 50-min hang happened here (2026-12-15): show where
         try:
+            log("   shorts: cutting...")
             shorts = make_shorts(d, n, log)
             if ep.meta.get("dry_run") or not ep.youtube_video_id:
                 log(f"   {len(shorts)} shorts made (not uploaded: main video was not uploaded)")
@@ -295,6 +299,8 @@ class Studio:
         except Exception as e:
             log(f"   ! shorts: {type(e).__name__}: {e}")
             notify.send(f"⚠️ Shorts alınmadı ({escape(ep.person)}): {escape(str(e)[:200])}. Növbəti işə salınmada davam edəcək.", log=log)
+        finally:
+            faulthandler.cancel_dump_traceback_later()
         self.state.put(ep)
         self.sync()
 
@@ -489,6 +495,12 @@ def cmd_episode(a):
             ep.advance("scripted", "scenes.json supplied")
     s.state.put(ep)
     s.refresh_published()
+    ep = s.state.episode(ep.id)
+    if ep.stage == "published":  # owner already made the main video public, but its Shorts are missing: finish only those (free)
+        s._shorts(ep)
+        s.sync()
+        print(f"{ep.id}: published, shorts {ep.meta.get('shorts', {})}")
+        return
     ep = s.run_episode(ep)
     s.sync()
     print(f"{ep.id}: {ep.stage} {ep.error or ''}")
