@@ -125,7 +125,7 @@ def daily(n: int | None = None):
         if not ok:
             break
     left = sum(1 for r in rows if f"{r['episode']}/{r['which']}" not in posted)
-    notify.send("🎵 <b>TikTok</b> (Only me, tətbiqdə açıq edin):\n" + "\n".join(lines) + f"\nNövbədə qalıb: {left}")
+    notify.send("🎵 <b>TikTok</b> (tətbiqdə bildirişdən açıb paylaşın):\n" + "\n".join(lines) + f"\nNövbədə qalıb: {left}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("\n## Posted today\n\n" + "\n".join(f"- {x}" for x in lines) + "\n")

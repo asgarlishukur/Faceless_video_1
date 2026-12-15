@@ -1,6 +1,6 @@
 # TikTok posting (tools/tiktok_post.py, workflows tiktok-daily / tiktok-post / tiktok-plan).
 per_day: 3            # owner 2026-12-15: 3 Shorts a day, oldest first
-mode: private         # unaudited app: posts are "Only me"; owner makes them public in the app
+mode: draft           # unaudited app may Direct Post only to PRIVATE accounts (403 on 2026-12-15), so Shorts go to the TikTok inbox; owner posts them in the app
 # Caption fixes (owner approved 2026-12-15): famous name instead of childhood name, and old dotless-ı headlines.
 name_fix:
   "Norma Cin": "Merilin Monro"
