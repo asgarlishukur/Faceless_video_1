@@ -1,0 +1,46 @@
+name: tiktok-post
+# Posts one finished video (already in the bucket) to TikTok. Manual only. Free: no Claude, no voice, no render.
+# Until TikTok audits the app, "private" posts are visible only to the account owner (make them public in the app).
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Part of the episode name, e.g. capone"
+        required: true
+      which:
+        description: "Which video"
+        type: choice
+        options: [short1, short2, short3, main]
+        default: short1
+      mode:
+        description: "private = posted as 'Only me'; draft = sent to TikTok inbox to finish in the app"
+        type: choice
+        options: [private, draft]
+        default: private
+      caption:
+        description: "Optional caption (empty = automatic)"
+        required: false
+        default: ""
+concurrency: tiktok-post
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      EPISODE: ${{ inputs.episode }}
+      WHICH: ${{ inputs.which }}
+      MODE: ${{ inputs.mode }}
+      CAPTION: ${{ inputs.caption }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - name: Post
+        run: python tools/tiktok_post.py "$EPISODE" "$WHICH" "$MODE" "$CAPTION"
