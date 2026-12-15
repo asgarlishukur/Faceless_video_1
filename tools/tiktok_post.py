@@ -121,11 +121,11 @@ def daily(n: int | None = None):
         if ok:
             posted[f"{r['episode']}/{r['which']}"] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
             s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
-        lines.append(f"{'✅' if ok else '❌'} {escape(r['caption'].splitlines()[0])} {'' if ok else st.get('fail_reason') or st.get('status')}")
+        lines.append(f"{'✅' if ok else '❌'} {'' if ok else st.get('fail_reason') or st.get('status')}\n<code>{escape(r['caption'])}</code>")
         if not ok:
             break
     left = sum(1 for r in rows if f"{r['episode']}/{r['which']}" not in posted)
-    notify.send("🎵 <b>TikTok</b> (tətbiqdə bildirişdən açıb paylaşın):\n" + "\n".join(lines) + f"\nNövbədə qalıb: {left}")
+    notify.send("🎵 <b>TikTok</b>: videolar tətbiqdə bildirişdə gözləyir. Yazını kopyalayıb (üstünə basın) paylaşın:\n\n" + "\n\n".join(lines) + f"\n\nNövbədə qalıb: {left}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("\n## Posted today\n\n" + "\n".join(f"- {x}" for x in lines) + "\n")
