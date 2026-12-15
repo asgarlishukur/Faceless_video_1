@@ -142,56 +142,72 @@ def main():
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
     want, which, mode = sys.argv[1].strip().lower(), sys.argv[2].strip().lower(), sys.argv[3].strip().lower()
-    caption = (sys.argv[4] if len(sys.argv) > 4 else "").strip()
+    caption_in = (sys.argv[4] if len(sys.argv) > 4 else "").strip()
+    post_one_episode(want, which, mode, caption_in)
+
+
+def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
+    """which: main | short1 | short2,short3 | shorts (= every cut Short). Marks posted.json, reports captions to Telegram."""
+    from html import escape
+
+    from studio import notify
+
     s3, bucket = tiktok._s3(), os.environ["S3_BUCKET"]
-    prefix = os.environ.get("S3_PREFIX", "studio/") + "episodes/"
-    keys, token = [], None
-    while True:
-        kw = {"Bucket": bucket, "Prefix": prefix, **({"ContinuationToken": token} if token else {})}
-        r = s3.list_objects_v2(**kw)
-        keys += [o["Key"] for o in r.get("Contents", [])]
-        if not r.get("IsTruncated"):
-            break
-        token = r["NextContinuationToken"]
-    eps = sorted({k[len(prefix):].split("/")[0] for k in keys if want in k[len(prefix):].split("/")[0].lower()})
+    pre = os.environ.get("S3_PREFIX", "studio/")
+    state = json.loads(s3.get_object(Bucket=bucket, Key=f"{pre}channel_state.json")["Body"].read())
+    eps = [e for e in state["episodes"].values() if want in e["id"].lower() or want in (e.get("person") or "").lower()]
     if len(eps) != 1:
-        raise SystemExit(f"Episode '{want}' matched {len(eps)} folders: {eps[:20]}")
-    ep = eps[0]
-    base = f"{prefix}{ep}/"
+        raise SystemExit(f"Episode '{want}' matched {len(eps)}: {[e['id'] for e in eps][:20]}")
+    e = eps[0]
+    base = f"{pre}episodes/{e['id']}/"
+    doc = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}scenes.json")["Body"].read())
+    try:
+        infos = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}shorts/shorts.json")["Body"].read())
+    except Exception:
+        infos = []
+    try:
+        posted = json.loads(s3.get_object(Bucket=bucket, Key=POSTED_KEY)["Body"].read())
+    except Exception:
+        posted = {}
+    if which == "shorts":
+        items = [f"short{i['n']}" for i in infos]
+    else:
+        items = [w.strip() for w in which.split(",") if w.strip()]
     work = Path("tiktok_work")
     work.mkdir(exist_ok=True)
-    if which == "main":
-        cands = [k for k in keys if k.startswith(base) and k.count("/") == base.count("/") and k.endswith(".mp4")]
-        key = max(cands, key=len) if cands else None
-    else:
-        n = which.replace("short", "")
-        key = f"{base}shorts/short{n}-teaser.mp4"
-        key = key if key in keys else None
-    if not key:
-        raise SystemExit(f"No {which} video found for {ep}")
-    mp4 = work / Path(key).name
-    s3.download_file(bucket, key, str(mp4))
-    print(f"Episode {ep}: {key} ({mp4.stat().st_size / 1e6:.1f} MB)")
-    if not caption:
-        doc = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}scenes.json")["Body"].read())
-        caption = f"{doc.get('title', ep)}\n{CHANNEL_HINT}\n{' '.join(TT_TAGS)}"
-        if which != "main" and f"{base}shorts/shorts.json" in keys:
-            infos = json.loads(s3.get_object(Bucket=bucket, Key=f"{base}shorts/shorts.json")["Body"].read())
-            info = next((i for i in infos if str(i["n"]) == which.replace("short", "")), None)
-            state = json.loads(s3.get_object(Bucket=bucket, Key=f"{os.environ.get('S3_PREFIX', 'studio/')}channel_state.json")["Body"].read())
-            main_id = (state["episodes"].get(ep) or {}).get("youtube_video_id")
-            if info:
-                caption = tt_caption(doc, info, main_id)
-    print("Caption:\n" + caption)
-    pid = tiktok.post_video(mp4, caption, mode)
-    st = tiktok.wait_status(pid)
-    msg = f"TikTok {mode}: **{ep} / {which}** → status {st.get('status')} {st.get('fail_reason') or ''}"
-    print(msg)
+    lines = []
+    for w in items:
+        tag = f"{e['id']}/{w}"
+        if tag in posted:
+            print(f"skip {tag}: already sent to TikTok")
+            continue
+        if w == "main":
+            key, cap = f"{base}{e['id']}.mp4", f"{doc.get('title', e['person'])}\n{' '.join(TT_TAGS)}"
+        else:
+            info = next((i for i in infos if f"short{i['n']}" == w), None)
+            if not info:
+                raise SystemExit(f"No {w} for {e['id']}")
+            key, cap = f"{base}shorts/{Path(info['mp4']).name}", tt_caption(doc, info, e.get("youtube_video_id"))
+        cap = caption_in or cap
+        mp4 = work / f"{e['id']}-{w}.mp4"
+        s3.download_file(bucket, key, str(mp4))
+        print(f"== {tag} ({mp4.stat().st_size / 1e6:.1f} MB)\n{cap}")
+        pid = tiktok.post_video(mp4, cap, mode)
+        st = tiktok.wait_status(pid)
+        ok = st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX")
+        if ok:
+            posted[tag] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
+        lines.append(f"{'✅' if ok else '❌ ' + str(st.get('fail_reason') or st.get('status'))}\n<code>{escape(cap)}</code>")
+        if not ok:
+            break
+    if lines:
+        notify.send("🎵 <b>TikTok</b>: videolar tətbiqdə bildirişdə gözləyir. Yazını kopyalayıb (üstünə basın) paylaşın:\n\n"
+                    + "\n\n".join(lines))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(msg + "\n\nCaption:\n\n" + caption + "\n")
-    if st.get("status") == "FAILED":
+        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n\n".join(lines) or "nothing sent")
+    if any(x.startswith("❌") for x in lines):
         raise SystemExit(1)
-
 
 if __name__ == "__main__":
     main()

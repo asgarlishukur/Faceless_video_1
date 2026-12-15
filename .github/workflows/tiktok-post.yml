@@ -8,15 +8,14 @@ on:
         description: "Part of the episode name, e.g. capone"
         required: true
       which:
-        description: "Which video"
-        type: choice
-        options: [short1, short2, short3, main]
-        default: short1
+        description: "shorts (all cut Shorts), short1, short2,short3 or main"
+        required: true
+        default: shorts
       mode:
         description: "private = posted as 'Only me'; draft = sent to TikTok inbox to finish in the app"
         type: choice
-        options: [private, draft]
-        default: private
+        options: [draft, private]
+        default: draft
       caption:
         description: "Optional caption (empty = automatic)"
         required: false
@@ -33,6 +32,8 @@ jobs:
       S3_BUCKET: ${{ secrets.S3_BUCKET }}
       S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       EPISODE: ${{ inputs.episode }}
       WHICH: ${{ inputs.which }}
       MODE: ${{ inputs.mode }}
