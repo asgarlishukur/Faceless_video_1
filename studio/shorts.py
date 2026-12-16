@@ -168,8 +168,9 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, in
             _frame_png(doc, headline, hero, tpng, teaser=True)
             _end_card_png(doc, hero, card)
             fade, ban = max(0.0, dur - 0.35), max(0.0, dur - BANNER_S)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(png), "-loop", "1", "-i", str(tpng),
-                            "-loop", "1", "-i", str(card), "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(mp4), "-filter_complex",
+            T = f"{dur + TAIL_S + 0.5:.3f}"  # bound the looped stills: infinite inputs hung ffmpeg for 50+ min on Lenin (2026-12-16)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", T, "-i", str(png), "-loop", "1", "-t", T, "-i", str(tpng),
+                            "-loop", "1", "-t", T, "-i", str(card), "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(mp4), "-filter_complex",
                             "[3:v]crop=1440:1080:240:0,scale=1080:810,fps=30,setpts=PTS-STARTPTS[v];"
                             f"[0:v][1:v]overlay=0:0:enable='gte(t,{ban:.2f})'[bg];"
                             "[bg][v]overlay=0:560:shortest=1,format=yuv420p,"
@@ -177,7 +178,7 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, in
                             f"[c][2:v]overlay=0:0:enable='gte(t,{dur:.2f})',format=yuv420p[o];"
                             f"[3:a]afade=t=out:st={fade:.2f}:d=0.35,apad=pad_dur={TAIL_S}[a]",
                             "-map", "[o]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                            "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)], check=True)
+                            "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)], check=True, timeout=600)
             log(f"   short {k}: {dur:.0f}s from {start:.0f}s ({ids[0]}..{ids[-1]}) {headline!r}")
         shorts.append(info)
     (out_dir / manifest).write_text(json.dumps(shorts, ensure_ascii=False, indent=1))
