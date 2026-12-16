@@ -181,6 +181,14 @@ class Progress:
                 r = requests.post(_api("sendMessage"), data=data, timeout=20)
                 if r.ok:
                     self.msg_id = r.json()["result"]["message_id"]
+                    # owner 2026-12-16: pin each episode's main message so the current person is always on top
+                    try:
+                        pr = requests.post(_api("pinChatMessage"), data={"chat_id": cid, "message_id": self.msg_id,
+                                                                         "disable_notification": "true"}, timeout=20)
+                        if not pr.ok:
+                            self.log(f"   telegram pin: {pr.status_code} {pr.text[:120]}")
+                    except Exception as e:
+                        self.log(f"   telegram pin: {type(e).__name__}: {e}")
             else:
                 r = requests.post(_api("editMessageText"), data={**data, "message_id": self.msg_id}, timeout=20)
             if not r.ok and "not modified" not in r.text:

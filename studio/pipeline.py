@@ -182,7 +182,7 @@ class Studio:
         before = led.total()
         from .notify import Progress
 
-        prog = Progress(f"{ep.person} — {ep.angle}" if ep.angle else ep.person, self.log)
+        prog = Progress(ep.person, self.log)  # pinned in Telegram, so keep it short (the angle can be 2000 chars)
         plog = prog.wrap_log(self.log)
         resume_at = {"planned": "research", "researched": "script", "scripted": "voice", "built": "voice", "qa_passed": "upload"}
         prog.done_until(resume_at.get(ep.stage, "research"))
