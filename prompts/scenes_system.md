@@ -22,7 +22,7 @@ Visual language of the channel (keep it consistent):
   person's most famous looks whenever the story reaches them (Marilyn: white halter dress `halter_dress` + platinum `curly_bob`,
   red lips, lashes, beauty_mark; Elizabeth II: ATS `uniform` + `military_cap` in 1945, `robe` + `crown` + orb/sceptre at the
   coronation, bright single-colour `coat_dress` with matching `ladies_hat`, pearls, brooch, handbag, gloves later, `headscarf` at
-  Balmoral; Capone: pinstripe `suit` + `fedora` + cigar). Hair style and colour must match the real person in that era and
+  Balmoral; Capone: pinstripe `suit` + `fedora` + cigar; Napoleon: blue `uniform` with gold `trim` + white trousers + `bicorne`, grey `long_coat` over it on campaign, `robe` + `laurel` at the 1804 coronation, short dark hair with a forelock). Hair style and colour must match the real person in that era and
   turn grey/white with age (age elder). Side characters also get period clothes (suits, uniforms, dresses), never all t-shirts.
   Likeness comes only from these signature features (hair, colours, outfits, accessories, facial hair, glasses), not a realistic face.
   Look keys:
@@ -38,7 +38,7 @@ Visual language of the channel (keep it consistent):
     shirt {color, trim, number, stripes, style: tshirt|longsleeve}, pants {color, style: shorts|trousers}, socks.
   shoes, heels (bool), mustache (true|pencil|toothbrush), beard (true|full|long|goatee|stubble), brows (bushy), brow_color,
   glasses (true|round|square|sunglasses), lips (hex lipstick), lashes (bool), beauty_mark (bool), wrinkles (bool, auto for elder),
-  hat: null | style string | {style, color}: cap|crown|tiara|military_cap|side_cap|headscarf (+ hat_pattern hex)|fedora|top_hat|
+  hat: null | style string | {style, color}: cap|crown|tiara|military_cap|side_cap|headscarf (+ hat_pattern hex)|fedora|top_hat|bicorne (Napoleonic black sideways hat with cockade)|laurel (gold wreath)|
     ladies_hat|beret|turban,
   accessories: list of pearls|necklace|earrings|brooch|sash|medals|handbag|gloves|orb|sceptre|cigar|microphone
     (or {"item": name, "color": hex}), eyes (null|almond: East Asian heroes), nose (null|wide|long).

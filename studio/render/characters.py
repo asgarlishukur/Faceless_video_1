@@ -677,6 +677,22 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.ellipse([fx_ + hr * 0.12 * math.cos(a) - hr * 0.09, fy_ + hr * 0.12 * math.sin(a) - hr * 0.09,
                        fx_ + hr * 0.12 * math.cos(a) + hr * 0.09, fy_ + hr * 0.12 * math.sin(a) + hr * 0.09], fill=shade(hc, 1.35), outline=INK, width=2 * S)
         d.ellipse([fx_ - hr * 0.06, fy_ - hr * 0.06, fx_ + hr * 0.06, fy_ + hr * 0.06], fill=GOLD)
+    elif hat == "bicorne":  # Napoleonic black half-moon hat worn sideways, tricolour cockade
+        bc = color(hat_c) if hat_c else (28, 26, 30, 255)
+        base = hy0 + hr * 0.52  # sits low on the head, over the forehead hair
+        d.chord([cx - hr * 1.5, hy0 - hr * 0.45, cx + hr * 1.5, base + hr * 0.95], 180, 360, fill=bc, outline=INK, width=ow)
+        d.chord([cx - hr * 0.95, base - hr * 0.22, cx + hr * 0.95, base + hr * 0.12], 180, 360, fill=shade(bc, 0.7))
+        d.arc([cx - hr * 1.36, hy0 - hr * 0.32, cx + hr * 1.36, base + hr * 0.8], 195, 345, fill=GOLD, width=int(3 * S))
+        kx, ky = cx + hr * 0.55, hy0 + hr * 0.02
+        for rr, cc in ((0.2, (40, 70, 170, 255)), (0.13, (255, 255, 255, 255)), (0.06, (200, 30, 40, 255))):
+            d.ellipse([kx - hr * rr, ky - hr * rr, kx + hr * rr, ky + hr * rr], fill=cc, outline=INK, width=2 * S)
+    elif hat == "laurel":  # golden laurel wreath (Roman-style coronation)
+        lc = color(hat_c) if hat_c else GOLD
+        for side in (-1, 1):
+            for j in range(6):
+                a = math.radians(200 + j * 14) if side == -1 else math.radians(340 - j * 14)
+                px, py = cx + hr * 0.92 * math.cos(a), head_cy - hr * 0.1 + hr * 0.92 * math.sin(a)
+                d.ellipse([px - hr * 0.16, py - hr * 0.08, px + hr * 0.16, py + hr * 0.08], fill=lc, outline=INK, width=2 * S)
     elif hat == "beret":
         d.ellipse([cx - hr * 1.0, hy0 - hr * 0.25, cx + hr * 0.9, hy0 + hr * 0.3], fill=hc, outline=INK, width=ow)
     elif hat == "turban":
