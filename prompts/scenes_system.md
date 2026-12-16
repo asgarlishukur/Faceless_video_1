@@ -22,7 +22,7 @@ Visual language of the channel (keep it consistent):
   person's most famous looks whenever the story reaches them (Marilyn: white halter dress `halter_dress` + platinum `curly_bob`,
   red lips, lashes, beauty_mark; Elizabeth II: ATS `uniform` + `military_cap` in 1945, `robe` + `crown` + orb/sceptre at the
   coronation, bright single-colour `coat_dress` with matching `ladies_hat`, pearls, brooch, handbag, gloves later, `headscarf` at
-  Balmoral; Capone: pinstripe `suit` + `fedora` + cigar; Napoleon: blue `uniform` with gold `trim` + white trousers + `bicorne`, grey `long_coat` over it on campaign, `robe` + `laurel` at the 1804 coronation, short dark hair with a forelock). Hair style and colour must match the real person in that era and
+  Balmoral; Capone: pinstripe `suit` + `fedora` + cigar; Napoleon: blue `uniform` with gold `trim` + white trousers + `bicorne`, grey `long_coat` over it on campaign, `robe` + `laurel` at the 1804 coronation, short dark hair with a forelock; Lenin: bald `receding` crown with reddish-brown fringe, `pointed` beard + mustache, three-piece `suit` with `vest` and `tie_pattern` polka, `red_bow`, `flat_cap` in 1917, dark `long_coat` + `fur_hat` in exile/winter, curly light hair as a kid). Hair style and colour must match the real person in that era and
   turn grey/white with age (age elder). Side characters also get period clothes (suits, uniforms, dresses), never all t-shirts.
   Likeness comes only from these signature features (hair, colours, outfits, accessories, facial hair, glasses), not a realistic face.
   Look keys:
@@ -30,17 +30,17 @@ Visual language of the channel (keep it consistent):
   hair {style, color}: short_curly|close_crop|side_part|bald|receding|long|long_wavy|bowl|set_curls (compact set waves, e.g. Queen
     Elizabeth II)|curly_bob (big fluffy curls, e.g. Marilyn)|waved_bob (1940s side-parted waves rolled at the jaw)|updo (bun)|
     slick_back (1920s combed back)|pompadour,
-  outfit {style, color, trim, pattern, length, sleeves, bottom, cape, shirt, tie, pants} — style: dress|gown (floor, jewelled
+  outfit {style, color, trim, pattern, length, sleeves, bottom, cape, shirt, tie, pants, vest (hex waistcoat under a suit), tie_pattern (polka)} — style: dress|gown (floor, jewelled
     embroidery)|halter_dress|coat_dress (knee coat-dress with buttons)|long_coat (men's knee coat/cassock over trousers)|robe
     (gown + velvet `cape` + ermine, for coronations/kings)|uniform (military: pockets, belt, tie; bottom skirt|trousers)|suit
     (lapels + tie in `trim`)|skirt_suit|overalls; pattern: pinstripe|pleats|embroidered|polka; length: knee|midi|floor;
     sleeves: none|short|long; cape: hex (adds a cape behind any outfit). Without `outfit` the old keys apply:
     shirt {color, trim, number, stripes, style: tshirt|longsleeve}, pants {color, style: shorts|trousers}, socks.
-  shoes, heels (bool), mustache (true|pencil|toothbrush), beard (true|full|long|goatee|stubble), brows (bushy), brow_color,
+  shoes, heels (bool), mustache (true|pencil|toothbrush), beard (true|full|long|goatee|pointed (trimmed jaw beard ending in a point)|stubble), brows (bushy), brow_color,
   glasses (true|round|square|sunglasses), lips (hex lipstick), lashes (bool), beauty_mark (bool), wrinkles (bool, auto for elder),
-  hat: null | style string | {style, color}: cap|crown|tiara|military_cap|side_cap|headscarf (+ hat_pattern hex)|fedora|top_hat|bicorne (Napoleonic black sideways hat with cockade)|laurel (gold wreath)|
+  hat: null | style string | {style, color}: cap|crown|tiara|military_cap|side_cap|headscarf (+ hat_pattern hex)|fedora|top_hat|bicorne (Napoleonic black sideways hat with cockade)|laurel (gold wreath)|flat_cap (worker's kepka with short visor)|fur_hat (round fur papaq)|
     ladies_hat|beret|turban,
-  accessories: list of pearls|necklace|earrings|brooch|sash|medals|handbag|gloves|orb|sceptre|cigar|microphone
+  accessories: list of pearls|necklace|earrings|brooch|sash|medals|handbag|gloves|orb|sceptre|cigar|microphone|red_bow (red ribbon bow on the lapel)
     (or {"item": name, "color": hex}), eyes (null|almond: East Asian heroes), nose (null|wide|long).
   Use `tag` on the hero to name the era when the outfit changes (e.g. "ƏSGƏR 1945", "TAC 1953").
 - Every scene's narration.text must be the script text (you may split beats into several scenes, not rewrite facts).

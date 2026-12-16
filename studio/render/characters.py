@@ -311,10 +311,24 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             shirt_c = color(outfit.get("shirt", "#F4EFE6" if ost != "uniform" else "#C9B98A"))
             tie_c = trim if ost == "suit" else color(outfit.get("tie", "#5A4A32" if ost == "uniform" else "#7A1E3A"))
             vy = torso_top + (hip_y - torso_top) * 0.42
+            vest = outfit.get("vest")
+            if vest and ost == "suit":  # three-piece suit: waistcoat inside the jacket, shirt V higher (e.g. Lenin)
+                vc = color(vest)
+                vb = hip_y - 6 * S
+                d.polygon([(cx - 34 * S, torso_top + 2 * S), (cx + 34 * S, torso_top + 2 * S), (cx + tw_top * 0.5, vb), (cx - tw_top * 0.5, vb)], fill=vc, outline=INK)
+                for j in range(4):
+                    y = torso_top + (hip_y - torso_top) * (0.42 + 0.14 * j)
+                    d.ellipse([cx - 5 * S, y - 5 * S, cx + 5 * S, y + 5 * S], fill=shade(vc, 0.6), outline=INK, width=2 * S)
+                vy = torso_top + (hip_y - torso_top) * 0.33
             d.polygon([(cx - 30 * S, torso_top + 2 * S), (cx + 30 * S, torso_top + 2 * S), (cx, vy)], fill=shirt_c, outline=INK)
             if ost != "skirt_suit":
                 d.polygon([(cx - 7 * S, torso_top + 14 * S), (cx + 7 * S, torso_top + 14 * S), (cx + 10 * S, vy - 8 * S), (cx, vy + 4 * S), (cx - 10 * S, vy - 8 * S)],
                           fill=tie_c, outline=INK)
+                if outfit.get("tie_pattern") == "polka":  # Lenin's famous polka-dot tie
+                    for fy in (0.3, 0.55, 0.8):
+                        ty = torso_top + 14 * S + (vy - torso_top - 14 * S) * fy
+                        for fx in ((-3, 4) if fy != 0.55 else (0,)):
+                            d.ellipse([cx + fx * S - 3 * S, ty - 3 * S, cx + fx * S + 3 * S, ty + 3 * S], fill=WHITE)
             for side in (-1, 1):  # lapels
                 d.line([(cx + side * 32 * S, torso_top + 2 * S), (cx + side * 12 * S, vy + 2 * S)], fill=shade(shirt, 0.6), width=5 * S)
             for j in range(2 if ost == "suit" else 3):
@@ -341,6 +355,14 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.polygon([(cx - 26 * S, torso_top + 2 * S), (cx + 26 * S, torso_top + 2 * S), (cx, torso_top + 34 * S)], fill=trim, outline=INK)
             d.line([(cx - 26 * S, torso_top + 2 * S), (cx, torso_top + 34 * S), (cx + 26 * S, torso_top + 2 * S)], fill=INK, width=ow // 2 + 1)
     # chest accessories
+    if "red_bow" in items:  # revolutionary red ribbon bow on the lapel
+        bc_ = color(items["red_bow"] or "#D7262E")
+        bx, by_ = cx - tw_top * 0.5, torso_top + (hip_y - torso_top) * 0.22
+        for side in (-1, 1):
+            d.polygon([(bx, by_), (bx + side * 16 * S, by_ - 10 * S), (bx + side * 16 * S, by_ + 10 * S)], fill=bc_, outline=INK)
+        d.polygon([(bx - 3 * S, by_), (bx - 10 * S, by_ + 26 * S), (bx - 2 * S, by_ + 22 * S)], fill=bc_, outline=INK)
+        d.polygon([(bx + 3 * S, by_), (bx + 10 * S, by_ + 26 * S), (bx + 2 * S, by_ + 22 * S)], fill=bc_, outline=INK)
+        d.ellipse([bx - 5 * S, by_ - 5 * S, bx + 5 * S, by_ + 5 * S], fill=shade(bc_, 0.75), outline=INK, width=2 * S)
     if "sash" in items:  # Garter-style sash over the left shoulder
         sc = color(items["sash"] or "#2E5BBA")
         d.polygon([(cx - tw_top * 0.75, torso_top + 2 * S), (cx - tw_top * 0.35, torso_top), (cx + tw_top, (waist_y if skirt else hip_y) - 20 * S),
@@ -486,6 +508,19 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             if bstyle == "long":
                 d.polygon([(cx - hr * 0.55, hy1), (cx + hr * 0.65, hy1), (cx + hr * 0.1, hy1 + hr * 1.3)], fill=hair, outline=INK)
             d.ellipse([mx - hr * 0.3, my - hr * 0.16, mx + hr * 0.3, my + hr * 0.2], fill=skin)  # lips area stays readable
+        elif bstyle == "pointed":  # short trimmed beard along the lower jaw ending in a small point under the chin (Lenin)
+            pts = []
+            for j in range(13):
+                ang = math.radians(28 + 124 * j / 12)
+                pts.append((cx + hr * 0.04 + hr * 0.9 * math.cos(ang), head_cy + hr * 0.92 * math.sin(ang)))
+                if j == 6:
+                    pts.append((mx, hy1 + hr * 0.24))
+            top = my - hr * 0.08
+            pts = [(x, max(y, top)) for x, y in pts]
+            pts += [(cx - hr * 0.55, top), (cx + hr * 0.65, top)]
+            pts = pts[:-2] + [(cx - hr * 0.62, top), (mx - hr * 0.2, top - hr * 0.04), (mx + hr * 0.2, top - hr * 0.04), (cx + hr * 0.66, top)]
+            d.polygon(pts, fill=hair, outline=INK)
+            d.ellipse([mx - hr * 0.22, my - hr * 0.1, mx + hr * 0.22, my + hr * 0.12], fill=skin)
         elif bstyle == "goatee":
             d.ellipse([mx - hr * 0.2, my + hr * 0.08, mx + hr * 0.2, hy1 + hr * 0.12], fill=hair)
         elif bstyle == "stubble":
@@ -693,6 +728,21 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 a = math.radians(200 + j * 14) if side == -1 else math.radians(340 - j * 14)
                 px, py = cx + hr * 0.92 * math.cos(a), head_cy - hr * 0.1 + hr * 0.92 * math.sin(a)
                 d.ellipse([px - hr * 0.16, py - hr * 0.08, px + hr * 0.16, py + hr * 0.08], fill=lc, outline=INK, width=2 * S)
+    elif hat == "flat_cap":  # worker's peaked cap / kepka (Lenin 1917): soft crown leaning forward, band, short visor over the brow
+        fc = color(hat_c) if hat_c else (52, 50, 56, 255)
+        by0, by1 = hy0 + hr * 0.2, hy0 + hr * 0.44
+        d.ellipse([cx - hr * 1.0, hy0 - hr * 0.18, cx + hr * 1.08, by0 + hr * 0.16], fill=fc, outline=INK, width=ow)
+        d.rounded_rectangle([cx - hr * 0.92, by0, cx + hr * 0.92, by1], radius=6 * S, fill=shade(fc, 0.8), outline=INK, width=ow // 2 + 2)
+        d.line([(cx - hr * 0.05, hy0 - hr * 0.16), (cx + hr * 0.2, by0)], fill=shade(fc, 0.7), width=3 * S)
+        d.ellipse([cx - hr * 0.08, hy0 - hr * 0.22, cx + hr * 0.08, hy0 - hr * 0.1], fill=shade(fc, 0.7), outline=INK, width=2 * S)
+        d.chord([cx - hr * 0.1, by1 - hr * 0.16, cx + hr * 1.12, by1 + hr * 0.18], 0, 180, fill=shade(fc, 0.55), outline=INK, width=ow // 2 + 2)
+    elif hat == "fur_hat":  # round fur hat / papaq (winter, Siberian exile, Soviet leaders)
+        fc = color(hat_c) if hat_c else (95, 70, 50, 255)
+        d.rounded_rectangle([cx - hr * 0.98, hy0 - hr * 0.42, cx + hr * 0.98, hy0 + hr * 0.42], radius=hr * 0.3, fill=fc, outline=INK, width=ow)
+        for j in range(14):
+            fx_ = cx - hr * 0.85 + hr * 1.7 * ((j * 0.618) % 1)
+            fy_ = hy0 - hr * 0.3 + hr * 0.6 * ((j * 0.37) % 1)
+            d.arc([fx_ - hr * 0.1, fy_ - hr * 0.06, fx_ + hr * 0.1, fy_ + hr * 0.06], 200, 340, fill=shade(fc, 0.7), width=3 * S)
     elif hat == "beret":
         d.ellipse([cx - hr * 1.0, hy0 - hr * 0.25, cx + hr * 0.9, hy0 + hr * 0.3], fill=hc, outline=INK, width=ow)
     elif hat == "turban":
