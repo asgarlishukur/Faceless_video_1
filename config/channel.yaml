@@ -86,7 +86,7 @@ production:
 
 budget:
   per_episode_usd: 11.00         # 2026-12-16: temporarily raised for Napoleon (owner approved ~$4 more after $6.36 lost on 128k cap); back to 6 after
-  per_month_usd: 90.00          # 2026-12-08: internal tracker counts conservatively (~$64 vs ledgers $35); real limit is the prepaid Anthropic balance (auto-reload off)
+  per_month_usd: 100.00          # 2026-12-08: internal tracker counts conservatively (~$64 vs ledgers $35); real limit is the prepaid Anthropic balance (auto-reload off); 2026-12-16 raised 90->100 for the owner-approved Napoleon finish
 
 storage:
   backend: local                # local | s3 (Cloudflare R2 / any S3). s3 needs S3_* env vars
