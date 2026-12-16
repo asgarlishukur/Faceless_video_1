@@ -44,10 +44,10 @@ def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger
     user = json.dumps({"episode_id": ep.id, "language": cfg["channel"]["language"], "script": script, "sources": srcs,
                        "tone": cfg.get("tone", {})},
                       ensure_ascii=False)
-    parts = int(cfg["llm"].get("scenes_parts", 2))
+    chunk = int(cfg["llm"].get("scenes_beats_per_piece", 10))  # 0 = old single reply
     beats = script.get("beats") or []
-    if parts > 1 and len(beats) >= 8:
-        doc = _scenes_in_parts(system, script, srcs, ep, cfg, ledger, parts)
+    if chunk and len(beats) > chunk:
+        doc = _scenes_in_parts(system, script, srcs, ep, cfg, ledger, chunk)
     else:
         doc = llm.ask_json(system, user, model=cfg["llm"]["model"], effort=cfg["llm"].get("effort", "high"), ledger=ledger,
                            purpose="scenes_json", est_usd=0.8)
@@ -65,49 +65,68 @@ def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger
     return doc
 
 
-def _scenes_in_parts(system: str, script: dict, srcs: list, ep, cfg: dict, ledger: CostLedger, parts: int) -> dict:
-    """One scenes.json in several smaller Claude calls (2026-12-16: Napoleon hit the 128k output cap twice, $5.4 lost).
-    Part 1 defines the whole document (cast for EVERY era of the full script, palette, thumbnail, sources);
-    later parts only add scenes + claims for their beats and reuse the cast ids. Merged, then validated as usual."""
+def _scenes_in_parts(system: str, script: dict, srcs: list, ep, cfg: dict, ledger: CostLedger, chunk: int) -> dict:
+    """scenes.json written piece by piece (owner rule 2026-12-16: a long answer must never depend on fitting in ONE reply).
+    Each Claude reply covers the next few beats and ends with an explicit marker: {"status": "continue", "last_beat": id}
+    or {"status": "done"} after the final beat. The code keeps asking from the next unwritten beat until "done", and only
+    then assembles + validates. A reply cut off at the output cap is not thrown away as a whole episode: that piece is asked
+    again with half as many beats (2026-12-16: Napoleon lost $5.4 on two cut-off single replies)."""
     beats = script["beats"]
-    n = len(beats)
-    cuts = [round(i * n / parts) for i in range(parts + 1)]
+    ids = [b.get("id") for b in beats]
     lang = cfg["channel"]["language"]
     model, effort = cfg["llm"]["model"], cfg["llm"].get("effort", "high")
-    doc = None
-    for i in range(parts):
-        part_beats = beats[cuts[i]:cuts[i + 1]]
-        ids = [b.get("id") for b in part_beats]
-        if i == 0:
-            task = (f"This episode is written in {parts} parts to keep each answer short. Write the scenes.json document for PART 1 of "
-                    f"{parts}: scenes ONLY for beats {ids[0]}..{ids[-1]} (the full script is given for context). Still return the full "
-                    "document shape (title, question, palette, thumbnail, sources, claims for these scenes, scenes) and define `cast` for "
-                    "the WHOLE script: every person and every life era that appears in ANY beat, so later parts can reuse the ids.")
+    doc, pos, size, k = None, 0, max(2, chunk), 0
+    while pos < len(beats):
+        part = beats[pos:pos + size]
+        pid = [b.get("id") for b in part]
+        is_last = pos + len(part) >= len(beats)
+        marker = ('end with "status": "done"' if is_last else
+                  f'end with "status": "continue", "last_beat": "{pid[-1]}"')
+        if doc is None:
+            task = ("Write scenes.json PIECE BY PIECE. This reply covers ONLY beats " f"{pid[0]}..{pid[-1]}" " (the full script is given "
+                    "for context). Return the full document shape (title, question, palette, thumbnail, sources, claims for these "
+                    "scenes, scenes) and define `cast` for the WHOLE script: every person and every life era in ANY beat, so later "
+                    f"pieces reuse the ids. Add the top-level keys \"status\" and \"last_beat\": {marker}.")
             user = json.dumps({"task": task, "episode_id": ep.id, "language": lang, "script": script, "sources": srcs,
                                "tone": cfg.get("tone", {})}, ensure_ascii=False)
         else:
-            task = (f"PART {i + 1} of {parts} of an episode whose earlier part is already written. Return ONLY a JSON object "
-                    "{\"scenes\": [...], \"claims\": [...], \"cast\": {}} with scenes for beats "
-                    f"{ids[0]}..{ids[-1]} (and nothing else). Continue the scene id numbering after {doc['scenes'][-1]['id']}; prefix "
-                    f"new claim ids with \"p{i + 1}_\". Reuse the existing cast ids, palette and source ids; put a person in `cast` only "
-                    "if it is new. Keep the same style, pacing and era wardrobe rules.")
-            user = json.dumps({"task": task, "episode_id": ep.id, "language": lang, "beats": part_beats,
+            task = ("Continue the scenes.json that is being written piece by piece. Return ONLY a JSON object "
+                    "{\"scenes\": [...], \"claims\": [...], \"cast\": {}, \"status\": ..., \"last_beat\": ...} with scenes for beats "
+                    f"{pid[0]}..{pid[-1]} and nothing else. Continue the scene id numbering after {doc['scenes'][-1]['id']}; prefix new "
+                    f"claim ids with \"p{k + 1}_\". Reuse the existing cast ids, palette and source ids; put a person in `cast` only if "
+                    f"new. Same style, pacing and era-wardrobe rules. {marker[0].upper() + marker[1:]}.")
+            user = json.dumps({"task": task, "episode_id": ep.id, "language": lang, "beats": part,
                                "script_title": script.get("title"), "question": script.get("question"),
+                               "all_beat_ids": ids,
                                "existing": {"cast": doc.get("cast"), "palette": doc.get("palette"), "sources": doc.get("sources"),
                                             "last_scenes": doc["scenes"][-2:]},
                                "tone": cfg.get("tone", {})}, ensure_ascii=False)
-        out = llm.ask_json(system, user, model=model, effort=effort, ledger=ledger, purpose=f"scenes_json_p{i + 1}", est_usd=0.6)
-        if i == 0:
+        try:
+            out = llm.ask_json(system, user, model=model, effort=effort, ledger=ledger, purpose=f"scenes_json_p{k + 1}",
+                               est_usd=0.5, _retry=False)
+        except llm.LLMError as e:
+            if "truncated" in str(e) and size > 2:
+                size = max(2, size // 2)  # that piece was too long for one reply: ask the same beats again in a smaller piece
+                print(f"   scenes piece cut off at the cap: retrying from {pid[0]} with {size} beats", flush=True)
+                continue
+            raise
+        if doc is None:
             doc = out
         else:
             doc["scenes"].extend(out.get("scenes") or [])
             doc.setdefault("claims", []).extend(out.get("claims") or [])
             if isinstance(out.get("cast"), dict):
-                for k, v in out["cast"].items():
-                    doc.setdefault("cast", {}).setdefault(k, v)
-        print(f"   scenes part {i + 1}/{parts}: {len(doc['scenes'])} scenes so far", flush=True)
+                for key, v in out["cast"].items():
+                    doc.setdefault("cast", {}).setdefault(key, v)
+        status = out.get("status")
+        k += 1
+        if is_last and status != "done":
+            raise llm.LLMError(f"scenes piece {k}: final piece did not end with status done ({status!r})")
+        pos += len(part)
+        print(f"   scenes piece {k}: up to {pid[-1]} ({len(doc['scenes'])} scenes), status {status}", flush=True)
+    for key in ("status", "last_beat"):
+        doc.pop(key, None)
     return doc
-
 
 def fix_scenes(doc: dict, issues: list[dict], cfg: dict, ledger: CostLedger) -> dict:
     """Auto-fix after QA: Claude edits only the scenes named in the issues; result is re-validated."""
