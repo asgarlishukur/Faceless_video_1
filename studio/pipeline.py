@@ -161,6 +161,8 @@ class Studio:
 
     # ------------------------------------------------------------------ production
     def run_episode(self, ep: Episode) -> Episode:
+        if ep.stage == "failed":  # nothing to do here (resume is explicit); also avoids a ghost Telegram heartbeat (2026-12-16)
+            return ep
         if not ep.at_least("built"):
             blocker = self.awaiting_post(exclude=ep.id)
             if blocker:  # checked before any paid step (script, voice, render)
