@@ -60,7 +60,7 @@ def enabled() -> bool:
     return bool(os.environ.get("TELEGRAM_BOT_TOKEN"))
 
 
-def send(text: str, photo: Path | None = None, log=print) -> bool:
+def send(text: str, photo: Path | None = None, log=print, pin: bool = False) -> bool:
     """Never raises: a notification problem must not break production."""
     if not enabled():
         return False
@@ -78,6 +78,11 @@ def send(text: str, photo: Path | None = None, log=print) -> bool:
                                                          "disable_web_page_preview": "true"}, timeout=30)
         if not r.ok:
             log(f"   telegram: {r.status_code} {r.text[:150]}")
+        elif pin:  # owner 2026-12-16: the message that opens an episode run stays pinned
+            mid = r.json()["result"]["message_id"]
+            pr = requests.post(_api("pinChatMessage"), data={"chat_id": cid, "message_id": mid, "disable_notification": "true"}, timeout=20)
+            if not pr.ok:
+                log(f"   telegram pin: {pr.status_code} {pr.text[:150]}")
         return r.ok
     except Exception as e:
         log(f"   telegram: {type(e).__name__}: {e}")
@@ -94,7 +99,8 @@ def main():
     """python -m studio.notify "text"  (used by workflows for test / crash messages)"""
     import sys
 
-    ok = send(" ".join(sys.argv[1:]) or "✅ Telegram bildirişləri işləyir.")
+    args = [x for x in sys.argv[1:] if x not in ("--pin", "--strict")]
+    ok = send(" ".join(args) or "✅ Telegram bildirişləri işləyir.", pin="--pin" in sys.argv)
     print("sent" if ok else "not sent")
     if not ok and "--strict" in sys.argv:
         raise SystemExit(1)
