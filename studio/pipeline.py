@@ -214,7 +214,7 @@ class Studio:
                     else:
                         script = write_script(res, ep, self.cfg, led, d / "script.json")
                     prog.set("scenes", "run")
-                    write_scenes(script, res, ep, self.cfg, led, scenes)
+                    write_scenes(script, res, ep, self.cfg, led, scenes, on_piece=lambda f: self.storage.push(self.root, [f]))
                 ep.advance("scripted")
                 self._save(ep, led, before)
                 if os.environ.get("STUDIO_STOP_AFTER") == "scripted":

@@ -35,7 +35,7 @@ def write_script(research: dict, ep, cfg: dict, ledger: CostLedger, out: Path) -
     return script
 
 
-def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger, out: Path) -> dict:
+def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger, out: Path, on_piece=None) -> dict:
     example = json.loads((ROOT / "episodes" / "pele-pilot" / "scenes.json").read_text())
     system = _p("scenes_system.md") + "\n\nCATALOG:\n" + json.dumps(catalog_for_prompt(), ensure_ascii=False) + \
         "\n\nJSON SCHEMA:\n" + json.dumps(SCHEMA, ensure_ascii=False) + \
@@ -47,7 +47,7 @@ def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger
     chunk = int(cfg["llm"].get("scenes_beats_per_piece", 10))  # 0 = old single reply
     beats = script.get("beats") or []
     if chunk and len(beats) > chunk:
-        doc = _scenes_in_parts(system, script, srcs, ep, cfg, ledger, chunk)
+        doc = _scenes_in_parts(system, script, srcs, ep, cfg, ledger, chunk, out.parent / "scenes_partial.json", on_piece)
     else:
         doc = llm.ask_json(system, user, model=cfg["llm"]["model"], effort=cfg["llm"].get("effort", "high"), ledger=ledger,
                            purpose="scenes_json", est_usd=0.8)
@@ -65,7 +65,8 @@ def write_scenes(script: dict, research: dict, ep, cfg: dict, ledger: CostLedger
     return doc
 
 
-def _scenes_in_parts(system: str, script: dict, srcs: list, ep, cfg: dict, ledger: CostLedger, chunk: int) -> dict:
+def _scenes_in_parts(system: str, script: dict, srcs: list, ep, cfg: dict, ledger: CostLedger, chunk: int,
+                     partial: Path | None = None, on_piece=None) -> dict:
     """scenes.json written piece by piece (owner rule 2026-12-16: a long answer must never depend on fitting in ONE reply).
     Each Claude reply covers the next few beats and ends with an explicit marker: {"status": "continue", "last_beat": id}
     or {"status": "done"} after the final beat. The code keeps asking from the next unwritten beat until "done", and only
@@ -76,6 +77,17 @@ def _scenes_in_parts(system: str, script: dict, srcs: list, ep, cfg: dict, ledge
     lang = cfg["channel"]["language"]
     model, effort = cfg["llm"]["model"], cfg["llm"].get("effort", "high")
     doc, pos, size, k = None, 0, max(2, chunk), 0
+    import hashlib
+
+    sha = hashlib.sha256(json.dumps(beats, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    if partial and partial.exists():  # owner 2026-12-16: every finished piece is kept; a new run continues after it
+        try:
+            saved = json.loads(partial.read_text())
+            if saved.get("script_sha") == sha and saved.get("doc", {}).get("scenes"):
+                doc, pos, k = saved["doc"], int(saved["next_pos"]), int(saved["pieces"])
+                print(f"   scenes: continuing after {k} saved piece(s), from beat {ids[pos] if pos < len(ids) else 'end'}", flush=True)
+        except Exception as e:
+            print(f"   scenes: saved pieces unreadable ({e}), starting over", flush=True)
     while pos < len(beats):
         part = beats[pos:pos + size]
         pid = [b.get("id") for b in part]
@@ -123,6 +135,13 @@ def _scenes_in_parts(system: str, script: dict, srcs: list, ep, cfg: dict, ledge
         if is_last and status != "done":
             raise llm.LLMError(f"scenes piece {k}: final piece did not end with status done ({status!r})")
         pos += len(part)
+        if partial:
+            partial.write_text(json.dumps({"script_sha": sha, "next_pos": pos, "pieces": k, "doc": doc}, ensure_ascii=False))
+            if on_piece:
+                try:
+                    on_piece(partial)
+                except Exception as e:
+                    print(f"   scenes: could not upload saved piece ({e})", flush=True)
         print(f"   scenes piece {k}: up to {pid[-1]} ({len(doc['scenes'])} scenes), status {status}", flush=True)
     for key in ("status", "last_beat"):
         doc.pop(key, None)
