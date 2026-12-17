@@ -31,7 +31,7 @@ def qa_loop(scenes_path: Path, cfg: dict, ledger: CostLedger, log=print) -> dict
         doc = json.loads(scenes_path.read_text())
         issues = [i for i in report["qa_issues"] if i["severity"] == "error"]
         ai = None
-        if video_review.available():
+        if video_review.available(cfg):
             try:
                 ai = video_review.review(Path(report["mp4"]), doc, report, cfg["video_qa"].get("model", "gemini-3.5-flash-lite"), ledger)
                 (scenes_path.parent / f"ai_review_{rnd}.json").write_text(json.dumps(ai, ensure_ascii=False, indent=1))

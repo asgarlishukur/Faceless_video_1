@@ -26,7 +26,9 @@ Return JSON: {"overall": "pass" | "fail", "summary": "...", "issues": [{"scene":
 Only use "fail" when at least one error would embarrass the channel."""
 
 
-def available() -> bool:
+def available(cfg: dict | None = None) -> bool:
+    if cfg is not None and str(cfg.get("video_qa", {}).get("provider", "gemini")).lower() in ("none", "off", ""):
+        return False
     return bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
 
 

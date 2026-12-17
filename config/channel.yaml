@@ -65,7 +65,7 @@ images:
   max_new_images_per_episode: 6
 
 video_qa:
-  provider: gemini              # set GEMINI_API_KEY to enable
+  provider: none                # gemini | none. 2026-12-17 owner: Gemini credits empty, won't top up -> AI review skipped; technical QA still runs
   model: gemini-3.5-flash-lite
   max_fix_rounds: 2
 

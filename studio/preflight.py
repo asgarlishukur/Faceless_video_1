@@ -41,6 +41,8 @@ def check_claude(cfg):
 
 
 def check_gemini(cfg):
+    if str(cfg["video_qa"].get("provider", "gemini")).lower() in ("none", "off", ""):
+        return "söndürülüb (video_qa.provider: none)"
     from google import genai
 
     model = cfg["video_qa"].get("model", "gemini-3.5-flash-lite")
