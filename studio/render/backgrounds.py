@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+import math
 from functools import lru_cache
 
 from PIL import Image, ImageDraw
@@ -162,6 +163,43 @@ def street(time="day", road="dirt", seed=5) -> Image.Image:
     return im
 
 
+def steppe(time="day", yurts=True, seed=11) -> Image.Image:
+    """Mongolian steppe: big sky, blue mountains, rolling grass hills, white gers (yurts)."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1460, 90, 1640, 270], fill=P("red") if ev else P("cream"))
+    mtn = shade(P("sky_dark"), 0.8)
+    pts = [(0, 600)]
+    x = 0
+    while x < W + 200:  # distant mountain ridge
+        x += rng.randint(160, 280)
+        pts.append((x, rng.randint(380, 520)))
+        x += rng.randint(120, 220)
+        pts.append((x, rng.randint(540, 600)))
+    pts += [(W + 200, 640), (0, 640)]
+    d.polygon(pts, fill=mtn, outline=INK, width=5)
+    for k, (base, col) in enumerate(((640, P("grass_dark")), (720, P("grass")))):
+        hp = [(0, H)] + [(i * 40, base + 26 * math.sin(i * 0.23 + k * 2)) for i in range(W // 40 + 2)] + [(W, H)]
+        d.polygon(hp, fill=col)
+        d.line(hp[1:-1], fill=INK, width=5)
+    if yurts:
+        for gx, s_ in ((300, 1.0), (560, 0.7), (1380, 0.85), (1640, 0.6)):
+            base = 700 if s_ >= 0.85 else 680
+            w, h = 220 * s_, 110 * s_
+            d.rectangle([gx - w / 2, base - h, gx + w / 2, base], fill=P("white"), outline=INK, width=5)
+            d.line([(gx - w / 2, base - h * 0.55), (gx + w / 2, base - h * 0.55)], fill=P("red"), width=int(8 * s_) + 2)
+            d.chord([gx - w / 2 - 14 * s_, base - h - 90 * s_, gx + w / 2 + 14 * s_, base - h + 40 * s_], 180, 360, fill=P("cream"), outline=INK, width=5)
+            d.ellipse([gx - 18 * s_, base - h - 62 * s_, gx + 18 * s_, base - h - 40 * s_], fill=P("red_dark"), outline=INK, width=3)
+            d.rectangle([gx - 22 * s_, base - 70 * s_, gx + 22 * s_, base], fill=P("red"), outline=INK, width=4)
+    for _ in range(90):  # grass tufts
+        px, py = rng.randint(0, W), rng.randint(760, H)
+        d.line([(px, py), (px - 6, py - 14)], fill=P("grass_dark"), width=3)
+        d.line([(px, py), (px + 6, py - 14)], fill=P("grass_dark"), width=3)
+    return im
+
+
 def pitch_topdown() -> Image.Image:
     im = Image.new("RGBA", (W, H), P("grass"))
     d = ImageDraw.Draw(im)
@@ -197,6 +235,8 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = home_interior(p.get("mood", "warm"))
     elif kind == "street":
         im = street(p.get("time", "day"), p.get("road", "dirt"))
+    elif kind == "steppe":
+        im = steppe(p.get("time", "day"), p.get("yurts", True))
     elif kind == "pitch_topdown":
         im = pitch_topdown()
     elif kind == "map":

@@ -9,6 +9,7 @@ BACKGROUNDS = {
     "stadium": {"params": {"time": ["day", "night"], "crowd": "bool", "numeral": "string"}, "desc": "Stadium side view: stands with crowd, pitch, floodlights."},
     "home_interior": {"params": {"mood": ["warm", "evening"]}, "desc": "Modest family room: wall, window, table, framed picture."},
     "street": {"params": {"time": ["day", "evening"], "road": ["dirt", "paved"]}, "desc": "Small-town street with low colourful houses."},
+    "steppe": {"params": {"time": ["day", "evening"], "yurts": "bool"}, "desc": "Mongolian/Central Asian steppe: big sky, blue mountains, grass hills, white gers (yurts)."},
     "pitch_topdown": {"params": {}, "desc": "Top-down tactical pitch for formations and movement arrows."},
     "paper": {"params": {"color": "palette"}, "desc": "Plain textured paper colour card; for titles, questions, timelines."},
     "poster": {"params": {"color": "palette", "numeral": "string", "numeral_color": "palette"}, "desc": "Flat poster colour with a giant graphic numeral (age, year, shirt number)."},
