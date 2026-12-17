@@ -168,17 +168,34 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, in
             _frame_png(doc, headline, hero, tpng, teaser=True)
             _end_card_png(doc, hero, card)
             fade, ban = max(0.0, dur - 0.35), max(0.0, dur - BANNER_S)
-            T = f"{dur + TAIL_S + 0.5:.3f}"  # bound the looped stills: infinite inputs hung ffmpeg for 50+ min on Lenin (2026-12-16)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", T, "-i", str(png), "-loop", "1", "-t", T, "-i", str(tpng),
-                            "-loop", "1", "-t", T, "-i", str(card), "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(mp4), "-filter_complex",
-                            "[3:v]crop=1440:1080:240:0,scale=1080:810,fps=30,setpts=PTS-STARTPTS[v];"
-                            f"[0:v][1:v]overlay=0:0:enable='gte(t,{ban:.2f})'[bg];"
-                            "[bg][v]overlay=0:560:shortest=1,format=yuv420p,"
-                            f"tpad=stop_mode=clone:stop_duration={TAIL_S}[c];"
-                            f"[c][2:v]overlay=0:0:enable='gte(t,{dur:.2f})',format=yuv420p[o];"
-                            f"[3:a]afade=t=out:st={fade:.2f}:d=0.35,apad=pad_dur={TAIL_S}[a]",
-                            "-map", "[o]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                            "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)], check=True, timeout=600)
+            # Two simple ffmpeg steps instead of one big graph: the single graph (looped stills + seek + tpad) deadlocked at random
+            # on the runner's ffmpeg 8 (Lenin 2026-12-16: short 1 fine in one run, hung 10+ min in the next). Each step has a
+            # timeout and is retried, so a hang costs minutes, never the whole run.
+            T = f"{dur + TAIL_S + 0.5:.3f}"
+            clip = out_dir / f"short{k}_clip.mp4"
+            steps = [
+                ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", str(mp4), "-t", f"{dur:.3f}",
+                 "-vf", "crop=1440:1080:240:0,scale=1080:810,fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(clip)],
+                ["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-t", T, "-i", str(png), "-loop", "1", "-t", T, "-i", str(tpng),
+                 "-loop", "1", "-t", T, "-i", str(card), "-i", str(clip), "-filter_complex",
+                 "[3:v]setpts=PTS-STARTPTS[v];"
+                 f"[0:v][1:v]overlay=0:0:enable='gte(t,{ban:.2f})'[bg];"
+                 "[bg][v]overlay=0:560:eof_action=repeat[c];"
+                 f"[c][2:v]overlay=0:0:enable='gte(t,{dur:.2f})',format=yuv420p[o];"
+                 f"[3:a]afade=t=out:st={fade:.2f}:d=0.35,apad=pad_dur={TAIL_S}[a]",
+                 "-map", "[o]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                 "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)],
+            ]
+            for cmd in steps:
+                for attempt in range(3):
+                    try:
+                        subprocess.run(cmd, check=True, timeout=240, stdin=subprocess.DEVNULL)
+                        break
+                    except subprocess.TimeoutExpired:
+                        log(f"   short {k}: ffmpeg timed out (attempt {attempt + 1}), retrying")
+                        if attempt == 2:
+                            raise
             log(f"   short {k}: {dur:.0f}s from {start:.0f}s ({ids[0]}..{ids[-1]}) {headline!r}")
         shorts.append(info)
     (out_dir / manifest).write_text(json.dumps(shorts, ensure_ascii=False, indent=1))
