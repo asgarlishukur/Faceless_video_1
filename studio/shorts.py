@@ -173,6 +173,7 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, in
             # timeout and is retried, so a hang costs minutes, never the whole run.
             T = f"{dur + TAIL_S + 0.5:.3f}"
             clip = out_dir / f"short{k}_clip.mp4"
+            tmp = out_dir / f"short{k}-partial.mp4"  # a killed ffmpeg must never leave a half file under the final name (Lenin short 1 was uploaded broken)
             steps = [
                 ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", str(mp4), "-t", f"{dur:.3f}",
                  "-vf", "crop=1440:1080:240:0,scale=1080:810,fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
@@ -185,7 +186,7 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, in
                  f"[c][2:v]overlay=0:0:enable='gte(t,{dur:.2f})',format=yuv420p[o];"
                  f"[3:a]afade=t=out:st={fade:.2f}:d=0.35,apad=pad_dur={TAIL_S}[a]",
                  "-map", "[o]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                 "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(dst)],
+                 "-c:a", "aac", "-b:a", "160k", "-t", f"{dur + TAIL_S:.3f}", "-movflags", "+faststart", str(tmp)],
             ]
             for cmd in steps:
                 for attempt in range(3):
@@ -196,6 +197,7 @@ def make_shorts(ep_dir: Path, n: int = 3, log=print, windows: list[tuple[int, in
                         log(f"   short {k}: ffmpeg timed out (attempt {attempt + 1}), retrying")
                         if attempt == 2:
                             raise
+            tmp.replace(dst)
             log(f"   short {k}: {dur:.0f}s from {start:.0f}s ({ids[0]}..{ids[-1]}) {headline!r}")
         shorts.append(info)
     (out_dir / manifest).write_text(json.dumps(shorts, ensure_ascii=False, indent=1))
