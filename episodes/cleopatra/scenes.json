@@ -1,0 +1,7281 @@
+{
+ "schema_version": "1.0",
+ "episode_id": "cleopatra",
+ "language": "az",
+ "title": "Mən Kleopatra: Məni xalçaya büküb Sezara apardılar",
+ "question": "How did a Greek queen of Egypt, smuggled to Caesar in a carpet, win over two Romans and lose to the third?",
+ "palette": {
+  "red": "#C24A3A",
+  "mustard": "#E9B949",
+  "sky": "#7FC0D6"
+ },
+ "thumbnail": {
+  "text": "XALÇADAN ÇIXDIM",
+  "numeral": "48",
+  "hero": "c_young",
+  "color": "mustard"
+ },
+ "description": "Misirin son fironu əslində misirli deyildi.\nXalçaya bükülüb Sezarın yanına gəldi, mirvarini sirkədə əritdi, Antonini balıqla ələ saldı.\nKleopatra öz dilindən: faktlar və əfsanələr.",
+ "lexicon": {},
+ "shorts": [
+  {
+   "start_scene": "s05_greek",
+   "end_scene": "s14_voice",
+   "title": "Mən misirli deyiləm"
+  },
+  {
+   "start_scene": "s22_pompey",
+   "end_scene": "s30_tantrum",
+   "title": "Məni xalçaya bükdülər"
+  },
+  {
+   "start_scene": "s43_antony",
+   "end_scene": "s50_myth",
+   "title": "Mirvarini içdim"
+  }
+ ],
+ "cast": {
+  "c_kid": {
+   "name": "Kleopatra (uşaq)",
+   "look": {
+    "age": "kid",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "eye_color": "#5A3A22",
+    "outfit": {
+     "style": "tunic",
+     "color": "#F7F2E6",
+     "trim": "#E8C45A",
+     "belt": "#E8C45A"
+    },
+    "accessories": [
+     "necklace"
+    ],
+    "shoes": "#C89A4A"
+   }
+  },
+  "c_young": {
+   "name": "Kleopatra (kraliça, 18)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "eyeshadow": "#2FA4A0",
+    "outfit": {
+     "style": "dress",
+     "color": "#F7F2E6",
+     "trim": "#E8C45A",
+     "length": "floor",
+     "pattern": "pleats"
+    },
+    "accessories": [
+     "usekh",
+     {
+      "item": "earrings",
+      "color": "#E8C45A"
+     }
+    ],
+    "hat": {
+     "style": "uraeus"
+    }
+   }
+  },
+  "c_exile": {
+   "name": "Kleopatra (qaçqın)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "outfit": {
+     "style": "dress",
+     "color": "#2E3F6E",
+     "trim": "#2E3F6E",
+     "length": "floor",
+     "sleeves": "long"
+    },
+    "hat": {
+     "style": "headscarf",
+     "color": "#3E558A"
+    },
+    "hat_pattern": "#E8C45A"
+   }
+  },
+  "c_pharaoh": {
+   "name": "Kleopatra (firon)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "eyeshadow": "#2E4FA8",
+    "outfit": {
+     "style": "gown",
+     "color": "#F7F2E6",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "usekh",
+     {
+      "item": "earrings",
+      "color": "#E8C45A"
+     }
+    ],
+    "hat": {
+     "style": "nemes",
+     "color": "#2E4FA8"
+    }
+   }
+  },
+  "c_rome": {
+   "name": "Kleopatra (Romada)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "updo",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "lashes": true,
+    "outfit": {
+     "style": "dress",
+     "color": "#9CCAE4",
+     "trim": "#FFFFFF",
+     "length": "floor",
+     "pattern": "pleats"
+    },
+    "accessories": [
+     "pearls",
+     {
+      "item": "earrings",
+      "color": "#FFFFFF"
+     }
+    ],
+    "hat": {
+     "style": "diadem"
+    }
+   }
+  },
+  "c_venus": {
+   "name": "Kleopatra (Afrodita)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "long_wavy",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "lashes": true,
+    "eyeshadow": "#C77DA0",
+    "outfit": {
+     "style": "gown",
+     "color": "#E58FA6",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "pearls",
+     {
+      "item": "earrings",
+      "color": "#E8C45A"
+     }
+    ],
+    "hat": {
+     "style": "tiara",
+     "color": "#E8C45A"
+    }
+   }
+  },
+  "c_isis": {
+   "name": "Kleopatra (İsida)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "eyeshadow": "#2FA4A0",
+    "outfit": {
+     "style": "gown",
+     "color": "#B8322E",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "usekh"
+    ],
+    "hat": {
+     "style": "isis_crown"
+    }
+   }
+  },
+  "c_war": {
+   "name": "Kleopatra (Aksium)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "eyeshadow": "#6B2D7A",
+    "outfit": {
+     "style": "gown",
+     "color": "#4A2160",
+     "trim": "#E8C45A",
+     "cape": "#6B2D7A"
+    },
+    "accessories": [
+     "usekh"
+    ],
+    "hat": {
+     "style": "uraeus"
+    }
+   }
+  },
+  "c_last": {
+   "name": "Kleopatra (son)",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#5A3A22",
+    "shoes": "#C89A4A",
+    "outfit": {
+     "style": "dress",
+     "color": "#22263A",
+     "trim": "#E8C45A",
+     "length": "floor",
+     "sleeves": "long"
+    },
+    "accessories": [
+     "usekh"
+    ],
+    "hat": {
+     "style": "uraeus"
+    }
+   }
+  },
+  "father": {
+   "name": "Ptolemey XII",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "kohl": true,
+    "build": "stout",
+    "outfit": {
+     "style": "tunic",
+     "color": "#F7F2E6",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "usekh"
+    ],
+    "hat": {
+     "style": "nemes",
+     "color": "#B8322E"
+    },
+    "shoes": "#C89A4A"
+   }
+  },
+  "berenice": {
+   "name": "Berenika",
+   "look": {
+    "age": "adult",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#141014"
+    },
+    "kohl": true,
+    "nose": "long",
+    "lips": "#A8323A",
+    "eye_color": "#3A2A1A",
+    "shoes": "#C89A4A",
+    "outfit": {
+     "style": "dress",
+     "color": "#3E8A5A",
+     "trim": "#E8C45A",
+     "length": "floor"
+    },
+    "hat": {
+     "style": "uraeus"
+    },
+    "accessories": [
+     "necklace"
+    ]
+   }
+  },
+  "ptolemy13": {
+   "name": "Ptolemey XIII",
+   "look": {
+    "age": "kid",
+    "skin": "#E2B48E",
+    "kohl": true,
+    "outfit": {
+     "style": "tunic",
+     "color": "#F7F2E6",
+     "trim": "#E8C45A"
+    },
+    "hat": {
+     "style": "nemes",
+     "color": "#2E4FA8"
+    },
+    "shoes": "#C89A4A"
+   }
+  },
+  "pothinus": {
+   "name": "Potin",
+   "look": {
+    "age": "adult",
+    "skin": "#D8A880",
+    "hair": {
+     "style": "receding",
+     "color": "#5A4A3A"
+    },
+    "kohl": true,
+    "outfit": {
+     "style": "toga",
+     "color": "#6B8E5A",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "necklace"
+    ],
+    "shoes": "#C89A4A"
+   }
+  },
+  "apollodorus": {
+   "name": "Apollodor",
+   "look": {
+    "age": "adult",
+    "skin": "#D8A070",
+    "hair": {
+     "style": "short_curly",
+     "color": "#2A1E18"
+    },
+    "beard": "full",
+    "outfit": {
+     "style": "tunic",
+     "color": "#8A5A3A",
+     "trim": "#5A3A22"
+    },
+    "shoes": "#6A4428"
+   }
+  },
+  "caesar": {
+   "name": "Yuli Sezar",
+   "look": {
+    "age": "elder",
+    "skin": "#EFC9A6",
+    "hair": {
+     "style": "receding",
+     "color": "#B8B0A0"
+    },
+    "nose": "long",
+    "outfit": {
+     "style": "toga",
+     "color": "#F4F0E6",
+     "trim": "#6B2D7A"
+    },
+    "hat": {
+     "style": "laurel"
+    },
+    "shoes": "#8A5A30"
+   }
+  },
+  "antony": {
+   "name": "Mark Antoni",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B48A",
+    "hair": {
+     "style": "short_curly",
+     "color": "#4A2E1E"
+    },
+    "beard": "stubble",
+    "brows": "bushy",
+    "outfit": {
+     "style": "roman_armor",
+     "color": "#C99A4A",
+     "trim": "#B0302A",
+     "cape": "#B0302A"
+    },
+    "shoes": "#6A4428"
+   }
+  },
+  "octavian": {
+   "name": "Oktavian",
+   "look": {
+    "age": "adult",
+    "skin": "#F0CBA8",
+    "hair": {
+     "style": "side_part",
+     "color": "#8A6A44"
+    },
+    "outfit": {
+     "style": "toga",
+     "color": "#F4F0E6",
+     "trim": "#B0302A"
+    },
+    "shoes": "#8A5A30"
+   }
+  },
+  "octavia": {
+   "name": "Oktaviya",
+   "look": {
+    "age": "adult",
+    "skin": "#F0CBA8",
+    "hair": {
+     "style": "updo",
+     "color": "#6A4A30"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "outfit": {
+     "style": "dress",
+     "color": "#B9A3D6",
+     "trim": "#FFFFFF",
+     "length": "floor"
+    },
+    "accessories": [
+     "pearls"
+    ],
+    "shoes": "#8A5A30"
+   }
+  },
+  "caesarion": {
+   "name": "Sezarion",
+   "look": {
+    "age": "kid",
+    "skin": "#E8BE98",
+    "kohl": true,
+    "nose": "long",
+    "outfit": {
+     "style": "tunic",
+     "color": "#F7F2E6",
+     "trim": "#E8C45A"
+    },
+    "hat": {
+     "style": "nemes",
+     "color": "#6B2D7A"
+    },
+    "shoes": "#C89A4A"
+   }
+  },
+  "helios": {
+   "name": "Aleksandr Helios",
+   "look": {
+    "age": "kid",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "short_curly",
+     "color": "#3A2A1E"
+    },
+    "outfit": {
+     "style": "tunic",
+     "color": "#E8B84A",
+     "trim": "#B8322E"
+    },
+    "shoes": "#C89A4A"
+   }
+  },
+  "selene": {
+   "name": "Kleopatra Selena",
+   "look": {
+    "age": "kid",
+    "skin": "#E2B48E",
+    "hair": {
+     "style": "cleo_bob",
+     "color": "#3A2A1E"
+    },
+    "outfit": {
+     "style": "tunic",
+     "color": "#9CCAE4",
+     "trim": "#FFFFFF"
+    },
+    "shoes": "#C89A4A"
+   }
+  },
+  "legion": {
+   "name": "Roma əsgəri",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B48A",
+    "hair": {
+     "style": "close_crop",
+     "color": "#3A2A1E"
+    },
+    "outfit": {
+     "style": "roman_armor",
+     "color": "#A8A8B0",
+     "trim": "#B0302A",
+     "cape": "#B0302A"
+    },
+    "shoes": "#6A4428"
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "wiki_en",
+   "title": "Cleopatra — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+   "id": "plutarch",
+   "title": "Plutarch, Life of Antony / Life of Caesar",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html"
+  },
+  {
+   "id": "dio",
+   "title": "Cassius Dio, Roman History 42",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/42*.html"
+  },
+  {
+   "id": "appian",
+   "title": "Appian, Civil Wars 2.90",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/2*.html"
+  },
+  {
+   "id": "pliny",
+   "title": "Pliny the Elder, Natural History 9.119-121",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Pliny_the_Elder/9*.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "In 48 BC Cleopatra was smuggled into the palace in Alexandria to meet Julius Caesar, carried by Apollodorus",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s01_night",
+    "s02_rolled",
+    "s03_caesar",
+    "s04_hook"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Cleopatra belonged to the Ptolemaic dynasty of Macedonian Greek origin founded by Ptolemy I, a general of Alexander the Great",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s05_greek",
+    "s06_ptolemy"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The Ptolemies ruled Egypt for nearly 300 years",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s05_greek",
+    "s06_ptolemy"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The Great Pyramid was built around 2560 BC, about 2,500 years before Cleopatra",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s07_pyr",
+    "s08_moon"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Cleopatra lived closer in time to the Moon landing (1969) than to the building of the Great Pyramid",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s07_pyr",
+    "s08_moon"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Cleopatra was born in 69 BC",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s09_born",
+    "s10_flute",
+    "s11_langs",
+    "s12_300"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Her father Ptolemy XII was nicknamed Auletes, 'the flute player'",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s09_born",
+    "s10_flute",
+    "s11_langs",
+    "s12_300"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Plutarch says she spoke many languages and was the first Ptolemy to learn Egyptian",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s09_born",
+    "s10_flute",
+    "s11_langs",
+    "s12_300"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Plutarch wrote that her beauty was not incomparable but her conversation, voice and character were captivating",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s13_beauty",
+    "s14_voice"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Her coins show a prominent hooked nose",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s13_beauty",
+    "s14_voice"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Ptolemaic rulers practised sibling marriage",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s15_family",
+    "s16_berenice"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Her sister Berenice IV seized the throne; Ptolemy XII was restored in 55 BC and had her executed",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s15_family",
+    "s16_berenice"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "Ptolemy XII died in 51 BC; Cleopatra, aged about 18, became co-ruler with her brother Ptolemy XIII, about 10",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s17_queen",
+    "s18_brother"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "Ptolemy XIII's advisers, led by the eunuch Pothinus, removed Cleopatra; she fled to Syria and raised an army (49-48 BC)",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s19_pothinus",
+    "s20_syria",
+    "s21_army"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "Pompey fled to Egypt during the Roman civil war and was killed on Ptolemy XIII's orders; Caesar wept when he learned of it",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s22_pompey",
+    "s23_gift"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "Apollodorus the Sicilian carried Cleopatra into the palace at night in a small boat, wrapped in a bed-sack (often told as a carpet)",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s24_city",
+    "s25_apollo",
+    "s26_unroll",
+    "s26b_never",
+    "s27_ages",
+    "s28_sack"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "Cleopatra was about 21 and Caesar about 52",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s24_city",
+    "s25_apollo",
+    "s26_unroll",
+    "s26b_never",
+    "s27_ages",
+    "s28_sack"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "Caesar took Cleopatra's side; Ptolemy XIII, seeing them together, threw off his diadem in anger (Dio)",
+   "sources": [
+    "dio"
+   ],
+   "scenes": [
+    "s29_side",
+    "s30_tantrum"
+   ]
+  },
+  {
+   "id": "c19",
+   "text": "During the Alexandrian War a fire spread and part of the Library of Alexandria is said to have burned",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s31_war",
+    "s32_nile"
+   ]
+  },
+  {
+   "id": "c20",
+   "text": "Ptolemy XIII drowned in the Nile in 47 BC",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s31_war",
+    "s32_nile"
+   ]
+  },
+  {
+   "id": "c21",
+   "text": "Caesar and Cleopatra cruised the Nile, Appian says with 400 ships",
+   "sources": [
+    "appian"
+   ],
+   "scenes": [
+    "s33_cruise",
+    "s34_son"
+   ]
+  },
+  {
+   "id": "c22",
+   "text": "Their son Caesarion ('little Caesar') was born in 47 BC",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s33_cruise",
+    "s34_son"
+   ]
+  },
+  {
+   "id": "c23",
+   "text": "Cleopatra stayed in Rome from 46 BC; Caesar placed a golden statue of her in the Temple of Venus Genetrix",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s35_rome",
+    "s36_romans",
+    "s37_calendar"
+   ]
+  },
+  {
+   "id": "c24",
+   "text": "The Julian calendar was devised with the help of the Alexandrian astronomer Sosigenes",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s35_rome",
+    "s36_romans",
+    "s37_calendar"
+   ]
+  },
+  {
+   "id": "c25",
+   "text": "Caesar was assassinated in the Senate on 15 March 44 BC and suffered 23 stab wounds",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s38_ides",
+    "s39_flee"
+   ]
+  },
+  {
+   "id": "c26",
+   "text": "Cleopatra was in Rome and then returned to Egypt",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s38_ides",
+    "s39_flee"
+   ]
+  },
+  {
+   "id": "c27",
+   "text": "Ptolemy XIV died in 44 BC, reportedly poisoned on Cleopatra's orders",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s40_brother2",
+    "s41_coruler",
+    "s42_famine"
+   ]
+  },
+  {
+   "id": "c28",
+   "text": "She made Caesarion her co-ruler",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s40_brother2",
+    "s41_coruler",
+    "s42_famine"
+   ]
+  },
+  {
+   "id": "c29",
+   "text": "During famine years when the Nile failed she distributed grain from royal granaries",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s40_brother2",
+    "s41_coruler",
+    "s42_famine"
+   ]
+  },
+  {
+   "id": "c30",
+   "text": "In 41 BC Mark Antony summoned Cleopatra to Tarsus",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s43_antony",
+    "s44_how"
+   ]
+  },
+  {
+   "id": "c31",
+   "text": "She sailed up the Cydnus on a barge with a gilded stern, purple sails and silver oars, to the music of flutes, dressed as Aphrodite; the crowd left Antony alone",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s45_barge",
+    "s46_venus",
+    "s47_alone",
+    "s47b_dinner"
+   ]
+  },
+  {
+   "id": "c32",
+   "text": "Pliny tells that she bet Antony she could spend 10 million sesterces on one banquet and dissolved a pearl in vinegar and drank it",
+   "sources": [
+    "pliny"
+   ],
+   "scenes": [
+    "s48_bet",
+    "s49_pearl",
+    "s50_myth"
+   ]
+  },
+  {
+   "id": "c33",
+   "text": "Antony wintered in Alexandria; they formed a society called the 'Inimitable Livers' and roamed the streets at night in disguise playing pranks",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s51_club",
+    "s52_pranks",
+    "s53_fishing",
+    "s54_dried",
+    "s55_laugh"
+   ]
+  },
+  {
+   "id": "c34",
+   "text": "When Antony had divers fix fish to his hook, Cleopatra had a diver attach a salted fish",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s51_club",
+    "s52_pranks",
+    "s53_fishing",
+    "s54_dried",
+    "s55_laugh"
+   ]
+  },
+  {
+   "id": "c35",
+   "text": "In 40 BC she bore twins, Alexander Helios and Cleopatra Selene (Sun and Moon)",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s56_twins"
+   ]
+  },
+  {
+   "id": "c36",
+   "text": "Antony married Octavia, sister of Octavian, in 40 BC and did not return to Cleopatra until about 37 BC",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s57_octavia",
+    "s58_wait"
+   ]
+  },
+  {
+   "id": "c37",
+   "text": "In 34 BC at the Donations of Alexandria Antony gave territories to her children; Cleopatra appeared as Isis and was proclaimed 'Queen of Kings'",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s59_donations",
+    "s60_queens"
+   ]
+  },
+  {
+   "id": "c38",
+   "text": "Octavian portrayed Antony as bewitched by Cleopatra; in 32 BC Rome declared war on Cleopatra, not Antony",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s61_octavian",
+    "s62_war"
+   ]
+  },
+  {
+   "id": "c39",
+   "text": "At the Battle of Actium in 31 BC Cleopatra's 60 ships left the battle and Antony followed her; the battle was lost",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s63_actium",
+    "s64_sail",
+    "s65_lost"
+   ]
+  },
+  {
+   "id": "c40",
+   "text": "In 30 BC Octavian entered Alexandria; Antony, falsely told Cleopatra was dead, died in her arms",
+   "sources": [
+    "plutarch"
+   ],
+   "scenes": [
+    "s66_enter",
+    "s67_antony_end"
+   ]
+  },
+  {
+   "id": "c41",
+   "text": "Cleopatra refused to be paraded in Octavian's triumph and died in August 30 BC, aged 39",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s68_chains",
+    "s69_august",
+    "s70_snake"
+   ]
+  },
+  {
+   "id": "c42",
+   "text": "Tradition says an asp hidden in a basket of figs; many historians think poison; the cause is uncertain",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s68_chains",
+    "s69_august",
+    "s70_snake"
+   ]
+  },
+  {
+   "id": "c43",
+   "text": "Cleopatra was the last active ruler of Ptolemaic Egypt; Egypt became a Roman province",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s71_last",
+    "s72_province",
+    "s73_augustus"
+   ]
+  },
+  {
+   "id": "c44",
+   "text": "Egypt remained under Roman/Byzantine rule for over 600 years",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s71_last",
+    "s72_province",
+    "s73_augustus"
+   ]
+  },
+  {
+   "id": "c45",
+   "text": "The month Sextilis was renamed August after Octavian (Augustus), partly because he took Egypt in that month",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s71_last",
+    "s72_province",
+    "s73_augustus"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01_night",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Kleopatra. Eramızdan əvvəl 48-ci il, İsgəndəriyyə. Gecə."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "KLEOPATRA"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "e.ə. 48",
+     "style": "year",
+     "x": 1500,
+     "y": 230,
+     "visible": false
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "İSGƏNDƏRİYYƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "48-ci"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "İsgəndəriyyə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "Gecə"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Xalça"
+  },
+  {
+   "id": "s02_rolled",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Məni xalçaya büküblər. Bəli, xalçaya!"
+   },
+   "elements": [
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "carpet",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2,
+     "state": "rolled"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "XALÇA?!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "Məni"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "xalçaya"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Bəli"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_caesar",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İndi bu xalçanı dünyanın ən güclü adamının, Yuli Sezarın ayağı altında açacaqlar."
+   },
+   "elements": [
+    {
+     "id": "cz",
+     "kind": "character",
+     "ref": "caesar",
+     "x": 1450,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "SEZAR"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "carpet",
+     "x": 650,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "state": "rolled"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "time": "start"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "cz",
+     "at": {
+      "word": "güclü"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "cz",
+     "at": {
+      "word": "Sezarın"
+     },
+     "params": {
+      "pose": "stand"
+     }
+    },
+    {
+     "do": "set_state",
+     "target": "c",
+     "at": {
+      "word": "açacaqlar"
+     },
+     "params": {
+      "state": "open"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "açacaqlar"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04_hook",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hazır olun. Bu gün danışacam ki, bir qadın necə Romanın iki ən güclü kişisini barmağına doladı."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "2 ROMALI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "t",
+     "kind": "text",
+     "text": "SEZAR + ANTONİ",
+     "style": "label",
+     "x": 1450,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Hazır"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "iki"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "kişisini"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "doladı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "doladı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_greek",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "?"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hamı elə bilir ki, mən misirliyəm. Yox! Mən yunanam."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MİSİRLİ?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "YOX! YUNAN",
+     "style": "fact",
+     "x": 600,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "misirliyəm"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Yox"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "yunanam"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "yunanam"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Mən kiməm?"
+  },
+  {
+   "id": "s06_ptolemy",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Böyük İsgəndərin generalı Ptolemey Misiri götürdü. Nəslimiz orada üç yüz ilə yaxın hökm sürdü."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       18,
+       22,
+       36,
+       42
+      ],
+      "focus": [
+       "EGY",
+       "GRC"
+      ],
+      "title": "MAKEDONİYA → MİSİR"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "~300 İL",
+     "style": "fact",
+     "x": 1500,
+     "y": 860,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "İsgəndərin"
+     },
+     "params": {
+      "pin": "mak",
+      "lon": 22.5,
+      "lat": 40.6,
+      "label": "Makedoniya"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Misiri"
+     },
+     "params": {
+      "pin": "alx",
+      "lon": 29.92,
+      "lat": 31.2,
+      "label": "İsgəndəriyyə"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "götürdü"
+     },
+     "params": {
+      "from": "mak",
+      "to": "alx",
+      "duration": 1.3,
+      "icon": "none"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "yüz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07_pyr",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir fakt da var. Piramidalar məndən iki min beş yüz il əvvəl tikilib."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 1450,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "2500 İL ƏVVƏL",
+     "style": "fact",
+     "x": 700,
+     "y": 300,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Piramidalar"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "beş"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "tikilib"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_moon",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "1969"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Yəni mən piramidalara yox, Aya enən insanlara daha yaxın dövrdə yaşamışam!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "AYA DAHA YAXIN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Aya"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "yaşamışam"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "yaşamışam"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09_born",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "69"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Eramızdan əvvəl 69-cu ildə doğuldum. Atam Ptolemey XII, ləqəbi «Fleytaçı»."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_kid",
+     "x": 600,
+     "y": 985,
+     "visible": false,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "father",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "ATAM"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "«FLEYTAÇI»",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "k",
+     "at": {
+      "word": "doğuldum"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "f",
+     "at": {
+      "word": "Atam"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Fleytaçı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "Fleytaçı"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    }
+   ],
+   "chapter": "Uşaqlıq"
+  },
+  {
+   "id": "s10_flute",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bəli, fleyta çalan firon! Mən isə kitab qurdu idim."
+   },
+   "elements": [
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "father",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_kid",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "scroll",
+     "x": 650,
+     "y": 640,
+     "visible": false,
+     "scale": 0.7
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "fleyta"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "firon"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "kitab"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "qurdu"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11_langs",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "9"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Doqquz dil bilirdim. Ailəmizdə Misir dilini öyrənən ilk adam mən oldum."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_kid",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "9 DİL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "MİSİR DİLİ: İLK MƏN",
+     "style": "fact",
+     "x": 600,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Doqquz"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "ilk"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12_300",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qalanları üç yüz il orada yaşayıb, xalqın dilində bir kəlmə də danışmamışdı."
+   },
+   "elements": [
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "father",
+     "x": 760,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_kid",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "300 İL, 0 KƏLMƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "kəlmə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "danışmamışdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "danışmamışdı"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13_beauty",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bəs gözəlliyim? Yunan tarixçi Plutarx yazır ki, gözəlliyim elə də göz qamaşdıran deyildi."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "GÖZƏLLİK?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "PLUTARX",
+     "style": "label",
+     "x": 1450,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "gözəlliyim"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Plutarx"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "deyildi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14_voice",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Adamları valeh edən səsim, söhbətim və ağlım idi. Sikkələrdə də iri burunla çıxmışam."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "cn",
+     "kind": "prop",
+     "ref": "coin",
+     "x": 560,
+     "y": 760,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "SƏS + AĞIL",
+     "style": "fact",
+     "x": 600,
+     "y": 320,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "səsim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "ağlım"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "cn",
+     "at": {
+      "word": "Sikkələrdə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "çıxmışam"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15_family",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Ailəmiz? Əsl serial! Taxt ailədə qalsın deyə, qardaşla bacını evləndirirdilər."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏSL SERİAL!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "serial"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "serial"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "evləndirirdilər"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ],
+   "chapter": "Taxt"
+  },
+  {
+   "id": "s16_berenice",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bacım Berenika atamı taxtdan saldı. Atam qayıdıb taxtı geri aldı, onu isə edam etdirdi."
+   },
+   "elements": [
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "berenice",
+     "x": 700,
+     "y": 985,
+     "visible": false,
+     "params": {
+      "tag": "BACIM"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "father",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "b",
+     "at": {
+      "word": "Bacım"
+     },
+     "params": {
+      "from": "left"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "saldı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "f",
+     "at": {
+      "word": "qayıdıb"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "aldı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "b",
+     "at": {
+      "word": "edam"
+     },
+     "params": {
+      "to": "left"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17_queen",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "18"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "51-ci ildə atam öldü. 18 yaşımda kraliça oldum."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "KRALİÇA"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "18 YAŞIMDA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yaşımda"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "kraliça"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18_brother",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Amma tək yox. On yaşlı qardaşım Ptolemey XIII ilə birgə. Həm də rəsmən onun arvadı sayılırdım. Adət belə idi."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "ptolemy13",
+     "x": 1300,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "10 YAŞ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ADƏT!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "qardaşım"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "arvadı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Adət"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "idi"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s19_pothinus",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qardaşımın müşaviri, saray hərəmağası Potin, məni taxtdan qovdu."
+   },
+   "elements": [
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "ptolemy13",
+     "x": 1100,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "po",
+     "kind": "character",
+     "ref": "pothinus",
+     "x": 1500,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "POTİN"
+     }
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "po",
+     "at": {
+      "word": "Potin"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "k",
+     "at": {
+      "word": "qovdu"
+     },
+     "params": {
+      "to": "left"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "qovdu"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s20_syria",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Suriyaya qaçdım və orada özümə ordu yığdım."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       28,
+       28,
+       40,
+       37
+      ],
+      "focus": [
+       "EGY",
+       "SYR"
+      ],
+      "title": "QAÇIŞ"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "ORDU",
+     "style": "fact",
+     "x": 1500,
+     "y": 860,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pin": "alx",
+      "lon": 29.92,
+      "lat": 31.2,
+      "label": "İsgəndəriyyə"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Suriyaya"
+     },
+     "params": {
+      "pin": "ask",
+      "lon": 34.57,
+      "lat": 31.67,
+      "label": "Suriya"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "from": "alx",
+      "to": "ask",
+      "duration": 1.3,
+      "icon": "none"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "ordu"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21_army",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Eramızdan əvvəl 49-cu il. İyirmi yaşım var, amma ordum var!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_exile",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "49"
+     }
+    },
+    {
+     "id": "s1",
+     "kind": "character",
+     "ref": "legion",
+     "x": 1450,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "scale": 0.85
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "İyirmi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "s1",
+     "at": {
+      "word": "ordum"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "ordum"
+     },
+     "params": {
+      "pose": "point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22_pompey",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bu vaxt Romada vətəndaş müharibəsi gedirdi. Sezarın düşməni Pompey qaçıb Misirə gəldi."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       10,
+       22,
+       40,
+       42
+      ],
+      "focus": [
+       "ITA",
+       "EGY"
+      ],
+      "title": "ROMA → MİSİR"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Romada"
+     },
+     "params": {
+      "pin": "rom",
+      "lon": 12.5,
+      "lat": 41.9,
+      "label": "Roma"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Misirə"
+     },
+     "params": {
+      "pin": "alx",
+      "lon": 29.92,
+      "lat": 31.2,
+      "label": "Misir"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "qaçıb"
+     },
+     "params": {
+      "from": "rom",
+      "to": "alx",
+      "duration": 1.3,
+      "icon": "none"
+     }
+    }
+   ],
+   "chapter": "Sezar"
+  },
+  {
+   "id": "s23_gift",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qardaşımın adamları Pompeyi öldürdülər ki, Sezarın xoşuna gəlsin. Sezar gəldi, bunu eşitdi və ağladı. Hədiyyə alınmadı."
+   },
+   "elements": [
+    {
+     "id": "po",
+     "kind": "character",
+     "ref": "pothinus",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "POTİN"
+     }
+    },
+    {
+     "id": "cz",
+     "kind": "character",
+     "ref": "caesar",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HƏDİYYƏ ALINMADI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "po",
+     "at": {
+      "word": "xoşuna"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "po",
+     "at": {
+      "word": "xoşuna"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "cz",
+     "at": {
+      "word": "gəldi"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "ağladı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Hədiyyə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "po",
+     "at": {
+      "word": "alınmadı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24_city",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sezar sarayda oturub. Mən isə şəhərə girə bilmirəm, qardaşımın əsgərləri hər yerdədir."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_exile",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "GİRİŞ YOX!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "bilmirəm"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "əsgərləri"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "hər"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25_apollo",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Nə etdim? Sadiq adamım Apollodor məni xalçaya bükdü. Kiçik qayıqla, gecə, saraya gətirdi."
+   },
+   "elements": [
+    {
+     "id": "ap",
+     "kind": "character",
+     "ref": "apollodorus",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "APOLLODOR"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "carpet",
+     "x": 1350,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "state": "rolled"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "ap",
+     "at": {
+      "word": "Apollodor"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "xalçaya"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "ap",
+     "at": {
+      "word": "gətirdi"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "c",
+     "at": {
+      "word": "saraya"
+     },
+     "params": {
+      "x": 1550,
+      "y": 1000,
+      "duration": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26_unroll",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sezarın qabağında xalçanı açdı. Və... ta-daa! Mən!"
+   },
+   "elements": [
+    {
+     "id": "cz",
+     "kind": "character",
+     "ref": "caesar",
+     "x": 1450,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "carpet",
+     "x": 650,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "state": "rolled"
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 760,
+     "y": 985,
+     "visible": false,
+     "speaker": true
+    }
+   ],
+   "actions": [
+    {
+     "do": "set_state",
+     "target": "c",
+     "at": {
+      "word": "açdı"
+     },
+     "params": {
+      "state": "open"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "k",
+     "at": {
+      "word": "ta-daa"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "ta-daa"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "Mən"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Mən"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26b_never",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sezar ömründə çox şey görmüşdü. Amma xalçadan çıxan kraliça görməmişdi!"
+   },
+   "elements": [
+    {
+     "id": "cz",
+     "kind": "character",
+     "ref": "caesar",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "SEZAR"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "İLK DƏFƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "görmüşdü"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "xalçadan"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "görməmişdi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "görməmişdi"
+     },
+     "params": {
+      "zoom": 1.15,
+      "x": 960,
+      "y": 420,
+      "duration": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s27_ages",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mənim 21 yaşım var, Sezarın 52."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "cz",
+     "kind": "character",
+     "ref": "caesar",
+     "x": 1360,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "l",
+     "kind": "text",
+     "text": "21",
+     "style": "label",
+     "x": 560,
+     "y": 320,
+     "visible": false
+    },
+    {
+     "id": "r",
+     "kind": "text",
+     "text": "52",
+     "style": "label",
+     "x": 1360,
+     "y": 320,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "21"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "52"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "52"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s28_sack",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Düzünü desəm, bəlkə xalça yox, yataq torbası idi. Amma xalça daha gözəl səslənir!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "YATAQ TORBASI?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "torbası"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "torbası"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "səslənir"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "səslənir"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s29_side",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sezar elə o gecə mənim tərəfimə keçdi."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "cz",
+     "kind": "character",
+     "ref": "caesar",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "move_to",
+     "target": "cz",
+     "at": {
+      "word": "tərəfimə"
+     },
+     "params": {
+      "x": 1100,
+      "y": 985,
+      "duration": 0.6
+     }
+    },
+    {
+     "do": "expression",
+     "target": "cz",
+     "at": {
+      "word": "keçdi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "keçdi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30_tantrum",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Səhər qardaşım bunu görüb tacını yerə çırpdı. Əsl uşaq!"
+   },
+   "elements": [
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "ptolemy13",
+     "x": 960,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏSL UŞAQ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "görüb"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "p",
+     "at": {
+      "word": "çırpdı"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "çırpdı"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "çırpdı"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "uşaq"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s31_war",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra İsgəndəriyyədə müharibə başladı. Döyüşdə yanğın çıxdı, deyilənə görə məşhur kitabxananın bir hissəsi də yandı."
+   },
+   "elements": [
+    {
+     "id": "sh",
+     "kind": "prop",
+     "ref": "ship",
+     "x": 1300,
+     "y": 900,
+     "visible": false,
+     "scale": 0.8,
+     "state": "war"
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "scroll",
+     "x": 500,
+     "y": 980,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "YANĞIN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "sh",
+     "at": {
+      "time": "start"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "müharibə"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yanğın"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "kitabxananın"
+     }
+    },
+    {
+     "do": "sfx",
+     "target": "audio",
+     "at": {
+      "word": "yandı"
+     },
+     "params": {
+      "name": "thud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s32_nile",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qardaşım qaçarkən Nil çayında boğuldu. Taxt yenə mənimdir!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_pharaoh",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "47"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TAXT MƏNİMDİR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "boğuldu"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "mənimdir"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "mənimdir"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "mənimdir"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s33_cruise",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sezarla Nil boyunca uzun səyahətə çıxdıq. Dörd yüz gəmi ilə!"
+   },
+   "elements": [
+    {
+     "id": "sh",
+     "kind": "prop",
+     "ref": "ship",
+     "x": 960,
+     "y": 920,
+     "visible": false,
+     "scale": 1.0,
+     "state": "gold"
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "400 GƏMİ",
+     "style": "fact",
+     "x": 960,
+     "y": 220,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "sh",
+     "at": {
+      "time": "start"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "sh",
+     "at": {
+      "word": "səyahətə"
+     },
+     "params": {
+      "x": 1150,
+      "y": 920,
+      "duration": 2.0
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Dörd"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s34_son",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra oğlum doğuldu. Sezarion, yəni «kiçik Sezar»."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_pharaoh",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "caesarion",
+     "x": 1250,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "SEZARİON"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "oğlum"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "Sezarion"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "kiçik"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s35_rome",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "rome"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "46-cı ildə Romaya getdim. Sezar məbəddə mənim qızıl heykəlimi qoydurdu."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_rome",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "ROMADA"
+     }
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "trophy",
+     "x": 1350,
+     "y": 900,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "QIZIL HEYKƏL",
+     "style": "fact",
+     "x": 1350,
+     "y": 380,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Romaya"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "heykəlimi"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "qızıl"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "qoydurdu"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Roma"
+  },
+  {
+   "id": "s36_romans",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "rome"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Romalılar məndən zəhləsi gedirdi. Sezarın arvadı da, yəqin ki, çox «sevinmişdi»."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_rome",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "o",
+     "kind": "character",
+     "ref": "legion",
+     "x": 650,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "«SEVİNMİŞDİ»",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "o",
+     "at": {
+      "word": "zəhləsi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "sevinmişdi"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "sevinmişdi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s37_calendar",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "365"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir də: bu gün işlətdiyiniz təqvimin əsasını Sezar İsgəndəriyyəli bir alimlə qurdu. Yəni bir az da mənə borclusunuz."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_rome",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TƏQVİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "365 GÜN",
+     "style": "fact",
+     "x": 600,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "təqvimin"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "alimlə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "borclusunuz"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "borclusunuz"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s38_ides",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "44"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "44-cü il, 15 mart. Sezarı senatda öldürdülər. Düz iyirmi üç zərbə."
+   },
+   "elements": [
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "15 MART",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "23 ZƏRBƏ",
+     "style": "fact",
+     "x": 960,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "mart"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "öldürdülər"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "zərbə"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s39_flee",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Romada idim. Dərhal Misirə qaçdım."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       10,
+       22,
+       40,
+       42
+      ],
+      "focus": [
+       "ITA",
+       "EGY"
+      ],
+      "title": "GERİ, MİSİRƏ"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Romada"
+     },
+     "params": {
+      "pin": "rom",
+      "lon": 12.5,
+      "lat": 41.9,
+      "label": "Roma"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Misirə"
+     },
+     "params": {
+      "pin": "alx",
+      "lon": 29.92,
+      "lat": 31.2,
+      "label": "İsgəndəriyyə"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "from": "rom",
+      "to": "alx",
+      "duration": 1.0,
+      "icon": "none"
+     }
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "id": "s40_brother2",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Evdə kiçik qardaşım, yeni ərim, birdən öldü. Deyirlər, zəhərlənib. Kim etdi? Mən heç nə demirəm."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_pharaoh",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ZƏHƏR?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "öldü"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "zəhərlənib"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "demirəm"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "demirəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Kraliça"
+  },
+  {
+   "id": "s41_coruler",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Taxta oğlum Sezarionu şərik etdim."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_pharaoh",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "caesarion",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "şərik"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "etdim"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "s",
+     "at": {
+      "word": "etdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s42_famine",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra Nil bir neçə il daşmadı. Aclıq. Mən dövlət anbarlarını açdım, xalqa taxıl payladım."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_pharaoh",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ACLIQ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "TAXIL PAYLADIM",
+     "style": "fact",
+     "x": 1400,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "daşmadı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Aclıq"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "açdım"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "taxıl"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "payladım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s43_antony",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "41"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "41-ci il. Romanın yeni güclü adamı Mark Antoni məni Tarsa çağırdı, hesab verməyə."
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "ANTONİ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TARS",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "çağırdı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Tarsa"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "verməyə"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Antoni"
+  },
+  {
+   "id": "s44_how",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən də getdim. Amma necə getdim!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_venus",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "AMMA NECƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "necə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "getdim"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "getdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "id": "s45_barge",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qızıl gəmi, bənövşəyi yelkənlər, gümüş avarlar. Fleyta sədaları altında."
+   },
+   "elements": [
+    {
+     "id": "sh",
+     "kind": "prop",
+     "ref": "ship",
+     "x": 960,
+     "y": 920,
+     "visible": false,
+     "scale": 1.0,
+     "state": "gold"
+    },
+    {
+     "id": "f1",
+     "kind": "text",
+     "text": "QIZIL",
+     "style": "fact",
+     "x": 360,
+     "y": 260,
+     "visible": false
+    },
+    {
+     "id": "f2",
+     "kind": "text",
+     "text": "BƏNÖVŞƏYİ",
+     "style": "fact",
+     "x": 960,
+     "y": 200,
+     "visible": false
+    },
+    {
+     "id": "f3",
+     "kind": "text",
+     "text": "GÜMÜŞ",
+     "style": "fact",
+     "x": 1560,
+     "y": 260,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "sh",
+     "at": {
+      "word": "Qızıl"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f1",
+     "at": {
+      "word": "Qızıl"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f2",
+     "at": {
+      "word": "bənövşəyi"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f3",
+     "at": {
+      "word": "gümüş"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "sh",
+     "at": {
+      "word": "Fleyta"
+     },
+     "params": {
+      "x": 1100,
+      "y": 920,
+      "duration": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s46_venus",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən ilahə Afrodita kimi geyinib, kölgəlikdə uzanmışam."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_venus",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "AFRODİTA"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Afrodita"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "uzanmışam"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "kölgəlikdə"
+     },
+     "params": {
+      "zoom": 1.12,
+      "x": 960,
+      "y": 450,
+      "duration": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s47_alone",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bütün şəhər məni görməyə qaçdı. Antoni meydanda tək-tənha qaldı."
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "TƏK-TƏNHA"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HAMI GETDİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "qaçdı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "tək-tənha"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "qaldı"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s47b_dinner",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Antoni məni şam yeməyinə çağırdı. Mən dedim: yox, sən mənim gəmimə gəl. Və gəldi!"
+   },
+   "elements": [
+    {
+     "id": "sh",
+     "kind": "prop",
+     "ref": "ship",
+     "x": 1250,
+     "y": 920,
+     "visible": false,
+     "scale": 1.0,
+     "state": "gold"
+    },
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 500,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANTONİ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "GƏLDİ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "çağırdı"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "an",
+     "at": {
+      "word": "gəldi"
+     },
+     "params": {
+      "x": 850,
+      "y": 985,
+      "duration": 0.6
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "gəldi"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s48_bet",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Antoniyə ziyafət verdim. Mərc gəldim ki, bir axşama on milyon sestersi xərcləyəcəm."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_venus",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "10 000 000",
+     "style": "fact",
+     "x": 960,
+     "y": 250,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Mərc"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "milyon"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "xərcləyəcəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s49_pearl",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qulağımdan nəhəng bir mirvari çıxardım, sirkəyə atdım, əridib içdim. Mərci uddum!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_venus",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "prop",
+     "ref": "goblet",
+     "x": 1150,
+     "y": 820,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 1600,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "g",
+     "at": {
+      "word": "mirvari"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "sirkəyə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "içdim"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "içdim"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s50_myth",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Alimlər deyir, sirkə mirvarini o qədər tez əritməz. Amma hekayə əladır!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_venus",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MİF?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "əritməz"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "əritməz"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "əladır"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "əladır"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s51_club",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Antoni qışı İsgəndəriyyədə keçirdi. Bir klub qurduq: «Təkrarsız həyat yaşayanlar»."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "«TƏKRARSIZ HƏYAT»",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "qışı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "klub"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "yaşayanlar"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "yaşayanlar"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s52_pranks",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Gecələr sadə paltar geyinib şəhərdə qapıları döyür, adamlara zarafat edirdik."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_exile",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TAQ-TAQ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "döyür"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "an",
+     "at": {
+      "word": "döyür"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "zarafat"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s53_fishing",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir dəfə Antoni balıq tuta bilmirdi. Gizlicə dalğıclara deyirdi ki, qarmağına təzə balıq taxsınlar."
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "BALIQÇI"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "GİZLİ DALĞIC",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "bilmirdi"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "Gizlicə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "dalğıclara"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "taxsınlar"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s54_dried",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən bunu bildim və öz dalğıcıma dedim: qarmağa duzlu, qurudulmuş balıq taxsın."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "prop",
+     "ref": "fish",
+     "x": 1450,
+     "y": 760,
+     "visible": false,
+     "scale": 1.0
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "bildim"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "qurudulmuş"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "taxsın"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "taxsın"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s55_laugh",
+   "background": {
+    "type": "egypt"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Antoni qarmağı çəkdi, bütün saray uğundu!"
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 700,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "f",
+     "kind": "prop",
+     "ref": "fish",
+     "x": 1100,
+     "y": 760,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HA-HA-HA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "çəkdi"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "çəkdi"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "saray"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "uğundu"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "uğundu"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s56_twins",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "40-cı ildə əkizlərim doğuldu. Aleksandr Helios və Kleopatra Selena. Günəş və Ay!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "helios",
+     "x": 500,
+     "y": 985,
+     "visible": false,
+     "params": {
+      "tag": "GÜNƏŞ"
+     }
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "selene",
+     "x": 1420,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "AY"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Helios"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "Selena"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "Ay"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Ay"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s57_octavia",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "rome"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Amma Antoni Romaya qayıdıb Oktavianın bacısı Oktaviya ilə evləndi. Siyasət!"
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANTONİ"
+     }
+    },
+    {
+     "id": "o",
+     "kind": "character",
+     "ref": "octavia",
+     "x": 1250,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "OKTAVİYA"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SİYASƏT!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "o",
+     "at": {
+      "word": "Oktaviya"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "evləndi"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Siyasət"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s58_wait",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən isə üç il gözlədim. Üç il!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "3 İL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "gözlədim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Üç"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "il"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "id": "s59_donations",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "34-cü il. İsgəndəriyyədə böyük mərasim. Antoni torpaqları uşaqlarımıza payladı."
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_isis",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "İSİDA"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "e.ə. 34",
+     "style": "year",
+     "x": 960,
+     "y": 220,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "34-cü"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "an",
+     "at": {
+      "word": "payladı"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "payladı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Müharibə"
+  },
+  {
+   "id": "s60_queens",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "34"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Məni ilahə İsida kimi geyindirdilər, «Krallar kraliçası» elan etdilər. Romada bunu eşidib dəli oldular."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_isis",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "KRALLAR KRALİÇASI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Krallar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "elan"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "dəli"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s61_octavian",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "rome"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Oktavian Romaya dedi: Antoni o misirli qadının sehrinə düşüb."
+   },
+   "elements": [
+    {
+     "id": "o",
+     "kind": "character",
+     "ref": "octavian",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "OKTAVİAN"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "«SEHR!»",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "o",
+     "at": {
+      "word": "dedi"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "o",
+     "at": {
+      "word": "sehrinə"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "sehrinə"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s62_war",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Və müharibəni Antoniyə yox, mənə elan etdi. Təbrik edirəm, özüm də bilmədən Romanın bir nömrəli düşməni oldum!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_war",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "1 NÖMRƏLİ DÜŞMƏN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "mənə"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "mənə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "nömrəli"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s63_actium",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "31-ci il, Aksium. Böyük dəniz döyüşü."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       18,
+       35,
+       26,
+       41
+      ],
+      "focus": [
+       "GRC"
+      ],
+      "title": "AKSİUM"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "e.ə. 31",
+     "style": "year",
+     "x": 1600,
+     "y": 200,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "31-ci"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Aksium"
+     },
+     "params": {
+      "pin": "act",
+      "lon": 20.77,
+      "lat": 38.95,
+      "label": "Aksium"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "döyüşü"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s64_sail",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Döyüşün ortasında mənim altmış gəmim yelkən açıb getdi. Antoni də hamını qoyub arxamca gəldi."
+   },
+   "elements": [
+    {
+     "id": "sh",
+     "kind": "prop",
+     "ref": "ship",
+     "x": 900,
+     "y": 920,
+     "visible": false,
+     "scale": 0.85,
+     "state": "war"
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_war",
+     "x": 1500,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "60 GƏMİ",
+     "style": "fact",
+     "x": 900,
+     "y": 220,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "altmış"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "sh",
+     "at": {
+      "word": "getdi"
+     },
+     "params": {
+      "to": "left"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "gəldi"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s65_lost",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Döyüş uduzuldu."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_war",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "UDUZDUQ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "uduzuldu"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "uduzuldu"
+     }
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "s66_enter",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "30-cu il. Oktavian İsgəndəriyyəyə girdi."
+   },
+   "elements": [
+    {
+     "id": "o",
+     "kind": "character",
+     "ref": "octavian",
+     "x": 760,
+     "y": 985,
+     "visible": false,
+     "params": {
+      "tag": "OKTAVİAN"
+     }
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "legion",
+     "x": 1250,
+     "y": 985,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "o",
+     "at": {
+      "word": "Oktavian"
+     },
+     "params": {
+      "from": "left"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "l",
+     "at": {
+      "word": "girdi"
+     },
+     "params": {
+      "from": "left"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "o",
+     "at": {
+      "word": "girdi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Son"
+  },
+  {
+   "id": "s67_antony_end",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "egypt",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Antoni yalan bir xəbər eşitdi ki, guya mən ölmüşəm. Ümidini itirdi və mənim qucağımda dünyasını dəyişdi."
+   },
+   "elements": [
+    {
+     "id": "an",
+     "kind": "character",
+     "ref": "antony",
+     "x": 700,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_last",
+     "x": 1300,
+     "y": 985,
+     "visible": false,
+     "speaker": true,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "ölmüşəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "an",
+     "at": {
+      "word": "itirdi"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "k",
+     "at": {
+      "word": "qucağımda"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "dəyişdi"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s68_chains",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "rome"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Oktavian məni Roma küçələrində zəncirli əsir kimi gəzdirmək istəyirdi. Mən buna imkan vermədim."
+   },
+   "elements": [
+    {
+     "id": "o",
+     "kind": "character",
+     "ref": "octavian",
+     "x": 650,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_last",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "YOX!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "o",
+     "at": {
+      "word": "gəzdirmək"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "imkan"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "vermədim"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s69_august",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "39"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Avqust ayında, 39 yaşımda dünyamı dəyişdim."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_last",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "39 YAŞ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yaşımda"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "dəyişdim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s70_snake",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Əfsanə deyir ki, əncir səbətində gizlədilmiş ilan. Alimlərin çoxu isə zəhər olduğunu düşünür. Doğrusunu heç kim bilmir."
+   },
+   "elements": [
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "basket",
+     "x": 960,
+     "y": 950,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏFSANƏ?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "SİRR",
+     "style": "fact",
+     "x": 1500,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "əncir"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Əfsanə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Doğrusunu"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s71_last",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Misirin son fironu oldum."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_pharaoh",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SON FİRON",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "son"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s72_province",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Məndən sonra Misir altı yüz ildən çox Romanın əyaləti oldu."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       10,
+       22,
+       40,
+       42
+      ],
+      "focus": [
+       "EGY",
+       "ITA"
+      ],
+      "title": "ROMA ƏYALƏTİ"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "600+ İL",
+     "style": "fact",
+     "x": 1500,
+     "y": 860,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Misir"
+     },
+     "params": {
+      "pin": "alx",
+      "lon": 29.92,
+      "lat": 31.2,
+      "label": "Misir"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Romanın"
+     },
+     "params": {
+      "pin": "rom",
+      "lon": 12.5,
+      "lat": 41.9,
+      "label": "Roma"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "əyaləti"
+     },
+     "params": {
+      "from": "alx",
+      "to": "rom",
+      "duration": 1.3,
+      "icon": "none"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "yüz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s73_augustus",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "rome"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Oktavian özünə Avqust adını götürdü. Avqust ayı da onun adını daşıyır. Mənim öldüyüm ay."
+   },
+   "elements": [
+    {
+     "id": "o",
+     "kind": "character",
+     "ref": "octavian",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "AVQUST"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "AVQUST",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "o",
+     "at": {
+      "word": "götürdü"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "ayı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "o",
+     "at": {
+      "word": "ay"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s74_close",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Kleopatra. Xalçadan çıxdım, iki Romalını fəth etdim, axırda əfsanəyə çevrildim."
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏFSANƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Xalçadan"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "fəth"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "əfsanəyə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "çevrildim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s75_end",
+   "background": {
+    "type": "egypt",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İki min ildir hələ də haqqımda danışırsınız. Elə indi də!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "c_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "2000 İL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "min"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "danışırsınız"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "indi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "indi"
+     },
+     "params": {
+      "zoom": 1.15,
+      "x": 960,
+      "y": 450,
+      "duration": 1.5
+     }
+    }
+   ],
+   "hold": 1.5
+  }
+ ]
+}

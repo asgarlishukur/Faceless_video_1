@@ -200,6 +200,121 @@ def steppe(time="day", yurts=True, seed=11) -> Image.Image:
     return im
 
 
+def _palm_tree(d, x, base, s, trunk, leaf):
+    """Flat date palm (daytime, coloured; _palm is the neon silhouette)."""
+    pts = [(x + 5 * s * k, base - 52 * s * k - 3 * s * k * k) for k in range(8)]
+    for i in range(len(pts) - 1):
+        d.line([pts[i], pts[i + 1]], fill=INK, width=int(26 * s - i * 1.5 * s))
+        d.line([pts[i], pts[i + 1]], fill=trunk, width=int(18 * s - i * 1.5 * s))
+    tx, ty = pts[-1]
+    for ang in (-165, -135, -105, -75, -45, -15, 12):
+        a = math.radians(ang)
+        ex, ey = tx + math.cos(a) * 170 * s, ty + math.sin(a) * 95 * s + 55 * s
+        mx, my = (tx + ex) / 2, min(ty, ey) - 28 * s
+        d.line([(tx, ty), (mx, my), (ex, ey)], fill=INK, width=int(22 * s), joint="curve")
+        d.line([(tx, ty), (mx, my), (ex, ey)], fill=leaf, width=int(13 * s), joint="curve")
+
+
+def egypt(time="day", seed=21) -> Image.Image:
+    """Ancient Egypt: desert dunes, three pyramids, the Nile with a reed boat, date palms."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1480, 80, 1660, 260], fill=P("red") if ev else P("cream"))
+    sand, sand_d = P("mustard"), P("mustard_dark")
+    for px, w, h in ((560, 520, 330), (980, 420, 260), (1290, 300, 180)):  # pyramids (lit face + shadow face)
+        base = 640
+        d.polygon([(px - w / 2, base), (px, base - h), (px + w / 2, base)], fill=shade(sand, 1.04), outline=INK, width=6)
+        d.polygon([(px, base - h), (px + w / 2, base), (px + w * 0.1, base)], fill=shade(sand_d, 0.92), outline=INK, width=6)
+        for k in range(1, 6):
+            y = base - h * k / 6
+            hw = w / 2 * (1 - k / 6)
+            d.line([(px - hw, y), (px + hw * 0.2, y)], fill=shade(sand, 0.9), width=3)
+    dune = [(0, 690)] + [(i * 40, 640 + 30 * math.sin(i * 0.17 + 1)) for i in range(W // 40 + 2)] + [(W, 690)]
+    d.polygon(dune + [(W, 760), (0, 760)], fill=shade(sand, 1.08))
+    d.line(dune[1:-1], fill=INK, width=5)
+    river = [(0, 770), (W, 740), (W, 860), (0, 890)]  # the Nile
+    d.polygon(river, fill=P("sky_dark"), outline=INK, width=5)
+    for _ in range(14):
+        x, y = rng.randint(40, W - 80), rng.randint(780, 860)
+        d.line([(x, y), (x + 50, y - 2)], fill=shade(P("sky"), 1.1), width=4)
+    bx, by = 1360, 800  # papyrus reed boat with a sail
+    d.chord([bx - 140, by - 50, bx + 140, by + 40], 0, 180, fill=P("brown"), outline=INK, width=5)
+    d.line([(bx, by - 5), (bx, by - 170)], fill=INK, width=7)
+    d.polygon([(bx + 6, by - 165), (bx + 6, by - 30), (bx + 110, by - 40)], fill=P("cream"), outline=INK, width=5)
+    d.rectangle([0, 885, W, H], fill=shade(sand, 1.02))
+    d.line([(0, 888), (W, 858)], fill=INK, width=5)
+    for x, sc in ((120, 1.1), (300, 0.8), (1700, 1.05), (1840, 0.75)):
+        _palm_tree(d, x, 900, sc, P("brown"), P("grass_dark"))
+    for _ in range(60):
+        px, py = rng.randint(0, W), rng.randint(900, H)
+        d.ellipse([px - 6, py - 2, px + 6, py + 2], fill=shade(sand, 0.88))
+    return im
+
+
+def palace(style_="egypt", time="day", seed=23) -> Image.Image:
+    """Palace hall. egypt: painted lotus columns, hieroglyph frieze, torches. rome: white marble columns, red curtain, laurel frieze."""
+    rng = random.Random(seed)
+    rome = style_ == "rome"
+    wall = P("cream") if rome else shade(P("mustard"), 1.05)
+    im = _vgrad(wall, shade(wall, 0.9))
+    d = ImageDraw.Draw(im)
+    if rome:
+        d.rectangle([0, 0, W, 120], fill=P("red_dark"))
+        for x in range(0, W, 120):
+            d.chord([x, 60, x + 120, 200], 0, 180, fill=P("red"), outline=INK, width=4)
+    else:  # hieroglyph frieze band
+        d.rectangle([0, 60, W, 170], fill=P("sky_dark"), outline=INK, width=6)
+        for x in range(30, W, 70):
+            k = rng.randint(0, 3)
+            c = P("cream")
+            if k == 0:
+                d.ellipse([x, 90, x + 40, 130], outline=c, width=6)  # sun
+            elif k == 1:
+                d.polygon([(x, 140), (x + 20, 85), (x + 40, 140)], outline=c, width=6)  # pyramid
+            elif k == 2:
+                d.line([(x + 20, 85), (x + 20, 145)], fill=c, width=7)  # reed
+                d.ellipse([x + 8, 80, x + 32, 100], fill=c)
+            else:
+                d.arc([x, 85, x + 40, 145], 200, 520, fill=c, width=6)  # eye / snake curl
+                d.ellipse([x + 15, 108, x + 25, 118], fill=c)
+    floor_y = 800
+    for cx in (140, 560, 1360, 1780):  # columns
+        w = 130
+        col = P("white") if rome else P("cream")
+        d.rectangle([cx - w / 2, 200, cx + w / 2, floor_y], fill=col, outline=INK, width=6)
+        if rome:
+            for k in range(1, 4):
+                x = cx - w / 2 + w * k / 4
+                d.line([(x, 230), (x, floor_y - 20)], fill=shade(col, 0.85), width=4)
+            d.rectangle([cx - w / 2 - 22, 180, cx + w / 2 + 22, 222], fill=col, outline=INK, width=6)
+        else:
+            for k, c in enumerate((P("red"), P("sky_dark"), P("grass_dark"))):
+                y = 260 + k * 36
+                d.rectangle([cx - w / 2 + 3, y, cx + w / 2 - 3, y + 22], fill=c)
+            d.chord([cx - w / 2 - 40, 140, cx + w / 2 + 40, 300], 0, 180, fill=P("grass"), outline=INK, width=6)  # lotus capital
+            for k in range(-2, 3):
+                d.line([(cx + k * 30, 222), (cx + k * 34, 290)], fill=P("grass_dark"), width=4)
+        d.rectangle([cx - w / 2 - 14, floor_y - 34, cx + w / 2 + 14, floor_y], fill=shade(col, 0.88), outline=INK, width=6)
+    if rome:  # red curtain swag in the middle
+        d.polygon([(800, 200), (1120, 200), (1060, 520), (980, 470), (860, 520)], fill=P("red"), outline=INK, width=6)
+    else:  # torches on the wall
+        for tx in (360, 1560):
+            d.rectangle([tx - 10, 380, tx + 10, 470], fill=P("brown"), outline=INK, width=4)
+            d.polygon([(tx - 26, 380), (tx, 300), (tx + 26, 380)], fill=P("red"), outline=INK, width=4)
+            d.polygon([(tx - 12, 380), (tx, 336), (tx + 12, 380)], fill=P("mustard"))
+    fl = shade(P("cream_dark"), 0.95) if rome else P("brown")
+    d.rectangle([0, floor_y, W, H], fill=fl)
+    d.line([(0, floor_y), (W, floor_y)], fill=INK, width=6)
+    for k in range(1, 6):
+        d.line([(W / 2 + (k - 3) * 200, floor_y), (W / 2 + (k - 3) * 520, H)], fill=shade(fl, 0.85), width=4)
+    if time == "evening":
+        night = Image.new("RGBA", (W, H), (30, 20, 60, 70))
+        im.alpha_composite(night)
+    return im
+
+
 def pitch_topdown() -> Image.Image:
     im = Image.new("RGBA", (W, H), P("grass"))
     d = ImageDraw.Draw(im)
@@ -237,6 +352,10 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = street(p.get("time", "day"), p.get("road", "dirt"))
     elif kind == "steppe":
         im = steppe(p.get("time", "day"), p.get("yurts", True))
+    elif kind == "egypt":
+        im = egypt(p.get("time", "day"))
+    elif kind == "palace":
+        im = palace(p.get("style", "egypt"), p.get("time", "day"))
     elif kind == "pitch_topdown":
         im = pitch_topdown()
     elif kind == "map":

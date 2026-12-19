@@ -10,6 +10,8 @@ BACKGROUNDS = {
     "home_interior": {"params": {"mood": ["warm", "evening"]}, "desc": "Modest family room: wall, window, table, framed picture."},
     "street": {"params": {"time": ["day", "evening"], "road": ["dirt", "paved"]}, "desc": "Small-town street with low colourful houses."},
     "steppe": {"params": {"time": ["day", "evening"], "yurts": "bool"}, "desc": "Mongolian/Central Asian steppe: big sky, blue mountains, grass hills, white gers (yurts)."},
+    "egypt": {"params": {"time": ["day", "evening"]}, "desc": "Ancient Egypt outdoors: desert, three pyramids, the Nile with a reed boat, date palms."},
+    "palace": {"params": {"style": ["egypt", "rome"], "time": ["day", "evening"]}, "desc": "Palace hall: egypt = lotus columns, hieroglyph frieze, torches; rome = white marble columns, red curtain."},
     "pitch_topdown": {"params": {}, "desc": "Top-down tactical pitch for formations and movement arrows."},
     "paper": {"params": {"color": "palette"}, "desc": "Plain textured paper colour card; for titles, questions, timelines."},
     "poster": {"params": {"color": "palette", "numeral": "string", "numeral_color": "palette"}, "desc": "Flat poster colour with a giant graphic numeral (age, year, shirt number)."},
@@ -32,6 +34,13 @@ PROPS = {
     "newspaper": {"states": [], "desc": "Folded newspaper."},
     "trophy": {"states": [], "desc": "Generic golden cup (not a real trophy design)."},
     "shoe_box": {"states": [], "desc": "Shoe-shine box."},
+    "carpet": {"states": ["rolled", "open"], "desc": "Patterned carpet; `rolled` = a long roll, `set_state open` unrolls it flat."},
+    "ship": {"states": ["gold", "war"], "desc": "Ancient galley side view: gold = royal barge with purple sail, war = warship with ram and red sail."},
+    "goblet": {"states": [], "desc": "Gold goblet with a big pearl above it."},
+    "fish": {"states": [], "desc": "Cartoon fish (dried, salted)."},
+    "scroll": {"states": [], "desc": "Papyrus scroll, half open."},
+    "basket": {"states": [], "desc": "Woven basket of figs with a small cartoon snake peeking out."},
+    "coin": {"states": [], "desc": "Big gold coin with a queen's profile."},
 }
 
 TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag", "headline", "fact"]

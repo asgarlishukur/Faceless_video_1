@@ -60,15 +60,16 @@ def sprite(look: dict, pose="stand", expression="neutral", mouth=0, blink=False,
 
 # ---------------------------------------------------------------- wardrobe (owner 2026-12-15: heroes must wear
 # era outfits that change through their life + resemble the real person by hair, signature clothes, accessories)
-DRESSES = ("dress", "gown", "halter_dress", "coat_dress", "robe", "long_coat", "deel", "armor")
+DRESSES = ("dress", "gown", "halter_dress", "coat_dress", "robe", "long_coat", "deel", "armor", "toga", "tunic", "roman_armor")
+MALE_SKIRTS = ("toga", "tunic", "roman_armor")  # ancient men's draped/short garments: bare legs + sandals, no heels
 COATS = ("long_coat", "deel", "armor")  # men's knee/midi coats worn over trousers + boots
 SLEEVES = {"dress": "short", "gown": "short", "halter_dress": "none", "coat_dress": "long", "robe": "short",
-           "uniform": "long", "suit": "long", "skirt_suit": "long", "long_coat": "long", "deel": "long", "armor": "long", "overalls": "long", "siren_suit": "long", "tshirt": "short", "longsleeve": "long"}
-FLARE = {"gown": 1.0, "robe": 1.0, "halter_dress": 0.8, "dress": 0.66, "coat_dress": 0.56, "long_coat": 0.56, "deel": 0.62, "armor": 0.6, "uniform": 0.52, "skirt_suit": 0.5}
-LENGTH = {"gown": "floor", "robe": "floor", "halter_dress": "midi", "dress": "knee", "coat_dress": "knee", "long_coat": "knee", "deel": "midi", "armor": "knee", "uniform": "knee", "skirt_suit": "knee"}
+           "uniform": "long", "suit": "long", "skirt_suit": "long", "long_coat": "long", "deel": "long", "armor": "long", "toga": "short", "tunic": "short", "roman_armor": "short", "overalls": "long", "siren_suit": "long", "tshirt": "short", "longsleeve": "long"}
+FLARE = {"gown": 1.0, "robe": 1.0, "halter_dress": 0.8, "dress": 0.66, "coat_dress": 0.56, "long_coat": 0.56, "deel": 0.62, "armor": 0.6, "toga": 0.72, "tunic": 0.56, "roman_armor": 0.58, "uniform": 0.52, "skirt_suit": 0.5}
+LENGTH = {"gown": "floor", "robe": "floor", "halter_dress": "midi", "dress": "knee", "coat_dress": "knee", "long_coat": "knee", "deel": "midi", "armor": "knee", "toga": "floor", "tunic": "knee", "roman_armor": "knee", "uniform": "knee", "skirt_suit": "knee"}
 GOLD, GOLD_D = (240, 190, 60, 255), (190, 135, 30, 255)
 WHITE = (255, 255, 255, 255)
-FRAMING = ("set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
+FRAMING = ("cleo_bob", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
 TALL_TOP = 0.55  # head diameters of headroom above the head for crowns / tall hats / buns (cropped away when unused)
 
 
@@ -162,7 +163,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     leg_dx = torso_w * (0.16 if skirt and ost not in COATS else 0.22)
     kick = pose == "kick" and not skirt
     coat_m = ost in COATS  # knee-length coat / cassock / frock coat over trousers (men)
-    heels = (skirt and not coat_m) or lk.get("heels")
+    heels = (skirt and not coat_m and ost not in MALE_SKIRTS) or lk.get("heels")
     for side in (-1, 1):
         x = cx + side * leg_dx
         end = (x + (60 * S if kick and side == 1 else 0), foot_y - (60 * S if kick and side == 1 else 0))
@@ -225,6 +226,27 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                     px = cx - w * 0.92 + 1.84 * w * (j + 0.5) / 9
                     d.rounded_rectangle([px - w * 0.085, y - 9 * S, px + w * 0.085, y + 9 * S], radius=3 * S, outline=pc, width=2 * S)
             d.line([(cx, waist_y + 8 * S), (cx, hem_y)], fill=INK, width=ow // 2 + 1)
+        if ost == "toga":  # draped folds sweeping down from the left hip + coloured border along the hanging edge
+            fc_ = shade(shirt, 0.8)
+            for k in range(4):  # diagonal folds inside the skirt, from the left hip towards the hanging edge
+                t = 0.2 + 0.2 * k
+                d.line([(cx - half_t * 0.8 - (half_b - half_t) * t * 0.8, waist_y + (hem_y - waist_y) * t), (cx + half_t * 0.6, waist_y + (hem_y - waist_y) * (t * 0.5))],
+                       fill=fc_, width=3 * S)
+            d.line([(cx + half_t * 0.7, waist_y), (cx + half_b * 0.55, hem_y + limb * 0.15)], fill=trim, width=9 * S)
+        if ost == "roman_armor":  # pteruges: hanging leather strips with metal tips
+            lc_ = color(outfit.get("belt", "#7A4A26"))
+            n_ = 7
+            for j in range(n_):
+                t0 = j / n_
+                x0_ = cx - half_t + 2 * half_t * t0
+                x1_ = x0_ + 2 * half_t / n_
+                b0_ = cx - half_b + 2 * half_b * t0
+                b1_ = b0_ + 2 * half_b / n_
+                yb = hem_y + math.sin(math.pi * (t0 + 0.5 / n_)) * limb * 0.3
+                d.polygon([(x0_ + 2 * S, waist_y + 4 * S), (x1_ - 2 * S, waist_y + 4 * S), (b1_ - 3 * S, yb), (b0_ + 3 * S, yb)], fill=lc_, outline=INK)
+                d.rectangle([b0_ + 4 * S, yb - 12 * S, b1_ - 4 * S, yb - 2 * S], fill=GOLD_D)
+        if ost == "tunic":
+            d.line([(cx - half_b * 0.9, hem_y - 14 * S), (cx + half_b * 0.9, hem_y - 14 * S)], fill=trim, width=6 * S)
         if ost in ("coat_dress", "long_coat"):
             for j in range(4):
                 y = waist_y + (hem_y - waist_y) * (0.15 + 0.22 * j)
@@ -421,6 +443,33 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             belt = color(outfit.get("belt", "#5A3A22"))
             d.rectangle([cx - tw_top + 3 * S, waist_y - 12 * S, cx + tw_top - 3 * S, waist_y + 12 * S], fill=belt, outline=INK, width=ow // 2 + 1)
             d.rectangle([cx - 12 * S, waist_y - 13 * S, cx + 12 * S, waist_y + 13 * S], outline=GOLD, width=4 * S)
+        elif ost == "toga":  # Roman toga: white wool drape over the left shoulder, folds across the chest, purple border
+            bottom_ = waist_y + 6 * S
+            d.chord([cx - torso_w * 0.26, torso_top - 22 * S, cx + torso_w * 0.26, torso_top + 24 * S], 0, 180, fill=shade(shirt, 0.9), outline=INK, width=ow // 2)
+            drape = [(cx - tw_top * 1.0, torso_top + 4 * S), (cx - tw_top * 0.45, torso_top), (cx + tw_top * 1.0, bottom_ - 30 * S), (cx + tw_top * 0.98, bottom_ + 4 * S), (cx + tw_top * 0.6, bottom_ + 4 * S)]
+            d.polygon(drape, fill=shade(shirt, 0.92), outline=INK)
+            d.line([drape[1], drape[2]], fill=trim, width=9 * S)
+            for k in range(3):
+                t = 0.3 + 0.2 * k
+                d.line([(cx - tw_top * (1.0 - 0.6 * t), torso_top + 10 * S + (bottom_ - torso_top) * t * 0.6), (cx + tw_top * (0.2 + 0.5 * t), bottom_ - 4 * S)], fill=shade(shirt, 0.75), width=3 * S)
+        elif ost == "tunic":  # simple belted tunic with a round neck
+            d.chord([cx - torso_w * 0.24, torso_top - 20 * S, cx + torso_w * 0.24, torso_top + 22 * S], 0, 180, fill=skin, outline=INK, width=ow // 2)
+            belt = color(outfit.get("belt", "#6A4428"))
+            d.rectangle([cx - tw_top + 3 * S, waist_y - 10 * S, cx + tw_top - 3 * S, waist_y + 10 * S], fill=belt, outline=INK, width=ow // 2)
+        elif ost == "roman_armor":  # bronze muscle cuirass: pecs + abs lines, shoulder straps, belt
+            mc = shade(shirt, 0.7)
+            for side in (-1, 1):
+                d.arc([cx + side * tw_top * 0.5 - tw_top * 0.42, torso_top + 30 * S, cx + side * tw_top * 0.5 + tw_top * 0.42, torso_top + (waist_y - torso_top) * 0.55], 20, 160, fill=mc, width=4 * S)
+            for k in range(2):
+                y = torso_top + (waist_y - torso_top) * (0.65 + 0.15 * k)
+                d.line([(cx - tw_top * 0.4, y), (cx + tw_top * 0.4, y)], fill=mc, width=3 * S)
+            d.line([(cx, torso_top + (waist_y - torso_top) * 0.45), (cx, waist_y - 6 * S)], fill=mc, width=3 * S)
+            d.chord([cx - torso_w * 0.24, torso_top - 20 * S, cx + torso_w * 0.24, torso_top + 22 * S], 0, 180, fill=trim, outline=INK, width=ow // 2)
+            for side in (-1, 1):
+                px = cx + side * tw_top * 0.95
+                d.rounded_rectangle([px - limb * 0.75, sh_y - limb * 0.8, px + limb * 0.75, sh_y + limb * 0.5], radius=limb * 0.4, fill=shade(shirt, 0.88), outline=INK, width=ow // 2 + 1)
+            belt = color(outfit.get("belt", "#7A4A26"))
+            d.rectangle([cx - tw_top + 3 * S, waist_y - 10 * S, cx + tw_top - 3 * S, waist_y + 10 * S], fill=belt, outline=INK, width=ow // 2)
         elif ost in ("coat_dress", "long_coat"):  # round collar in the trim colour + buttons
             d.chord([cx - torso_w * 0.3, torso_top - 24 * S, cx + torso_w * 0.3, torso_top + 30 * S], 0, 180, fill=trim, outline=INK, width=ow // 2)
             for j in range(3):
@@ -467,6 +516,20 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     if ost == "robe":  # ermine cape collar over the shoulders
         _ermine(d, [cx - tw_top * 1.12, torso_top - 8 * S, cx + tw_top * 1.12, torso_top + 46 * S], S, ow, radius=22 * S)
         d.rectangle([cx - 8 * S, torso_top + 30 * S, cx + 8 * S, torso_top + 60 * S], fill=GOLD, outline=INK, width=2 * S)
+    if "usekh" in items:  # Egyptian broad collar: concentric bead bands (gold, turquoise, lapis, red) with teardrop drops
+        cy_ = torso_top - 10 * S
+        bands = [GOLD, (47, 164, 160, 255), (46, 79, 168, 255), (196, 58, 48, 255), GOLD, (47, 164, 160, 255)]
+        if items["usekh"]:
+            bands[1] = bands[5] = color(items["usekh"])
+        rx0, ry0 = tw_top * 0.98, (waist_y - torso_top) * 0.52
+        for k, bc_ in enumerate(bands):
+            f_ = 1 - k * 0.12
+            d.pieslice([cx - rx0 * f_, cy_ - ry0 * f_, cx + rx0 * f_, cy_ + ry0 * f_], 0, 180, fill=bc_, outline=INK, width=2 * S)
+        for j in range(9):  # drops along the outer edge
+            a = math.radians(12 + 156 * j / 8)
+            px, py = cx + rx0 * math.cos(a), cy_ + ry0 * math.sin(a)
+            d.ellipse([px - 7 * S, py - 4 * S, px + 7 * S, py + 12 * S], fill=GOLD, outline=INK, width=2 * S)
+        d.pieslice([cx - rx0 * 0.28, cy_ - ry0 * 0.3, cx + rx0 * 0.28, cy_ + ry0 * 0.3], 0, 180, fill=skin)
     if "pearls" in items or "necklace" in items:
         strands = 3 if "pearls" in items else 1
         for k in range(strands):
@@ -501,8 +564,10 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     hx0, hy0, hx1, hy1 = cx - hr * 0.95, head_cy - hr, cx + hr * 0.95, head_cy + hr
     hair = color(lk["hair"]["color"])
     style = lk["hair"]["style"]
-    if _hat(lk)[0] == "headscarf":  # the scarf covers the hair; only a fringe shows
+    if _hat(lk)[0] in ("headscarf", "nemes"):  # the scarf / pharaoh headcloth covers the hair
         style = "close_crop"
+    if style == "cleo_bob":  # straight blunt bob behind the head down to the jaw (Cleopatra / Egyptian wig)
+        d.rectangle([hx0 - 14 * S, head_cy - hr * 0.5, hx1 + 14 * S, head_cy + hr * 0.62], fill=hair)
     # hair that falls BEHIND the head
     if style in ("long", "long_wavy"):
         d.rounded_rectangle([hx0 - 10 * S, head_cy - hr * 0.6, hx1 + 10 * S, head_cy + hr * (1.25 if style == "long_wavy" else 1.1)], radius=hr * 0.4, fill=hair)
@@ -535,6 +600,19 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.chord([hx0 + 2, hy0 - hr * 0.08, hx1 - 2, head_cy + hr * 0.2], 180, 360, fill=hair)
     elif style == "close_crop":
         d.chord([hx0, hy0 - 2, hx1, head_cy + hr * 0.45], 180, 360, fill=hair)
+    elif style == "cleo_bob":  # blunt straight fringe above the brows, straight side panels to the jaw, gold bead tips
+        d.chord([hx0 - 14 * S, hy0 - hr * 0.1, hx1 + 14 * S, head_cy + hr * 0.3], 180, 360, fill=hair)
+        d.rectangle([hx0 + hr * 0.05, hy0 + hr * 0.2, hx1 - hr * 0.05, head_cy - hr * 0.3], fill=hair)
+        for side in (-1, 1):
+            xo = hx0 - 14 * S if side == -1 else hx1 + 14 * S
+            xi = hx0 + hr * 0.2 if side == -1 else hx1 - hr * 0.2
+            d.rectangle([min(xo, xi), head_cy - hr * 0.5, max(xo, xi), head_cy + hr * 0.62], fill=hair)
+            for j in range(4):
+                bx_ = min(xo, xi) + (abs(xi - xo)) * (j + 0.5) / 4
+                d.ellipse([bx_ - 5 * S, head_cy + hr * 0.6 - 2 * S, bx_ + 5 * S, head_cy + hr * 0.6 + 10 * S], fill=GOLD, outline=INK, width=1 * S)
+        for k in range(1, 6):  # straight strand lines in the fringe
+            x = hx0 + (hx1 - hx0) * k / 6
+            d.line([(x, hy0 + hr * 0.25), (x, head_cy - hr * 0.34)], fill=shade(hair, 1.8), width=2 * S)
     elif style == "side_part":
         d.chord([hx0 - 4, hy0 - hr * 0.1, hx1 + 4, head_cy + hr * 0.5], 180, 360, fill=hair)
         d.polygon([(cx - hr * 0.2, hy0 + hr * 0.05), (hx1, hy0 + hr * 0.3), (hx1, head_cy - hr * 0.05)], fill=hair)
@@ -670,6 +748,13 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.ellipse([px - pr * 0.15, py - pr * 0.75, px + pr * 0.4, py - pr * 0.25], fill=(255, 255, 255, 255))
             if almond:
                 d.arc([ex - rr * 1.05, ey - rr * eh * 1.05, ex + rr * 1.05, ey + rr * eh * 1.2], 195, 345, fill=INK, width=int(ow * 1.3))
+            if lk.get("eyeshadow"):  # coloured lid (e.g. Egyptian malachite green / lapis blue)
+                d.arc([ex - rr * 1.0, ey - rr * 1.55, ex + rr * 1.0, ey + rr * 0.3], 200, 340, fill=color(lk["eyeshadow"]), width=int(ow * 1.6))
+            if lk.get("kohl"):  # thick Egyptian kohl liner: heavy upper lid + long wing past the outer corner
+                d.arc([ex - rr * 0.95, ey - rr * 1.0, ex + rr * 0.95, ey + rr * 0.7], 190, 350, fill=INK, width=int(ow * 1.4))
+                ox_ = ex + side * rr * 0.9
+                d.line([(ox_, ey - rr * 0.2), (ox_ + side * rr * 0.75, ey - rr * 0.55)], fill=INK, width=int(ow * 1.2))
+                d.arc([ex - rr * 0.8, ey - rr * 0.2, ex + rr * 0.8, ey + rr * 1.05], 30, 150, fill=INK, width=int(ow * 0.6))
             if lk.get("lashes"):  # long lashes / eyeliner flick on the outer corner
                 d.arc([ex - rr * 0.9, ey - rr * 1.0, ex + rr * 0.9, ey + rr * 0.6], 200, 340, fill=INK, width=int(ow * 1.2))
                 ox_ = ex + side * rr * 0.85
@@ -866,6 +951,54 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         kx, ky = cx + hr * 0.55, hy0 + hr * 0.02
         for rr, cc in ((0.2, (40, 70, 170, 255)), (0.13, (255, 255, 255, 255)), (0.06, (200, 30, 40, 255))):
             d.ellipse([kx - hr * rr, ky - hr * rr, kx + hr * rr, ky + hr * rr], fill=cc, outline=INK, width=2 * S)
+    elif hat in ("uraeus", "nemes", "isis_crown", "diadem"):
+        if hat == "nemes":  # pharaoh's striped headcloth: tight over the brow, flaring lappets down to the shoulders
+            nc = color(hat_c) if hat_c else (46, 79, 168, 255)
+            d.chord([hx0 - 8 * S, hy0 - hr * 0.12, hx1 + 8 * S, head_cy + hr * 0.25], 180, 360, fill=GOLD, outline=INK, width=ow)
+            for k in range(1, 7):  # stripes over the crown
+                x = hx0 + (hx1 - hx0) * k / 7
+                d.line([(x, hy0 + hr * 0.02 + abs(k - 3.5) * hr * 0.06), (x, head_cy - hr * 0.38)], fill=nc, width=int(hr * 0.09))
+            for side in (-1, 1):
+                xo = hx0 - 8 * S if side == -1 else hx1 + 8 * S
+                lap = [(xo, head_cy - hr * 0.4), (xo + side * -hr * 0.22, head_cy - hr * 0.4), (xo + side * -hr * 0.12, hy1 + hr * 0.55),
+                       (xo + side * hr * 0.32, hy1 + hr * 0.62), (xo + side * hr * 0.18, head_cy - hr * 0.1)]
+                d.polygon(lap, fill=GOLD, outline=INK)
+                d.line(lap + [lap[0]], fill=INK, width=ow // 2 + 1)
+                for k in range(5):
+                    y = head_cy - hr * 0.25 + k * (hy1 + hr * 0.55 - head_cy) / 5
+                    d.line([(xo + side * -hr * 0.18, y), (xo + side * hr * 0.26, y + hr * 0.05)], fill=nc, width=int(hr * 0.08))
+            d.rectangle([hx0 - 2 * S, head_cy - hr * 0.42, hx1 + 2 * S, head_cy - hr * 0.32], fill=GOLD, outline=INK, width=2 * S)
+        elif hat == "diadem":  # Hellenistic royal diadem: plain white ribbon band, two tails hanging behind
+            dc = color(hat_c) if hat_c else (250, 248, 240, 255)
+            y = hy0 + hr * 0.3
+            d.arc([hx0 - 6 * S, y - hr * 0.1, hx1 + 6 * S, y + hr * 0.9], 190, 350, fill=INK, width=int(hr * 0.16))
+            d.arc([hx0 - 6 * S, y - hr * 0.1, hx1 + 6 * S, y + hr * 0.9], 192, 348, fill=dc, width=int(hr * 0.1))
+            for k in (0, 1):
+                tx0 = hx0 + hr * 0.05
+                d.polygon([(tx0, y + hr * 0.12), (tx0 - hr * (0.22 + 0.14 * k), y + hr * (0.9 + 0.2 * k)), (tx0 - hr * (0.08 + 0.14 * k), y + hr * (0.95 + 0.2 * k)), (tx0 + hr * 0.1, y + hr * 0.2)],
+                          fill=dc, outline=INK)
+        if hat == "isis_crown":  # Isis: cow horns cradling a red sun disk on a gold base (Cleopatra as the "New Isis")
+            top = hy0 + hr * 0.02
+            d.rounded_rectangle([cx - hr * 0.42, top - hr * 0.22, cx + hr * 0.42, top + hr * 0.08], radius=5 * S, fill=GOLD, outline=INK, width=ow // 2 + 1)
+            dr = hr * 0.42
+            dcy = top - hr * 0.22 - dr * 0.95
+            for side in (-1, 1):
+                pts_ = [(cx + side * hr * 0.25, top - hr * 0.18), (cx + side * hr * 0.75, dcy + dr * 0.2), (cx + side * hr * 0.62, dcy - dr * 1.05)]
+                d.line(pts_, fill=INK, width=int(hr * 0.17), joint="curve")
+                d.line(pts_, fill=(60, 52, 48, 255), width=int(hr * 0.1), joint="curve")
+            d.ellipse([cx - dr, dcy - dr, cx + dr, dcy + dr], fill=(214, 52, 40, 255), outline=INK, width=ow)
+            d.ellipse([cx - dr * 0.6, dcy - dr * 0.7, cx - dr * 0.1, dcy - dr * 0.25], fill=(240, 120, 90, 255))
+        if hat in ("uraeus", "nemes", "isis_crown"):  # gold brow band with a rearing cobra at the front (royal uraeus)
+            y = hy0 + hr * 0.28
+            if hat == "uraeus":
+                d.arc([hx0 - 6 * S, y - hr * 0.1, hx1 + 6 * S, y + hr * 0.9], 190, 350, fill=INK, width=int(hr * 0.16))
+                d.arc([hx0 - 6 * S, y - hr * 0.1, hx1 + 6 * S, y + hr * 0.9], 192, 348, fill=GOLD, width=int(hr * 0.1))
+            ux, uy = cx + hr * 0.12, (head_cy - hr * 0.42 if hat == "nemes" else y - hr * 0.08)
+            hood = color(lk.get("uraeus_color") or "#2FA4A0")
+            d.ellipse([ux - hr * 0.13, uy - hr * 0.42, ux + hr * 0.13, uy + hr * 0.02], fill=GOLD, outline=INK, width=3 * S)
+            d.ellipse([ux - hr * 0.07, uy - hr * 0.34, ux + hr * 0.07, uy - hr * 0.06], fill=hood)
+            d.ellipse([ux - hr * 0.07, uy - hr * 0.56, ux + hr * 0.07, uy - hr * 0.38], fill=GOLD, outline=INK, width=3 * S)
+            d.ellipse([ux + hr * 0.01, uy - hr * 0.5, ux + hr * 0.04, uy - hr * 0.47], fill=(200, 30, 30, 255))
     elif hat == "laurel":  # golden laurel wreath (Roman-style coronation)
         lc = color(hat_c) if hat_c else GOLD
         for side in (-1, 1):

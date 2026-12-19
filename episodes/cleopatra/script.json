@@ -1,0 +1,593 @@
+{
+ "title": "Mən Kleopatra: Məni xalçaya büküb Sezara apardılar",
+ "question": "How did a Greek queen of Egypt, smuggled to Caesar in a carpet, win over two Romans and lose to the third?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "cold open",
+   "narration": "Mən Kleopatra. Eramızdan əvvəl 48-ci il, İsgəndəriyyə. Gecə. Məni xalçaya büküblər. Bəli, xalçaya! İndi bu xalçanı dünyanın ən güclü adamının, Yuli Sezarın ayağı altında açacaqlar. Hazır olun. Bu gün danışacam ki, bir qadın necə Romanın iki ən güclü kişisini barmağına doladı.",
+   "claims": [
+    {
+     "text": "In 48 BC Cleopatra was smuggled into the palace in Alexandria to meet Julius Caesar, carried by Apollodorus",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Night palace, rolled carpet, Caesar"
+  },
+  {
+   "id": "b02",
+   "purpose": "origin myth-bust",
+   "narration": "Hamı elə bilir ki, mən misirliyəm. Yox! Mən yunanam. Böyük İsgəndərin generalı Ptolemey Misiri götürdü. Nəslimiz orada üç yüz ilə yaxın hökm sürdü.",
+   "claims": [
+    {
+     "text": "Cleopatra belonged to the Ptolemaic dynasty of Macedonian Greek origin founded by Ptolemy I, a general of Alexander the Great",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "The Ptolemies ruled Egypt for nearly 300 years",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map Macedonia→Alexandria"
+  },
+  {
+   "id": "b03",
+   "purpose": "pyramids fact",
+   "narration": "Bir fakt da var. Piramidalar məndən iki min beş yüz il əvvəl tikilib. Yəni mən piramidalara yox, Aya enən insanlara daha yaxın dövrdə yaşamışam!",
+   "claims": [
+    {
+     "text": "The Great Pyramid was built around 2560 BC, about 2,500 years before Cleopatra",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Cleopatra lived closer in time to the Moon landing (1969) than to the building of the Great Pyramid",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Pyramids; poster 1969"
+  },
+  {
+   "id": "b04",
+   "purpose": "childhood",
+   "narration": "Eramızdan əvvəl 69-cu ildə doğuldum. Atam Ptolemey XII, ləqəbi «Fleytaçı». Bəli, fleyta çalan firon! Mən isə kitab qurdu idim. Doqquz dil bilirdim. Ailəmizdə Misir dilini öyrənən ilk adam mən oldum. Qalanları üç yüz il orada yaşayıb, xalqın dilində bir kəlmə də danışmamışdı.",
+   "claims": [
+    {
+     "text": "Cleopatra was born in 69 BC",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Her father Ptolemy XII was nicknamed Auletes, 'the flute player'",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Plutarch says she spoke many languages and was the first Ptolemy to learn Egyptian",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Kid Cleo, father, scroll"
+  },
+  {
+   "id": "b05",
+   "purpose": "beauty myth",
+   "narration": "Bəs gözəlliyim? Yunan tarixçi Plutarx yazır ki, gözəlliyim elə də göz qamaşdıran deyildi. Adamları valeh edən səsim, söhbətim və ağlım idi. Sikkələrdə də iri burunla çıxmışam.",
+   "claims": [
+    {
+     "text": "Plutarch wrote that her beauty was not incomparable but her conversation, voice and character were captivating",
+     "sources": [
+      "plutarch"
+     ]
+    },
+    {
+     "text": "Her coins show a prominent hooked nose",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Coin with profile"
+  },
+  {
+   "id": "b06",
+   "purpose": "family drama",
+   "narration": "Ailəmiz? Əsl serial! Taxt ailədə qalsın deyə, qardaşla bacını evləndirirdilər. Bacım Berenika atamı taxtdan saldı. Atam qayıdıb taxtı geri aldı, onu isə edam etdirdi.",
+   "claims": [
+    {
+     "text": "Ptolemaic rulers practised sibling marriage",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Her sister Berenice IV seized the throne; Ptolemy XII was restored in 55 BC and had her executed",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Berenice vs father"
+  },
+  {
+   "id": "b07",
+   "purpose": "queen at 18",
+   "narration": "51-ci ildə atam öldü. 18 yaşımda kraliça oldum. Amma tək yox. On yaşlı qardaşım Ptolemey XIII ilə birgə. Həm də rəsmən onun arvadı sayılırdım. Adət belə idi.",
+   "claims": [
+    {
+     "text": "Ptolemy XII died in 51 BC; Cleopatra, aged about 18, became co-ruler with her brother Ptolemy XIII, about 10",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Poster 18, young brother"
+  },
+  {
+   "id": "b08",
+   "purpose": "ousted",
+   "narration": "Qardaşımın müşaviri, saray hərəmağası Potin, məni taxtdan qovdu. Suriyaya qaçdım və orada özümə ordu yığdım. Eramızdan əvvəl 49-cu il. İyirmi yaşım var, amma ordum var!",
+   "claims": [
+    {
+     "text": "Ptolemy XIII's advisers, led by the eunuch Pothinus, removed Cleopatra; she fled to Syria and raised an army (49-48 BC)",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Pothinus, map to Syria"
+  },
+  {
+   "id": "b09",
+   "purpose": "Pompey",
+   "narration": "Bu vaxt Romada vətəndaş müharibəsi gedirdi. Sezarın düşməni Pompey qaçıb Misirə gəldi. Qardaşımın adamları Pompeyi öldürdülər ki, Sezarın xoşuna gəlsin. Sezar gəldi, bunu eşitdi və ağladı. Hədiyyə alınmadı.",
+   "claims": [
+    {
+     "text": "Pompey fled to Egypt during the Roman civil war and was killed on Ptolemy XIII's orders; Caesar wept when he learned of it",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Map Rome→Egypt; Caesar sad"
+  },
+  {
+   "id": "b10",
+   "purpose": "carpet",
+   "narration": "Sezar sarayda oturub. Mən isə şəhərə girə bilmirəm, qardaşımın əsgərləri hər yerdədir. Nə etdim? Sadiq adamım Apollodor məni xalçaya bükdü. Kiçik qayıqla, gecə, saraya gətirdi. Sezarın qabağında xalçanı açdı. Və... ta-daa! Mən! Sezar ömründə çox şey görmüşdü. Amma xalçadan çıxan kraliça görməmişdi! Mənim 21 yaşım var, Sezarın 52. Düzünü desəm, bəlkə xalça yox, yataq torbası idi. Amma xalça daha gözəl səslənir!",
+   "claims": [
+    {
+     "text": "Apollodorus the Sicilian carried Cleopatra into the palace at night in a small boat, wrapped in a bed-sack (often told as a carpet)",
+     "sources": [
+      "plutarch"
+     ]
+    },
+    {
+     "text": "Cleopatra was about 21 and Caesar about 52",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Carpet unrolls, ta-daa"
+  },
+  {
+   "id": "b11",
+   "purpose": "brother's tantrum",
+   "narration": "Sezar elə o gecə mənim tərəfimə keçdi. Səhər qardaşım bunu görüb tacını yerə çırpdı. Əsl uşaq!",
+   "claims": [
+    {
+     "text": "Caesar took Cleopatra's side; Ptolemy XIII, seeing them together, threw off his diadem in anger (Dio)",
+     "sources": [
+      "dio"
+     ]
+    }
+   ],
+   "visual_idea": "Ptolemy jumps"
+  },
+  {
+   "id": "b12",
+   "purpose": "Alexandrian war",
+   "narration": "Sonra İsgəndəriyyədə müharibə başladı. Döyüşdə yanğın çıxdı, deyilənə görə məşhur kitabxananın bir hissəsi də yandı. Qardaşım qaçarkən Nil çayında boğuldu. Taxt yenə mənimdir!",
+   "claims": [
+    {
+     "text": "During the Alexandrian War a fire spread and part of the Library of Alexandria is said to have burned",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Ptolemy XIII drowned in the Nile in 47 BC",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Warship, fire; Cleo pharaoh"
+  },
+  {
+   "id": "b13",
+   "purpose": "Nile cruise + son",
+   "narration": "Sezarla Nil boyunca uzun səyahətə çıxdıq. Dörd yüz gəmi ilə! Sonra oğlum doğuldu. Sezarion, yəni «kiçik Sezar».",
+   "claims": [
+    {
+     "text": "Caesar and Cleopatra cruised the Nile, Appian says with 400 ships",
+     "sources": [
+      "appian"
+     ]
+    },
+    {
+     "text": "Their son Caesarion ('little Caesar') was born in 47 BC",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Gold barge; Caesarion"
+  },
+  {
+   "id": "b14",
+   "purpose": "Rome",
+   "narration": "46-cı ildə Romaya getdim. Sezar məbəddə mənim qızıl heykəlimi qoydurdu. Romalılar məndən zəhləsi gedirdi. Sezarın arvadı da, yəqin ki, çox «sevinmişdi». Bir də: bu gün işlətdiyiniz təqvimin əsasını Sezar İsgəndəriyyəli bir alimlə qurdu. Yəni bir az da mənə borclusunuz.",
+   "claims": [
+    {
+     "text": "Cleopatra stayed in Rome from 46 BC; Caesar placed a golden statue of her in the Temple of Venus Genetrix",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "The Julian calendar was devised with the help of the Alexandrian astronomer Sosigenes",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Rome palace, statue, calendar"
+  },
+  {
+   "id": "b15",
+   "purpose": "Ides of March",
+   "narration": "44-cü il, 15 mart. Sezarı senatda öldürdülər. Düz iyirmi üç zərbə. Mən Romada idim. Dərhal Misirə qaçdım.",
+   "claims": [
+    {
+     "text": "Caesar was assassinated in the Senate on 15 March 44 BC and suffered 23 stab wounds",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Cleopatra was in Rome and then returned to Egypt",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Poster 15 March"
+  },
+  {
+   "id": "b16",
+   "purpose": "ruling Egypt",
+   "narration": "Evdə kiçik qardaşım, yeni ərim, birdən öldü. Deyirlər, zəhərlənib. Kim etdi? Mən heç nə demirəm. Taxta oğlum Sezarionu şərik etdim. Sonra Nil bir neçə il daşmadı. Aclıq. Mən dövlət anbarlarını açdım, xalqa taxıl payladım.",
+   "claims": [
+    {
+     "text": "Ptolemy XIV died in 44 BC, reportedly poisoned on Cleopatra's orders",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "She made Caesarion her co-ruler",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "During famine years when the Nile failed she distributed grain from royal granaries",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Famine, grain"
+  },
+  {
+   "id": "b17",
+   "purpose": "Antony summons",
+   "narration": "41-ci il. Romanın yeni güclü adamı Mark Antoni məni Tarsa çağırdı, hesab verməyə. Mən də getdim. Amma necə getdim!",
+   "claims": [
+    {
+     "text": "In 41 BC Mark Antony summoned Cleopatra to Tarsus",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Antony poster"
+  },
+  {
+   "id": "b18",
+   "purpose": "barge",
+   "narration": "Qızıl gəmi, bənövşəyi yelkənlər, gümüş avarlar. Fleyta sədaları altında. Mən ilahə Afrodita kimi geyinib, kölgəlikdə uzanmışam. Bütün şəhər məni görməyə qaçdı. Antoni meydanda tək-tənha qaldı. Antoni məni şam yeməyinə çağırdı. Mən dedim: yox, sən mənim gəmimə gəl. Və gəldi!",
+   "claims": [
+    {
+     "text": "She sailed up the Cydnus on a barge with a gilded stern, purple sails and silver oars, to the music of flutes, dressed as Aphrodite; the crowd left Antony alone",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Gold barge, Aphrodite"
+  },
+  {
+   "id": "b19",
+   "purpose": "pearl",
+   "narration": "Antoniyə ziyafət verdim. Mərc gəldim ki, bir axşama on milyon sestersi xərcləyəcəm. Qulağımdan nəhəng bir mirvari çıxardım, sirkəyə atdım, əridib içdim. Mərci uddum! Alimlər deyir, sirkə mirvarini o qədər tez əritməz. Amma hekayə əladır!",
+   "claims": [
+    {
+     "text": "Pliny tells that she bet Antony she could spend 10 million sesterces on one banquet and dissolved a pearl in vinegar and drank it",
+     "sources": [
+      "pliny"
+     ]
+    }
+   ],
+   "visual_idea": "Goblet + pearl"
+  },
+  {
+   "id": "b20",
+   "purpose": "Alexandria fun",
+   "narration": "Antoni qışı İsgəndəriyyədə keçirdi. Bir klub qurduq: «Təkrarsız həyat yaşayanlar». Gecələr sadə paltar geyinib şəhərdə qapıları döyür, adamlara zarafat edirdik. Bir dəfə Antoni balıq tuta bilmirdi. Gizlicə dalğıclara deyirdi ki, qarmağına təzə balıq taxsınlar. Mən bunu bildim və öz dalğıcıma dedim: qarmağa duzlu, qurudulmuş balıq taxsın. Antoni qarmağı çəkdi, bütün saray uğundu!",
+   "claims": [
+    {
+     "text": "Antony wintered in Alexandria; they formed a society called the 'Inimitable Livers' and roamed the streets at night in disguise playing pranks",
+     "sources": [
+      "plutarch"
+     ]
+    },
+    {
+     "text": "When Antony had divers fix fish to his hook, Cleopatra had a diver attach a salted fish",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Fishing prank"
+  },
+  {
+   "id": "b21",
+   "purpose": "twins",
+   "narration": "40-cı ildə əkizlərim doğuldu. Aleksandr Helios və Kleopatra Selena. Günəş və Ay!",
+   "claims": [
+    {
+     "text": "In 40 BC she bore twins, Alexander Helios and Cleopatra Selene (Sun and Moon)",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Twins"
+  },
+  {
+   "id": "b22",
+   "purpose": "Octavia",
+   "narration": "Amma Antoni Romaya qayıdıb Oktavianın bacısı Oktaviya ilə evləndi. Siyasət! Mən isə üç il gözlədim. Üç il!",
+   "claims": [
+    {
+     "text": "Antony married Octavia, sister of Octavian, in 40 BC and did not return to Cleopatra until about 37 BC",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Rome, Octavia"
+  },
+  {
+   "id": "b23",
+   "purpose": "Donations",
+   "narration": "34-cü il. İsgəndəriyyədə böyük mərasim. Antoni torpaqları uşaqlarımıza payladı. Məni ilahə İsida kimi geyindirdilər, «Krallar kraliçası» elan etdilər. Romada bunu eşidib dəli oldular.",
+   "claims": [
+    {
+     "text": "In 34 BC at the Donations of Alexandria Antony gave territories to her children; Cleopatra appeared as Isis and was proclaimed 'Queen of Kings'",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Isis crown"
+  },
+  {
+   "id": "b24",
+   "purpose": "propaganda",
+   "narration": "Oktavian Romaya dedi: Antoni o misirli qadının sehrinə düşüb. Və müharibəni Antoniyə yox, mənə elan etdi. Təbrik edirəm, özüm də bilmədən Romanın bir nömrəli düşməni oldum!",
+   "claims": [
+    {
+     "text": "Octavian portrayed Antony as bewitched by Cleopatra; in 32 BC Rome declared war on Cleopatra, not Antony",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Octavian points"
+  },
+  {
+   "id": "b25",
+   "purpose": "Actium",
+   "narration": "31-ci il, Aksium. Böyük dəniz döyüşü. Döyüşün ortasında mənim altmış gəmim yelkən açıb getdi. Antoni də hamını qoyub arxamca gəldi. Döyüş uduzuldu.",
+   "claims": [
+    {
+     "text": "At the Battle of Actium in 31 BC Cleopatra's 60 ships left the battle and Antony followed her; the battle was lost",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Map Actium, ship leaves"
+  },
+  {
+   "id": "b26",
+   "purpose": "Antony's end",
+   "narration": "30-cu il. Oktavian İsgəndəriyyəyə girdi. Antoni yalan bir xəbər eşitdi ki, guya mən ölmüşəm. Ümidini itirdi və mənim qucağımda dünyasını dəyişdi.",
+   "claims": [
+    {
+     "text": "In 30 BC Octavian entered Alexandria; Antony, falsely told Cleopatra was dead, died in her arms",
+     "sources": [
+      "plutarch"
+     ]
+    }
+   ],
+   "visual_idea": "Octavian enters"
+  },
+  {
+   "id": "b27",
+   "purpose": "her end",
+   "narration": "Oktavian məni Roma küçələrində zəncirli əsir kimi gəzdirmək istəyirdi. Mən buna imkan vermədim. Avqust ayında, 39 yaşımda dünyamı dəyişdim. Əfsanə deyir ki, əncir səbətində gizlədilmiş ilan. Alimlərin çoxu isə zəhər olduğunu düşünür. Doğrusunu heç kim bilmir.",
+   "claims": [
+    {
+     "text": "Cleopatra refused to be paraded in Octavian's triumph and died in August 30 BC, aged 39",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Tradition says an asp hidden in a basket of figs; many historians think poison; the cause is uncertain",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Basket legend"
+  },
+  {
+   "id": "b28",
+   "purpose": "aftermath",
+   "narration": "Mən Misirin son fironu oldum. Məndən sonra Misir altı yüz ildən çox Romanın əyaləti oldu. Oktavian özünə Avqust adını götürdü. Avqust ayı da onun adını daşıyır. Mənim öldüyüm ay.",
+   "claims": [
+    {
+     "text": "Cleopatra was the last active ruler of Ptolemaic Egypt; Egypt became a Roman province",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Egypt remained under Roman/Byzantine rule for over 600 years",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "The month Sextilis was renamed August after Octavian (Augustus), partly because he took Egypt in that month",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map; Augustus"
+  },
+  {
+   "id": "b29",
+   "purpose": "close",
+   "narration": "Mən Kleopatra. Xalçadan çıxdım, iki Romalını fəth etdim, axırda əfsanəyə çevrildim. İki min ildir hələ də haqqımda danışırsınız. Elə indi də!",
+   "claims": [],
+   "visual_idea": "Cleo young, evening, zoom"
+  }
+ ],
+ "cast": [
+  {
+   "id": "cleopatra",
+   "name": "Kleopatra",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "adult"
+   ]
+  },
+  {
+   "id": "caesar",
+   "name": "Yuli Sezar",
+   "role": "partner",
+   "age_variants": [
+    "elder"
+   ]
+  },
+  {
+   "id": "antony",
+   "name": "Mark Antoni",
+   "role": "partner",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "octavian",
+   "name": "Oktavian",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "ptolemy13",
+   "name": "Ptolemey XIII",
+   "role": "brother",
+   "age_variants": [
+    "kid"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Alexandria",
+   "lon": 29.92,
+   "lat": 31.2,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Rome",
+   "lon": 12.5,
+   "lat": 41.9,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Tarsus",
+   "lon": 34.9,
+   "lat": 36.92,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Actium",
+   "lon": 20.77,
+   "lat": 38.95,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Ashkelon",
+   "lon": 34.57,
+   "lat": 31.67,
+   "source": "wiki_en"
+  }
+ ],
+ "thumbnail": {
+  "text": "XALÇADAN ÇIXDIM",
+  "numeral": "48"
+ },
+ "sources": {
+  "wiki_en": "https://en.wikipedia.org/wiki/Cleopatra",
+  "plutarch": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html",
+  "dio": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/42*.html",
+  "appian": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/2*.html",
+  "pliny": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Pliny_the_Elder/9*.html"
+ }
+}

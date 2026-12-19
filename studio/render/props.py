@@ -100,6 +100,60 @@ def _static(ref: str) -> Image.Image:
             hx = 160 * S + side * 95 * S
             d.arc([hx - 40 * S, 60 * S, hx + 40 * S, 150 * S], 270 if side > 0 else 90, 90 if side > 0 else 270, fill=INK, width=ow * 2)
         d.ellipse([110 * S, 60 * S, 135 * S, 120 * S], fill=(255, 255, 255, 110))
+    elif ref == "goblet":  # gold goblet + a big pearl (Cleopatra's pearl wager)
+        g = color("#F2B632")
+        d.rounded_rectangle([110 * S, 280 * S, 210 * S, 305 * S], radius=8 * S, fill=g, outline=INK, width=ow)
+        d.rectangle([150 * S, 200 * S, 170 * S, 282 * S], fill=g, outline=INK, width=ow)
+        d.chord([80 * S, 70 * S, 240 * S, 230 * S], 0, 180, fill=g, outline=INK, width=ow)
+        d.line([(80 * S, 150 * S), (240 * S, 150 * S)], fill=INK, width=ow)
+        d.ellipse([95 * S, 140 * S, 225 * S, 162 * S], fill=color("#C9D79A"), outline=INK, width=ow // 2)
+        d.ellipse([130 * S, 40 * S, 190 * S, 100 * S], fill=color("#FBF7EE"), outline=INK, width=ow)
+        d.ellipse([142 * S, 52 * S, 160 * S, 70 * S], fill=(255, 255, 255, 255))
+        d.ellipse([110 * S, 175 * S, 130 * S, 215 * S], fill=(255, 255, 255, 110))
+    elif ref == "fish":  # dried salted fish (Antony's fishing prank)
+        b = color("#B8A27A")
+        d.ellipse([50 * S, 150 * S, 240 * S, 240 * S], fill=b, outline=INK, width=ow)
+        d.polygon([(232 * S, 195 * S), (300 * S, 145 * S), (300 * S, 245 * S)], fill=shade(b, 0.85), outline=INK)
+        d.ellipse([85 * S, 178 * S, 105 * S, 198 * S], fill=(255, 255, 255, 255), outline=INK, width=3 * S)
+        d.line([(88 * S, 182 * S), (102 * S, 194 * S)], fill=INK, width=3 * S)
+        d.line([(88 * S, 194 * S), (102 * S, 182 * S)], fill=INK, width=3 * S)
+        for k in range(5):
+            x = 130 * S + k * 20 * S
+            d.arc([x - 14 * S, 165 * S, x + 14 * S, 225 * S], 300, 60, fill=shade(b, 0.7), width=3 * S)
+        for k in range(8):
+            d.ellipse([(80 + k * 19) * S, (210 + (k % 2) * 6) * S, (85 + k * 19) * S, (215 + (k % 2) * 6) * S], fill=(255, 255, 255, 255))
+    elif ref == "scroll":
+        pc = color("#EAD9A8")
+        d.rectangle([60 * S, 120 * S, 260 * S, 260 * S], fill=pc, outline=INK, width=ow)
+        for x in (60, 260):
+            d.rounded_rectangle([(x - 18) * S, 105 * S, (x + 18) * S, 275 * S], radius=14 * S, fill=shade(pc, 0.85), outline=INK, width=ow)
+        for k in range(5):
+            d.line([(90 * S, (145 + k * 24) * S), (230 * S, (145 + k * 24) * S)], fill=color("#7A5A3A"), width=5 * S)
+    elif ref == "basket":  # fig basket with a small, friendly cartoon snake peeking out
+        bc = color("#B8843E")
+        gc = color("#2FA45A")
+        d.polygon([(70 * S, 190 * S), (250 * S, 190 * S), (225 * S, 300 * S), (95 * S, 300 * S)], fill=bc, outline=INK, width=ow)
+        for k in range(4):
+            y = (210 + k * 24) * S
+            d.line([(80 * S + k * 6 * S, y), (240 * S - k * 6 * S, y)], fill=shade(bc, 0.75), width=4 * S)
+        for fx in (105, 140, 215):
+            d.ellipse([(fx - 22) * S, 160 * S, (fx + 22) * S, 205 * S], fill=color("#6B2D5C"), outline=INK, width=4 * S)
+        pts = [(175 * S, 195 * S), (190 * S, 150 * S), (170 * S, 115 * S), (190 * S, 80 * S)]
+        d.line(pts, fill=INK, width=30 * S, joint="curve")
+        d.line(pts, fill=gc, width=20 * S, joint="curve")
+        d.ellipse([172 * S, 55 * S, 220 * S, 95 * S], fill=gc, outline=INK, width=4 * S)
+        d.ellipse([196 * S, 64 * S, 208 * S, 76 * S], fill=(255, 255, 255, 255))
+        d.ellipse([200 * S, 67 * S, 206 * S, 73 * S], fill=INK)
+        d.line([(218 * S, 82 * S), (236 * S, 86 * S)], fill=color("#C9473A"), width=4 * S)
+    elif ref == "coin":
+        g = color("#F2B632")
+        d.ellipse([40 * S, 40 * S, 280 * S, 280 * S], fill=g, outline=INK, width=ow)
+        d.ellipse([60 * S, 60 * S, 260 * S, 260 * S], outline=shade(g, 0.7), width=4 * S)
+        gd = shade(g, 0.72)  # profile: forehead, long nose, chin, bun
+        d.polygon([(150 * S, 95 * S), (175 * S, 110 * S), (180 * S, 140 * S), (200 * S, 160 * S), (180 * S, 168 * S), (182 * S, 190 * S),
+                   (165 * S, 205 * S), (150 * S, 235 * S), (115 * S, 235 * S), (110 * S, 120 * S)], fill=gd)
+        d.ellipse([95 * S, 100 * S, 140 * S, 145 * S], fill=gd)
+        d.line([(115 * S, 125 * S), (170 * S, 112 * S)], fill=color("#FBF0C8"), width=5 * S)
     elif ref == "shoe_box":
         d.polygon([(60 * S, 180 * S), (260 * S, 180 * S), (250 * S, 290 * S), (70 * S, 290 * S)], fill=color("wood"), outline=INK, width=ow)
         d.rectangle([150 * S, 110 * S, 170 * S, 180 * S], fill=shade("wood", 0.8), outline=INK, width=ow // 2)
@@ -108,7 +162,76 @@ def _static(ref: str) -> Image.Image:
     return out.crop(out.getbbox())
 
 
+def _carpet(state: str, q: float) -> Image.Image:
+    """Patterned carpet: rolled = a long roll seen side-on; open = unrolled flat (q animates the unrolling)."""
+    S = SS
+    o = q if state == "open" else 1 - q
+    im, d = new_layer(620 * S, 260 * S)
+    ow = 6 * S
+    red, gold, blue = color("#B3362E"), color("#E8B84A"), color("#2E4FA8")
+    L = 520 * S * max(o, 0.0)
+    y1 = 250 * S
+    if L > 30 * S:  # the flat, unrolled part
+        d.rectangle([40 * S, y1 - 46 * S, 40 * S + L, y1], fill=red, outline=INK, width=ow)
+        d.rectangle([52 * S, y1 - 36 * S, 28 * S + L, y1 - 10 * S], outline=gold, width=5 * S)
+        k = 0
+        x = 80 * S
+        while x < 20 * S + L:
+            d.polygon([(x, y1 - 23 * S), (x + 14 * S, y1 - 33 * S), (x + 28 * S, y1 - 23 * S), (x + 14 * S, y1 - 13 * S)], fill=blue if k % 2 else gold)
+            x += 46 * S
+            k += 1
+    r = (40 + 50 * (1 - o)) * S  # the roll
+    rx = 40 * S + L
+    if (1 - o) > 0.02:
+        length = 200 * S
+        d.rectangle([rx - r * 0.2, y1 - 2 * r, rx + length, y1], fill=red, outline=INK, width=ow)
+        for k in range(1, 6):
+            x = rx + length * k / 6
+            d.line([(x, y1 - 2 * r + 6 * S), (x, y1 - 6 * S)], fill=gold, width=6 * S)
+        d.ellipse([rx + length - r * 0.6, y1 - 2 * r, rx + length + r * 0.6, y1], fill=shade(red, 0.8), outline=INK, width=ow)
+        d.arc([rx + length - r * 0.4, y1 - 1.6 * r, rx + length + r * 0.4, y1 - 0.4 * r], 0, 300, fill=gold, width=5 * S)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+def _ship(state: str) -> Image.Image:
+    S = SS
+    im, d = new_layer(760 * S, 520 * S)
+    ow = 6 * S
+    war = state == "war"
+    hull = color("#6B4A2B") if war else color("#E8B84A")
+    sail = color("#B3362E") if war else color("#6B2D7A")
+    d.line([(380 * S, 380 * S), (380 * S, 60 * S)], fill=INK, width=14 * S)
+    d.line([(380 * S, 380 * S), (380 * S, 60 * S)], fill=color("#7A5030"), width=8 * S)
+    d.line([(230 * S, 80 * S), (530 * S, 80 * S)], fill=INK, width=10 * S)
+    d.polygon([(240 * S, 84 * S), (520 * S, 84 * S), (540 * S, 320 * S), (220 * S, 320 * S)], fill=sail, outline=INK)
+    d.line([(240 * S, 84 * S), (520 * S, 84 * S), (540 * S, 320 * S), (220 * S, 320 * S), (240 * S, 84 * S)], fill=INK, width=ow)
+    if not war:  # sun emblem on the royal sail
+        d.ellipse([330 * S, 150 * S, 430 * S, 250 * S], fill=color("#E8B84A"), outline=INK, width=4 * S)
+    hp = [(40 * S, 330 * S), (720 * S, 330 * S), (660 * S, 450 * S), (120 * S, 450 * S)]
+    d.polygon(hp, fill=hull, outline=INK)
+    d.line(hp + [hp[0]], fill=INK, width=ow)
+    d.line([(40 * S, 330 * S), (10 * S, 250 * S)], fill=INK, width=16 * S)  # curled stern
+    d.line([(40 * S, 330 * S), (10 * S, 250 * S)], fill=hull, width=8 * S)
+    if war:
+        d.polygon([(660 * S, 430 * S), (750 * S, 445 * S), (660 * S, 460 * S)], fill=color("#9A9A9A"), outline=INK)  # ram
+        for k in range(6):
+            d.ellipse([(150 + k * 85) * S, 360 * S, (180 + k * 85) * S, 390 * S], fill=color("#C9473A"), outline=INK, width=3 * S)
+    else:
+        d.line([(60 * S, 360 * S), (700 * S, 360 * S)], fill=color("#FBF0C8"), width=6 * S)
+    for k in range(8):  # oars
+        x = (140 + k * 65) * S
+        d.line([(x, 420 * S), (x - 40 * S, 510 * S)], fill=INK, width=9 * S)
+        d.line([(x, 420 * S), (x - 40 * S, 510 * S)], fill=color("#D9D9DE") if not war else color("#B89D6B"), width=4 * S)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
 def prop_sprite(ref: str, state: str | None, progress: float) -> Image.Image:
+    if ref == "carpet":
+        return _carpet_cached(state or "rolled", round(progress * 12) / 12)
+    if ref == "ship":
+        return _ship_cached(state or "gold")
     if ref == "suitcase":
         q = round(progress * 12) / 12
         return _suitcase_cached(state or "open", q)
@@ -118,3 +241,13 @@ def prop_sprite(ref: str, state: str | None, progress: float) -> Image.Image:
 @lru_cache(maxsize=64)
 def _suitcase_cached(state: str, q: float) -> Image.Image:
     return suitcase(state, q)
+
+
+@lru_cache(maxsize=32)
+def _carpet_cached(state: str, q: float) -> Image.Image:
+    return _carpet(state, q)
+
+
+@lru_cache(maxsize=4)
+def _ship_cached(state: str) -> Image.Image:
+    return _ship(state)
