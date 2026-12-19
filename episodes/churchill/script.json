@@ -1,0 +1,679 @@
+{
+ "title": "Mən Çörçil: İmtahandan iki dəfə kəsilən uşaq Hitleri necə dayandırdı?",
+ "question": "How did the boy who failed his exams twice become the man who stood up to Hitler?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "cold open",
+   "narration": "Mən Uinston Çörçil. 1899-cu il, Cənubi Afrika, Pretoriya. Gecə yarısı. Mən əsir düşərgəsinin divarından aşıram! Bir az sonra başıma pul qoyacaqlar. Ölü, ya diri. Cəmi 25 funt, alaaa! Telefonu kənara qoyun. Bu gün danışacam ki, məktəbin ən zəif şagirdi necə Hitlerə qan uddurdu.",
+   "claims": [
+    {
+     "text": "Churchill escaped from a prisoner-of-war camp in Pretoria in December 1899",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "The Boer authorities offered a reward of 25 pounds for him, dead or alive",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Night wall, POW Churchill (khaki) climbing; WANTED poster 25 £ pops in"
+  },
+  {
+   "id": "b02",
+   "purpose": "birth",
+   "narration": "30 noyabr 1874. İngiltərə, Blenheym sarayı. Vaxtından tez doğuldum. Deyilənə görə, ziyafət vaxtı, palto asılan kiçik bir otaqda. Sarayda doğuldum, amma gardırobda. Əla başlanğıc!",
+   "claims": [
+    {
+     "text": "Churchill was born on 30 November 1874 at Blenheim Palace, prematurely",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Poster 1874, palace, baby"
+  },
+  {
+   "id": "b03",
+   "purpose": "family",
+   "narration": "Atam lord Randolf, məşhur siyasətçi. Anam Cenni, amerikalı gözəl. İkisinin də mənə vaxtı yox idi. Məni dayəm, Everest xanım böyütdü. Ən yaxın adamım o idi.",
+   "claims": [
+    {
+     "text": "His father was Lord Randolph Churchill, his mother the American Jennie Jerome",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He was raised largely by his nanny Elizabeth Everest",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Home interior, kid Winston with nanny; parents pass by"
+  },
+  {
+   "id": "b04",
+   "purpose": "school",
+   "narration": "Məktəb? Fəlakət! Üstəlik peltək idim, «s» hərfini düz deyə bilmirdim. Harrouda sinifin ən aşağısında oturdum. Hərbi məktəbin imtahanından iki dəfə kəsildim. Üçüncüdə keçdim! Ballarım piyadaya çatmadı, süvariyə düşdüm. Atam məktub yazdı ki, mən boş-boş gəzən heç kim olacam. Sağ ol, ata, motivasiya üçün!",
+   "claims": [
+    {
+     "text": "He did poorly at Harrow school",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He had a lisp",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He failed the Sandhurst entrance exam twice and passed on the third attempt, qualifying for cavalry",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "His father wrote that he would become a social wastrel",
+     "sources": [
+      "churchill_org"
+     ]
+    }
+   ],
+   "visual_idea": "Paper card, report card with F; teen sad; letter"
+  },
+  {
+   "id": "b05",
+   "purpose": "cuba",
+   "narration": "1895, Kuba. Müharibəni görməyə getdim, iki vərdişlə qayıtdım. Kuba siqarı və günorta yuxusu. İkisini də ömrüm boyu buraxmadım.",
+   "claims": [
+    {
+     "text": "In 1895 he went to Cuba as an observer and acquired a taste for Cuban cigars and afternoon siestas",
+     "sources": [
+      "churchill_org"
+     ]
+    }
+   ],
+   "visual_idea": "Map UK→Cuba; cigar pops"
+  },
+  {
+   "id": "b06",
+   "purpose": "hussar",
+   "narration": "Husar zabiti oldum. Hindistan, sonra Sudan. 1898-ci ildə Omdurmanda Britaniyanın son böyük süvari hücumlarından birində çapırdım. Gecələr isə qəzetlərə yazırdım. Bir əlimdə qılınc, bir əlimdə qələm!",
+   "claims": [
+    {
+     "text": "He served with the 4th Hussars in India and took part in the cavalry charge at Omdurman in 1898",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He wrote as a war correspondent while serving",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Hussar look, poster 1898"
+  },
+  {
+   "id": "b07",
+   "purpose": "capture",
+   "narration": "1899. Bur müharibəsi. Bu dəfə jurnalist kimi getdim. Zirehli qatarımız pusquya düşdü. Və mən əsirəm! Jurnalist olmağım heç nəyə yaramadı.",
+   "claims": [
+    {
+     "text": "In the Boer War he was a correspondent for the Morning Post; his armoured train was ambushed and he was captured in November 1899",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Train ambush, shake"
+  },
+  {
+   "id": "b08",
+   "purpose": "escape",
+   "narration": "Pretoriyada bir ay oturdum, sonra divardan aşdım. Yol bilmirəm, xəritə yoxdur. Yük qatarına atıldım. Bir ingilis məni kömür mədənində gizlətdi, siçovullarla bir yerdə. Axırda yun kisələrinin arasında Mozambikə qaçdım. Vətənə qəhrəman kimi qayıtdım!",
+   "claims": [
+    {
+     "text": "After escaping he jumped onto a freight train, was hidden in a coal mine by an English mine manager, and reached Lourenço Marques hidden among wool bales",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He returned to Britain a celebrity",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map Pretoria→Lourenço Marques"
+  },
+  {
+   "id": "b09",
+   "purpose": "parliament",
+   "narration": "Bu şöhrətlə 1900-cü ildə parlamentə seçildim. 25 yaşım vardı! Dörd il sonra partiyamı dəyişdim. İyirmi il sonra yenə köhnə partiyama qayıtdım. Hər iki tərəf məni xain bildi. Mən isə özümü sadəcə ağıllı bildim.",
+   "claims": [
+    {
+     "text": "He was elected MP for Oldham in 1900",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He crossed from the Conservatives to the Liberals in 1904 and returned to the Conservatives in the 1920s",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Parliament, adult Churchill"
+  },
+  {
+   "id": "b10",
+   "purpose": "marriage",
+   "narration": "1908-ci ildə Klementinlə evləndim. Ömrümün ən ağıllı qərarı! Mən partlayan bomba idim, o isə mənim əyləcim.",
+   "claims": [
+    {
+     "text": "He married Clementine Hozier in 1908",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Wedding, two characters, hearts"
+  },
+  {
+   "id": "b11",
+   "purpose": "minister",
+   "narration": "1911-ci ildə daxili işlər naziri idim. Londonda silahlı quldurlarla atışma oldu. Mən də silindr papaqla düz atışmanın içinə getdim! Qəzetlər məni ələ saldı.",
+   "claims": [
+    {
+     "text": "As Home Secretary he attended the Siege of Sidney Street in January 1911 and was criticised for it",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Street, minister look top hat, shake"
+  },
+  {
+   "id": "b12",
+   "purpose": "admiralty",
+   "narration": "Sonra dəniz naziri oldum. Təyyarə sürməyi öyrəndim, az qala ölürdüm. Klementin yalvardı, buraxdım. Bir də 'quru gəmisi' adlı layihəyə pul verdim. Sonra ona tank dedilər!",
+   "claims": [
+    {
+     "text": "He became First Lord of the Admiralty in 1911",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He took flying lessons and gave them up after pleas from his wife",
+     "sources": [
+      "churchill_org"
+     ]
+    },
+    {
+     "text": "He sponsored the Landships Committee, which developed the tank",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Poster, plane label, TANK headline"
+  },
+  {
+   "id": "b13",
+   "purpose": "dardanelles",
+   "narration": "Sonra gəldi 1915. Dardanel. Dedim, Türkiyəni dənizdən keçək. Plan böyük, nəticə fəlakət! Minlərlə itki, günahın çoxu mənim boynuma. Vəzifədən getdim.",
+   "claims": [
+    {
+     "text": "He championed the Dardanelles/Gallipoli campaign in 1915, which failed with heavy casualties",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He was removed from the Admiralty after the failure",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map Dardanelles, sad"
+  },
+  {
+   "id": "b14",
+   "purpose": "front",
+   "narration": "Qara fikirlərdən qaçmaq üçün 40 yaşımda rəsm çəkməyə başladım. Sonra cəbhəyə getdim. 1916-cı ildə Fransada batalyona komandirlik etdim. Nazirdən səngərə! Belə karyera enişi az adamda olub.",
+   "claims": [
+    {
+     "text": "He took up painting in 1915 at the age of 40",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "In 1916 he commanded the 6th Battalion Royal Scots Fusiliers on the Western Front",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Front look, poster 1916"
+  },
+  {
+   "id": "b15",
+   "purpose": "aside",
+   "narration": "Hə, kanala abunə olun! Mən Hitlerə təslim olmadım, siz də bu düyməyə təslim olun.",
+   "claims": [],
+   "visual_idea": "Paper card, cheer"
+  },
+  {
+   "id": "b16",
+   "purpose": "new york",
+   "narration": "1931, Nyu-York. Küçəni keçəndə İngiltərədəki kimi səhv tərəfə baxdım. Maşın məni vurdu! Amerikada o vaxt spirtli içki qadağan idi. Həkim mənə kağız yazdı: xəstə yeməkdə spirt içməlidir. Miqdar? Ən azı 250 millilitr! Belə müalicəyə can qurban!",
+   "claims": [
+    {
+     "text": "In December 1931 he was hit by a car in New York after looking the wrong way",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "During Prohibition his doctor wrote a note prescribing alcohol at mealtimes, minimum 250 cubic centimetres",
+     "sources": [
+      "churchill_org"
+     ]
+    }
+   ],
+   "visual_idea": "Street, car, shake; fact ribbon 250 ml"
+  },
+  {
+   "id": "b17",
+   "purpose": "gold",
+   "narration": "1924-də maliyyə naziri oldum. Funtu yenidən qızıla bağladım. İqtisadiyyat elə zərbə yedi ki, sonra özüm dedim: həyatımın ən böyük səhvi buydu!",
+   "claims": [
+    {
+     "text": "He became Chancellor of the Exchequer in 1924 and returned Britain to the gold standard in 1925",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He later regarded the return to gold as the greatest mistake of his life",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Poster 1924, gold coin label"
+  },
+  {
+   "id": "b18",
+   "purpose": "wilderness",
+   "narration": "Evdə, Çartvelldə, öz əlimlə divar hörürdüm. Hətta bənnalar ittifaqına üzv oldum! Otuzuncu illərdə məni heç kim saymırdı. Hamıya deyirdim: Hitler təhlükəlidir! Mənə gülürdülər.",
+   "claims": [
+    {
+     "text": "He built brick walls at Chartwell and joined the bricklayers' union",
+     "sources": [
+      "churchill_org"
+     ]
+    },
+    {
+     "text": "In the 1930s he was out of office and warned about Nazi Germany",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Home, bricks; HITLER headline"
+  },
+  {
+   "id": "b19",
+   "purpose": "pm 1940",
+   "narration": "10 may 1940. Almaniya Fransaya hücum edir. Elə həmin gün mən baş nazir oluram. 65 yaşım var! Qılınc çoxdan getmişdi, amma dilim yerində idi.",
+   "claims": [
+    {
+     "text": "He became Prime Minister on 10 May 1940, the day Germany invaded France and the Low Countries",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "PM look, poster 1940"
+  },
+  {
+   "id": "b20",
+   "purpose": "speeches",
+   "narration": "Parlamentə dedim: sizə verə biləcəyim tək şey qan, zəhmət, göz yaşı və tərdir. Sonra dedim: çimərliklərdə vuruşacağıq, heç vaxt təslim olmayacağıq! Bütün ölkə radionun başına yığışmışdı.",
+   "claims": [
+    {
+     "text": "On 13 May 1940 he told the Commons he had nothing to offer but blood, toil, tears and sweat",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "On 4 June 1940 he gave the 'We shall fight on the beaches' speech",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Headlines, talk poses"
+  },
+  {
+   "id": "b21",
+   "purpose": "dunkirk",
+   "narration": "Sonra Dunkerk. Ordumuz sahildə sıxışıb qalmışdı. Balıqçı qayıqları da daxil, nə tapdıqsa göndərdik. 338 min əsgəri xilas etdik! Sonra göydə Britaniya döyüşü başladı. Pilotlarımız haqqında dedim: heç vaxt bu qədər adam bu qədər az adama bu qədər borclu olmayıb!",
+   "claims": [
+    {
+     "text": "At Dunkirk in 1940 about 338,000 Allied soldiers were evacuated, including by small civilian boats",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "During the Battle of Britain he said 'Never was so much owed by so many to so few' about the RAF pilots",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map Dunkirk; boats; planes headline"
+  },
+  {
+   "id": "b22",
+   "purpose": "v sign",
+   "narration": "Barmaqlarımla 'V' göstərirdim. Qələbə deməkdir! Bir də özüm fikirləşdiyim bütöv kostyum geyirdim, siren kostyumu. Adına uşaq kombinezonu dedilər. Mən deyirdim, rahatdır, sirena çalanda bir dəqiqəyə geyinirsən!",
+   "claims": [
+    {
+     "text": "He popularised the V for Victory hand sign",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He wore a one-piece siren suit of his own design during the war",
+     "sources": [
+      "iwm"
+     ]
+    }
+   ],
+   "visual_idea": "V sign, siren suit"
+  },
+  {
+   "id": "b23",
+   "purpose": "habits",
+   "narration": "İş qrafikim? Səhər yataqda işləyirdim, günorta mütləq yatırdım. Gecə saat ikiyə, üçə qədər generalları yatmağa qoymurdum. Onlar yorulurdu, mən yox!",
+   "claims": [
+    {
+     "text": "He often worked from bed in the morning, took an afternoon nap and worked late into the night",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Siren suit, generals"
+  },
+  {
+   "id": "b24",
+   "purpose": "myth",
+   "narration": "Deyirlər, Ruzvelt bir dəfə otağıma girib, məni vannadan çıxmış, lüt görüb. Guya demişəm: Britaniyanın baş nazirinin Amerika prezidentindən gizlədəcəyi heç nə yoxdur. Sonra dedim ki, belə şey olmayıb. Amma hekayə gözəldir!",
+   "claims": [
+    {
+     "text": "A popular anecdote says Roosevelt saw Churchill naked after a bath at the White House; Churchill denied it",
+     "sources": [
+      "churchill_org"
+     ]
+    }
+   ],
+   "visual_idea": "MİF headline"
+  },
+  {
+   "id": "b25",
+   "purpose": "1945",
+   "narration": "1945, may. Qələbə! London küçələri bayram edir. Cəmi iki ay sonra seçki. Və mən uduzuram! Müharibəni udan adamı xalq evə göndərdi. Klementin dedi, bəlkə bu, xeyirlidir. Dedim, xeyirdirsə də, çox yaxşı gizlənib!",
+   "claims": [
+    {
+     "text": "Germany surrendered in May 1945",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Churchill's party lost the July 1945 general election",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Clementine said the defeat might be a blessing in disguise and he replied that it seemed very effectively disguised",
+     "sources": [
+      "churchill_org"
+     ]
+    }
+   ],
+   "visual_idea": "Cheer then sad"
+  },
+  {
+   "id": "b26",
+   "purpose": "iron curtain",
+   "narration": "1946-da Amerikada dedim: Avropanın ortasından dəmir pərdə çəkilib. Bu söz bütün dünyaya yayıldı. 1951-də yenə baş nazir oldum. 76 yaşında! Pensiya? Eşitməmişəm.",
+   "claims": [
+    {
+     "text": "In 1946 at Fulton, Missouri he gave the 'Iron Curtain' speech",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He became Prime Minister again in October 1951",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map Fulton; poster 1951"
+  },
+  {
+   "id": "b27",
+   "purpose": "nobel",
+   "narration": "1953-də Nobel mükafatı aldım. Hamı elə bilir, sülh mükafatıdır. Yox! Ədəbiyyat! Onlarla kitab yazmışdım. Elə həmin il kraliça məni cəngavər etdi. Ser Uinston!",
+   "claims": [
+    {
+     "text": "He received the Nobel Prize in Literature in 1953",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He was made a Knight of the Garter by Queen Elizabeth II in 1953",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Old look, medals, trophy"
+  },
+  {
+   "id": "b28",
+   "purpose": "retire",
+   "narration": "1955-də, 80 yaşımda nəhayət kənara çəkildim. Beş yüzdən çox şəkil çəkdim, kitab yazdım, siqarımı tüstülətdim.",
+   "claims": [
+    {
+     "text": "He resigned as Prime Minister in April 1955 at the age of 80",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "He painted more than 500 pictures",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Old, cigar"
+  },
+  {
+   "id": "b29",
+   "purpose": "death",
+   "narration": "24 yanvar 1965-də dünyamı dəyişdim. Maraqlıdır, atam da 24 yanvarda ölmüşdü. Düz 70 il əvvəl! Dəfnimdə Temzadakı kranlar başını əydi. 2002-ci ildə ingilislər məni tarixin ən böyük britaniyalısı seçdi. İmtahandan iki dəfə kəsilən uşaq üçün pis nəticə deyil!",
+   "claims": [
+    {
+     "text": "Churchill died on 24 January 1965, 70 years to the day after his father's death on 24 January 1895",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "In a 2002 BBC poll he was voted the greatest Briton of all time",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "During his state funeral dock cranes on the Thames were lowered as his coffin passed",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Poster 1965, timeline"
+  },
+  {
+   "id": "b30",
+   "purpose": "close",
+   "narration": "Mən Uinston Çörçil. Kəsildim, uduzdum, qaçdım, yenə qayıtdım. Və heç vaxt təslim olmadım!",
+   "claims": [],
+   "visual_idea": "V sign, final"
+  }
+ ],
+ "cast": [
+  {
+   "id": "winston",
+   "name": "Uinston Çörçil",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "adult",
+    "elder"
+   ]
+  },
+  {
+   "id": "clementine",
+   "name": "Klementin",
+   "role": "wife",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "everest",
+   "name": "Everest xanım",
+   "role": "nanny",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "randolph",
+   "name": "Lord Randolf",
+   "role": "father",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "jennie",
+   "name": "Cenni",
+   "role": "mother",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "roosevelt",
+   "name": "Ruzvelt",
+   "role": "ally",
+   "age_variants": [
+    "elder"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Blenheim",
+   "lon": -1.36,
+   "lat": 51.84,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Pretoria",
+   "lon": 28.19,
+   "lat": -25.75,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Lourenço Marques",
+   "lon": 32.57,
+   "lat": -25.97,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Havana",
+   "lon": -82.37,
+   "lat": 23.11,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Omdurman",
+   "lon": 32.48,
+   "lat": 15.64,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Gallipoli",
+   "lon": 26.4,
+   "lat": 40.2,
+   "source": "wiki_en"
+  },
+  {
+   "name": "London",
+   "lon": -0.13,
+   "lat": 51.51,
+   "source": "wiki_en"
+  },
+  {
+   "name": "New York",
+   "lon": -74.0,
+   "lat": 40.71,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Fulton",
+   "lon": -91.95,
+   "lat": 38.85,
+   "source": "wiki_en"
+  }
+ ],
+ "thumbnail": {
+  "text": "İKİ DƏFƏ KƏSİLDİM",
+  "numeral": "1940"
+ },
+ "sources": {
+  "wiki_en": "https://en.wikipedia.org/wiki/Winston_Churchill",
+  "churchill_org": "https://winstonchurchill.org",
+  "iwm": "https://www.iwm.org.uk"
+ }
+}

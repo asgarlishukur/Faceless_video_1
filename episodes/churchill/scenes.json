@@ -1,0 +1,7949 @@
+{
+ "schema_version": "1.0",
+ "episode_id": "churchill",
+ "language": "az",
+ "title": "Mən Çörçil: İmtahandan iki dəfə kəsilən uşaq Hitleri necə dayandırdı?",
+ "question": "How did the boy who failed his exams twice become the man who stood up to Hitler?",
+ "palette": {
+  "red": "#C9473A",
+  "mustard": "#EDBE55",
+  "sky": "#9CCAE4"
+ },
+ "thumbnail": {
+  "text": "İKİ DƏFƏ KƏSİLDİM",
+  "numeral": "1940",
+  "hero": "w_pm",
+  "color": "red"
+ },
+ "description": "Məktəbdə sonuncu, imtahanda iki dəfə kəsilən, əsirlikdən divar aşıb qaçan oğlan.\nSonra Hitlerin qarşısında dayanan adam oldu.\nSiqar, kəpənək qalstuk və 'V' işarəsi: hamısı burda.",
+ "lexicon": {
+  "Çartvelldə": "Çartveldə"
+ },
+ "shorts": [
+  {
+   "start_scene": "s19_boer",
+   "end_scene": "s25_hero",
+   "title": "Əsirlikdən qaçdım"
+  },
+  {
+   "start_scene": "s43_ny",
+   "end_scene": "s46_dose",
+   "title": "Həkim içki yazdı"
+  },
+  {
+   "start_scene": "s63_bed",
+   "end_scene": "s67_denied",
+   "title": "Ruzvelt və vanna"
+  }
+ ],
+ "cast": {
+  "w_kid": {
+   "name": "Uinston (uşaq)",
+   "look": {
+    "age": "kid",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "short_curly",
+     "color": "#C8532A"
+    },
+    "eye_color": "#3E7CC2",
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#1F3C88",
+     "style": "longsleeve"
+    },
+    "pants": {
+     "color": "#1F3C88",
+     "style": "shorts"
+    },
+    "socks": "#FFFFFF",
+    "shoes": "#2B2135"
+   }
+  },
+  "w_hussar": {
+   "name": "Uinston (husar)",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "side_part",
+     "color": "#C0562E"
+    },
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "uniform",
+     "color": "#1E2A55",
+     "trim": "#E8C45A",
+     "pattern": "frogging"
+    },
+    "hat": {
+     "style": "pillbox",
+     "color": "#1E2A55"
+    },
+    "shoes": "#1B1B1F"
+   }
+  },
+  "w_pow": {
+   "name": "Uinston (əsir)",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "side_part",
+     "color": "#C0562E"
+    },
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "uniform",
+     "color": "#B89D6B",
+     "trim": "#E8D9B0"
+    },
+    "hat": {
+     "style": "fedora",
+     "color": "#9C8459"
+    },
+    "shoes": "#5A3A22"
+   }
+  },
+  "w_young": {
+   "name": "Uinston (deputat)",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "side_part",
+     "color": "#C0562E"
+    },
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "suit",
+     "color": "#2A2A30",
+     "trim": "#2A2A30",
+     "shirt": "#FFFFFF"
+    },
+    "accessories": [
+     {
+      "item": "bow_tie",
+      "color": "#1A1A1E"
+     }
+    ],
+    "shoes": "#141416"
+   }
+  },
+  "w_minister": {
+   "name": "Uinston (nazir)",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "receding",
+     "color": "#B5603A"
+    },
+    "build": "stout",
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "suit",
+     "color": "#2A2A30",
+     "trim": "#2A2A30",
+     "shirt": "#FFFFFF"
+    },
+    "accessories": [
+     {
+      "item": "bow_tie",
+      "color": "#1A1A1E"
+     }
+    ],
+    "hat": {
+     "style": "top_hat",
+     "color": "#1A1A1E"
+    },
+    "shoes": "#141416"
+   }
+  },
+  "w_front": {
+   "name": "Uinston (cəbhə)",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "receding",
+     "color": "#B5603A"
+    },
+    "build": "stout",
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#7A7155",
+     "trim": "#5E5740",
+     "pants": "#6C6450"
+    },
+    "hat": {
+     "style": "military_cap",
+     "color": "#6E6A5A"
+    },
+    "shoes": "#3A2A1E"
+   }
+  },
+  "w_1930": {
+   "name": "Uinston (1930)",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "receding",
+     "color": "#B98A6A"
+    },
+    "build": "stout",
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "suit",
+     "color": "#30303A",
+     "trim": "#30303A",
+     "shirt": "#FFFFFF",
+     "vest": "#30303A"
+    },
+    "accessories": [
+     "cigar",
+     {
+      "item": "bow_tie",
+      "color": "#1F3C88"
+     }
+    ],
+    "bow_tie_pattern": "polka",
+    "hat": {
+     "style": "bowler",
+     "color": "#1E1E22"
+    },
+    "shoes": "#141416"
+   }
+  },
+  "w_pm": {
+   "name": "Uinston (baş nazir)",
+   "look": {
+    "age": "elder",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "receding",
+     "color": "#D9C7B0"
+    },
+    "build": "stout",
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "suit",
+     "color": "#25252B",
+     "trim": "#25252B",
+     "shirt": "#FFFFFF",
+     "vest": "#25252B"
+    },
+    "accessories": [
+     "cigar",
+     {
+      "item": "bow_tie",
+      "color": "#1F3C88"
+     },
+     {
+      "item": "cane",
+      "color": "#3A2A1E"
+     }
+    ],
+    "bow_tie_pattern": "polka",
+    "hat": {
+     "style": "homburg",
+     "color": "#2A2A30"
+    },
+    "shoes": "#141416"
+   }
+  },
+  "w_siren": {
+   "name": "Uinston (siren kostyumu)",
+   "look": {
+    "age": "elder",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "receding",
+     "color": "#D9C7B0"
+    },
+    "build": "stout",
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "siren_suit",
+     "color": "#3F5A7A"
+    },
+    "accessories": [
+     "cigar"
+    ],
+    "shoes": "#3A2A1E"
+   }
+  },
+  "w_old": {
+   "name": "Uinston (qoca)",
+   "look": {
+    "age": "elder",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "receding",
+     "color": "#EDEDED"
+    },
+    "build": "stout",
+    "eye_color": "#3E7CC2",
+    "outfit": {
+     "style": "suit",
+     "color": "#33333A",
+     "trim": "#33333A",
+     "shirt": "#FFFFFF"
+    },
+    "accessories": [
+     "cigar",
+     {
+      "item": "bow_tie",
+      "color": "#1F3C88"
+     },
+     "medals"
+    ],
+    "bow_tie_pattern": "polka",
+    "hat": {
+     "style": "bowler",
+     "color": "#1E1E22"
+    },
+    "shoes": "#141416"
+   }
+  },
+  "randolph": {
+   "name": "Lord Randolf",
+   "look": {
+    "age": "adult",
+    "skin": "#F2C9A8",
+    "hair": {
+     "style": "side_part",
+     "color": "#3A2A20"
+    },
+    "mustache": true,
+    "outfit": {
+     "style": "long_coat",
+     "color": "#22222A",
+     "trim": "#22222A",
+     "pants": "#3A3A44"
+    },
+    "hat": {
+     "style": "top_hat",
+     "color": "#15151A"
+    },
+    "shoes": "#141416"
+   }
+  },
+  "jennie": {
+   "name": "Cenni",
+   "look": {
+    "age": "adult",
+    "skin": "#F3D2B8",
+    "hair": {
+     "style": "updo",
+     "color": "#1E1614"
+    },
+    "lips": "#B8343F",
+    "lashes": true,
+    "outfit": {
+     "style": "gown",
+     "color": "#6B2D5C",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "pearls"
+    ],
+    "shoes": "#2B2135"
+   }
+  },
+  "everest": {
+   "name": "Everest xanım",
+   "look": {
+    "age": "elder",
+    "skin": "#F3D2B8",
+    "hair": {
+     "style": "updo",
+     "color": "#9A9A9A"
+    },
+    "outfit": {
+     "style": "dress",
+     "color": "#3A3550",
+     "trim": "#FFFFFF",
+     "length": "floor",
+     "sleeves": "long"
+    },
+    "shoes": "#2B2135"
+   }
+  },
+  "guard": {
+   "name": "Bur keşikçi",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B890",
+    "hair": {
+     "style": "short_curly",
+     "color": "#5A3A22"
+    },
+    "beard": "full",
+    "outfit": {
+     "style": "uniform",
+     "color": "#6E5B3E",
+     "trim": "#4E3F2A"
+    },
+    "hat": {
+     "style": "fedora",
+     "color": "#5E4A30"
+    },
+    "shoes": "#3A2A1E"
+   }
+  },
+  "miner": {
+   "name": "Mədən müdiri",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C8A8",
+    "hair": {
+     "style": "close_crop",
+     "color": "#6A4A30"
+    },
+    "mustache": true,
+    "outfit": {
+     "style": "overalls",
+     "color": "#4A5A6A"
+    },
+    "hat": {
+     "style": "cap",
+     "color": "#3A3A40"
+    },
+    "shoes": "#2B2B30"
+   }
+  },
+  "clementine": {
+   "name": "Klementin",
+   "look": {
+    "age": "adult",
+    "skin": "#F5D6C0",
+    "hair": {
+     "style": "updo",
+     "color": "#5A4030"
+    },
+    "lips": "#C0484F",
+    "lashes": true,
+    "outfit": {
+     "style": "gown",
+     "color": "#F4EFE6",
+     "trim": "#E8C45A"
+    },
+    "accessories": [
+     "pearls"
+    ],
+    "shoes": "#E8E0D0"
+   }
+  },
+  "clementine_old": {
+   "name": "Klementin",
+   "look": {
+    "age": "elder",
+    "skin": "#F5D6C0",
+    "hair": {
+     "style": "set_curls",
+     "color": "#C8C8C8"
+    },
+    "lips": "#C0484F",
+    "outfit": {
+     "style": "coat_dress",
+     "color": "#3F5E8C",
+     "trim": "#E8E0D0"
+    },
+    "accessories": [
+     "pearls"
+    ],
+    "hat": {
+     "style": "ladies_hat",
+     "color": "#3F5E8C"
+    },
+    "shoes": "#2B2135"
+   }
+  },
+  "doctor": {
+   "name": "Həkim",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C8A8",
+    "hair": {
+     "style": "receding",
+     "color": "#7A7A7A"
+    },
+    "glasses": "round",
+    "mustache": true,
+    "outfit": {
+     "style": "long_coat",
+     "color": "#F4F4F4",
+     "trim": "#DDDDDD",
+     "pants": "#3A3A44"
+    },
+    "shoes": "#141416"
+   }
+  },
+  "general": {
+   "name": "General",
+   "look": {
+    "age": "elder",
+    "skin": "#F0C8A8",
+    "hair": {
+     "style": "side_part",
+     "color": "#A0A0A0"
+    },
+    "mustache": true,
+    "outfit": {
+     "style": "uniform",
+     "color": "#7A6E4E",
+     "trim": "#5A4F38"
+    },
+    "accessories": [
+     "medals"
+    ],
+    "hat": {
+     "style": "military_cap",
+     "color": "#7A6E4E"
+    },
+    "shoes": "#3A2A1E"
+   }
+  },
+  "roosevelt": {
+   "name": "Ruzvelt",
+   "look": {
+    "age": "elder",
+    "skin": "#F0C8A8",
+    "hair": {
+     "style": "side_part",
+     "color": "#B8B8B8"
+    },
+    "glasses": "round",
+    "outfit": {
+     "style": "suit",
+     "color": "#4A4E5A",
+     "trim": "#4A4E5A",
+     "shirt": "#FFFFFF"
+    },
+    "shoes": "#141416"
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "wiki_en",
+   "title": "Winston Churchill — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Winston_Churchill",
+   "license": "CC BY-SA 4.0 (facts only)"
+  },
+  {
+   "id": "churchill_org",
+   "title": "International Churchill Society",
+   "url": "https://winstonchurchill.org"
+  },
+  {
+   "id": "iwm",
+   "title": "Imperial War Museums — Churchill's siren suit",
+   "url": "https://www.iwm.org.uk"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Churchill escaped from a prisoner-of-war camp in Pretoria in December 1899",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s01_wall",
+    "s02_climb",
+    "s03_reward",
+    "s04_hook"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The Boer authorities offered a reward of 25 pounds for him, dead or alive",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s01_wall",
+    "s02_climb",
+    "s03_reward",
+    "s04_hook"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Churchill was born on 30 November 1874 at Blenheim Palace, prematurely",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_cloak"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "His father was Lord Randolph Churchill, his mother the American Jennie Jerome",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s07_parents",
+    "s08_busy"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "He was raised largely by his nanny Elizabeth Everest",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s07_parents",
+    "s08_busy"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "He did poorly at Harrow school",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s09_school",
+    "s10_harrow",
+    "s11_exam",
+    "s12_letter",
+    "s13_thanks"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "He had a lisp",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s09_school",
+    "s10_harrow",
+    "s11_exam",
+    "s12_letter",
+    "s13_thanks"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "He failed the Sandhurst entrance exam twice and passed on the third attempt, qualifying for cavalry",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s09_school",
+    "s10_harrow",
+    "s11_exam",
+    "s12_letter",
+    "s13_thanks"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "His father wrote that he would become a social wastrel",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s09_school",
+    "s10_harrow",
+    "s11_exam",
+    "s12_letter",
+    "s13_thanks"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "In 1895 he went to Cuba as an observer and acquired a taste for Cuban cigars and afternoon siestas",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s14_cuba",
+    "s15_habits"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "He served with the 4th Hussars in India and took part in the cavalry charge at Omdurman in 1898",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s16_hussar",
+    "s17_omdurman",
+    "s18_pen"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "He wrote as a war correspondent while serving",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s16_hussar",
+    "s17_omdurman",
+    "s18_pen"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "In the Boer War he was a correspondent for the Morning Post; his armoured train was ambushed and he was captured in November 1899",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s19_boer",
+    "s20_train",
+    "s21_useless"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "After escaping he jumped onto a freight train, was hidden in a coal mine by an English mine manager, and reached Lourenço Marques hidden among wool bales",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s22_month",
+    "s23_train",
+    "s24_wool",
+    "s25_hero"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "He returned to Britain a celebrity",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s22_month",
+    "s23_train",
+    "s24_wool",
+    "s25_hero"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "He was elected MP for Oldham in 1900",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s26_mp",
+    "s27_switch",
+    "s28_traitor"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "He crossed from the Conservatives to the Liberals in 1904 and returned to the Conservatives in the 1920s",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s26_mp",
+    "s27_switch",
+    "s28_traitor"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "He married Clementine Hozier in 1908",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s29_wed",
+    "s30_brake"
+   ]
+  },
+  {
+   "id": "c19",
+   "text": "As Home Secretary he attended the Siege of Sidney Street in January 1911 and was criticised for it",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s31_home",
+    "s32_tophat"
+   ]
+  },
+  {
+   "id": "c20",
+   "text": "He became First Lord of the Admiralty in 1911",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s33_navy",
+    "s34_plea",
+    "s35_tank"
+   ]
+  },
+  {
+   "id": "c21",
+   "text": "He took flying lessons and gave them up after pleas from his wife",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s33_navy",
+    "s34_plea",
+    "s35_tank"
+   ]
+  },
+  {
+   "id": "c22",
+   "text": "He sponsored the Landships Committee, which developed the tank",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s33_navy",
+    "s34_plea",
+    "s35_tank"
+   ]
+  },
+  {
+   "id": "c23",
+   "text": "He championed the Dardanelles/Gallipoli campaign in 1915, which failed with heavy casualties",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s36_dard",
+    "s37_fail",
+    "s38_resign"
+   ]
+  },
+  {
+   "id": "c24",
+   "text": "He was removed from the Admiralty after the failure",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s36_dard",
+    "s37_fail",
+    "s38_resign"
+   ]
+  },
+  {
+   "id": "c25",
+   "text": "He took up painting in 1915 at the age of 40",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s39_paint",
+    "s40_front",
+    "s41_trench"
+   ]
+  },
+  {
+   "id": "c26",
+   "text": "In 1916 he commanded the 6th Battalion Royal Scots Fusiliers on the Western Front",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s39_paint",
+    "s40_front",
+    "s41_trench"
+   ]
+  },
+  {
+   "id": "c27",
+   "text": "In December 1931 he was hit by a car in New York after looking the wrong way",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s43_ny",
+    "s44_ban",
+    "s45_note",
+    "s46_dose"
+   ]
+  },
+  {
+   "id": "c28",
+   "text": "During Prohibition his doctor wrote a note prescribing alcohol at mealtimes, minimum 250 cubic centimetres",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s43_ny",
+    "s44_ban",
+    "s45_note",
+    "s46_dose"
+   ]
+  },
+  {
+   "id": "c29",
+   "text": "He became Chancellor of the Exchequer in 1924 and returned Britain to the gold standard in 1925",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s47_gold",
+    "s48_mistake"
+   ]
+  },
+  {
+   "id": "c30",
+   "text": "He later regarded the return to gold as the greatest mistake of his life",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s47_gold",
+    "s48_mistake"
+   ]
+  },
+  {
+   "id": "c31",
+   "text": "He built brick walls at Chartwell and joined the bricklayers' union",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s49_bricks",
+    "s50_warn"
+   ]
+  },
+  {
+   "id": "c32",
+   "text": "In the 1930s he was out of office and warned about Nazi Germany",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s49_bricks",
+    "s50_warn"
+   ]
+  },
+  {
+   "id": "c33",
+   "text": "He became Prime Minister on 10 May 1940, the day Germany invaded France and the Low Countries",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s51_may",
+    "s52_65"
+   ]
+  },
+  {
+   "id": "c34",
+   "text": "On 13 May 1940 he told the Commons he had nothing to offer but blood, toil, tears and sweat",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s53_blood",
+    "s54_beaches",
+    "s55_radio"
+   ]
+  },
+  {
+   "id": "c35",
+   "text": "On 4 June 1940 he gave the 'We shall fight on the beaches' speech",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s53_blood",
+    "s54_beaches",
+    "s55_radio"
+   ]
+  },
+  {
+   "id": "c36",
+   "text": "At Dunkirk in 1940 about 338,000 Allied soldiers were evacuated, including by small civilian boats",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s56_dunkirk",
+    "s57_boats",
+    "s58_few",
+    "s59_owed"
+   ]
+  },
+  {
+   "id": "c37",
+   "text": "During the Battle of Britain he said 'Never was so much owed by so many to so few' about the RAF pilots",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s56_dunkirk",
+    "s57_boats",
+    "s58_few",
+    "s59_owed"
+   ]
+  },
+  {
+   "id": "c38",
+   "text": "He popularised the V for Victory hand sign",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s60_v",
+    "s61_siren",
+    "s62_fast"
+   ]
+  },
+  {
+   "id": "c39",
+   "text": "He wore a one-piece siren suit of his own design during the war",
+   "sources": [
+    "iwm"
+   ],
+   "scenes": [
+    "s60_v",
+    "s61_siren",
+    "s62_fast"
+   ]
+  },
+  {
+   "id": "c40",
+   "text": "He often worked from bed in the morning, took an afternoon nap and worked late into the night",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s63_bed",
+    "s64_generals"
+   ]
+  },
+  {
+   "id": "c41",
+   "text": "A popular anecdote says Roosevelt saw Churchill naked after a bath at the White House; Churchill denied it",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s65_myth",
+    "s66_quote",
+    "s67_denied"
+   ]
+  },
+  {
+   "id": "c42",
+   "text": "Germany surrendered in May 1945",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s68_victory",
+    "s69_election",
+    "s70_home",
+    "s71_blessing"
+   ]
+  },
+  {
+   "id": "c43",
+   "text": "Churchill's party lost the July 1945 general election",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s68_victory",
+    "s69_election",
+    "s70_home",
+    "s71_blessing"
+   ]
+  },
+  {
+   "id": "c44",
+   "text": "Clementine said the defeat might be a blessing in disguise and he replied that it seemed very effectively disguised",
+   "sources": [
+    "churchill_org"
+   ],
+   "scenes": [
+    "s68_victory",
+    "s69_election",
+    "s70_home",
+    "s71_blessing"
+   ]
+  },
+  {
+   "id": "c45",
+   "text": "In 1946 at Fulton, Missouri he gave the 'Iron Curtain' speech",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s72_fulton",
+    "s73_spread",
+    "s74_again"
+   ]
+  },
+  {
+   "id": "c46",
+   "text": "He became Prime Minister again in October 1951",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s72_fulton",
+    "s73_spread",
+    "s74_again"
+   ]
+  },
+  {
+   "id": "c47",
+   "text": "He received the Nobel Prize in Literature in 1953",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s75_nobel",
+    "s76_lit",
+    "s77_sir"
+   ]
+  },
+  {
+   "id": "c48",
+   "text": "He was made a Knight of the Garter by Queen Elizabeth II in 1953",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s75_nobel",
+    "s76_lit",
+    "s77_sir"
+   ]
+  },
+  {
+   "id": "c49",
+   "text": "He resigned as Prime Minister in April 1955 at the age of 80",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s78_retire"
+   ]
+  },
+  {
+   "id": "c50",
+   "text": "He painted more than 500 pictures",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s78_retire"
+   ]
+  },
+  {
+   "id": "c51",
+   "text": "Churchill died on 24 January 1965, 70 years to the day after his father's death on 24 January 1895",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s79_death",
+    "s80_cranes",
+    "s81_greatest",
+    "s82_notbad"
+   ]
+  },
+  {
+   "id": "c52",
+   "text": "In a 2002 BBC poll he was voted the greatest Briton of all time",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s79_death",
+    "s80_cranes",
+    "s81_greatest",
+    "s82_notbad"
+   ]
+  },
+  {
+   "id": "c53",
+   "text": "During his state funeral dock cranes on the Thames were lowered as his coffin passed",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s79_death",
+    "s80_cranes",
+    "s81_greatest",
+    "s82_notbad"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01_wall",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Uinston Çörçil. 1899-cu il, Cənubi Afrika, Pretoriya. Gecə yarısı."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "ƏSİR 1899"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1899",
+     "style": "year",
+     "x": 1500,
+     "y": 220,
+     "visible": false
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "PRETORİYA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1899-cu"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Pretoriya"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "Gecə"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Qaçış"
+  },
+  {
+   "id": "s02_climb",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən əsir düşərgəsinin divarından aşıram! Bir az sonra başıma pul qoyacaqlar."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "guard",
+     "x": 1450,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QAÇIŞ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "jump",
+     "target": "w",
+     "at": {
+      "word": "aşıram"
+     },
+     "params": {
+      "height": 120
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "aşıram"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "aşıram"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "g",
+     "at": {
+      "word": "sonra"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "pul"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "qoyacaqlar"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_reward",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "25"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Ölü, ya diri. Cəmi 25 funt, alaaa!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ÖLÜ YA DİRİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "MÜKAFAT: 25 FUNT",
+     "style": "fact",
+     "x": 600,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Ölü"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "25"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "alaaa"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "alaaa"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04_hook",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Telefonu kənara qoyun. Bu gün danışacam ki, məktəbin ən zəif şagirdi necə Hitlerə qan uddurdu."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ZƏİF ŞAGİRD?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "t",
+     "kind": "text",
+     "text": "HİTLER",
+     "style": "label",
+     "x": 1450,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Telefonu"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "zəif"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "Hitlerə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "uddurdu"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "uddurdu"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_born",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1874"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "30 noyabr 1874. İngiltərə, Blenheym sarayı. Vaxtından tez doğuldum."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_kid",
+     "x": 1320,
+     "y": 985,
+     "visible": false,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BLENHEYM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "VAXTINDAN TEZ",
+     "style": "fact",
+     "x": 600,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Blenheym"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "w",
+     "at": {
+      "word": "doğuldum"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "tez"
+     }
+    }
+   ],
+   "chapter": "Uşaqlıq"
+  },
+  {
+   "id": "s06_cloak",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Deyilənə görə, ziyafət vaxtı, palto asılan kiçik bir otaqda. Sarayda doğuldum, amma gardırobda. Əla başlanğıc!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_kid",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jennie",
+     "x": 1450,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "GARDIROB!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "j",
+     "at": {
+      "word": "ziyafət"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "gardırobda"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "gardırobda"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Əla"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "başlanğıc"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07_parents",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Atam lord Randolf, məşhur siyasətçi. Anam Cenni, amerikalı gözəl."
+   },
+   "elements": [
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "randolph",
+     "x": 600,
+     "y": 985,
+     "visible": false,
+     "params": {
+      "tag": "ATAM"
+     }
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jennie",
+     "x": 1300,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "ANAM"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "r",
+     "at": {
+      "word": "Atam"
+     },
+     "params": {
+      "from": "left"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "siyasətçi"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "j",
+     "at": {
+      "word": "Anam"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "gözəl"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_busy",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İkisinin də mənə vaxtı yox idi. Məni dayəm, Everest xanım böyütdü. Ən yaxın adamım o idi."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_kid",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "everest",
+     "x": 1250,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "DAYƏM"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "e",
+     "at": {
+      "word": "dayəm"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "yaxın"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "yaxın"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09_school",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Məktəb? Fəlakət! Üstəlik peltək idim, «s» hərfini düz deyə bilmirdim."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_kid",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "FƏLAKƏT!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "PELTƏK",
+     "style": "fact",
+     "x": 1400,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Fəlakət"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "Fəlakət"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "peltək"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "bilmirdim"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10_harrow",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "0"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Harrouda sinifin ən aşağısında oturdum."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_kid",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HARROU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "SİNİFDƏ SONUNCU",
+     "style": "fact",
+     "x": 600,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Harrouda"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "aşağısında"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "oturdum"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11_exam",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "3"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hərbi məktəbin imtahanından iki dəfə kəsildim. Üçüncüdə keçdim!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_hussar",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "KURSANT"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "2 DƏFƏ KƏSİLDİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "3-cü CƏHD: KEÇDİM",
+     "style": "fact",
+     "x": 600,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "kəsildim"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "kəsildim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Üçüncüdə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "keçdim"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "keçdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12_letter",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Ballarım piyadaya çatmadı, süvariyə düşdüm. Atam məktub yazdı ki, mən boş-boş gəzən heç kim olacam."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_hussar",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "randolph",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "ATAM"
+     }
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 1000,
+     "y": 850,
+     "visible": false,
+     "scale": 1.0
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "süvariyə"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "r",
+     "at": {
+      "word": "Atam"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "məktub"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "heç"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "olacam"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13_thanks",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sağ ol, ata, motivasiya üçün!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_hussar",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SAĞ OL, ATA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Sağ"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "motivasiya"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "motivasiya"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s14_cuba",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1895, Kuba. Müharibəni görməyə getdim, iki vərdişlə qayıtdım."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -90,
+       14,
+       -60,
+       32
+      ],
+      "focus": [
+       "CUB"
+      ],
+      "title": "KUBA"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1895",
+     "style": "year",
+     "x": 1600,
+     "y": 200,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1895"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Kuba"
+     },
+     "params": {
+      "pin": "hav",
+      "lon": -82.37,
+      "lat": 23.11,
+      "label": "Kuba"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "vərdişlə"
+     },
+     "params": {
+      "pin": "hav2",
+      "lon": -82.37,
+      "lat": 23.11,
+      "label": "2 VƏRDİŞ"
+     }
+    }
+   ],
+   "chapter": "Əsgər"
+  },
+  {
+   "id": "s15_habits",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "2"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Kuba siqarı və günorta yuxusu. İkisini də ömrüm boyu buraxmadım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_hussar",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "f1",
+     "kind": "text",
+     "text": "SİQAR",
+     "style": "fact",
+     "x": 600,
+     "y": 380,
+     "visible": false
+    },
+    {
+     "id": "f2",
+     "kind": "text",
+     "text": "GÜNORTA YUXUSU",
+     "style": "fact",
+     "x": 600,
+     "y": 520,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f1",
+     "at": {
+      "word": "siqarı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f2",
+     "at": {
+      "word": "yuxusu"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "buraxmadım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "buraxmadım"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16_hussar",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Husar zabiti oldum. Hindistan, sonra Sudan."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_hussar",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "HUSAR 1895"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HUSAR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Husar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Hindistan"
+     },
+     "params": {
+      "pose": "point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17_omdurman",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1898-ci ildə Omdurmanda Britaniyanın son böyük süvari hücumlarından birində çapırdım."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       20,
+       6,
+       42,
+       26
+      ],
+      "focus": [
+       "SDN"
+      ],
+      "title": "SUDAN"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1898",
+     "style": "year",
+     "x": 1600,
+     "y": 200,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1898-ci"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Omdurmanda"
+     },
+     "params": {
+      "pin": "om",
+      "lon": 32.48,
+      "lat": 15.64,
+      "label": "Omdurman"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "çapırdım"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18_pen",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Gecələr isə qəzetlərə yazırdım. Bir əlimdə qılınc, bir əlimdə qələm!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_hussar",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 1350,
+     "y": 820,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QILINC + QƏLƏM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "qəzetlərə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "qılınc"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "qələm"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "qələm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s19_boer",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1899. Bur müharibəsi. Bu dəfə jurnalist kimi getdim."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       14,
+       -36,
+       37,
+       -20
+      ],
+      "focus": [
+       "ZAF",
+       "MOZ"
+      ],
+      "title": "CƏNUBİ AFRİKA"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1899",
+     "style": "year",
+     "x": 1600,
+     "y": 200,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "JURNALİST",
+     "style": "fact",
+     "x": 500,
+     "y": 860,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1899"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Bur"
+     },
+     "params": {
+      "pin": "zaf",
+      "lon": 28.19,
+      "lat": -25.75,
+      "label": "Transvaal"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "jurnalist"
+     }
+    }
+   ],
+   "chapter": "Əsirlik"
+  },
+  {
+   "id": "s20_train",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Zirehli qatarımız pusquya düşdü. Və mən əsirəm!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "JURNALİST"
+     }
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "guard",
+     "x": 1400,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "PUSQU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "pusquya"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "pusquya"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "sfx",
+     "target": "audio",
+     "at": {
+      "word": "pusquya"
+     },
+     "params": {
+      "name": "thud"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "g",
+     "at": {
+      "word": "Və"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "əsirəm"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "əsirəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21_useless",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Jurnalist olmağım heç nəyə yaramadı."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏSİR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "yaramadı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yaramadı"
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s22_month",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Pretoriyada bir ay oturdum, sonra divardan aşdım. Yol bilmirəm, xəritə yoxdur."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "1 AY ƏSİRLİK",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "XƏRİTƏ YOX",
+     "style": "fact",
+     "x": 600,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "ay"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "w",
+     "at": {
+      "word": "aşdım"
+     },
+     "params": {
+      "height": 100
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "xəritə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "yoxdur"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23_train",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Yük qatarına atıldım. Bir ingilis məni kömür mədənində gizlətdi, siçovullarla bir yerdə."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "miner",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "İNGİLİS"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "SİÇOVULLAR!",
+     "style": "fact",
+     "x": 960,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "jump",
+     "target": "w",
+     "at": {
+      "word": "atıldım"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "enter",
+     "target": "m",
+     "at": {
+      "word": "ingilis"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gizlətdi"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "siçovullarla"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "siçovullarla"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24_wool",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Axırda yun kisələrinin arasında Mozambikə qaçdım."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       14,
+       -36,
+       37,
+       -20
+      ],
+      "focus": [
+       "ZAF",
+       "MOZ"
+      ],
+      "title": "QAÇIŞ YOLU"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "suitcase",
+     "x": 260,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.8,
+     "state": "open"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "time": "start"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pin": "pre",
+      "lon": 28.19,
+      "lat": -25.75,
+      "label": "Pretoriya"
+     }
+    },
+    {
+     "do": "set_state",
+     "target": "c",
+     "at": {
+      "word": "kisələrinin"
+     },
+     "params": {
+      "state": "closed"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Mozambikə"
+     },
+     "params": {
+      "pin": "lm",
+      "lon": 32.57,
+      "lat": -25.97,
+      "label": "Mozambik"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "from": "pre",
+      "to": "lm",
+      "duration": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25_hero",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Vətənə qəhrəman kimi qayıtdım!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pow",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QƏHRƏMAN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "qəhrəman"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "qəhrəman"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "w",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "height": 80
+     }
+    },
+    {
+     "do": "sfx",
+     "target": "audio",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "name": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26_mp",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "25"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bu şöhrətlə 1900-cü ildə parlamentə seçildim. 25 yaşım vardı!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_young",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "DEPUTAT 1900"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "PARLAMENT",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "parlamentə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "seçildim"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "vardı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Siyasət"
+  },
+  {
+   "id": "s27_switch",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dörd il sonra partiyamı dəyişdim. İyirmi il sonra yenə köhnə partiyama qayıtdım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "l",
+     "kind": "text",
+     "text": "MÜHAFİZƏKAR",
+     "style": "label",
+     "x": 420,
+     "y": 380,
+     "visible": false
+    },
+    {
+     "id": "r",
+     "kind": "text",
+     "text": "LİBERAL",
+     "style": "label",
+     "x": 1500,
+     "y": 380,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "Dörd"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "w",
+     "at": {
+      "word": "dəyişdim"
+     },
+     "params": {
+      "x": 1300,
+      "y": 985,
+      "duration": 0.6
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "dəyişdim"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "w",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "x": 620,
+      "y": 985,
+      "duration": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "s28_traitor",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hər iki tərəf məni xain bildi. Mən isə özümü sadəcə ağıllı bildim."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_young",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "XAİN?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "AĞILLI!",
+     "style": "fact",
+     "x": 1450,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "xain"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "xain"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "ağıllı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "ağıllı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "ağıllı"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s29_wed",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1908-ci ildə Klementinlə evləndim. Ömrümün ən ağıllı qərarı!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_young",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "clementine",
+     "x": 1250,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "KLEMENTİN"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1908",
+     "style": "year",
+     "x": 960,
+     "y": 200,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1908-ci"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "c",
+     "at": {
+      "word": "Klementinlə"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "qərarı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "qərarı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30_brake",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən partlayan bomba idim, o isə mənim əyləcim."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_young",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "clementine",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "l",
+     "kind": "text",
+     "text": "BOMBA",
+     "style": "label",
+     "x": 700,
+     "y": 300,
+     "visible": false
+    },
+    {
+     "id": "r",
+     "kind": "text",
+     "text": "ƏYLƏC",
+     "style": "label",
+     "x": 1250,
+     "y": 300,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "bomba"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "w",
+     "at": {
+      "word": "bomba"
+     },
+     "params": {
+      "height": 70
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "əyləcim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "əyləcim"
+     },
+     "params": {
+      "pose": "point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s31_home",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1911"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1911-ci ildə daxili işlər naziri idim. Londonda silahlı quldurlarla atışma oldu."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "NAZİR 1911"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ATIŞMA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "naziri"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "atışma"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "atışma"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s32_tophat",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən də silindr papaqla düz atışmanın içinə getdim! Qəzetlər məni ələ saldı."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 500,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 1400,
+     "y": 850,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SİLİNDR PAPAQ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "move_to",
+     "target": "w",
+     "at": {
+      "word": "getdim"
+     },
+     "params": {
+      "x": 900,
+      "y": 985,
+      "duration": 0.8
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "silindr"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "Qəzetlər"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "saldı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s33_navy",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "1911"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra dəniz naziri oldum. Təyyarə sürməyi öyrəndim, az qala ölürdüm."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "DƏNİZ NAZİRİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "TƏYYARƏ!",
+     "style": "fact",
+     "x": 600,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "dəniz"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Təyyarə"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "ölürdüm"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "ölürdüm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s34_plea",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Klementin yalvardı, buraxdım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "clementine",
+     "x": 1250,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "c",
+     "at": {
+      "word": "Klementin"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "yalvardı"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "buraxdım"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s35_tank",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir də 'quru gəmisi' adlı layihəyə pul verdim. Sonra ona tank dedilər!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "l",
+     "kind": "text",
+     "text": "QURU GƏMİSİ",
+     "style": "label",
+     "x": 1350,
+     "y": 380,
+     "visible": false
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TANK!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "quru"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "pul"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "tank"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "tank"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "dedilər"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s36_dard",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra gəldi 1915. Dardanel. Dedim, Türkiyəni dənizdən keçək."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       18,
+       34,
+       34,
+       44
+      ],
+      "focus": [
+       "TUR"
+      ],
+      "title": "DARDANEL"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1915",
+     "style": "year",
+     "x": 1600,
+     "y": 200,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1915"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Dardanel"
+     },
+     "params": {
+      "pin": "dar",
+      "lon": 26.4,
+      "lat": 40.2,
+      "label": "Dardanel"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "dənizdən"
+     },
+     "params": {
+      "pin": "ist",
+      "lon": 28.98,
+      "lat": 41.01,
+      "label": "İstanbul"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "keçək"
+     },
+     "params": {
+      "from": "dar",
+      "to": "ist",
+      "duration": 1.0
+     }
+    }
+   ],
+   "chapter": "Fəlakət"
+  },
+  {
+   "id": "s37_fail",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "1915"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Plan böyük, nəticə fəlakət! Minlərlə itki, günahın çoxu mənim boynuma."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "FƏLAKƏT",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "fəlakət"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "fəlakət"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "itki"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s38_resign",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Vəzifədən getdim."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "expression": "sad"
+    }
+   ],
+   "actions": [
+    {
+     "do": "exit",
+     "target": "w",
+     "at": {
+      "word": "getdim"
+     },
+     "params": {
+      "to": "right",
+      "duration": 0.9
+     }
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "s39_paint",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qara fikirlərdən qaçmaq üçün 40 yaşımda rəsm çəkməyə başladım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_minister",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "40 YAŞ: RƏSSAM",
+     "style": "fact",
+     "x": 1400,
+     "y": 400,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "Qara"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "rəsm"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "rəsm"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "başladım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s40_front",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra cəbhəyə getdim. 1916-cı ildə Fransada batalyona komandirlik etdim."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_front",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "CƏBHƏ 1916"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1916",
+     "style": "year",
+     "x": 1500,
+     "y": 220,
+     "visible": false
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "FRANSA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1916-cı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Fransada"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "komandirlik"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "etdim"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s41_trench",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Nazirdən səngərə! Belə karyera enişi az adamda olub."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_front",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "NAZİR → SƏNGƏR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Nazirdən"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "enişi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "olub"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s42_sub",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hə, kanala abunə olun! Mən Hitlerə təslim olmadım, siz də bu düyməyə təslim olun."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ABUNƏ OL!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "abunə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "abunə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "düyməyə"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "düyməyə"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s43_ny",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1931, Nyu-York. Küçəni keçəndə İngiltərədəki kimi səhv tərəfə baxdım. Maşın məni vurdu!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "1931"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "NYU-YORK",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Nyu-York"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "w",
+     "at": {
+      "word": "keçəndə"
+     },
+     "params": {
+      "x": 1100,
+      "y": 985,
+      "duration": 0.8
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "baxdım"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "vurdu"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "sfx",
+     "target": "audio",
+     "at": {
+      "word": "vurdu"
+     },
+     "params": {
+      "name": "thud"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "vurdu"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Amerika"
+  },
+  {
+   "id": "s44_ban",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "0"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Amerikada o vaxt spirtli içki qadağan idi."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QADAĞA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "qadağan"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "qadağan"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s45_note",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Həkim mənə kağız yazdı: xəstə yeməkdə spirt içməlidir."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "doctor",
+     "x": 1300,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "HƏKİM"
+     }
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 980,
+     "y": 850,
+     "visible": false,
+     "scale": 1.0
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "d",
+     "at": {
+      "word": "Həkim"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "kağız"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "içməlidir"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "içməlidir"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s46_dose",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "250"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Miqdar? Ən azı 250 millilitr! Belə müalicəyə can qurban!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏN AZI 250 ML",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "250"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "qurban"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "qurban"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s47_gold",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "1924"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1924-də maliyyə naziri oldum. Funtu yenidən qızıla bağladım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "MALİYYƏ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QIZIL FUNT",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "qızıla"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "bağladım"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s48_mistake",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İqtisadiyyat elə zərbə yedi ki, sonra özüm dedim: həyatımın ən böyük səhvi buydu!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏN BÖYÜK SƏHV",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "zərbə"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "zərbə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "səhvi"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "buydu"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s49_bricks",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Evdə, Çartvelldə, öz əlimlə divar hörürdüm. Hətta bənnalar ittifaqına üzv oldum!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ÇARTVELL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "BƏNNA!",
+     "style": "fact",
+     "x": 1450,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Çartvelldə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "divar"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "bənnalar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s50_warn",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Otuzuncu illərdə məni heç kim saymırdı. Hamıya deyirdim: Hitler təhlükəlidir! Mənə gülürdülər."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_1930",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "general",
+     "x": 1400,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HİTLER TƏHLÜKƏLİDİR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "saymırdı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Hitler"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "təhlükəlidir"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "g",
+     "at": {
+      "word": "Mənə"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "gülürdülər"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s51_may",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "1940"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "10 may 1940. Almaniya Fransaya hücum edir. Elə həmin gün mən baş nazir oluram."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 1320,
+     "y": 985,
+     "visible": false,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "BAŞ NAZİR"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "10 MAY 1940",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "10"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "hücum"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "w",
+     "at": {
+      "word": "baş"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "oluram"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Müharibə"
+  },
+  {
+   "id": "s52_65",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "65"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "65 yaşım var! Qılınc çoxdan getmişdi, amma dilim yerində idi."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "SİLAHIM: DİL",
+     "style": "fact",
+     "x": 600,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "65"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "dilim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "dilim"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "idi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s53_blood",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Parlamentə dedim: sizə verə biləcəyim tək şey qan, zəhmət, göz yaşı və tərdir."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f1",
+     "kind": "text",
+     "text": "QAN",
+     "style": "label",
+     "x": 1300,
+     "y": 260,
+     "visible": false
+    },
+    {
+     "id": "f2",
+     "kind": "text",
+     "text": "ZƏHMƏT",
+     "style": "label",
+     "x": 1550,
+     "y": 400,
+     "visible": false
+    },
+    {
+     "id": "f3",
+     "kind": "text",
+     "text": "GÖZ YAŞI",
+     "style": "label",
+     "x": 1300,
+     "y": 540,
+     "visible": false
+    },
+    {
+     "id": "f4",
+     "kind": "text",
+     "text": "TƏR",
+     "style": "label",
+     "x": 1550,
+     "y": 680,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Parlamentə"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f1",
+     "at": {
+      "word": "qan"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f2",
+     "at": {
+      "word": "zəhmət"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f3",
+     "at": {
+      "word": "göz"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f4",
+     "at": {
+      "word": "tərdir"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "tərdir"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s54_beaches",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra dedim: çimərliklərdə vuruşacağıq, heç vaxt təslim olmayacağıq!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TƏSLİM YOX!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "çimərliklərdə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "təslim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "olmayacağıq"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "olmayacağıq"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "olmayacağıq"
+     },
+     "params": {
+      "zoom": 1.15,
+      "x": 900,
+      "y": 450,
+      "duration": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s55_radio",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bütün ölkə radionun başına yığışmışdı."
+   },
+   "elements": [
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "clementine_old",
+     "x": 700,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "general",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "RADİO",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "radionun"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "yığışmışdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "yığışmışdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s56_dunkirk",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra Dunkerk. Ordumuz sahildə sıxışıb qalmışdı."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -6,
+       48,
+       6,
+       54
+      ],
+      "focus": [
+       "FRA",
+       "GBR"
+      ],
+      "title": "LA-MANŞ"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Dunkerk"
+     },
+     "params": {
+      "pin": "dun",
+      "lon": 2.37,
+      "lat": 51.03,
+      "label": "Dunkerk"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "sahildə"
+     },
+     "params": {
+      "pin": "dov",
+      "lon": 1.31,
+      "lat": 51.13,
+      "label": "Duvr"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s57_boats",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Balıqçı qayıqları da daxil, nə tapdıqsa göndərdik. 338 min əsgəri xilas etdik!"
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -6,
+       48,
+       6,
+       54
+      ],
+      "focus": [
+       "FRA",
+       "GBR"
+      ],
+      "title": "XİLASETMƏ"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "338 000 ƏSGƏR",
+     "style": "fact",
+     "x": 1400,
+     "y": 860,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pin": "dun",
+      "lon": 2.37,
+      "lat": 51.03,
+      "label": "Dunkerk"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pin": "dov",
+      "lon": 1.31,
+      "lat": 51.13,
+      "label": "Duvr"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "göndərdik"
+     },
+     "params": {
+      "from": "dov",
+      "to": "dun",
+      "duration": 1.0
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "xilas"
+     },
+     "params": {
+      "from": "dun",
+      "to": "dov",
+      "duration": 1.0
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "338"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s58_few",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1940"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra göydə Britaniya döyüşü başladı. Pilotlarımız haqqında dedim:"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BRİTANİYA DÖYÜŞÜ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Britaniya"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "döyüşü"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Pilotlarımız"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s59_owed",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "heç vaxt bu qədər adam bu qədər az adama bu qədər borclu olmayıb!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BU QƏDƏR AZ ADAM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "az"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "borclu"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "olmayıb"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s60_v",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Barmaqlarımla 'V' göstərirdim. Qələbə deməkdir!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "V = QƏLƏBƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Barmaqlarımla"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Qələbə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "deməkdir"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s61_siren",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir də özüm fikirləşdiyim bütöv kostyum geyirdim, siren kostyumu. Adına uşaq kombinezonu dedilər."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_siren",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "SİREN KOSTYUMU"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "UŞAQ KOMBİNEZONU?",
+     "style": "fact",
+     "x": 1420,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "siren"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "kombinezonu"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "dedilər"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s62_fast",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən deyirdim, rahatdır, sirena çalanda bir dəqiqəyə geyinirsən!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_siren",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "1 DƏQİQƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "rahatdır"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "dəqiqəyə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "geyinirsən"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s63_bed",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İş qrafikim? Səhər yataqda işləyirdim, günorta mütləq yatırdım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_siren",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f1",
+     "kind": "text",
+     "text": "SƏHƏR: YATAQDA İŞ",
+     "style": "fact",
+     "x": 1400,
+     "y": 330,
+     "visible": false
+    },
+    {
+     "id": "f2",
+     "kind": "text",
+     "text": "GÜNORTA: YUXU",
+     "style": "fact",
+     "x": 1400,
+     "y": 480,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f1",
+     "at": {
+      "word": "yataqda"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f2",
+     "at": {
+      "word": "yatırdım"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "yatırdım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s64_generals",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Gecə saat ikiyə, üçə qədər generalları yatmağa qoymurdum. Onlar yorulurdu, mən yox!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_siren",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "general",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "GECƏ 3:00",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "ikiyə"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "g",
+     "at": {
+      "word": "generalları"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "yorulurdu"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s65_myth",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Deyirlər, Ruzvelt bir dəfə otağıma girib, məni vannadan çıxmış, lüt görüb."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_siren",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "roosevelt",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "RUZVELT"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MİF?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Deyirlər"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "f",
+     "at": {
+      "word": "Ruzvelt"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "lüt"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "lüt"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Mif"
+  },
+  {
+   "id": "s66_quote",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Guya demişəm: Britaniyanın baş nazirinin Amerika prezidentindən gizlədəcəyi heç nə yoxdur."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_siren",
+     "x": 650,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "roosevelt",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Guya"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "yoxdur"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "yoxdur"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s67_denied",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra dedim ki, belə şey olmayıb. Amma hekayə gözəldir!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "OLMAYIB!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "olmayıb"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Amma"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "gözəldir"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s68_victory",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1945, may. Qələbə! London küçələri bayram edir."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MAY 1945"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QƏLƏBƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Qələbə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Qələbə"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "sfx",
+     "target": "audio",
+     "at": {
+      "word": "bayram"
+     },
+     "params": {
+      "name": "cheer"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "w",
+     "at": {
+      "word": "bayram"
+     },
+     "params": {
+      "height": 80
+     }
+    }
+   ],
+   "chapter": "1945"
+  },
+  {
+   "id": "s69_election",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "2"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Cəmi iki ay sonra seçki. Və mən uduzuram!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SEÇKİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "seçki"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "uduzuram"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "uduzuram"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s70_home",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Müharibəni udan adamı xalq evə göndərdi."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "expression": "sad"
+    }
+   ],
+   "actions": [
+    {
+     "do": "exit",
+     "target": "w",
+     "at": {
+      "word": "göndərdi"
+     },
+     "params": {
+      "to": "right",
+      "duration": 0.9
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s71_blessing",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Klementin dedi, bəlkə bu, xeyirlidir. Dedim, xeyirdirsə də, çox yaxşı gizlənib!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "clementine_old",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "KLEMENTİN"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "xeyirlidir"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "gizlənib"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "gizlənib"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s72_fulton",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1946-da Amerikada dedim: Avropanın ortasından dəmir pərdə çəkilib."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -100,
+       28,
+       -68,
+       46
+      ],
+      "focus": [
+       "USA"
+      ],
+      "title": "AMERİKA"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1946",
+     "style": "year",
+     "x": 1600,
+     "y": 200,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "DƏMİR PƏRDƏ",
+     "style": "fact",
+     "x": 1300,
+     "y": 860,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1946-da"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Amerikada"
+     },
+     "params": {
+      "pin": "ful",
+      "lon": -91.95,
+      "lat": 38.85,
+      "label": "Fulton"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "dəmir"
+     }
+    }
+   ],
+   "chapter": "Qayıdış"
+  },
+  {
+   "id": "s73_spread",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bu söz bütün dünyaya yayıldı."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "DƏMİR PƏRDƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "söz"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "dünyaya"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s74_again",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "76"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1951-də yenə baş nazir oldum. 76 yaşında! Pensiya? Eşitməmişəm."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left",
+     "params": {
+      "tag": "1951"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "76 YAŞINDA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "nazir"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "76"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "Pensiya"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "Eşitməmişəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s75_nobel",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1953"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1953-də Nobel mükafatı aldım. Hamı elə bilir, sülh mükafatıdır."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "trophy",
+     "x": 600,
+     "y": 900,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "NOBEL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Nobel"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "aldım"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "aldım"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "sülh"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s76_lit",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Yox! Ədəbiyyat! Onlarla kitab yazmışdım."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏDƏBİYYAT!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 1400,
+     "y": 850,
+     "visible": false,
+     "scale": 1.0
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Ədəbiyyat"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Yox"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "kitab"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "kitab"
+     },
+     "params": {
+      "pose": "point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s77_sir",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "day",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Elə həmin il kraliça məni cəngavər etdi. Ser Uinston!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SER UİNSTON",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Ser"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "cəngavər"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "Uinston"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s78_retire",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "warm"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1955-də, 80 yaşımda nəhayət kənara çəkildim. Beş yüzdən çox şəkil çəkdim, kitab yazdım, siqarımı tüstülətdim."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "1955"
+     }
+    },
+    {
+     "id": "f1",
+     "kind": "text",
+     "text": "80 YAŞ",
+     "style": "fact",
+     "x": 1400,
+     "y": 300,
+     "visible": false
+    },
+    {
+     "id": "f2",
+     "kind": "text",
+     "text": "500+ ŞƏKİL",
+     "style": "fact",
+     "x": 1400,
+     "y": 450,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f1",
+     "at": {
+      "word": "80"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f2",
+     "at": {
+      "word": "Beş"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "şəkil"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "tüstülətdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Son"
+  },
+  {
+   "id": "s79_death",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "70"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "24 yanvar 1965-də dünyamı dəyişdim. Maraqlıdır, atam da 24 yanvarda ölmüşdü. Düz 70 il əvvəl!"
+   },
+   "elements": [
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "24 YANVAR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f1",
+     "kind": "text",
+     "text": "ATAM: 1895",
+     "style": "fact",
+     "x": 560,
+     "y": 420,
+     "visible": false
+    },
+    {
+     "id": "f2",
+     "kind": "text",
+     "text": "MƏN: 1965",
+     "style": "fact",
+     "x": 1360,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "24"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f2",
+     "at": {
+      "word": "1965-də"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f1",
+     "at": {
+      "word": "atam"
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "70"
+     },
+     "params": {
+      "zoom": 1.12,
+      "x": 960,
+      "y": 420,
+      "duration": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s80_cranes",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dəfnimdə Temzadakı kranlar başını əydi."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -11,
+       49,
+       3,
+       59
+      ],
+      "focus": [
+       "GBR"
+      ],
+      "title": "LONDON"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Temzadakı"
+     },
+     "params": {
+      "pin": "lon",
+      "lon": -0.13,
+      "lat": 51.51,
+      "label": "Temza"
+     }
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "s81_greatest",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "2002-ci ildə ingilislər məni tarixin ən böyük britaniyalısı seçdi."
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏN BÖYÜK BRİTANİYALI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "böyük"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "seçdi"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "seçdi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s82_notbad",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İmtahandan iki dəfə kəsilən uşaq üçün pis nəticə deyil!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "w_kid",
+     "x": 560,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_old",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "PİS DEYİL!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "kəsilən"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "pis"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "deyil"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "deyil"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s83_close",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Uinston Çörçil. Kəsildim, uduzdum, qaçdım, yenə qayıtdım. Və heç vaxt təslim olmadım!"
+   },
+   "elements": [
+    {
+     "id": "w",
+     "kind": "character",
+     "ref": "w_pm",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TƏSLİM OLMADIM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "Kəsildim"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "uduzdum"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "w",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "w",
+     "at": {
+      "word": "təslim"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "olmadım"
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "olmadım"
+     },
+     "params": {
+      "zoom": 1.15,
+      "x": 960,
+      "y": 450,
+      "duration": 1.5
+     }
+    }
+   ],
+   "hold": 1.5
+  }
+ ]
+}
