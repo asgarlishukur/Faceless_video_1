@@ -101,3 +101,11 @@ episodes/      pele-pilot/, pele-full/ (test material in the same format Claude 
 assets/        fonts (OFL), Natural Earth countries (public domain)
 .github/workflows/  weekly.yml, daily.yml, ci.yml
 ```
+
+## Chat-written episodes (owner 2026-12-19, current way of working)
+No Claude API cost: the owner names a person in the claude.ai project chat; Claude researches, writes the script,
+shows a costume sheet, writes `scenes.json` and commits `episodes/<dir>/{episode.json, script.json, scenes.json}`.
+Then the **chat-episode** workflow (input `dir`) does voice, render, QA, private upload and Shorts.
+`config/channel.yaml` `llm.provider: none` blocks every Claude API call; there is no schedule (weekly cron removed).
+Free local check before dispatch: `python tools/chat_check.py episodes/<dir> --sheet sheet.jpg`.
+`episode.json`: `{"person": "...", "angle": "...", "question": "...", "category": "...", "id": "chat-<dir>"}`.

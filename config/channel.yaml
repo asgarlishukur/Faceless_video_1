@@ -14,25 +14,10 @@ mode: test                     # test | production. test never publishes publicl
 tone:
   pace: fast            # fast = 2-4 s shots, a headline / fact ribbon every few seconds, hook in the first 3 s
   # profanity: none | mild | medium | strong. strong = heavy comic swearing, never slurs (see prompts/script_system.md). Limits ads.
-  profanity: strong     # owner 2026-12-08: full swearing ("full söyüşlü") is the channel default now
+  profanity: none       # owner 2026-12-19: no swearing any more (was strong since 2026-12-08)
   profanity_first_safe_s: 30
   profanity_max_per_episode: 30
-  must_use_words:       # owner's own list (2026-12-08): every one appears in each episode, shouted; similar ones welcome
-    - içinə bəhməz
-    - içinə gül düzüm
-    - zibilə qalmış
-    - göt yığını
-    - cındırlar
-    - şəlpəqulaq
-    - pətənəylər
-    - içini sikdiyim
-    - götvərənlər
-    - blət
-    - Skim
-    - ay pox
-    - aydaaaa
-    - ala gijdillax
-    - dalbayoblar
+  must_use_words: []    # owner 2026-12-19: swear-word list removed together with profanity
 
 voice:
   engine: elevenlabs           # falls back to azure, then espeak, when its key is missing
@@ -55,7 +40,7 @@ voice:
       espeak_pitch: 70
 
 llm:
-  provider: anthropic
+  provider: none                # owner 2026-12-19: script + scenes.json are written in the claude.ai chat (no API cost); code never calls Claude. anthropic = old paid API mode
   model: claude-opus-5-5
   effort: high
   max_repair_rounds: 3          # re-ask Claude when scenes.json fails validation

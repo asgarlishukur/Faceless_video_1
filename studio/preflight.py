@@ -34,6 +34,9 @@ def check_r2(cfg):
 def check_claude(cfg):
     from . import llm
 
+    if llm.disabled():
+        return "söndürülüb (llm.provider: none — ssenari çatda yazılır, API-yə pul getmir)"
+
     out = llm.ask_json("You are a health check. Reply with JSON only.", 'Return exactly {"ok": true}', model=cfg["llm"]["model"],
                        effort="low", max_tokens=200, purpose="preflight")
     assert out.get("ok") is True, out

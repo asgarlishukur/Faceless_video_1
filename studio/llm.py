@@ -20,13 +20,23 @@ def run_cap_usd() -> float:
     return float(os.environ.get("STUDIO_RUN_CLAUDE_CAP_USD", "6"))
 
 
+def disabled() -> bool:
+    """Owner 2026-12-19: scripts and scenes are written in the claude.ai chat (subscription), never through the paid API.
+    config llm.provider: none switches every Claude API call off, whatever keys the workflow has."""
+    from .config import channel
+
+    return str(channel().get("llm", {}).get("provider", "anthropic")).lower() in ("none", "off", "chat", "")
+
+
 def available() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return bool(os.environ.get("ANTHROPIC_API_KEY")) and not disabled()
 
 
 def ask_json(system: str, user: str, *, model: str, effort: str = "high", ledger: CostLedger | None = None, purpose: str = "",
              max_tokens: int = 128000, est_usd: float = 0.5, _retry: bool = True):
     """One Claude call that must return a single JSON value. System prompt is cached (it is stable across episodes)."""
+    if disabled():
+        raise LLMError(f"Claude API is switched off (llm.provider: none); '{purpose}' must be written in the chat")
     import anthropic
 
     from .costs import BudgetExceeded

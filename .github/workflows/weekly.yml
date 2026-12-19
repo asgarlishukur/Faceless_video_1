@@ -1,8 +1,8 @@
 name: weekly-production
-# Saturday 08:00 Baku (04:00 UTC): pick next week's 3+2 stories, produce, QA and schedule them on YouTube.
+# Owner 2026-12-19: no schedule any more. Videos are made only when the owner names a person in the chat
+# (chat-episode workflow). This old API-based weekly run stays for manual use only and cannot call Claude while
+# config llm.provider is none.
 on:
-  schedule:
-    - cron: "0 4 * * 6"
   workflow_dispatch:
     inputs:
       week:

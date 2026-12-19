@@ -478,6 +478,15 @@ def cmd_episode(a):
     """Produce one episode for a person/angle right now (outside the weekly plan)."""
     from .topics import slug
 
+    if getattr(a, "from_dir", None):  # owner 2026-12-19: script + scenes written in the chat, committed to episodes/<dir>/
+        src = Path(a.from_dir)
+        info = json.loads((src / "episode.json").read_text())
+        a.person, a.angle = info["person"], info.get("angle") or info["person"]
+        a.question, a.category = info.get("question") or a.question, info.get("category") or a.category
+        a.id = a.id or info.get("id") or f"chat-{src.name}"
+        a.scenes = str(src / "scenes.json")
+    if not a.person or not a.angle:
+        raise SystemExit("episode: give PERSON --angle ..., or --from-dir episodes/<dir>")
     os.environ.setdefault("STUDIO_FOCUS_EP", a.id or f"manual-{slug(a.person)}")
     import faulthandler
     import sys as _sys
@@ -497,6 +506,9 @@ def cmd_episode(a):
         d = s.ep_dir(ep)
         d.mkdir(parents=True, exist_ok=True)
         shutil.copy(a.scenes, d / "scenes.json")
+        for extra in ("script.json", "episode.json"):  # kept next to the video for later Shorts/retitles (no API use)
+            if (Path(a.scenes).parent / extra).exists() and getattr(a, "from_dir", None):
+                shutil.copy(Path(a.scenes).parent / extra, d / extra)
         if ep.stage == "planned":
             ep.advance("scripted", "scenes.json supplied")
     s.state.put(ep)
@@ -571,8 +583,9 @@ def register(sub):
     s = sub.add_parser("estimate", help="cost estimate per episode and per month")
     s.set_defaults(fn=cmd_estimate)
     s = sub.add_parser("episode", help="produce one episode now")
-    s.add_argument("person")
-    s.add_argument("--angle", required=True)
+    s.add_argument("person", nargs="?")
+    s.add_argument("--angle")
+    s.add_argument("--from-dir", help="episodes/<dir> with episode.json + scenes.json written in the chat (no Claude API)")
     s.add_argument("--question")
     s.add_argument("--category", default="other")
     s.add_argument("--id")

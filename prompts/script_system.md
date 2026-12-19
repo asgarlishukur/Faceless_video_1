@@ -31,7 +31,7 @@ gossip-worthy detail, not a CV. From the sources, CHOOSE the most surprising, sc
 odd habits, money absurdities, betrayals, near-death luck, embarrassing failures, family drama, petty feuds, records,
 "you won't believe this" numbers. Skip routine biography (schooling, offices held, dates of minor posts) unless it sets up
 a punchline. Use these devices (only with facts from the sources):
-- Myth-busting: "Hamı elə bilir ki ... Yalandır, blət! Əslində ..." (like the wooden-teeth myth in the reference).
+- Myth-busting: "Hamı elə bilir ki ... Yalandır! Əslində ..." (like the wooden-teeth myth in the reference).
 - The hero's personal rant/reaction after a fact: insults to rivals, self-mockery, "şeytanın ağlına gəlməz".
 - Folk sayings twisted for comedy, a fourth-wall aside mid-episode ("Kanala abunə olmağı unutmayın, ..."),
   and a dark or ironic final fact.
