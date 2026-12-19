@@ -63,7 +63,7 @@ def sprite(look: dict, pose="stand", expression="neutral", mouth=0, blink=False,
 DRESSES = ("dress", "gown", "halter_dress", "coat_dress", "robe", "long_coat", "deel", "armor")
 COATS = ("long_coat", "deel", "armor")  # men's knee/midi coats worn over trousers + boots
 SLEEVES = {"dress": "short", "gown": "short", "halter_dress": "none", "coat_dress": "long", "robe": "short",
-           "uniform": "long", "suit": "long", "skirt_suit": "long", "long_coat": "long", "deel": "long", "armor": "long", "overalls": "long", "tshirt": "short", "longsleeve": "long"}
+           "uniform": "long", "suit": "long", "skirt_suit": "long", "long_coat": "long", "deel": "long", "armor": "long", "overalls": "long", "siren_suit": "long", "tshirt": "short", "longsleeve": "long"}
 FLARE = {"gown": 1.0, "robe": 1.0, "halter_dress": 0.8, "dress": 0.66, "coat_dress": 0.56, "long_coat": 0.56, "deel": 0.62, "armor": 0.6, "uniform": 0.52, "skirt_suit": 0.5}
 LENGTH = {"gown": "floor", "robe": "floor", "halter_dress": "midi", "dress": "knee", "coat_dress": "knee", "long_coat": "knee", "deel": "midi", "armor": "knee", "uniform": "knee", "skirt_suit": "knee"}
 GOLD, GOLD_D = (240, 190, 60, 255), (190, 135, 30, 255)
@@ -121,6 +121,9 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     leg_len = Ht * (0.36 if lk["age"] != "kid" else 0.30)
     hip_y = Ht - leg_len - 8 * S + pad
     torso_w = body_d * (0.98 if lk["age"] != "kid" else 0.9)
+    stout = lk.get("build") == "stout"  # round, heavy-set body (e.g. Churchill)
+    if stout:
+        torso_w *= 1.32
     outfit = lk.get("outfit") or {}
     ost = outfit.get("style")
     if ost in (None, "", "shirt"):
@@ -128,7 +131,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     items = _items(lk)
     shirt = color(outfit.get("color", "#2B3A67")) if ost else color(lk["shirt"]["color"])
     trim = color(outfit.get("trim", "#F4EFE6")) if ost else color(lk["shirt"]["trim"])
-    pants = shirt if ost in ("uniform", "suit", "overalls") else color(lk["pants"]["color"])
+    pants = shirt if ost in ("uniform", "suit", "overalls", "siren_suit") else color(lk["pants"]["color"])
     skirt = ost in DRESSES or (ost in ("uniform", "skirt_suit") and outfit.get("bottom", "skirt" if ost == "skirt_suit" else "trousers") == "skirt")
     sleeves = outfit.get("sleeves") or SLEEVES.get(ost or lk["shirt"].get("style", "tshirt"), "short")
     hand_col = WHITE if "gloves" in items else skin
@@ -136,7 +139,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         hand_col = color(items["gloves"])
     limb = torso_w * 0.24
     foot_y = Ht - 2 * S + pad
-    tw_top, tw_bot = torso_w * 0.5, torso_w * 0.46
+    tw_top, tw_bot = torso_w * 0.5, torso_w * (0.56 if stout else 0.46)
     sh_y = torso_top + 18 * S
     arm_len = Ht * 0.24
     waist_y = torso_top + (hip_y - torso_top) * 0.62
@@ -166,7 +169,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         thick_line(d, [(x, hip_y), end], limb * (0.85 if skirt and not coat_m else 1.05), skin, INK, ow)
         if coat_m:
             thick_line(d, [(x, hip_y), (end[0], end[1] - limb * 0.5)], limb * 1.3, color(outfit.get("pants", "#2B2B33")), INK, ow)
-        if not skirt and ost not in ("suit", "uniform", "overalls") and not coat_m:
+        if not skirt and ost not in ("suit", "uniform", "overalls", "siren_suit") and not coat_m:
             sock_top = (x + (end[0] - x) * 0.62, hip_y + (end[1] - hip_y) * 0.62)
             thick_line(d, [sock_top, (end[0], end[1] - limb * 0.45)], limb * 1.12, color(lk["socks"]), INK, ow)
         fx = end[0] + 8 * S
@@ -227,7 +230,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 y = waist_y + (hem_y - waist_y) * (0.15 + 0.22 * j)
                 d.ellipse([cx - 6 * S, y - 6 * S, cx + 6 * S, y + 6 * S], fill=trim, outline=INK, width=2 * S)
     else:
-        long_pants = ost in ("suit", "uniform", "overalls") or lk["pants"]["style"] == "trousers"
+        long_pants = ost in ("suit", "uniform", "overalls", "siren_suit") or lk["pants"]["style"] == "trousers"
         pants_bottom = hip_y + (leg_len * (0.82 if long_pants else 0.30))
         if long_pants:
             for side in (-1, 1):
@@ -252,6 +255,8 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             pts = [(sx, sh_y), (sx + side * arm_len * 0.4, sh_y + arm_len * 0.45), (sx + side * arm_len * 0.78, sh_y + arm_len * 0.3)]
         elif pose == "talk_c" and side == -1:  # hand on chest
             pts = [(sx, sh_y), (sx - arm_len * 0.05, sh_y + arm_len * 0.55), (cx + torso_w * 0.05, sh_y + arm_len * 0.35)]
+        elif pose == "v_sign" and side == 1:  # arm raised, two fingers in a V (Churchill's victory sign)
+            pts = [(sx, sh_y), (sx + arm_len * 0.5, sh_y - arm_len * 0.1), (sx + arm_len * 0.58, sh_y - arm_len * 0.78)]
         elif pose == "point" and side == 1:
             pts = [(sx, sh_y), (sx + arm_len * 0.6, sh_y + arm_len * 0.05), (sx + arm_len * 1.05, sh_y - arm_len * 0.05)]
         else:
@@ -299,6 +304,16 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         if side == 1 and "microphone" in items:
             d.line([(hx, hy), (hx + 8 * S, hy - limb * 1.6)], fill=INK, width=8 * S)
             d.ellipse([hx - 2 * S, hy - limb * 2.3, hx + 20 * S, hy - limb * 1.5], fill=(90, 90, 100, 255), outline=INK, width=3 * S)
+        if side == 1 and pose == "v_sign":
+            for k in (-1, 1):
+                tip = (hx + k * limb * 0.75, hy - limb * 2.1)
+                thick_line(d, [(hx + k * limb * 0.2, hy - r * 0.5), tip], limb * 0.36, hand_col, INK, max(2, ow // 2))
+        if side == -1 and "cane" in items:  # walking stick down to the ground, crook handle
+            kc = color(items["cane"] or "#3A2A1E")
+            d.line([(hx + limb * 0.2, hy), (hx + limb * 0.9, foot_y)], fill=INK, width=14 * S)
+            d.line([(hx + limb * 0.2, hy), (hx + limb * 0.9, foot_y)], fill=kc, width=8 * S)
+            d.arc([hx - limb * 0.6, hy - limb * 0.55, hx + limb * 0.4, hy + limb * 0.35], 180, 360, fill=INK, width=12 * S)
+            d.arc([hx - limb * 0.6, hy - limb * 0.55, hx + limb * 0.4, hy + limb * 0.35], 180, 360, fill=kc, width=6 * S)
         d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=hand_col, outline=INK, width=ow)
 
     if pose != "talk_c":
@@ -345,7 +360,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                     d.ellipse([cx - 5 * S, y - 5 * S, cx + 5 * S, y + 5 * S], fill=shade(vc, 0.6), outline=INK, width=2 * S)
                 vy = torso_top + (hip_y - torso_top) * 0.33
             d.polygon([(cx - 30 * S, torso_top + 2 * S), (cx + 30 * S, torso_top + 2 * S), (cx, vy)], fill=shirt_c, outline=INK)
-            if ost != "skirt_suit":
+            if ost != "skirt_suit" and "bow_tie" not in items:
                 d.polygon([(cx - 7 * S, torso_top + 14 * S), (cx + 7 * S, torso_top + 14 * S), (cx + 10 * S, vy - 8 * S), (cx, vy + 4 * S), (cx - 10 * S, vy - 8 * S)],
                           fill=tie_c, outline=INK)
                 if outfit.get("tie_pattern") == "polka":  # Lenin's famous polka-dot tie
@@ -359,7 +374,14 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 y = vy + 24 * S + j * 30 * S
                 if y < (waist_y if skirt else hip_y):
                     d.ellipse([cx - 6 * S, y - 6 * S, cx + 6 * S, y + 6 * S], fill=shade(shirt, 0.6) if ost == "suit" else GOLD, outline=INK, width=2 * S)
-            if ost == "uniform":  # breast pockets with flaps + belt
+            if ost == "uniform" and outfit.get("pattern") == "frogging":  # hussar jacket: rows of gold cords across the chest
+                for j in range(5):
+                    y = torso_top + (hip_y - torso_top) * (0.2 + 0.14 * j)
+                    w = tw_top * (0.62 - 0.04 * j)
+                    d.line([(cx - w, y), (cx + w, y)], fill=GOLD, width=5 * S)
+                    for e_ in (-1, 1):
+                        d.ellipse([cx + e_ * w - 6 * S, y - 6 * S, cx + e_ * w + 6 * S, y + 6 * S], outline=GOLD, width=3 * S)
+            elif ost == "uniform":  # breast pockets with flaps + belt
                 for side in (-1, 1):
                     px = cx + side * tw_top * 0.52
                     py = torso_top + (hip_y - torso_top) * 0.3
@@ -404,6 +426,16 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             for j in range(3):
                 y = torso_top + 44 * S + j * 34 * S
                 d.ellipse([cx - 6 * S, y - 6 * S, cx + 6 * S, y + 6 * S], fill=trim, outline=INK, width=2 * S)
+        elif ost == "siren_suit":  # one-piece zip-up boiler suit (Churchill's WWII "siren suit"): collar, zip, chest pockets, belt
+            for side in (-1, 1):
+                d.polygon([(cx, torso_top + 26 * S), (cx + side * 40 * S, torso_top - 2 * S), (cx + side * 46 * S, torso_top + 22 * S)], fill=shade(shirt, 0.85), outline=INK)
+                px = cx + side * tw_top * 0.5
+                py = torso_top + (hip_y - torso_top) * 0.3
+                d.rectangle([px - 18 * S, py, px + 18 * S, py + 26 * S], outline=shade(shirt, 0.6), width=3 * S)
+            d.line([(cx, torso_top + 26 * S), (cx, hip_y)], fill=shade(shirt, 0.55), width=4 * S)
+            d.line([(cx, torso_top + 26 * S), (cx, hip_y)], fill=(200, 200, 205, 255), width=2 * S)
+            by = hip_y - 18 * S
+            d.rectangle([cx - tw_top + 3 * S, by - 8 * S, cx + tw_top - 3 * S, by + 8 * S], fill=shade(shirt, 0.75), outline=INK, width=2 * S)
         elif ost == "overalls":
             d.rectangle([cx - tw_top * 0.6, torso_top + 40 * S, cx + tw_top * 0.6, hip_y], fill=shade(shirt, 0.9), outline=INK, width=3 * S)
         else:  # plain shirt collar
@@ -706,6 +738,10 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.arc([mx - mw * 0.7, my, mx + mw * 0.7, my + hr * 0.2], 200, 340, fill=INK, width=int(ow * 1.0))
     elif expression == "surprised":
         d.ellipse([mx - hr * 0.09, my - hr * 0.04, mx + hr * 0.09, my + hr * 0.18], fill=red, outline=INK, width=int(ow * 0.8))
+    if stout:  # round heavy cheeks / jowls
+        for side in (-1, 1):
+            jx = cx + side * hr * 0.55 + hr * 0.06
+            d.arc([jx - hr * 0.3, my - hr * 0.35, jx + hr * 0.3, my + hr * 0.22], 30 if side == 1 else 70, 110 if side == 1 else 150, fill=shade(skin, 0.75), width=int(ow * 0.6))
     if lk.get("beauty_mark"):  # e.g. Marilyn's mole above the lip
         d.ellipse([mx + hr * 0.26, my - hr * 0.2, mx + hr * 0.34, my - hr * 0.12], fill=INK)
     if lk.get("wrinkles") or lk["age"] == "elder":
@@ -727,6 +763,21 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             else:
                 d.ellipse([ex - er * 2, ey - er * 1.7, ex + er * 2, ey + er * 1.7], outline=INK, width=int(ow * 0.7))
         d.line([(cx - edx + hr * 0.08 + er * 2, ey), (cx + edx + hr * 0.08 - er * 2, ey)], fill=INK, width=int(ow * 0.6))
+
+    if "bow_tie" in items:  # bow tie just under the chin (drawn over the head's lower edge); bow_tie_pattern "polka" = Churchill's spotted bow tie
+        btc = color(items["bow_tie"] or "#1F3C88")
+        bw_, bh_ = torso_w * 0.17, torso_w * 0.085
+        bx, by_ = cx + 4 * S, head_cy + head_d * 0.5 + bh_ * 0.7
+        for side in (-1, 1):
+            wing = [(bx, by_), (bx + side * bw_, by_ - bh_), (bx + side * bw_ * 0.92, by_ + bh_)]
+            d.polygon(wing, fill=btc)
+            d.line(wing + [wing[0]], fill=INK, width=4 * S, joint="curve")
+            if lk.get("bow_tie_pattern") == "polka":
+                dr = max(3 * S, bh_ * 0.16)
+                for (u, v) in ((0.5, -0.38), (0.78, 0.3), (0.42, 0.42), (0.8, -0.55)):
+                    px_, py_ = bx + side * bw_ * u, by_ + bh_ * v
+                    d.ellipse([px_ - dr, py_ - dr, px_ + dr, py_ + dr], fill=WHITE)
+        d.rounded_rectangle([bx - bh_ * 0.45, by_ - bh_ * 0.55, bx + bh_ * 0.45, by_ + bh_ * 0.55], radius=4 * S, fill=shade(btc, 0.8), outline=INK, width=3 * S)
 
     # ---- hats
     hat, hat_c = _hat(lk)
@@ -866,6 +917,23 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.ellipse([cx - hr * 0.1, hy0 - hr * 0.55, cx + hr * 0.1, hy0 - hr * 0.42], fill=GOLD, outline=INK, width=2 * S)
         for k in range(5):  # red horsehair plume
             d.line([(cx, hy0 - hr * 0.82), (cx + hr * (0.1 + 0.06 * k), hy0 - hr * (0.62 - 0.05 * k))], fill=(200, 40, 45, 255), width=4 * S)
+    elif hat == "homburg":  # stiff felt hat with a single dent down the crown, curled brim, ribbon band (Churchill, 1930s-40s)
+        hc_ = color(hat_c) if hat_c else (40, 40, 46, 255)
+        d.ellipse([cx - hr * 1.3, hy0 + hr * 0.1, cx + hr * 1.3, hy0 + hr * 0.42], fill=hc_, outline=INK, width=ow)
+        d.arc([cx - hr * 1.3, hy0 + hr * 0.06, cx + hr * 1.3, hy0 + hr * 0.36], 160, 380, fill=shade(hc_, 1.5), width=3 * S)
+        d.rounded_rectangle([cx - hr * 0.78, hy0 - hr * 0.5, cx + hr * 0.78, hy0 + hr * 0.3], radius=hr * 0.26, fill=hc_, outline=INK, width=ow)
+        d.line([(cx, hy0 - hr * 0.48), (cx, hy0 - hr * 0.1)], fill=INK, width=4 * S)
+        d.rectangle([cx - hr * 0.77, hy0 + hr * 0.06, cx + hr * 0.77, hy0 + hr * 0.22], fill=shade(hc_, 0.55))
+    elif hat == "bowler":  # round-domed hard felt hat with a narrow curled brim
+        hc_ = color(hat_c) if hat_c else (32, 30, 34, 255)
+        d.ellipse([cx - hr * 1.18, hy0 + hr * 0.12, cx + hr * 1.18, hy0 + hr * 0.38], fill=hc_, outline=INK, width=ow)
+        d.chord([cx - hr * 0.82, hy0 - hr * 0.62, cx + hr * 0.82, hy0 + hr * 0.62], 180, 360, fill=hc_, outline=INK, width=ow)
+        d.rectangle([cx - hr * 0.8, hy0 + hr * 0.02, cx + hr * 0.8, hy0 + hr * 0.16], fill=shade(hc_, 0.55))
+        d.arc([cx - hr * 0.5, hy0 - hr * 0.5, cx + hr * 0.1, hy0 + hr * 0.1], 200, 260, fill=shade(hc_, 1.8), width=4 * S)
+    elif hat == "pillbox":  # small round hussar/army pillbox cap worn tilted, gold band
+        pc_ = color(hat_c) if hat_c else (30, 40, 80, 255)
+        d.rounded_rectangle([cx - hr * 0.25, hy0 - hr * 0.28, cx + hr * 0.6, hy0 + hr * 0.12], radius=6 * S, fill=pc_, outline=INK, width=ow)
+        d.rectangle([cx - hr * 0.24, hy0 - hr * 0.02, cx + hr * 0.59, hy0 + hr * 0.06], fill=GOLD)
     elif hat == "beret":
         d.ellipse([cx - hr * 1.0, hy0 - hr * 0.25, cx + hr * 0.9, hy0 + hr * 0.3], fill=hc, outline=INK, width=ow)
     elif hat == "turban":

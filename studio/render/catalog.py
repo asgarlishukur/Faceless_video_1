@@ -36,7 +36,7 @@ PROPS = {
 
 TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag", "headline", "fact"]
 
-POSES = ["stand", "wave", "cheer", "point", "kick", "talk_a", "talk_b", "talk_c"]
+POSES = ["stand", "wave", "cheer", "point", "kick", "talk_a", "talk_b", "talk_c", "v_sign"]
 EXPRESSIONS = ["neutral", "happy", "sad", "surprised", "determined"]
 
 # action -> allowed element kinds + params (name -> type / enum)
