@@ -74,7 +74,8 @@ for v in videos:
 
 raw = json.loads((CUSTOM_THUMBS / "map.json").read_text())
 mapping = {k: v for k, v in raw.items() if not k.startswith("_")}
-by_id = {k: v for k, v in raw.get("_by_id", {}).items() if not k.startswith("_")}
+# notes also start with "_", but a real video id may too (e.g. _XzBUpCdP3s): keep every 11-character YouTube id
+by_id = {k: v for k, v in raw.get("_by_id", {}).items() if re.fullmatch(r"[A-Za-z0-9_-]{11}", k)}
 only_by_id = os.environ.get("ONLY_BY_ID", "false") == "true"
 titles = {v["id"]: v["snippet"]["title"] for v in videos}
 lines = []
