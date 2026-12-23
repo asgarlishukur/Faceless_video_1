@@ -69,7 +69,7 @@ FLARE = {"gown": 1.0, "robe": 1.0, "halter_dress": 0.8, "dress": 0.66, "coat_dre
 LENGTH = {"gown": "floor", "robe": "floor", "halter_dress": "midi", "dress": "knee", "coat_dress": "knee", "long_coat": "knee", "deel": "midi", "armor": "knee", "toga": "floor", "tunic": "knee", "roman_armor": "knee", "uniform": "knee", "skirt_suit": "knee"}
 GOLD, GOLD_D = (240, 190, 60, 255), (190, 135, 30, 255)
 WHITE = (255, 255, 255, 255)
-FRAMING = ("cleo_bob", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
+FRAMING = ("cleo_bob", "big_curls", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
 TALL_TOP = 0.55  # head diameters of headroom above the head for crowns / tall hats / buns (cropped away when unused)
 
 
@@ -292,8 +292,22 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             if sleeves == "long" and ost in ("suit", "uniform", "coat_dress", "skirt_suit") and pose not in ("cheer",):
                 c = sl[-1]
                 d.ellipse([c[0] - limb * 0.62, c[1] - limb * 0.62, c[0] + limb * 0.62, c[1] + limb * 0.62], fill=trim if ost == "suit" else shirt, outline=INK, width=ow // 2)
+        if side == 1 and "captain_band" in items:
+            t_ = 0.36
+            bx_, by2 = pts[0][0] + (pts[1][0] - pts[0][0]) * t_, pts[0][1] + (pts[1][1] - pts[0][1]) * t_
+            ux_, uy_ = pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]
+            n_ = math.hypot(ux_, uy_) or 1
+            ux_, uy_ = ux_ / n_, uy_ / n_
+            q, w_ = 13 * S, limb * 0.7
+            d.polygon([(bx_ + ux_ * i * q - uy_ * j * w_, by2 + uy_ * i * q + ux_ * j * w_) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
+                      fill=color(items["captain_band"] or "#F4EFE6"), outline=INK, width=3 * S)
         hx, hy = pts[-1]
         r = limb * 0.62
+        if "watches" in items:  # a big wristwatch on each arm
+            wx, wy = pts[1][0] + (hx - pts[1][0]) * 0.78, pts[1][1] + (hy - pts[1][1]) * 0.78
+            d.ellipse([wx - limb * 0.62, wy - limb * 0.62, wx + limb * 0.62, wy + limb * 0.62], fill=GOLD, outline=INK, width=3 * S)
+            d.ellipse([wx - limb * 0.4, wy - limb * 0.4, wx + limb * 0.4, wy + limb * 0.4], fill=WHITE, outline=INK, width=2 * S)
+            d.line([(wx, wy - limb * 0.28), (wx, wy), (wx + limb * 0.2, wy)], fill=INK, width=2 * S)
         hands[side] = (hx, hy)
         if side == -1 and "orb" in items:  # Sovereign's Orb in the left hand
             orr = limb * 0.95
@@ -360,6 +374,10 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 x0 = cx - tw_top + (2 * tw_top) * (i + 0.5) / n
                 d.rectangle([x0 - 9 * S, torso_top + ow, x0 + 9 * S, hip_y + 6 * S - ow], fill=sc)
             d.rounded_rectangle([cx - tw_top, torso_top, cx + tw_top, hip_y + 6 * S], radius=26 * S, outline=INK, width=ow)
+        band = lk["shirt"].get("band") if not ost else None
+        if band:  # one wide horizontal chest band (e.g. a blue shirt with a yellow band)
+            mid = (torso_top + hip_y) / 2 + 10 * S
+            d.rectangle([cx - tw_top + ow, mid - 34 * S, cx + tw_top - ow, mid + 34 * S], fill=color(band))
         if outfit.get("pattern") == "pinstripe":
             for i in range(1, 7):
                 x0 = cx - tw_top + 2 * tw_top * i / 7
@@ -582,6 +600,11 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 a = math.radians(j * 36)
                 px, py = lx + hr * 0.155 * math.cos(a), ly + hr * 0.255 * math.sin(a)
                 d.line([(px - hr * 0.04, py - hr * 0.03), (px + hr * 0.04, py + hr * 0.03)], fill=shade(hair, 0.6) if sum(hair[:3]) > 300 else shade(hair, 2.2), width=2 * S)
+    if style == "big_curls":  # voluminous 1980s curls down to the nape (young Maradona)
+        for deg in range(140, 401, 20):
+            a = math.radians(deg)
+            px, py, rr = cx + hr * 1.0 * math.cos(a), head_cy - hr * 0.1 + hr * 0.98 * math.sin(a), hr * 0.3
+            d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=hair)
     if style == "updo":
         d.ellipse([cx - hr * 0.55, hy0 - hr * 0.62, cx + hr * 0.25, hy0 + hr * 0.15], fill=hair, outline=INK, width=ow // 2)
     for side in (-1, 1):  # ears
@@ -598,6 +621,18 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             rr = hr * 0.24
             d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=hair)
         d.chord([hx0 + 2, hy0 - hr * 0.08, hx1 - 2, head_cy + hr * 0.2], 180, 360, fill=hair)
+    elif style == "big_curls":
+        d.chord([hx0 - 4 * S, hy0 - hr * 0.16, hx1 + 4 * S, head_cy + hr * 0.12], 180, 360, fill=hair)
+        for i in range(7):  # curly fringe
+            px = hx0 + hr * 0.16 + i * (hx1 - hx0 - hr * 0.32) / 6
+            py, rr = head_cy - hr * (0.5 if i % 2 else 0.42), hr * 0.17
+            d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=hair)
+        hi = tuple(min(255, c + 34) for c in hair[:3]) + (255,)
+        for i in range(9):  # curl highlights
+            a = math.radians(200 + i * 17.5)
+            r_ = hr * (0.98 if i % 2 else 0.76)
+            px, py, rr = cx + r_ * math.cos(a), head_cy - hr * 0.12 + r_ * math.sin(a), hr * 0.12
+            d.arc([px - rr, py - rr, px + rr, py + rr], 170, 380, fill=hi, width=3 * S)
     elif style == "close_crop":
         d.chord([hx0, hy0 - 2, hx1, head_cy + hr * 0.45], 180, 360, fill=hair)
     elif style == "cleo_bob":  # blunt straight fringe above the brows, straight side panels to the jaw, gold bead tips

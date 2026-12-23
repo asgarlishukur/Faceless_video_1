@@ -1,0 +1,7858 @@
+{
+ "schema_version": "1.0",
+ "episode_id": "maradona",
+ "language": "az",
+ "title": "Mən Maradona: Çempionata bazar köynəyi ilə çıxdım",
+ "question": "How did a boy who fell into a cesspit win the World Cup in a shirt bought at a market?",
+ "palette": {
+  "red": "#C24A3A",
+  "mustard": "#E9B949",
+  "sky": "#7FC0D6"
+ },
+ "thumbnail": {
+  "text": "BAZAR KÖYNƏYİ",
+  "numeral": "86",
+  "hero": "d_blue",
+  "color": "mustard"
+ },
+ "description": "Bir oyunda həm əllə, həm də əsrin qolunu vurdu.\nKöynəyi bazardan alınmışdı, sırğasını vergi polisi götürdü, adına kilsə quruldu.\nMaradona öz dilindən: faktlar və əfsanələr.",
+ "lexicon": {},
+ "shorts": [
+  {
+   "start_scene": "s34_hot",
+   "end_scene": "s42_god",
+   "title": "Köynəyi bazardan aldıq"
+  },
+  {
+   "start_scene": "s26_father",
+   "end_scene": "s31_money",
+   "title": "Palçıqda oynadım"
+  },
+  {
+   "start_scene": "s60_debt",
+   "end_scene": "s66_cleared",
+   "title": "Sırğamı polis götürdü"
+  }
+ ],
+ "cast": {
+  "d_kid": {
+   "name": "Dieqo (Villa Fiorito)",
+   "look": {
+    "age": "kid",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#8A5A3A",
+    "socks": "#D9A276",
+    "shirt": {
+     "color": "#C9A15A",
+     "trim": "#8A5A3A",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#6B5A48",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_ceb": {
+   "name": "Dieqo (Sebolyitas)",
+   "look": {
+    "age": "kid",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#C8322E",
+    "shirt": {
+     "color": "#C8322E",
+     "trim": "#FFFFFF",
+     "number": 10,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_16": {
+   "name": "Dieqo (16 yaş, debüt)",
+   "look": {
+    "age": "teen",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#C8322E",
+    "shirt": {
+     "color": "#C8322E",
+     "trim": "#FFFFFF",
+     "number": 16,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_boca": {
+   "name": "Dieqo (Boka 1981)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#1F3F8F",
+    "shirt": {
+     "color": "#1F3F8F",
+     "trim": "#FFFFFF",
+     "number": 10,
+     "style": "tshirt",
+     "band": "#F2C230"
+    },
+    "pants": {
+     "color": "#1F3F8F",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_barca": {
+   "name": "Dieqo (Barselona 1982)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#1F3F8F",
+    "shirt": {
+     "color": "#A3213F",
+     "trim": "#F2C230",
+     "number": 10,
+     "style": "tshirt",
+     "stripes": "#1F4FA0"
+    },
+    "pants": {
+     "color": "#1F3F8F",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_napoli": {
+   "name": "Dieqo (Napoli)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#4FA8DE",
+    "accessories": [
+     "captain_band"
+    ],
+    "shirt": {
+     "color": "#4FA8DE",
+     "trim": "#FFFFFF",
+     "number": 10,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_blue": {
+   "name": "Dieqo (İngiltərə 1986)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#2F55B0",
+    "accessories": [
+     "captain_band"
+    ],
+    "shirt": {
+     "color": "#2F55B0",
+     "trim": "#D9DDE6",
+     "number": 10,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_arg": {
+   "name": "Dieqo (final 1986)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "socks": "#FFFFFF",
+    "accessories": [
+     "captain_band"
+    ],
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#17110F",
+     "number": 10,
+     "style": "tshirt",
+     "stripes": "#8EC5EA"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_94": {
+   "name": "Dieqo (1994)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "beard": "stubble",
+    "socks": "#23305E",
+    "accessories": [
+     "captain_band"
+    ],
+    "shirt": {
+     "color": "#23305E",
+     "trim": "#FFFFFF",
+     "number": 10,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "d_2004": {
+   "name": "Dieqo (2004)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "build": "stout",
+    "beard": "stubble",
+    "accessories": [
+     {
+      "item": "earrings",
+      "color": "#E6F4FF"
+     }
+    ],
+    "shirt": {
+     "color": "#E07A2E",
+     "trim": "#FFFFFF",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#3A4A6A",
+     "style": "trousers"
+    }
+   }
+  },
+  "d_tv": {
+   "name": "Dieqo (TV 2005)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "outfit": {
+     "style": "suit",
+     "color": "#22222A",
+     "trim": "#C8322E"
+    },
+    "accessories": [
+     {
+      "item": "earrings",
+      "color": "#E6F4FF"
+     },
+     "microphone"
+    ]
+   }
+  },
+  "d_robe": {
+   "name": "Dieqo (Merano 2009)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "short_curly",
+     "color": "#2A2220"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "build": "stout",
+    "beard": "full",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#F4F0E6",
+     "trim": "#8EC5EA"
+    },
+    "accessories": [
+     {
+      "item": "earrings",
+      "color": "#E6F4FF"
+     }
+    ]
+   }
+  },
+  "d_coach": {
+   "name": "Dieqo (məşqçi 2010)",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "short_curly",
+     "color": "#3A3230"
+    },
+    "nose": "wide",
+    "brows": "bushy",
+    "eye_color": "#3A241A",
+    "shoes": "#17110F",
+    "build": "stout",
+    "beard": "full",
+    "outfit": {
+     "style": "suit",
+     "color": "#8A919C",
+     "trim": "#5A6C8A"
+    },
+    "accessories": [
+     {
+      "item": "earrings",
+      "color": "#E6F4FF"
+     },
+     "watches"
+    ]
+   }
+  },
+  "mother": {
+   "name": "Anam Tota",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "updo",
+     "color": "#2A1C16"
+    },
+    "lips": "#B8484F",
+    "outfit": {
+     "style": "dress",
+     "color": "#4E8A6A",
+     "trim": "#FFFFFF"
+    },
+    "shoes": "#5A3A2A"
+   }
+  },
+  "cirilo": {
+   "name": "Sirilo",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "slick_back",
+     "color": "#2A1C16"
+    },
+    "mustache": true,
+    "shirt": {
+     "color": "#F4F0E6",
+     "trim": "#B8A88A",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#5A4A3A",
+     "style": "trousers"
+    }
+   }
+  },
+  "cornejo": {
+   "name": "Kornexo",
+   "look": {
+    "age": "adult",
+    "skin": "#E0AE86",
+    "hair": {
+     "style": "receding",
+     "color": "#5A4A3A"
+    },
+    "outfit": {
+     "style": "suit",
+     "color": "#3E6A8A",
+     "trim": "#22303E"
+    },
+    "hat": {
+     "style": "cap",
+     "color": "#C8322E"
+    }
+   }
+  },
+  "sister": {
+   "name": "Bacım",
+   "look": {
+    "age": "kid",
+    "skin": "#D9A276",
+    "hair": {
+     "style": "long",
+     "color": "#2A1C16"
+    },
+    "outfit": {
+     "style": "dress",
+     "color": "#D77A94",
+     "trim": "#FFFFFF"
+    },
+    "shoes": "#5A3A2A"
+   }
+  },
+  "menotti": {
+   "name": "Menotti",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B890",
+    "hair": {
+     "style": "long",
+     "color": "#4A3A2E"
+    },
+    "nose": "long",
+    "outfit": {
+     "style": "suit",
+     "color": "#5A4A3E",
+     "trim": "#2E2620"
+    }
+   }
+  },
+  "goiko": {
+   "name": "Qoykoeçea",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B890",
+    "hair": {
+     "style": "short_curly",
+     "color": "#3A2A1E"
+    },
+    "beard": "stubble",
+    "brows": "bushy",
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#17110F",
+     "number": 5,
+     "style": "tshirt",
+     "stripes": "#C8322E"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "bilbao": {
+   "name": "Bilbao oyunçusu",
+   "look": {
+    "age": "adult",
+    "skin": "#E0AE86",
+    "hair": {
+     "style": "side_part",
+     "color": "#2A1C16"
+    },
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#17110F",
+     "number": 8,
+     "style": "tshirt",
+     "stripes": "#C8322E"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "tifosi": {
+   "name": "Neapollu azarkeş",
+   "look": {
+    "age": "adult",
+    "skin": "#DDA67C",
+    "hair": {
+     "style": "short_curly",
+     "color": "#2A1C16"
+    },
+    "mustache": true,
+    "hat": {
+     "style": "cap",
+     "color": "#4FA8DE"
+    },
+    "shirt": {
+     "color": "#4FA8DE",
+     "trim": "#FFFFFF",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#3A4A6A",
+     "style": "trousers"
+    }
+   }
+  },
+  "nonna": {
+   "name": "Neapollu nənə",
+   "look": {
+    "age": "elder",
+    "skin": "#E4B690",
+    "hair": {
+     "style": "updo",
+     "color": "#D8D2C8"
+    },
+    "glasses": "round",
+    "outfit": {
+     "style": "coat_dress",
+     "color": "#3E4A6A",
+     "trim": "#4FA8DE"
+    },
+    "shoes": "#2A2230"
+   }
+  },
+  "ferlaino": {
+   "name": "Ferlaino",
+   "look": {
+    "age": "adult",
+    "skin": "#EBC09A",
+    "hair": {
+     "style": "slick_back",
+     "color": "#5A5250"
+    },
+    "glasses": "square",
+    "outfit": {
+     "style": "suit",
+     "color": "#2E3A56",
+     "trim": "#4FA8DE"
+    }
+   }
+  },
+  "ata": {
+   "name": "Uşağın atası",
+   "look": {
+    "age": "adult",
+    "skin": "#DDA67C",
+    "hair": {
+     "style": "side_part",
+     "color": "#3A2A1E"
+    },
+    "beard": "stubble",
+    "hat": {
+     "style": "flat_cap",
+     "color": "#6A5A48"
+    },
+    "shirt": {
+     "color": "#8A7A5A",
+     "trim": "#5A4A3A",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#4A4038",
+     "style": "trousers"
+    }
+   }
+  },
+  "kitman": {
+   "name": "Komandanın adamı",
+   "look": {
+    "age": "adult",
+    "skin": "#DDA67C",
+    "hair": {
+     "style": "bowl",
+     "color": "#2A1C16"
+    },
+    "mustache": true,
+    "shirt": {
+     "color": "#8EC5EA",
+     "trim": "#FFFFFF",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#22222A",
+     "style": "trousers"
+    }
+   }
+  },
+  "satici": {
+   "name": "Tepito satıcısı",
+   "look": {
+    "age": "adult",
+    "skin": "#C68A5C",
+    "hair": {
+     "style": "slick_back",
+     "color": "#17110F"
+    },
+    "mustache": "drooping",
+    "build": "stout",
+    "hat": {
+     "style": "fedora",
+     "color": "#D9B56A"
+    },
+    "shirt": {
+     "color": "#C8522E",
+     "trim": "#F2C230",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#4A4038",
+     "style": "trousers"
+    }
+   }
+  },
+  "shilton": {
+   "name": "Şilton",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C6A2",
+    "hair": {
+     "style": "curly_bob",
+     "color": "#4A3424"
+    },
+    "accessories": [
+     "gloves"
+    ],
+    "shirt": {
+     "color": "#B9BEC6",
+     "trim": "#22222A",
+     "number": 1,
+     "style": "longsleeve"
+    },
+    "pants": {
+     "color": "#22222A",
+     "style": "shorts"
+    }
+   }
+  },
+  "eng1": {
+   "name": "İngilis 1",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C6A2",
+    "hair": {
+     "style": "side_part",
+     "color": "#8A5A34"
+    },
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#23305E",
+     "number": 4,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "eng2": {
+   "name": "İngilis 2",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C6A2",
+    "hair": {
+     "style": "short_curly",
+     "color": "#C8963E"
+    },
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#23305E",
+     "number": 6,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "eng3": {
+   "name": "İngilis 3",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C6A2",
+    "hair": {
+     "style": "close_crop",
+     "color": "#5A3A24"
+    },
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#23305E",
+     "number": 14,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "referee": {
+   "name": "Hakim",
+   "look": {
+    "age": "adult",
+    "skin": "#C68A5C",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "mustache": true,
+    "shirt": {
+     "color": "#22222A",
+     "trim": "#FFFFFF",
+     "number": null,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#22222A",
+     "style": "shorts"
+    }
+   }
+  },
+  "burru": {
+   "name": "Burruçaqa",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B890",
+    "hair": {
+     "style": "short_curly",
+     "color": "#4A3424"
+    },
+    "shirt": {
+     "color": "#FFFFFF",
+     "trim": "#17110F",
+     "number": 7,
+     "style": "tshirt",
+     "stripes": "#8EC5EA"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "italyan": {
+   "name": "İtaliya oyunçusu",
+   "look": {
+    "age": "adult",
+    "skin": "#E4B690",
+    "hair": {
+     "style": "side_part",
+     "color": "#2A1C16"
+    },
+    "shirt": {
+     "color": "#2F6FC0",
+     "trim": "#FFFFFF",
+     "number": 19,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#FFFFFF",
+     "style": "shorts"
+    }
+   }
+  },
+  "pele": {
+   "name": "Pele",
+   "look": {
+    "age": "adult",
+    "skin": "#6A4028",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "outfit": {
+     "style": "suit",
+     "color": "#5A6A8A",
+     "trim": "#C8322E"
+    }
+   }
+  },
+  "vergi": {
+   "name": "Vergi polisi",
+   "look": {
+    "age": "adult",
+    "skin": "#E4B690",
+    "hair": {
+     "style": "side_part",
+     "color": "#3A2A1E"
+    },
+    "mustache": true,
+    "outfit": {
+     "style": "uniform",
+     "color": "#6A7280",
+     "tie": "#22222A"
+    },
+    "hat": {
+     "style": "military_cap",
+     "color": "#6A7280"
+    }
+   }
+  },
+  "mikkoli": {
+   "name": "Mikkoli",
+   "look": {
+    "age": "adult",
+    "skin": "#DDA67C",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "beard": "stubble",
+    "accessories": [
+     {
+      "item": "earrings",
+      "color": "#E6F4FF"
+     }
+    ],
+    "shirt": {
+     "color": "#E88AA8",
+     "trim": "#17110F",
+     "number": 10,
+     "style": "tshirt"
+    },
+    "pants": {
+     "color": "#17110F",
+     "style": "shorts"
+    }
+   }
+  },
+  "keshis": {
+   "name": "Dieqo kilsəsi",
+   "look": {
+    "age": "adult",
+    "skin": "#E8B890",
+    "hair": {
+     "style": "side_part",
+     "color": "#3A2A1E"
+    },
+    "beard": "full",
+    "outfit": {
+     "style": "robe",
+     "color": "#F4F0E6",
+     "cape": "#8EC5EA"
+    }
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "wiki_en",
+   "title": "Diego Maradona — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+  },
+  {
+   "id": "eng86",
+   "title": "Argentina v England (1986) — Wikiwand",
+   "url": "https://www.wikiwand.com/en/articles/Argentina_v_England_(1986_FIFA_World_Cup)"
+  },
+  {
+   "id": "goal",
+   "title": "Goal: the making of a footballing legend",
+   "url": "https://www.goal.com/en/news/maradona-the-making-of-a-footballing-legend/19c149nylfguo1519g968dfyhh"
+  },
+  {
+   "id": "vice",
+   "title": "Vice: The Nativity",
+   "url": "https://vice.com/en/article/the-nativity-where-diego-maradona-comes-from"
+  },
+  {
+   "id": "vice2",
+   "title": "Vice: How Naples fell in love with Maradona",
+   "url": "https://www.vice.com/en/article/our-darling-our-diego-how-naples-fell-in-love-with-maradona/"
+  },
+  {
+   "id": "indep",
+   "title": "El Independiente: los orígenes",
+   "url": "https://www.elindependiente.com/deportes/2020/11/28/maradona-los-origenes-cuando-era-un-nino-inocente-y-pobre-en-villa-fiorito/"
+  },
+  {
+   "id": "trivela",
+   "title": "Trivela: infância",
+   "url": "https://trivela.com.br/america-do-sul/argentina/como-a-infancia-do-menino-craque-de-villa-fiorito-moldou-o-talento-e-a-personalidade-do-genio-maradona/"
+  },
+  {
+   "id": "capital",
+   "title": "La Capital: jugó en el barro",
+   "url": "https://www.lacapital.com.ar/ovacion/el-dia-que-diego-maradona-se-rebelo-y-jugo-el-barro-ayudar-un-bebe-n10124290.html/amp"
+  },
+  {
+   "id": "bigissue",
+   "title": "Big Issue: charity match in a potato field",
+   "url": "https://www.bigissue.com/latest/watch-maradona-play-a-charity-match-in-a-potato-field-for-a-sick-child"
+  },
+  {
+   "id": "tepito",
+   "title": "Goal: Tepito jerseys",
+   "url": "https://www.goal.com/en/lists/icons-tepito-azteca-argentina-1986-world-cup-jerseys/blt4fd3878976683887"
+  },
+  {
+   "id": "malay",
+   "title": "Malay Mail: Hand of God shirt of Tepito",
+   "url": "https://www.malaymail.com/amp/news/life/2026/06/25/hand-of-god-shirt-of-tepito-did-maradonas-most-famous-jersey-really-come-from-a-mexico-city-market/225001"
+  },
+  {
+   "id": "npr",
+   "title": "NPR: shirt fetches $9.3M",
+   "url": "https://www.npr.org/2022/05/04/1096725190/maradona-hand-of-god-world-cup-shirt-auction"
+  },
+  {
+   "id": "espn",
+   "title": "ESPN: Diego in our hearts",
+   "url": "https://www.espn.co.uk/football/story/_/id/37424009/diego-maradona-naples-1990-world-cup-italy"
+  },
+  {
+   "id": "irish",
+   "title": "Irish Times: Italian police seize earrings",
+   "url": "https://www.irishtimes.com/news/italian-police-seize-maradona-earrings-1.846531"
+  },
+  {
+   "id": "fft",
+   "title": "FourFourTwo: Miccoli bought earring",
+   "url": "https://fourfourtwo.com/news/palermo-forward-miccoli-bought-maradona-earring"
+  },
+  {
+   "id": "church",
+   "title": "Iglesia Maradoniana — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iglesia_Maradoniana"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 22 June 1986 Maradona scored the 'Hand of God' goal and, four minutes later, the 'Goal of the Century' against England",
+   "sources": [
+    "eng86"
+   ],
+   "scenes": [
+    "s01_open",
+    "s02_ball",
+    "s03_hand",
+    "s04_four",
+    "s05_both"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Peter Shilton was 8 inches (20 cm) taller than Maradona",
+   "sources": [
+    "eng86"
+   ],
+   "scenes": [
+    "s01_open",
+    "s02_ball",
+    "s03_hand",
+    "s04_four",
+    "s05_both"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Born 30 October 1960 in Lanus, Buenos Aires Province, to a poor family",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s06_born",
+    "s07_girls"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Legend: eleven girls had been born that day and staff shouted 'Gol'",
+   "sources": [
+    "goal"
+   ],
+   "scenes": [
+    "s06_born",
+    "s07_girls"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "First son after four sisters; the family lived in three rooms with no running water",
+   "sources": [
+    "goal"
+   ],
+   "scenes": [
+    "s08_home"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "As a toddler he fell into a cesspit; uncle Cirilo told him to keep his head above it",
+   "sources": [
+    "vice"
+   ],
+   "scenes": [
+    "s09_pit",
+    "s10_cirilo",
+    "s11_advice"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Cousin Beto Zarate gave him his first ball at three; he slept hugging it; he dribbled oranges and paper balls on errands",
+   "sources": [
+    "indep"
+   ],
+   "scenes": [
+    "s12_ball",
+    "s13_orange"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "At eight he took two buses to the trial; Francis Cornejo doubted his age",
+   "sources": [
+    "goal"
+   ],
+   "scenes": [
+    "s14_trial",
+    "s15_doubt",
+    "s16_paper"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "His mother showed the birth certificate",
+   "sources": [
+    "trivela"
+   ],
+   "scenes": [
+    "s14_trial",
+    "s15_doubt",
+    "s16_paper"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The Cebollitas went over 130 games unbeaten (136 or 141 by source); he juggled at half-time",
+   "sources": [
+    "trivela"
+   ],
+   "scenes": [
+    "s17_onions",
+    "s18_half",
+    "s19_caradona"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Clarin misspelt his name as Caradona",
+   "sources": [
+    "goal"
+   ],
+   "scenes": [
+    "s17_onions",
+    "s18_half",
+    "s19_caradona"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Debut for Argentinos Juniors on 20 October 1976, ten days before turning 16, shirt 16; early nutmeg on Cabrera",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s20_debut",
+    "s21_nutmeg"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "Menotti left him out of the 1978 World Cup squad as too young; he won the 1979 World Youth Championship in Japan",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s22_menotti",
+    "s23_without"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "Won the 1981 league with Boca; joined Barcelona in 1982 for a world-record fee",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s24_boca",
+    "s25_ankle"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "Goikoetxea broke his ankle in 1983; about 60 people were injured in the 1984 Copa del Rey final brawl before King Juan Carlos",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s24_boca",
+    "s25_ankle"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "Second world-record fee; presented to 75,000 fans at San Paolo on 5 July 1984",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s25b_naples",
+    "s25c_crowd"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "In March 1985 he played a charity match in Acerra for a sick boy despite Ferlaino's objection over insurance and scored twice in a 4-0 win",
+   "sources": [
+    "capital"
+   ],
+   "scenes": [
+    "s26_father",
+    "s27_ferlaino",
+    "s28_went",
+    "s29_park",
+    "s30_mud",
+    "s31_money"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "Warm-up in a car park, pitch called a potato field, he reportedly paid the insurance clause himself",
+   "sources": [
+    "bigissue"
+   ],
+   "scenes": [
+    "s26_father",
+    "s27_ferlaino",
+    "s28_went",
+    "s29_park",
+    "s30_mud",
+    "s31_money"
+   ]
+  },
+  {
+   "id": "c19",
+   "text": "Argentina's blue shirts for the England match were reportedly bought in Tepito market, with badges sewn on overnight",
+   "sources": [
+    "tepito"
+   ],
+   "scenes": [
+    "s32_captain",
+    "s33_war",
+    "s34_hot",
+    "s35_tepito",
+    "s36_light",
+    "s37_sew",
+    "s38_quarter"
+   ]
+  },
+  {
+   "id": "c20",
+   "text": "American football numbers were ironed on",
+   "sources": [
+    "malay"
+   ],
+   "scenes": [
+    "s32_captain",
+    "s33_war",
+    "s34_hot",
+    "s35_tepito",
+    "s36_light",
+    "s37_sew",
+    "s38_quarter"
+   ]
+  },
+  {
+   "id": "c21",
+   "text": "Britain and Argentina fought the Falklands War in 1982",
+   "sources": [
+    "eng86"
+   ],
+   "scenes": [
+    "s32_captain",
+    "s33_war",
+    "s34_hot",
+    "s35_tepito",
+    "s36_light",
+    "s37_sew",
+    "s38_quarter"
+   ]
+  },
+  {
+   "id": "c22",
+   "text": "Hand of God goal after 51 minutes; 'a little with the head of Maradona and a little with the hand of God'; he urged team-mates to embrace him",
+   "sources": [
+    "eng86"
+   ],
+   "scenes": [
+    "s39_51",
+    "s40_goal",
+    "s41_hug",
+    "s42_god"
+   ]
+  },
+  {
+   "id": "c23",
+   "text": "60 yards in about 10 seconds; voted Goal of the Century in 2002",
+   "sources": [
+    "eng86"
+   ],
+   "scenes": [
+    "s43_run",
+    "s44_beat",
+    "s45_net",
+    "s46_price"
+   ]
+  },
+  {
+   "id": "c24",
+   "text": "The shirt sold for $9.28 million in 2022",
+   "sources": [
+    "npr"
+   ],
+   "scenes": [
+    "s43_run",
+    "s44_beat",
+    "s45_net",
+    "s46_price"
+   ]
+  },
+  {
+   "id": "c25",
+   "text": "Argentina beat West Germany 3-2; Maradona set up Burruchaga's winner in the 84th minute",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s47_final",
+    "s48_cup"
+   ]
+  },
+  {
+   "id": "c26",
+   "text": "Napoli won their first Serie A title in 1986-87",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s49_scudetto",
+    "s50_grave",
+    "s51_names"
+   ]
+  },
+  {
+   "id": "c27",
+   "text": "Graveyard graffiti 'You don't know what you're missing'; reports that a quarter of boys were named Diego",
+   "sources": [
+    "vice2"
+   ],
+   "scenes": [
+    "s49_scudetto",
+    "s50_grave",
+    "s51_names"
+   ]
+  },
+  {
+   "id": "c28",
+   "text": "Argentina beat Italy on penalties in Naples; banner 'Diego in our hearts, Italy in our songs'",
+   "sources": [
+    "espn"
+   ],
+   "scenes": [
+    "s52_semi",
+    "s53_banner",
+    "s54_pens"
+   ]
+  },
+  {
+   "id": "c29",
+   "text": "15-month ban in 1991 after a cocaine test; expelled from the 1994 World Cup after an ephedrine test",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s55_ban",
+    "s56_94"
+   ]
+  },
+  {
+   "id": "c30",
+   "text": "Internet vote 53.6% vs Pele's 18.53%; FIFA gave two awards",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s57_vote",
+    "s58_two",
+    "s59_tv"
+   ]
+  },
+  {
+   "id": "c31",
+   "text": "Weighed up to 130 kg, had gastric bypass in 2005; Pele was first guest on La Noche del 10",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s57_vote",
+    "s58_two",
+    "s59_tv"
+   ]
+  },
+  {
+   "id": "c32",
+   "text": "Italy claimed 37 million euros in tax in 2009; cleared posthumously in January 2024",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s60_debt",
+    "s61_clinic",
+    "s62_ear",
+    "s63_auction",
+    "s64_knows",
+    "s65_left",
+    "s66_cleared"
+   ]
+  },
+  {
+   "id": "c33",
+   "text": "Italian police seized his earrings at a clinic in 2009",
+   "sources": [
+    "irish"
+   ],
+   "scenes": [
+    "s60_debt",
+    "s61_clinic",
+    "s62_ear",
+    "s63_auction",
+    "s64_knows",
+    "s65_left",
+    "s66_cleared"
+   ]
+  },
+  {
+   "id": "c34",
+   "text": "Palermo forward Fabrizio Miccoli bought it for 25,000 euros and said 'He knows that I have it'",
+   "sources": [
+    "fft"
+   ],
+   "scenes": [
+    "s60_debt",
+    "s61_clinic",
+    "s62_ear",
+    "s63_auction",
+    "s64_knows",
+    "s65_left",
+    "s66_cleared"
+   ]
+  },
+  {
+   "id": "c35",
+   "text": "Iglesia Maradoniana founded in Rosario in 1998; years are counted from his birth; tenth commandment: name your first son Diego",
+   "sources": [
+    "church"
+   ],
+   "scenes": [
+    "s67_church",
+    "s68_year"
+   ]
+  },
+  {
+   "id": "c36",
+   "text": "Coached Argentina at the 2010 World Cup, lost 4-0 to Germany",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s69_coach"
+   ]
+  },
+  {
+   "id": "c37",
+   "text": "Died 25 November 2020 of cardiac arrest aged 60; Napoli's stadium renamed on 4 December 2020",
+   "sources": [
+    "wiki_en"
+   ],
+   "scenes": [
+    "s70_death",
+    "s71_stadium",
+    "s72_close",
+    "s73_end"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01_open",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Dieqo Maradona. 1986-cı il, Mexiko. İngiltərə ilə oynayırıq."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MARADONA"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1986",
+     "style": "year",
+     "x": 1450,
+     "y": 260,
+     "visible": false
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MEXİKO",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1986-cı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Mexiko"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "İngiltərə"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Əl"
+  },
+  {
+   "id": "s02_ball",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Top havadadır. Qapıçı məndən iyirmi santimetr hündürdür. Başım çatmır!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "scale": 0.88
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "shilton",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "scale": 1.08
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 975,
+     "y": 330,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "+20 SM",
+     "style": "fact",
+     "x": 1550,
+     "y": 250,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "Top"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "iyirmi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "hündürdür"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "d",
+     "at": {
+      "word": "çatmır"
+     },
+     "params": {
+      "height": 110
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "çatmır"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_hand",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "10"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Amma əlim çatır!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1190,
+     "y": 330,
+     "visible": true,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏLİM ÇATIR!",
+     "style": "headline",
+     "x": 470,
+     "y": 250,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "d",
+     "at": {
+      "word": "əlim"
+     },
+     "params": {
+      "height": 80
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "çatır"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "çatır"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "çatır"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04_four",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dörd dəqiqə sonra isə futbol tarixinin ən gözəl qolunu vurdum."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1200,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏSRİN QOLU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "time": "start"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "gözəl"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "gözəl"
+     },
+     "params": {
+      "x": 1780,
+      "y": 620,
+      "duration": 0.5
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "qolunu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "vurdum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_both",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir oyunda həm fırıldaqçı oldum, həm də dahi. Qulaq asın, hamısını danışıram."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "l",
+     "kind": "text",
+     "text": "FIRILDAQÇI",
+     "style": "label",
+     "x": 420,
+     "y": 400,
+     "visible": false
+    },
+    {
+     "id": "r",
+     "kind": "text",
+     "text": "DAHİ",
+     "style": "label",
+     "x": 1500,
+     "y": 400,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "fırıldaqçı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "dahi"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "dahi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "danışıram"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s06_born",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "60"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1960-cı il. Buenos-Ayresin yaxınlığında, kasıb ailədə doğuldum."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "30 OKTYABR",
+     "style": "fact",
+     "x": 560,
+     "y": 300,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Buenos-Ayresin"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "doğuldum"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Uşaqlıq"
+  },
+  {
+   "id": "s07_girls",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "11"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Deyirlər, həmin gün xəstəxanada on bir qız doğulmuşdu. On ikinci mən gəldim. İşçilər qışqırdı: Qooool!"
+   },
+   "elements": [
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "sister",
+     "x": 520,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 1320,
+     "y": 985,
+     "visible": false,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QOOOOL!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "qız"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "ikinci"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Qooool"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Qooool"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "Qooool"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_home",
+   "background": {
+    "type": "home_interior"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dörd bacıdan sonra evin ilk oğlanı mən idim. Üç otağa hamımız sığışırdıq. Su da yox idi."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "mother",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANAM"
+     }
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "sister",
+     "x": 860,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "3 OTAQ, 0 SU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "oğlanı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Üç"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09_pit",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir axşam, qaranlıqda, çuxura düşdüm. Adi çuxur yox ha! Tualet quyusu!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "TUALET QUYUSU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "move_to",
+     "target": "d",
+     "at": {
+      "word": "düşdüm"
+     },
+     "params": {
+      "x": 960,
+      "y": 1210,
+      "duration": 0.35
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "düşdüm"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "düşdüm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Tualet"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10_cirilo",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sirilo əmi qışqırır: Dieqito, başını yuxarıda saxla!"
+   },
+   "elements": [
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "cirilo",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "SİRİLO"
+     }
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "right"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "qışqırır"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "Dieqito"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "yuxarıda"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11_advice",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Çıxartdı məni. Bilirsiniz, bu, ömrümdə eşitdiyim ən yaxşı məsləhət oldu."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BAŞINI YUXARIDA SAXLA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "məsləhət"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "yaxşı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "oldu"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12_ball",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Üç yaşım tamam olanda qohumum Beto mənə top bağışladı. Bütün gecəni qucaqlayıb yatdım."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "football",
+     "x": 1200,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "İLK TOP",
+     "style": "fact",
+     "x": 1450,
+     "y": 320,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "top"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "top"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "qucaqlayıb"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "qucaqlayıb"
+     },
+     "params": {
+      "x": 950,
+      "y": 900,
+      "duration": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13_orange",
+   "background": {
+    "type": "street",
+    "params": {
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Anam məni dükana göndərirdi. Yolda portağalla da, kağız yumağı ilə də çalım atırdım."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 800,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "sockball",
+     "x": 1060,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "PORTAĞAL = TOP",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "portağalla"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "portağalla"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "çalım"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "b",
+     "at": {
+      "word": "çalım"
+     },
+     "params": {
+      "height": 260
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14_trial",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "crowd": false
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Səkkiz yaşımda iki avtobus dəyişib sınağa getdim. Məşqçi Kornexo mənə baxdı, baxdı..."
+   },
+   "elements": [
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "cornejo",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "KORNEXO"
+     }
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "8 YAŞ",
+     "style": "fact",
+     "x": 420,
+     "y": 260,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Səkkiz"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "sınağa"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "baxdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15_doubt",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dedi: bu uşaq səkkiz yaşında ola bilməz! Sənədini gətirin!"
+   },
+   "elements": [
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "cornejo",
+     "x": 960,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SƏNƏDİNİ GƏTİRİN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "bilməz"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "Sənədini"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Sənədini"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Sənədini"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16_paper",
+   "background": {
+    "type": "home_interior"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Anam doğum şəhadətnaməsini çıxartdı. Hə, səkkizdir!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "mother",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANAM"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "cornejo",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 960,
+     "y": 700,
+     "visible": false,
+     "scale": 0.8
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "şəhadətnaməsini"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çıxartdı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "səkkizdir"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "səkkizdir"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17_onions",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "0"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Komandamızın adı Sebolyitas idi. Yəni Soğancıqlar! Yüz otuzdan çox oyun uduzmadıq."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_ceb",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SOĞANCIQLAR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "130+ OYUN",
+     "style": "fact",
+     "x": 560,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Soğancıqlar"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Soğancıqlar"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Yüz"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "uduzmadıq"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18_half",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Böyüklərin oyununda, fasilədə, topla oynadıb tamaşaçını əyləndirirdim."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_ceb",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1130,
+     "y": 560,
+     "visible": false,
+     "scale": 1.0
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "topla"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "b",
+     "at": {
+      "word": "oynadıb"
+     },
+     "params": {
+      "height": 200
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "oynadıb"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "b",
+     "at": {
+      "word": "əyləndirirdim"
+     },
+     "params": {
+      "height": 240
+     }
+    }
+   ]
+  },
+  {
+   "id": "s19_caradona",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qəzet də haqqımda yazdı. Amma adımı səhv yazdılar: Karadona!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_ceb",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 620,
+     "y": 850,
+     "visible": false,
+     "scale": 1.5
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "«KARADONA»",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "Qəzet"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Karadona"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Karadona"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s20_debut",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1976-cı il. On altı yaşıma on gün qalıb. Məni böyüklərin oyununa buraxdılar."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_16",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "15 YAŞ"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1976",
+     "style": "year",
+     "x": 1500,
+     "y": 250,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1976-cı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "gün"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "buraxdılar"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ],
+   "chapter": "Yüksəliş"
+  },
+  {
+   "id": "s21_nutmeg",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İlk dəqiqələrdə topu rəqibin ayaqlarının arasından keçirdim. Salam, mən gəldim!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_16",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "eng3",
+     "x": 1150,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 820,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SALAM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "time": "start"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "arasından"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "arasından"
+     },
+     "params": {
+      "x": 1600,
+      "y": 1000,
+      "duration": 0.6
+     }
+    },
+    {
+     "do": "expression",
+     "target": "r",
+     "at": {
+      "word": "keçirdim"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Salam"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "Salam"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22_menotti",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "78"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1978-ci il. Dünya çempionatı bizim ölkədədir. Məşqçi Menotti dedi: yaşın azdır, evdə qal."
+   },
+   "elements": [
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "menotti",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "MENOTTİ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "EVDƏ QAL!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "dedi"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "evdə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "qal"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23_without",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Argentina çempion oldu. Mənsiz! Onda bir il sonra gənclərlə Yaponiyaya getdim, özüm çempion oldum."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_16",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "trophy",
+     "x": 1250,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MƏNSİZ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Mənsiz"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Mənsiz"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "Yaponiyaya"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "özüm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "özüm"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24_boca",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bokada çempion oldum. Sonra Barselona məni dünya rekordu qiymətinə aldı."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -95,
+       -62,
+       40,
+       62
+      ],
+      "focus": [
+       "ARG",
+       "ESP"
+      ],
+      "title": "BOKA → BARSELONA"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "DÜNYA REKORDU",
+     "style": "fact",
+     "x": 1400,
+     "y": 880,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Bokada"
+     },
+     "params": {
+      "pin": "bue",
+      "lon": -58.38,
+      "lat": -34.6,
+      "label": "Buenos-Ayres"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Barselona"
+     },
+     "params": {
+      "pin": "bar",
+      "lon": 2.17,
+      "lat": 41.39,
+      "label": "Barselona"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "Barselona"
+     },
+     "params": {
+      "from": "bue",
+      "to": "bar",
+      "duration": 1.3,
+      "icon": "none"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "rekordu"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25_ankle",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Orada Qoykoeçea ayağımı sındırdı. Kubok finalında isə kralın gözü qabağında elə dava saldıq ki, altmış nəfər yaralandı. Getmək vaxtı idi!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_barca",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "goiko",
+     "x": 1150,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "bilbao",
+     "x": 1500,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "60 YARALI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "sındırdı"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "sındırdı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "b",
+     "at": {
+      "word": "kralın"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "dava"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "dava"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "dava"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "altmış"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "vaxtı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25b_naples",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Neapola getdim. Yenə dünya rekordu!"
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -2,
+       35,
+       20,
+       46
+      ],
+      "focus": [
+       "ITA",
+       "ESP"
+      ],
+      "title": "BARSELONA → NEAPOL"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pin": "bar",
+      "lon": 2.17,
+      "lat": 41.39,
+      "label": "Barselona"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "Neapola"
+     },
+     "params": {
+      "pin": "nap",
+      "lon": 14.27,
+      "lat": 40.85,
+      "label": "Neapol"
+     }
+    },
+    {
+     "do": "map_route",
+     "target": "map",
+     "at": {
+      "word": "getdim"
+     },
+     "params": {
+      "from": "bar",
+      "to": "nap",
+      "duration": 1.3,
+      "icon": "none"
+     }
+    }
+   ],
+   "chapter": "Neapol"
+  },
+  {
+   "id": "s25c_crowd",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1984-cü il, 5 iyul. Stadiona yetmiş beş min adam yığışıb. Oyuna yox ha! Sadəcə mənə baxmağa!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "tifosi",
+     "x": 330,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "n",
+     "kind": "character",
+     "ref": "nonna",
+     "x": 1600,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "75 000 ADAM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yetmiş"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "t",
+     "at": {
+      "word": "yığışıb"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "n",
+     "at": {
+      "word": "yığışıb"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Oyuna"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "baxmağa"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26_father",
+   "background": {
+    "type": "street",
+    "params": {
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1985-ci il, Neapol. Bir ata yanımıza gəldi. Oğluna Fransada əməliyyat lazım idi, pulu isə yox idi."
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ata",
+     "x": 850,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "1985",
+     "style": "year",
+     "x": 380,
+     "y": 230,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "1985-ci"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "Oğluna"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s27_ferlaino",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dedim, xeyriyyə oyunu keçirək. Prezidentimiz Ferlayno qışqırdı: olmaz! Ayağın sınsa, sığorta bir qəpik də verməyəcək!"
+   },
+   "elements": [
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "ferlaino",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "PREZİDENT"
+     }
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "OLMAZ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "xeyriyyə"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "olmaz"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "olmaz"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "olmaz"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "sınsa"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s28_went",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "10"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qulaq asmadım. Deyirlər, sığortanın pulunu da öz cibimdən verdim."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "coin",
+     "x": 560,
+     "y": 760,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ÖZ CİBİMDƏN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "asmadım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "pulunu"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "cibimdən"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s29_park",
+   "background": {
+    "type": "street",
+    "params": {
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Getdik Açerraya, Neapolun yanında balaca şəhərə. Qış, soyuq! Harada isindik? Maşın dayanacağında!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1080,
+     "y": 600,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MAŞIN DAYANACAĞI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "isindik"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "b",
+     "at": {
+      "word": "isindik"
+     },
+     "params": {
+      "height": 180
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Maşın"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "dayanacağında"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30_mud",
+   "background": {
+    "type": "street",
+    "params": {
+     "road": "dirt"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Meydan da meydan deyil, palçıqdır! Kartof tarlası! Dünyanın ən bahalı futbolçusu palçığın içində iki qol vurdu."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1080,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "KARTOF TARLASI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "2 QOL",
+     "style": "fact",
+     "x": 1500,
+     "y": 360,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "palçıqdır"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Kartof"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "futbolçusu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "qol"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "qol"
+     },
+     "params": {
+      "x": 1750,
+      "y": 700,
+      "duration": 0.5
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "qol"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s31_money",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dörd-sıfır udduq, pulu da yığdıq. Hamısı uşağın əməliyyatı üçün! Çox kubok qaldırmışam, amma bu oyunla ayrıca fəxr edirəm."
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ata",
+     "x": 620,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "UŞAQ ÜÇÜN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "uşağın"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "uşağın"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "uşağın"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "fəxr"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "edirəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s32_captain",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "86"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Gəldik 1986-ya. Dünya çempionatı, Mexiko. Kapitan mənəm!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_arg",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "KAPİTAN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Kapitan"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "mənəm"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "mənəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "1986"
+  },
+  {
+   "id": "s33_war",
+   "background": {
+    "type": "map"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dörddəbir final, İngiltərə. Dörd il əvvəl ölkələrimiz müharibə etmişdi. Yəni bu, adi oyun deyildi."
+   },
+   "elements": [
+    {
+     "id": "map",
+     "kind": "map",
+     "params": {
+      "bbox": [
+       -75,
+       -56,
+       10,
+       60
+      ],
+      "focus": [
+       "ARG",
+       "GBR"
+      ],
+      "title": "ARGENTİNA – İNGİLTƏRƏ"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "1982: MÜHARİBƏ",
+     "style": "fact",
+     "x": 1400,
+     "y": 880,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "İngiltərə"
+     },
+     "params": {
+      "pin": "lon",
+      "lon": -0.12,
+      "lat": 51.5,
+      "label": "London"
+     }
+    },
+    {
+     "do": "map_pin",
+     "target": "map",
+     "at": {
+      "word": "ölkələrimiz"
+     },
+     "params": {
+      "pin": "bue",
+      "lon": -58.38,
+      "lat": -34.6,
+      "label": "Buenos-Ayres"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "müharibə"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s34_hot",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mexiko, İngiltərə ilə oyuna az qalıb. Günorta, dəhşət isti! Köynəyimiz isə qalın pambıqdır."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MARADONA"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "DƏHŞƏT İSTİ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "dəhşət"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "isti"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "pambıqdır"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "pambıqdır"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s35_tepito",
+   "background": {
+    "type": "street",
+    "params": {
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Neylədik? Adam göndərdik Tepito bazarına. Saxta malları ilə məşhur olan bazara!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "kitman",
+     "x": 600,
+     "y": 985,
+     "visible": false
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "satici",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "TEPİTO"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BAZARA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "enter",
+     "target": "k",
+     "at": {
+      "word": "göndərdik"
+     },
+     "params": {
+      "from": "left"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "bazarına"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "Saxta"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "s",
+     "at": {
+      "word": "məşhur"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s36_light",
+   "background": {
+    "type": "street",
+    "params": {
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Nazik, göy köynək tapdılar. Əla!"
+   },
+   "elements": [
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "satici",
+     "x": 1400,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "j",
+     "kind": "prop",
+     "ref": "jersey",
+     "x": 820,
+     "y": 900,
+     "visible": false,
+     "scale": 1.6
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "j",
+     "at": {
+      "word": "köynək"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "tapdılar"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "s",
+     "at": {
+      "word": "Əla"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s37_sew",
+   "background": {
+    "type": "home_interior",
+    "params": {
+     "mood": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Gecə əl ilə nişan tikdilər. Üstünə də Amerika futbolunun parıltılı nömrələrini ütülədilər!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "kitman",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "j",
+     "kind": "prop",
+     "ref": "jersey",
+     "x": 700,
+     "y": 950,
+     "visible": true,
+     "scale": 1.5
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "PARILTILI 10",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "tikdilər"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "parıltılı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "ütülədilər"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s38_quarter",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dünya çempionatının dörddəbir finalına bazar köynəyində çıxdıq!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BAZAR KÖYNƏYİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "bazar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "çıxdıq"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "çıxdıq"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s39_51",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Əlli birinci dəqiqə. Top havadadır, qapıçı Şilton çıxır..."
+   },
+   "elements": [
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "shilton",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "ŞİLTON"
+     },
+     "scale": 1.08
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "scale": 0.88
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 975,
+     "y": 330,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "y",
+     "kind": "text",
+     "text": "51'",
+     "style": "year",
+     "x": 300,
+     "y": 260,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "y",
+     "at": {
+      "word": "Əlli"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "Top"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "g",
+     "at": {
+      "word": "çıxır"
+     },
+     "params": {
+      "x": 1150,
+      "y": 985,
+      "duration": 0.5
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "çıxır"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s40_goal",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "51"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən də tullanıram. Əl! Qol!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1190,
+     "y": 330,
+     "visible": true,
+     "scale": 1.0
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏL! QOL!",
+     "style": "headline",
+     "x": 450,
+     "y": 250,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "d",
+     "at": {
+      "word": "tullanıram"
+     },
+     "params": {
+      "height": 100
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Əl"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Əl"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "Qol"
+     },
+     "params": {
+      "x": 1800,
+      "y": 500,
+      "duration": 0.35
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Qol"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s41_hug",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bizimkilər donub qaldı. Dedim: gəlin məni qucaqlayın, yoxsa hakim qolu saymaz!"
+   },
+   "elements": [
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "burru",
+     "x": 520,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "referee",
+     "x": 1500,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "HAKİM"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "t",
+     "at": {
+      "word": "donub"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "gəlin"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "t",
+     "at": {
+      "word": "qucaqlayın"
+     },
+     "params": {
+      "x": 760,
+      "y": 985,
+      "duration": 0.5
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "hakim"
+     },
+     "params": {
+      "pose": "point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s42_god",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra jurnalistlərə dedim: bir az Maradonanın başı idi, bir az da Allahın əli."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ALLAHIN ƏLİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "dedim"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Allahın"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "əli"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "əli"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s43_run",
+   "background": {
+    "type": "pitch_topdown"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dörd dəqiqə sonra topu öz yarımızda aldım. Altmış metr qaçdım, cəmi on saniyəyə."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 400,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "scale": 0.8
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 600,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.7
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "60 METR, 10 SANİYƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "topu"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Altmış"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "d",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "x": 1300,
+      "y": 985,
+      "duration": 1.2
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "x": 1500,
+      "y": 1000,
+      "duration": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "s44_beat",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir ingilis... ikincisi... üçüncüsü... biri də geri qayıdıb, onu da keçdim!"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "kind": "character",
+     "ref": "eng1",
+     "x": 1050,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "scale": 0.9
+    },
+    {
+     "id": "e2",
+     "kind": "character",
+     "ref": "eng2",
+     "x": 1370,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "scale": 0.9
+    },
+    {
+     "id": "e3",
+     "kind": "character",
+     "ref": "eng3",
+     "x": 1680,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "scale": 0.9
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "scale": 0.88
+    }
+   ],
+   "actions": [
+    {
+     "do": "exit",
+     "target": "e1",
+     "at": {
+      "word": "Bir"
+     },
+     "params": {
+      "to": "bottom"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "e2",
+     "at": {
+      "word": "ikincisi"
+     },
+     "params": {
+      "to": "bottom"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "e3",
+     "at": {
+      "word": "üçüncüsü"
+     },
+     "params": {
+      "to": "bottom"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "d",
+     "at": {
+      "word": "qayıdıb"
+     },
+     "params": {
+      "x": 1300,
+      "y": 985,
+      "duration": 0.8
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "keçdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s45_net",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qapıçı da yerdə. Qol! Sonra azarkeşlər bunu Əsrin qolu seçdilər."
+   },
+   "elements": [
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "shilton",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "ƏSRİN QOLU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "move_to",
+     "target": "g",
+     "at": {
+      "word": "yerdə"
+     },
+     "params": {
+      "x": 1350,
+      "y": 1350,
+      "duration": 0.4
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Qol"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "Qol"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Qol"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Əsrin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s46_price",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "9"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Yadınızdadır o bazar köynəyi? 2022-ci ildə hərracda doqquz milyon dollardan baha satıldı!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "j",
+     "kind": "prop",
+     "ref": "jersey",
+     "x": 620,
+     "y": 960,
+     "visible": false,
+     "scale": 1.7
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "9 000 000 $+",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "j",
+     "at": {
+      "word": "köynəyi"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "doqquz"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "doqquz"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "satıldı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s47_final",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Finalda almanlarla hesab iki-iki idi. Bir pas verdim, Burruçaqa vurdu. Üç-iki!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_arg",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "burru",
+     "x": 1300,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "sb",
+     "kind": "scoreboard",
+     "x": 960,
+     "y": 150,
+     "visible": true,
+     "params": {
+      "left": "ARG",
+      "right": "ALM",
+      "score": [
+       2,
+       2
+      ],
+      "label": "FİNAL 1986"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "pas"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "vurdu"
+     },
+     "params": {
+      "pose": "kick"
+     }
+    },
+    {
+     "do": "score_set",
+     "target": "sb",
+     "at": {
+      "word": "Üç-iki"
+     },
+     "params": {
+      "score": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "Üç-iki"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "Üç-iki"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s48_cup",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Dünya çempionuyuq! Quyuya düşən uşaq dünyanın zirvəsində!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_arg",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "trophy",
+     "x": 620,
+     "y": 960,
+     "visible": false,
+     "scale": 1.6
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "DÜNYA ÇEMPİONU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Dünya"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "çempionuyuq"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "zirvəsində"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "zirvəsində"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s49_scudetto",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1987-ci ildə Napolini tarixində ilk dəfə İtaliya çempionu etdik. Şəhər dəli oldu!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "tifosi",
+     "x": 400,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "n",
+     "kind": "character",
+     "ref": "nonna",
+     "x": 1550,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "İLK DƏFƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "ilk"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "etdik"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "t",
+     "at": {
+      "word": "dəli"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "jump",
+     "target": "n",
+     "at": {
+      "word": "dəli"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "pose",
+     "target": "t",
+     "at": {
+      "word": "dəli"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "n",
+     "at": {
+      "word": "dəli"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ],
+   "chapter": "Neapol kralı"
+  },
+  {
+   "id": "s50_grave",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening",
+     "road": "paved"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Qəbiristanlığın divarına yazdılar: nə itirdiyinizi bilmirsiniz!"
+   },
+   "elements": [
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "tifosi",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "q",
+     "kind": "text",
+     "text": "«NƏ İTİRDİYİNİZİ BİLMİRSİNİZ!»",
+     "style": "question",
+     "x": 960,
+     "y": 130,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "t",
+     "at": {
+      "word": "yazdılar"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "q",
+     "at": {
+      "word": "nə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "t",
+     "at": {
+      "word": "bilmirsiniz"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s51_names",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Deyirlər, o vaxt Neapolda doğulan hər dörd oğlandan birinin adını Dieqo qoyurdular."
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "d_kid",
+     "x": 380,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "eng1",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "scale": 0.62
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "tifosi",
+     "x": 1140,
+     "y": 985,
+     "visible": true,
+     "scale": 0.62
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "burru",
+     "x": 1520,
+     "y": 985,
+     "visible": true,
+     "scale": 0.62
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HƏR 4-CÜ: DİEQO",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "dörd"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "Dieqo"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "Dieqo"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s52_semi",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1990-cı il. Yarımfinal, Argentina–İtaliya. Harada? Neapolda, mənim evimdə!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_arg",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "italyan",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MƏNİM EVİMDƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "i",
+     "at": {
+      "word": "İtaliya"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Neapolda"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "evimdə"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "evimdə"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s53_banner",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Azarkeşlər plakat asdılar: Dieqo ürəyimizdə, İtaliya mahnılarımızda."
+   },
+   "elements": [
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "tifosi",
+     "x": 560,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "n",
+     "kind": "character",
+     "ref": "nonna",
+     "x": 1360,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "q",
+     "kind": "text",
+     "text": "DİEQO ÜRƏYİMİZDƏ",
+     "style": "question",
+     "x": 960,
+     "y": 130,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "q",
+     "at": {
+      "word": "Dieqo"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "t",
+     "at": {
+      "word": "ürəyimizdə"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "n",
+     "at": {
+      "word": "mahnılarımızda"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s54_pens",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Penaltilərdə uddum. İtaliya bunu mənə heç vaxt bağışlamadı."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_arg",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "italyan",
+     "x": 1350,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "i",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "bağışlamadı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s55_ban",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Sonra ən ağır rəqibim çıxdı: narkotik. 1991-ci ildə məni on beş ay futboldan uzaqlaşdırdılar."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_napoli",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "15 AY CƏZA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "ağır"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "beş"
+     }
+    }
+   ],
+   "chapter": "Yıxılış"
+  },
+  {
+   "id": "s56_94",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "1994-cü il çempionatından da qovuldum. Bu oyunu uduzdum, düz sözümdür."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_94",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "1994"
+     }
+    }
+   ],
+   "actions": [
+    {
+     "do": "exit",
+     "target": "d",
+     "at": {
+      "word": "sözümdür"
+     },
+     "params": {
+      "to": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "qovuldum"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s57_vote",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "?"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "FIFA əsrin futbolçusunu seçirdi. İnternetdə mənə əlli üç faiz verdilər, Peleyə on səkkiz."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_2004",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "pele",
+     "x": 1360,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "PELE"
+     }
+    },
+    {
+     "id": "l",
+     "kind": "text",
+     "text": "53%",
+     "style": "label",
+     "x": 220,
+     "y": 420,
+     "visible": false
+    },
+    {
+     "id": "r",
+     "kind": "text",
+     "text": "18%",
+     "style": "label",
+     "x": 1700,
+     "y": 420,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "əlli"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "verdilər"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "səkkiz"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "səkkiz"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s58_two",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "mustard"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "FIFA baxdı, baxdı və bir mükafatın yerinə ikisini verdi. Birini mənə, birini Peleyə!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_2004",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "pele",
+     "x": 1360,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "t1",
+     "kind": "prop",
+     "ref": "trophy",
+     "x": 850,
+     "y": 800,
+     "visible": false,
+     "scale": 0.8
+    },
+    {
+     "id": "t2",
+     "kind": "prop",
+     "ref": "trophy",
+     "x": 1080,
+     "y": 800,
+     "visible": false,
+     "scale": 0.8
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "t1",
+     "at": {
+      "word": "mənə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t2",
+     "at": {
+      "word": "Peleyə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "Peleyə"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Peleyə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s59_tv",
+   "background": {
+    "type": "home_interior"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Çəkim yüz otuz kiloya çatdı. Əməliyyat etdirdim, arıqladım, televiziyada öz şoumu açdım. Birinci qonağım kim oldu? Pele!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_2004",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "v",
+     "kind": "character",
+     "ref": "d_tv",
+     "x": 700,
+     "y": 985,
+     "visible": false
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "pele",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "130 KQ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yüz"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "d",
+     "at": {
+      "word": "arıqladım"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "v",
+     "at": {
+      "word": "televiziyada"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "v",
+     "at": {
+      "word": "şoumu"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "p",
+     "at": {
+      "word": "qonağım"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "Pele"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s60_debt",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "red"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "İtaliya vergi idarəsi dedi: Maradona, bizə otuz yeddi milyon avro borcun var!"
+   },
+   "elements": [
+    {
+     "id": "v",
+     "kind": "character",
+     "ref": "vergi",
+     "x": 1300,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "params": {
+      "tag": "VERGİ"
+     }
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_robe",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "37 000 000 €",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "v",
+     "at": {
+      "word": "dedi"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "otuz"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "otuz"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "borcun"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Sırğa"
+  },
+  {
+   "id": "s61_clinic",
+   "background": {
+    "type": "home_interior"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "2009-cu il. İtaliyada klinikada dincəlirəm, arıqlayıram. Qapı açıldı, polis!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_robe",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "v",
+     "kind": "character",
+     "ref": "vergi",
+     "x": 1350,
+     "y": 985,
+     "visible": false,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "POLİS!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "dincəlirəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "v",
+     "at": {
+      "word": "açıldı"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "polis"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "polis"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s62_ear",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "1"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bilirsiniz nə götürdülər? Maşın yox, ev yox! Qulağımdakı brilyant sırğanı!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_robe",
+     "x": 1260,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "e",
+     "kind": "prop",
+     "ref": "earring",
+     "x": 620,
+     "y": 900,
+     "visible": false,
+     "scale": 1.5
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "SIRĞANI!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "e",
+     "at": {
+      "word": "brilyant"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "sırğanı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "sırğanı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "sırğanı"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s63_auction",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hərraca qoydular. İyirmi beş min avroya satıldı. Alan kim idi? Palermonun hücumçusu Mikkoli!"
+   },
+   "elements": [
+    {
+     "id": "e",
+     "kind": "prop",
+     "ref": "earring",
+     "x": 600,
+     "y": 900,
+     "visible": true,
+     "scale": 1.2
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "mikkoli",
+     "x": 1300,
+     "y": 985,
+     "visible": false,
+     "facing": "left",
+     "params": {
+      "tag": "MİKKOLİ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "25 000 €",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "İyirmi"
+     }
+    },
+    {
+     "do": "enter",
+     "target": "m",
+     "at": {
+      "word": "hücumçusu"
+     },
+     "params": {
+      "from": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Mikkoli"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Mikkoli"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s64_knows",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Soruşdular, qaytaracaqsan? Dedi: Dieqo bilir ki, məndədir. Vəssalam!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "mikkoli",
+     "x": 960,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "«BİLİR»",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaytaracaqsan"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "məndədir"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "bilir"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Vəssalam"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s65_left",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "mustard",
+     "numeral": "€"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Hesablayaq: otuz yeddi milyondan iyirmi beş min çıxırıq... Qaldı otuz altı milyon doqquz yüz yetmiş beş min!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_robe",
+     "x": 1260,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "QALDI: 36 975 000 €",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "Hesablayaq"
+     },
+     "params": {
+      "pose": "talk_a"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Qaldı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "Qaldı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "Qaldı"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "s66_cleared",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "sky"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "2024-cü ildə isə məhkəmə məni haqlı çıxardı. Bir balaca gec oldu, mən artıq yox idim."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_robe",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "HAQLI ÇIXDIM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "haqlı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "haqlı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "gec"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s67_church",
+   "background": {
+    "type": "paper",
+    "params": {
+     "color": "cream"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Rosario şəhərində azarkeşlər mənim adıma kilsə qurdular. Zarafat etmirəm!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "keshis",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_coach",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "MARADONA KİLSƏSİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "kilsə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "qurdular"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "etmirəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Əfsanə"
+  },
+  {
+   "id": "s68_year",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "red",
+     "numeral": "10"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Orada illəri mənim doğulduğum gündən sayırlar. Onuncu əmr isə belədir: ilk oğlunun adını Dieqo qoy!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "keshis",
+     "x": 1320,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "10-CU ƏMR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    },
+    {
+     "id": "f",
+     "kind": "text",
+     "text": "OĞLUNUN ADI: DİEQO",
+     "style": "fact",
+     "x": 600,
+     "y": 430,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "sayırlar"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Onuncu"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "oğlunun"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "qoy"
+     },
+     "params": {
+      "pose": "point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s69_coach",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "2010-cu ildə yığmanın məşqçisi oldum. Kostyum, saqqal, hər qolumda bir saat! Almanlar dörd qol vurdu. Saatların köməyi olmadı."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_coach",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MƏŞQÇİ"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "2 SAAT, 0 QOL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "qolumda"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "saat"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "dörd"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "köməyi"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s70_death",
+   "background": {
+    "type": "poster",
+    "params": {
+     "color": "sky",
+     "numeral": "60"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "2020-ci ilin noyabrında, 60 yaşımda ürəyim dayandı."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_coach",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "left"
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "60 YAŞ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "ürəyim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "yaşımda"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s71_stadium",
+   "background": {
+    "type": "stadium",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir neçə gün sonra Neapol stadionuna mənim adımı verdi. Yetmiş beş min adamın məni qarşıladığı stadiona."
+   },
+   "elements": [
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "tifosi",
+     "x": 520,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "n",
+     "kind": "character",
+     "ref": "nonna",
+     "x": 1400,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "q",
+     "kind": "text",
+     "text": "DİEQO ARMANDO MARADONA",
+     "style": "question",
+     "x": 960,
+     "y": 130,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "q",
+     "at": {
+      "word": "adımı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "t",
+     "at": {
+      "word": "adımı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "n",
+     "at": {
+      "word": "qarşıladığı"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s72_close",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Mən Dieqo Maradona. Quyuya düşdüm, zirvəyə çıxdım. Sirilo əmi demişkən, başımı həmişə yuxarıda saxladım."
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_arg",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "text": "BAŞIM YUXARIDA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "zirvəyə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "başımı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "saxladım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s73_end",
+   "background": {
+    "type": "stadium"
+   },
+   "transition_in": "cut",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "narration": {
+    "text": "Bir dəfə də əlimi!"
+   },
+   "elements": [
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "d_blue",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "ball80s",
+     "x": 1190,
+     "y": 330,
+     "visible": true,
+     "scale": 1.0
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "time": "start"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "əlimi"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "d",
+     "at": {
+      "word": "əlimi"
+     },
+     "params": {
+      "height": 80
+     }
+    },
+    {
+     "do": "camera_zoom",
+     "target": "camera",
+     "at": {
+      "word": "əlimi"
+     },
+     "params": {
+      "zoom": 1.15,
+      "x": 960,
+      "y": 450,
+      "duration": 1.5
+     }
+    }
+   ],
+   "hold": 1.5
+  }
+ ]
+}
