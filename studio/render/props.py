@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from functools import lru_cache
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from .draw import INK, SS, color, downsample, font, new_layer, shade
 
@@ -82,6 +82,46 @@ def _static(ref: str) -> Image.Image:
         _D.Draw(mask).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
         im.paste(ball, (0, 0), mask)
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=ow)
+    elif ref == "ball80s":  # white 1980s match ball with dark panels
+        cx, cy, r = 160 * S, 200 * S, 85 * S
+        ball, bd = new_layer(320 * S, 320 * S)
+        bd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color("#FBF8F0"))
+        dark = color("#2B2135")
+
+        def pent(px, py, pr, rot):
+            return [(px + pr * math.cos(math.radians(rot + 72 * k)), py + pr * math.sin(math.radians(rot + 72 * k))) for k in range(5)]
+        for k in range(5):
+            a = math.radians(-90 + 72 * k)
+            bd.line([(cx + r * 0.3 * math.cos(a), cy + r * 0.3 * math.sin(a)), (cx + r * math.cos(a), cy + r * math.sin(a))], fill=dark, width=5 * S)
+            bd.polygon(pent(cx + r * 0.98 * math.cos(a), cy + r * 0.98 * math.sin(a), r * 0.33, -90 + 72 * k), fill=dark)
+        bd.polygon(pent(cx, cy, r * 0.34, -90), fill=dark)
+        mask = Image.new("L", ball.size, 0)
+        ImageDraw.Draw(mask).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+        im.paste(ball, (0, 0), mask)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=ow)
+    elif ref == "jersey":  # blue football shirt with a glittery silver 10
+        b = color("#2F55B0")
+        d.polygon([(110 * S, 40 * S), (210 * S, 40 * S), (300 * S, 95 * S), (265 * S, 155 * S), (232 * S, 135 * S), (232 * S, 300 * S),
+                   (88 * S, 300 * S), (88 * S, 135 * S), (55 * S, 155 * S), (20 * S, 95 * S)], fill=b, outline=INK, width=ow)
+        for x in (112, 148, 184):
+            d.rectangle([x * S, 125 * S, (x + 14) * S, 296 * S], fill=shade(b, 0.88))
+        d.polygon([(125 * S, 40 * S), (195 * S, 40 * S), (160 * S, 78 * S)], fill=color("#FBF8F0"), outline=INK, width=4 * S)
+        d.text((160 * S, 205 * S), "10", font=font("display", 120 * S), fill=color("#D9DDE6"), anchor="mm", stroke_width=4 * S, stroke_fill=INK)
+        for sx, sy in ((108, 160), (215, 170), (200, 265), (118, 255)):  # glitter
+            d.polygon([(sx * S, (sy - 13) * S), ((sx + 4) * S, (sy - 4) * S), ((sx + 13) * S, sy * S), ((sx + 4) * S, (sy + 4) * S), (sx * S, (sy + 13) * S),
+                       ((sx - 4) * S, (sy + 4) * S), ((sx - 13) * S, sy * S), ((sx - 4) * S, (sy - 4) * S)], fill=(255, 255, 255, 255))
+    elif ref == "earring":  # sparkling diamond stud
+        g = color("#CFE9F5")
+        top, mid, tip = 90 * S, 140 * S, 280 * S
+        d.polygon([(105 * S, top), (215 * S, top), (265 * S, mid), (160 * S, tip), (55 * S, mid)], fill=g, outline=INK, width=ow)
+        d.line([(55 * S, mid), (265 * S, mid)], fill=INK, width=4 * S)
+        for x0, x1 in ((105, 125), (215, 195)):
+            d.line([(x0 * S, top), (x1 * S, mid), (160 * S, tip)], fill=INK, width=4 * S)
+        d.line([(125 * S, mid), (160 * S, top), (195 * S, mid)], fill=INK, width=4 * S)
+        d.polygon([(130 * S, 150 * S), (160 * S, 150 * S), (155 * S, 235 * S)], fill=(255, 255, 255, 170))
+        for sx, sy, q in ((40, 70, 24), (285, 90, 18), (255, 235, 16)):
+            d.polygon([(sx * S, (sy - q) * S), ((sx + q / 4) * S, (sy - q / 4) * S), ((sx + q) * S, sy * S), ((sx + q / 4) * S, (sy + q / 4) * S), (sx * S, (sy + q) * S),
+                       ((sx - q / 4) * S, (sy + q / 4) * S), ((sx - q) * S, sy * S), ((sx - q / 4) * S, (sy - q / 4) * S)], fill=color("#F2B632"), outline=INK)
     elif ref == "newspaper":
         d.polygon([(40 * S, 120 * S), (270 * S, 100 * S), (285 * S, 280 * S), (55 * S, 300 * S)], fill=color("#F2EEE4"), outline=INK, width=ow)
         d.rectangle([70 * S, 130 * S, 250 * S, 160 * S], fill=color("#2B2135"))

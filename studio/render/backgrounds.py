@@ -125,7 +125,11 @@ def home_interior(mood="warm") -> Image.Image:
     for xs in ((1220, 1320, 1295, 1215), (1680, 1580, 1605, 1685)):
         d.polygon([(xs[0], 150), (xs[1], 150), (xs[2], 570), (xs[3], 570)], fill=P("red"), outline=INK, width=6)
     d.rounded_rectangle([300, 210, 560, 420], radius=8, fill=P("cream"), outline=INK, width=8)
-    d.ellipse([385, 270, 475, 360], fill=P("red"), outline=INK, width=6)
+    # framed landscape (was a red disc on white: looked like Japan's flag)
+    d.rectangle([308, 218, 552, 412], fill=P("sky"))
+    d.ellipse([480, 236, 528, 284], fill=P("mustard"), outline=INK, width=4)
+    d.polygon([(308, 412), (308, 370), (385, 280), (440, 345), (475, 310), (552, 385), (552, 412)], fill=P("grass"), outline=INK)
+    d.rounded_rectangle([300, 210, 560, 420], radius=8, outline=INK, width=8)
     d.rounded_rectangle([760, 600, 1160, 642], radius=10, fill=P("red_dark"), outline=INK, width=6)
     for x in (800, 1120):
         d.rectangle([x - 11, 642, x + 11, 800], fill=shade(P("red_dark"), 0.8), outline=INK, width=5)

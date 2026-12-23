@@ -1,0 +1,496 @@
+{
+ "title": "Mən Maradona: Çempionata bazar köynəyi ilə çıxdım",
+ "question": "How did a boy who fell into a cesspit win the World Cup in a shirt bought at a market?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "cold open",
+   "narration": "Mən Dieqo Maradona. 1986-cı il, Mexiko. İngiltərə ilə oynayırıq. Top havadadır. Qapıçı məndən iyirmi santimetr hündürdür. Başım çatmır! Amma əlim çatır! Dörd dəqiqə sonra isə futbol tarixinin ən gözəl qolunu vurdum. Bir oyunda həm fırıldaqçı oldum, həm də dahi. Qulaq asın, hamısını danışıram.",
+   "claims": [
+    {
+     "text": "On 22 June 1986 Maradona scored the 'Hand of God' goal and, four minutes later, the 'Goal of the Century' against England",
+     "sources": [
+      "eng86"
+     ]
+    },
+    {
+     "text": "Peter Shilton was 8 inches (20 cm) taller than Maradona",
+     "sources": [
+      "eng86"
+     ]
+    }
+   ],
+   "visual_idea": "Hand vs keeper"
+  },
+  {
+   "id": "b02",
+   "purpose": "birth",
+   "narration": "1960-cı il. Buenos-Ayresin yaxınlığında, kasıb ailədə doğuldum. Deyirlər, həmin gün xəstəxanada on bir qız doğulmuşdu. On ikinci mən gəldim. İşçilər qışqırdı: Qooool!",
+   "claims": [
+    {
+     "text": "Born 30 October 1960 in Lanus, Buenos Aires Province, to a poor family",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Legend: eleven girls had been born that day and staff shouted 'Gol'",
+     "sources": [
+      "goal"
+     ]
+    }
+   ],
+   "visual_idea": "Poster 60"
+  },
+  {
+   "id": "b03",
+   "purpose": "home",
+   "narration": "Dörd bacıdan sonra evin ilk oğlanı mən idim. Üç otağa hamımız sığışırdıq. Su da yox idi.",
+   "claims": [
+    {
+     "text": "First son after four sisters; the family lived in three rooms with no running water",
+     "sources": [
+      "goal"
+     ]
+    }
+   ],
+   "visual_idea": "Crowded room"
+  },
+  {
+   "id": "b04",
+   "purpose": "cesspit",
+   "narration": "Bir axşam, qaranlıqda, çuxura düşdüm. Adi çuxur yox ha! Tualet quyusu! Sirilo əmi qışqırır: Dieqito, başını yuxarıda saxla! Çıxartdı məni. Bilirsiniz, bu, ömrümdə eşitdiyim ən yaxşı məsləhət oldu.",
+   "claims": [
+    {
+     "text": "As a toddler he fell into a cesspit; uncle Cirilo told him to keep his head above it",
+     "sources": [
+      "vice"
+     ]
+    }
+   ],
+   "visual_idea": "Dark street, pit"
+  },
+  {
+   "id": "b05",
+   "purpose": "first ball",
+   "narration": "Üç yaşım tamam olanda qohumum Beto mənə top bağışladı. Bütün gecəni qucaqlayıb yatdım. Anam məni dükana göndərirdi. Yolda portağalla da, kağız yumağı ilə də çalım atırdım.",
+   "claims": [
+    {
+     "text": "Cousin Beto Zarate gave him his first ball at three; he slept hugging it; he dribbled oranges and paper balls on errands",
+     "sources": [
+      "indep"
+     ]
+    }
+   ],
+   "visual_idea": "Hugging ball"
+  },
+  {
+   "id": "b06",
+   "purpose": "trial",
+   "narration": "Səkkiz yaşımda iki avtobus dəyişib sınağa getdim. Məşqçi Kornexo mənə baxdı, baxdı... Dedi: bu uşaq səkkiz yaşında ola bilməz! Sənədini gətirin! Anam doğum şəhadətnaməsini çıxartdı. Hə, səkkizdir!",
+   "claims": [
+    {
+     "text": "At eight he took two buses to the trial; Francis Cornejo doubted his age",
+     "sources": [
+      "goal"
+     ]
+    },
+    {
+     "text": "His mother showed the birth certificate",
+     "sources": [
+      "trivela"
+     ]
+    }
+   ],
+   "visual_idea": "Cornejo shocked"
+  },
+  {
+   "id": "b07",
+   "purpose": "Cebollitas",
+   "narration": "Komandamızın adı Sebolyitas idi. Yəni Soğancıqlar! Yüz otuzdan çox oyun uduzmadıq. Böyüklərin oyununda, fasilədə, topla oynadıb tamaşaçını əyləndirirdim. Qəzet də haqqımda yazdı. Amma adımı səhv yazdılar: Karadona!",
+   "claims": [
+    {
+     "text": "The Cebollitas went over 130 games unbeaten (136 or 141 by source); he juggled at half-time",
+     "sources": [
+      "trivela"
+     ]
+    },
+    {
+     "text": "Clarin misspelt his name as Caradona",
+     "sources": [
+      "goal"
+     ]
+    }
+   ],
+   "visual_idea": "Onions"
+  },
+  {
+   "id": "b08",
+   "purpose": "debut",
+   "narration": "1976-cı il. On altı yaşıma on gün qalıb. Məni böyüklərin oyununa buraxdılar. İlk dəqiqələrdə topu rəqibin ayaqlarının arasından keçirdim. Salam, mən gəldim!",
+   "claims": [
+    {
+     "text": "Debut for Argentinos Juniors on 20 October 1976, ten days before turning 16, shirt 16; early nutmeg on Cabrera",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Nutmeg"
+  },
+  {
+   "id": "b09",
+   "purpose": "1978",
+   "narration": "1978-ci il. Dünya çempionatı bizim ölkədədir. Məşqçi Menotti dedi: yaşın azdır, evdə qal. Argentina çempion oldu. Mənsiz! Onda bir il sonra gənclərlə Yaponiyaya getdim, özüm çempion oldum.",
+   "claims": [
+    {
+     "text": "Menotti left him out of the 1978 World Cup squad as too young; he won the 1979 World Youth Championship in Japan",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Stay home"
+  },
+  {
+   "id": "b10",
+   "purpose": "Boca, Barcelona",
+   "narration": "Bokada çempion oldum. Sonra Barselona məni dünya rekordu qiymətinə aldı. Orada Qoykoeçea ayağımı sındırdı. Kubok finalında isə kralın gözü qabağında elə dava saldıq ki, altmış nəfər yaralandı. Getmək vaxtı idi!",
+   "claims": [
+    {
+     "text": "Won the 1981 league with Boca; joined Barcelona in 1982 for a world-record fee",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Goikoetxea broke his ankle in 1983; about 60 people were injured in the 1984 Copa del Rey final brawl before King Juan Carlos",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Map, brawl"
+  },
+  {
+   "id": "b11",
+   "purpose": "Naples",
+   "narration": "Neapola getdim. Yenə dünya rekordu! 1984-cü il, 5 iyul. Stadiona yetmiş beş min adam yığışıb. Oyuna yox ha! Sadəcə mənə baxmağa!",
+   "claims": [
+    {
+     "text": "Second world-record fee; presented to 75,000 fans at San Paolo on 5 July 1984",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Crowd"
+  },
+  {
+   "id": "b12",
+   "purpose": "mud match",
+   "narration": "1985-ci il, Neapol. Bir ata yanımıza gəldi. Oğluna Fransada əməliyyat lazım idi, pulu isə yox idi. Dedim, xeyriyyə oyunu keçirək. Prezidentimiz Ferlayno qışqırdı: olmaz! Ayağın sınsa, sığorta bir qəpik də verməyəcək! Qulaq asmadım. Deyirlər, sığortanın pulunu da öz cibimdən verdim. Getdik Açerraya, Neapolun yanında balaca şəhərə. Qış, soyuq! Harada isindik? Maşın dayanacağında! Meydan da meydan deyil, palçıqdır! Kartof tarlası! Dünyanın ən bahalı futbolçusu palçığın içində iki qol vurdu. Dörd-sıfır udduq, pulu da yığdıq. Hamısı uşağın əməliyyatı üçün! Çox kubok qaldırmışam, amma bu oyunla ayrıca fəxr edirəm.",
+   "claims": [
+    {
+     "text": "In March 1985 he played a charity match in Acerra for a sick boy despite Ferlaino's objection over insurance and scored twice in a 4-0 win",
+     "sources": [
+      "capital"
+     ]
+    },
+    {
+     "text": "Warm-up in a car park, pitch called a potato field, he reportedly paid the insurance clause himself",
+     "sources": [
+      "bigissue"
+     ]
+    }
+   ],
+   "visual_idea": "Mud"
+  },
+  {
+   "id": "b13",
+   "purpose": "shirts",
+   "narration": "Gəldik 1986-ya. Dünya çempionatı, Mexiko. Kapitan mənəm! Dörddəbir final, İngiltərə. Dörd il əvvəl ölkələrimiz müharibə etmişdi. Yəni bu, adi oyun deyildi. Mexiko, İngiltərə ilə oyuna az qalıb. Günorta, dəhşət isti! Köynəyimiz isə qalın pambıqdır. Neylədik? Adam göndərdik Tepito bazarına. Saxta malları ilə məşhur olan bazara! Nazik, göy köynək tapdılar. Əla! Gecə əl ilə nişan tikdilər. Üstünə də Amerika futbolunun parıltılı nömrələrini ütülədilər! Dünya çempionatının dörddəbir finalına bazar köynəyində çıxdıq!",
+   "claims": [
+    {
+     "text": "Argentina's blue shirts for the England match were reportedly bought in Tepito market, with badges sewn on overnight",
+     "sources": [
+      "tepito"
+     ]
+    },
+    {
+     "text": "American football numbers were ironed on",
+     "sources": [
+      "malay"
+     ]
+    },
+    {
+     "text": "Britain and Argentina fought the Falklands War in 1982",
+     "sources": [
+      "eng86"
+     ]
+    }
+   ],
+   "visual_idea": "Market"
+  },
+  {
+   "id": "b14",
+   "purpose": "hand",
+   "narration": "Əlli birinci dəqiqə. Top havadadır, qapıçı Şilton çıxır... Mən də tullanıram. Əl! Qol! Bizimkilər donub qaldı. Dedim: gəlin məni qucaqlayın, yoxsa hakim qolu saymaz! Sonra jurnalistlərə dedim: bir az Maradonanın başı idi, bir az da Allahın əli.",
+   "claims": [
+    {
+     "text": "Hand of God goal after 51 minutes; 'a little with the head of Maradona and a little with the hand of God'; he urged team-mates to embrace him",
+     "sources": [
+      "eng86"
+     ]
+    }
+   ],
+   "visual_idea": "Hand"
+  },
+  {
+   "id": "b15",
+   "purpose": "goal of the century",
+   "narration": "Dörd dəqiqə sonra topu öz yarımızda aldım. Altmış metr qaçdım, cəmi on saniyəyə. Bir ingilis... ikincisi... üçüncüsü... biri də geri qayıdıb, onu da keçdim! Qapıçı da yerdə. Qol! Sonra azarkeşlər bunu Əsrin qolu seçdilər. Yadınızdadır o bazar köynəyi? 2022-ci ildə hərracda doqquz milyon dollardan baha satıldı!",
+   "claims": [
+    {
+     "text": "60 yards in about 10 seconds; voted Goal of the Century in 2002",
+     "sources": [
+      "eng86"
+     ]
+    },
+    {
+     "text": "The shirt sold for $9.28 million in 2022",
+     "sources": [
+      "npr"
+     ]
+    }
+   ],
+   "visual_idea": "Dribble"
+  },
+  {
+   "id": "b16",
+   "purpose": "final",
+   "narration": "Finalda almanlarla hesab iki-iki idi. Bir pas verdim, Burruçaqa vurdu. Üç-iki! Dünya çempionuyuq! Quyuya düşən uşaq dünyanın zirvəsində!",
+   "claims": [
+    {
+     "text": "Argentina beat West Germany 3-2; Maradona set up Burruchaga's winner in the 84th minute",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Scoreboard"
+  },
+  {
+   "id": "b17",
+   "purpose": "scudetto",
+   "narration": "1987-ci ildə Napolini tarixində ilk dəfə İtaliya çempionu etdik. Şəhər dəli oldu! Qəbiristanlığın divarına yazdılar: nə itirdiyinizi bilmirsiniz! Deyirlər, o vaxt Neapolda doğulan hər dörd oğlandan birinin adını Dieqo qoyurdular.",
+   "claims": [
+    {
+     "text": "Napoli won their first Serie A title in 1986-87",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Graveyard graffiti 'You don't know what you're missing'; reports that a quarter of boys were named Diego",
+     "sources": [
+      "vice2"
+     ]
+    }
+   ],
+   "visual_idea": "Party"
+  },
+  {
+   "id": "b18",
+   "purpose": "1990",
+   "narration": "1990-cı il. Yarımfinal, Argentina–İtaliya. Harada? Neapolda, mənim evimdə! Azarkeşlər plakat asdılar: Dieqo ürəyimizdə, İtaliya mahnılarımızda. Penaltilərdə uddum. İtaliya bunu mənə heç vaxt bağışlamadı.",
+   "claims": [
+    {
+     "text": "Argentina beat Italy on penalties in Naples; banner 'Diego in our hearts, Italy in our songs'",
+     "sources": [
+      "espn"
+     ]
+    }
+   ],
+   "visual_idea": "Banner"
+  },
+  {
+   "id": "b19",
+   "purpose": "fall",
+   "narration": "Sonra ən ağır rəqibim çıxdı: narkotik. 1991-ci ildə məni on beş ay futboldan uzaqlaşdırdılar. 1994-cü il çempionatından da qovuldum. Bu oyunu uduzdum, düz sözümdür.",
+   "claims": [
+    {
+     "text": "15-month ban in 1991 after a cocaine test; expelled from the 1994 World Cup after an ephedrine test",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Ban"
+  },
+  {
+   "id": "b20",
+   "purpose": "vote, weight, TV",
+   "narration": "FIFA əsrin futbolçusunu seçirdi. İnternetdə mənə əlli üç faiz verdilər, Peleyə on səkkiz. FIFA baxdı, baxdı və bir mükafatın yerinə ikisini verdi. Birini mənə, birini Peleyə! Çəkim yüz otuz kiloya çatdı. Əməliyyat etdirdim, arıqladım, televiziyada öz şoumu açdım. Birinci qonağım kim oldu? Pele!",
+   "claims": [
+    {
+     "text": "Internet vote 53.6% vs Pele's 18.53%; FIFA gave two awards",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Weighed up to 130 kg, had gastric bypass in 2005; Pele was first guest on La Noche del 10",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Two cups"
+  },
+  {
+   "id": "b21",
+   "purpose": "earring",
+   "narration": "İtaliya vergi idarəsi dedi: Maradona, bizə otuz yeddi milyon avro borcun var! 2009-cu il. İtaliyada klinikada dincəlirəm, arıqlayıram. Qapı açıldı, polis! Bilirsiniz nə götürdülər? Maşın yox, ev yox! Qulağımdakı brilyant sırğanı! Hərraca qoydular. İyirmi beş min avroya satıldı. Alan kim idi? Palermonun hücumçusu Mikkoli! Soruşdular, qaytaracaqsan? Dedi: Dieqo bilir ki, məndədir. Vəssalam! Hesablayaq: otuz yeddi milyondan iyirmi beş min çıxırıq... Qaldı otuz altı milyon doqquz yüz yetmiş beş min! 2024-cü ildə isə məhkəmə məni haqlı çıxardı. Bir balaca gec oldu, mən artıq yox idim.",
+   "claims": [
+    {
+     "text": "Italy claimed 37 million euros in tax in 2009; cleared posthumously in January 2024",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Italian police seized his earrings at a clinic in 2009",
+     "sources": [
+      "irish"
+     ]
+    },
+    {
+     "text": "Palermo forward Fabrizio Miccoli bought it for 25,000 euros and said 'He knows that I have it'",
+     "sources": [
+      "fft"
+     ]
+    }
+   ],
+   "visual_idea": "Earring"
+  },
+  {
+   "id": "b22",
+   "purpose": "church",
+   "narration": "Rosario şəhərində azarkeşlər mənim adıma kilsə qurdular. Zarafat etmirəm! Orada illəri mənim doğulduğum gündən sayırlar. Onuncu əmr isə belədir: ilk oğlunun adını Dieqo qoy!",
+   "claims": [
+    {
+     "text": "Iglesia Maradoniana founded in Rosario in 1998; years are counted from his birth; tenth commandment: name your first son Diego",
+     "sources": [
+      "church"
+     ]
+    }
+   ],
+   "visual_idea": "Church"
+  },
+  {
+   "id": "b23",
+   "purpose": "coach",
+   "narration": "2010-cu ildə yığmanın məşqçisi oldum. Kostyum, saqqal, hər qolumda bir saat! Almanlar dörd qol vurdu. Saatların köməyi olmadı.",
+   "claims": [
+    {
+     "text": "Coached Argentina at the 2010 World Cup, lost 4-0 to Germany",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Two watches"
+  },
+  {
+   "id": "b24",
+   "purpose": "close",
+   "narration": "2020-ci ilin noyabrında, 60 yaşımda ürəyim dayandı. Bir neçə gün sonra Neapol stadionuna mənim adımı verdi. Yetmiş beş min adamın məni qarşıladığı stadiona. Mən Dieqo Maradona. Quyuya düşdüm, zirvəyə çıxdım. Sirilo əmi demişkən, başımı həmişə yuxarıda saxladım. Bir dəfə də əlimi!",
+   "claims": [
+    {
+     "text": "Died 25 November 2020 of cardiac arrest aged 60; Napoli's stadium renamed on 4 December 2020",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Hand gag"
+  }
+ ],
+ "cast": [
+  {
+   "id": "maradona",
+   "name": "Dieqo Maradona",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "pele",
+   "name": "Pele",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "shilton",
+   "name": "Piter Şilton",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Buenos Aires",
+   "lon": -58.38,
+   "lat": -34.6,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Barcelona",
+   "lon": 2.17,
+   "lat": 41.39,
+   "source": "wiki_en"
+  },
+  {
+   "name": "Naples",
+   "lon": 14.27,
+   "lat": 40.85,
+   "source": "wiki_en"
+  },
+  {
+   "name": "London",
+   "lon": -0.12,
+   "lat": 51.5,
+   "source": "wiki_en"
+  }
+ ],
+ "thumbnail": {
+  "text": "BAZAR KÖYNƏYİ",
+  "numeral": "86"
+ },
+ "sources": {
+  "wiki_en": "https://en.wikipedia.org/wiki/Diego_Maradona",
+  "eng86": "https://www.wikiwand.com/en/articles/Argentina_v_England_(1986_FIFA_World_Cup)",
+  "goal": "https://www.goal.com/en/news/maradona-the-making-of-a-footballing-legend/19c149nylfguo1519g968dfyhh",
+  "vice": "https://vice.com/en/article/the-nativity-where-diego-maradona-comes-from",
+  "vice2": "https://www.vice.com/en/article/our-darling-our-diego-how-naples-fell-in-love-with-maradona/",
+  "indep": "https://www.elindependiente.com/deportes/2020/11/28/maradona-los-origenes-cuando-era-un-nino-inocente-y-pobre-en-villa-fiorito/",
+  "trivela": "https://trivela.com.br/america-do-sul/argentina/como-a-infancia-do-menino-craque-de-villa-fiorito-moldou-o-talento-e-a-personalidade-do-genio-maradona/",
+  "capital": "https://www.lacapital.com.ar/ovacion/el-dia-que-diego-maradona-se-rebelo-y-jugo-el-barro-ayudar-un-bebe-n10124290.html/amp",
+  "bigissue": "https://www.bigissue.com/latest/watch-maradona-play-a-charity-match-in-a-potato-field-for-a-sick-child",
+  "tepito": "https://www.goal.com/en/lists/icons-tepito-azteca-argentina-1986-world-cup-jerseys/blt4fd3878976683887",
+  "malay": "https://www.malaymail.com/amp/news/life/2026/06/25/hand-of-god-shirt-of-tepito-did-maradonas-most-famous-jersey-really-come-from-a-mexico-city-market/225001",
+  "npr": "https://www.npr.org/2022/05/04/1096725190/maradona-hand-of-god-world-cup-shirt-auction",
+  "espn": "https://www.espn.co.uk/football/story/_/id/37424009/diego-maradona-naples-1990-world-cup-italy",
+  "irish": "https://www.irishtimes.com/news/italian-police-seize-maradona-earrings-1.846531",
+  "fft": "https://fourfourtwo.com/news/palermo-forward-miccoli-bought-maradona-earring",
+  "church": "https://en.wikipedia.org/wiki/Iglesia_Maradoniana"
+ }
+}
