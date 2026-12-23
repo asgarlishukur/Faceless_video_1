@@ -1685,7 +1685,7 @@
      "kind": "text",
      "text": "ƏLİM ÇATIR!",
      "style": "headline",
-     "x": 470,
+     "x": 390,
      "y": 250,
      "visible": false
     }
@@ -6494,8 +6494,8 @@
      "kind": "text",
      "text": "53%",
      "style": "label",
-     "x": 220,
-     "y": 420,
+     "x": 900,
+     "y": 330,
      "visible": false
     },
     {
@@ -6503,8 +6503,8 @@
      "kind": "text",
      "text": "18%",
      "style": "label",
-     "x": 1700,
-     "y": 420,
+     "x": 1060,
+     "y": 700,
      "visible": false
     }
    ],
