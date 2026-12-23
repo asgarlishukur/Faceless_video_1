@@ -12,6 +12,9 @@ BACKGROUNDS = {
     "steppe": {"params": {"time": ["day", "evening"], "yurts": "bool"}, "desc": "Mongolian/Central Asian steppe: big sky, blue mountains, grass hills, white gers (yurts)."},
     "egypt": {"params": {"time": ["day", "evening"]}, "desc": "Ancient Egypt outdoors: desert, three pyramids, the Nile with a reed boat, date palms."},
     "palace": {"params": {"style": ["egypt", "rome"], "time": ["day", "evening"]}, "desc": "Palace hall: egypt = lotus columns, hieroglyph frieze, torches; rome = white marble columns, red curtain."},
+    "ring": {"params": {"ropes": ["classic", "blue"]}, "desc": "Boxing ring inside a dark arena: canvas, ropes, corner posts, crowd, spotlights."},
+    "rooftop": {"params": {"time": ["day", "evening"]}, "desc": "Flat city rooftop with a wooden pigeon coop, water tower and brick skyline."},
+    "cell": {"params": {}, "desc": "Prison cell: grey block wall, barred window, bunk, steel bars at the edges."},
     "pitch_topdown": {"params": {}, "desc": "Top-down tactical pitch for formations and movement arrows."},
     "paper": {"params": {"color": "palette"}, "desc": "Plain textured paper colour card; for titles, questions, timelines."},
     "poster": {"params": {"color": "palette", "numeral": "string", "numeral_color": "palette"}, "desc": "Flat poster colour with a giant graphic numeral (age, year, shirt number)."},
@@ -31,6 +34,18 @@ PROPS = {
     "suitcase": {"states": ["open", "closed"], "desc": "Old travel suitcase; `set_state closed` animates the lid shut."},
     "sockball": {"states": [], "desc": "Ball made of a stuffed sock tied with string."},
     "football": {"states": [], "desc": "1950s leather football."},
+    "ball80s": {"states": [], "desc": "White 1980s match ball with dark panels."},
+    "jersey": {"states": [], "desc": "Blue football shirt with a glittery silver number 10."},
+    "earring": {"states": [], "desc": "Big sparkling diamond ear stud."},
+    "pigeon": {"states": [], "desc": "Friendly grey-blue pigeon, side view."},
+    "tiger": {"states": [], "desc": "Big sitting white tiger with black stripes and a pink nose."},
+    "gorilla": {"states": [], "desc": "Big silverback gorilla sitting with arms on the ground."},
+    "cage": {"states": [], "desc": "Zoo cage bars (put in front of an animal)."},
+    "bathtub": {"states": [], "desc": "Shiny gold bathtub with foam bubbles."},
+    "rolls": {"states": [], "desc": "Silver 1980s luxury limousine-style car, side view."},
+    "gift_box": {"states": [], "desc": "Small open gift box with a cartoon ear inside."},
+    "money": {"states": [], "desc": "Stack of green banknotes."},
+    "ice_glove": {"states": [], "desc": "Rubber glove filled with ice water, tied at the wrist."},
     "newspaper": {"states": [], "desc": "Folded newspaper."},
     "trophy": {"states": [], "desc": "Generic golden cup (not a real trophy design)."},
     "shoe_box": {"states": [], "desc": "Shoe-shine box."},
@@ -45,7 +60,7 @@ PROPS = {
 
 TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag", "headline", "fact"]
 
-POSES = ["stand", "wave", "cheer", "point", "kick", "talk_a", "talk_b", "talk_c", "v_sign"]
+POSES = ["stand", "wave", "cheer", "point", "kick", "talk_a", "talk_b", "talk_c", "v_sign", "guard", "punch"]
 EXPRESSIONS = ["neutral", "happy", "sad", "surprised", "determined"]
 
 # action -> allowed element kinds + params (name -> type / enum)
