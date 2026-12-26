@@ -519,6 +519,7 @@ def cmd_episode(a):
         s.sync()
         print(f"{ep.id}: published, shorts {ep.meta.get('shorts', {})}")
         return
+    ep.error = None  # a resumed run must not end "failed" because of the previous run's error (Che, 2026-12-26)
     ep = s.run_episode(ep)
     s.sync()
     print(f"{ep.id}: {ep.stage} {ep.error or ''}")
