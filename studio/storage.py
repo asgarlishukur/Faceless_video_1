@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SKIP_PARTS = {"segments", "run.lock"}  # segments: re-creatable; run.lock: per-machine only (a synced lock blocked later runs)
@@ -55,6 +56,7 @@ class S3Storage(Storage):
 
     def pull(self, root: Path):
         focus = os.environ.get("STUDIO_FOCUS_EP")  # one-episode run: skip other episodes' big media (was ~9 min per run)
+        todo = []
         for rel, etag in self._remote().items():
             if SKIP_PARTS & set(Path(rel).parts):
                 continue
@@ -65,8 +67,16 @@ class S3Storage(Storage):
             if p.exists() and _md5(p) == etag:
                 continue
             p.parent.mkdir(parents=True, exist_ok=True)
+            todo.append((rel, p))
+
+        def fetch(item):
+            rel, p = item
             print(f"   R2 pull: {rel}", flush=True)
             self.s3.download_file(self.bucket, self.prefix + rel, str(p))
+
+        # 2026-12-26: 2212 small files one by one took 19 min, and Telegram is silent until the pull ends
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            list(ex.map(fetch, todo))  # list() re-raises the first failed download
 
     def push(self, root: Path, paths: list[Path] | None = None):
         remote = self._remote()
