@@ -124,6 +124,8 @@ def _static(ref: str) -> Image.Image:
                        ((sx - q / 4) * S, (sy + q / 4) * S), ((sx - q) * S, sy * S), ((sx - q / 4) * S, (sy - q / 4) * S)], fill=color("#F2B632"), outline=INK)
     elif ref in ("pigeon", "tiger", "gorilla", "cage", "bathtub", "rolls", "gift_box", "money", "ice_glove"):
         return _big(ref)
+    elif ref in EPIC:
+        return _epic(ref)
     elif ref in REBEL:
         return _rebel(ref)
     elif ref in SCIENCE:
@@ -532,6 +534,224 @@ def _science(ref: str) -> Image.Image:
         rr(130, 270, 490, 500, color("#C99A5E"), 4)
         ln([(130, 330), (490, 330)], shade(color("#C99A5E"), 0.7), 5)
         d.text((310 * S, 420 * S), "BEYİN?", font=font("display", 58 * S), fill=INK, anchor="mm")
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+EPIC = ("qirat", "wild_horse", "durat", "foals", "sky_stone", "misri_sword", "awl", "calf", "ox", "musket", "musket_shot", "saz", "seal_letter", "treasure", "plov", "foam_spring", "ferman", "epic_book")
+
+
+def _horse(d, S, ow, coat, mane, ox=0, oy=0, k=1.0, saddle=None, lean=False):
+    """Side-view horse facing right on a 700x560 canvas (k scales it, ox/oy move it)."""
+    def q(pts):
+        return [((ox + x * k) * S, (oy + y * k) * S) for x, y in pts]
+
+    def shape(pts, c, w=None, smooth=False):
+        if smooth:  # Catmull-Rom through the points: round body, neck, mane and tail
+            n, out = len(pts), []
+            for i in range(n):
+                p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+                for j in range(5):
+                    t = j / 5
+                    out.append(tuple(0.5 * (2 * p1[m] + (p2[m] - p0[m]) * t + (2 * p0[m] - 5 * p1[m] + 4 * p2[m] - p3[m]) * t * t + (3 * p1[m] - p0[m] - 3 * p2[m] + p3[m]) * t ** 3) for m in (0, 1)))
+            pts = out
+        d.polygon(q(pts), fill=c)
+        d.line(q(pts + pts[:2]), fill=INK, width=w or ow, joint="curve")
+    far = shade(coat, 0.72)
+    b = 14 if lean else 0
+    for x, dx in ((215, -22), (455, 26)):  # far legs
+        shape([(x - 20, 330), (x + 24, 330), (x + 12 + dx, 430), (x + 10 + dx, 518), (x - 16 + dx, 518), (x - 12 + dx, 430)], far)
+    shape([(118, 215), (70, 230), (34, 300), (40, 400), (66, 425), (78, 330), (124, 268)], mane, smooth=True)  # tail
+    for x, dx in ((160, 0), (420, 0)):  # near legs
+        shape([(x - 28, 320), (x + 34, 320), (x + 17 + dx, 430), (x + 15 + dx, 522), (x - 17 + dx, 522), (x - 15 + dx, 430)], coat)
+    for x in (160, 420, 193, 481):
+        shape([(x - 19, 512), (x + 17, 512), (x + 25, 540), (x - 22, 540)], (58, 46, 42, 255), int(ow * 0.7))
+    shape([(108, 250), (125, 205), (180, 190 + b), (270, 208 + b), (360, 206 + b), (415, 175), (470, 95), (515, 60), (545, 64), (590, 105), (640, 150), (650, 178), (628, 196), (590, 186),
+           (545, 172), (520, 215), (498, 290), (462, 345), (380, 366 - b), (270, 372 - 2 * b), (180, 358 - b), (125, 318)], coat, smooth=True)
+    shape([(512, 64), (516, 22), (540, 60)], coat)  # ear
+    shape([(520, 52), (492, 50), (452, 92), (420, 140), (396, 184), (420, 196), (450, 160), (440, 204), (470, 168), (482, 130), (500, 108), (528, 84)], mane, smooth=True)  # mane
+    d.ellipse([(ox + 556 * k) * S, (oy + 96 * k) * S, (ox + 582 * k) * S, (oy + 124 * k) * S], fill=(255, 255, 255, 255), outline=INK, width=int(ow * 0.6))
+    d.ellipse([(ox + 566 * k) * S, (oy + 102 * k) * S, (ox + 580 * k) * S, (oy + 120 * k) * S], fill=INK)
+    d.ellipse([(ox + 626 * k) * S, (oy + 160 * k) * S, (ox + 636 * k) * S, (oy + 170 * k) * S], fill=INK)
+    d.line(q([(608, 182), (626, 180)]), fill=INK, width=int(ow * 0.6))
+    if saddle:
+        shape([(236, 196), (258, 178), (300, 206), (352, 200), (372, 168), (390, 180), (384, 292), (246, 296)], saddle)
+        shape([(262, 290), (372, 288), (368, 312), (266, 314)], color("#F2B632"), int(ow * 0.6))
+        for a_, c_ in ((INK, 15), (color("#8A4A2A"), 8)):
+            d.line(q([(604, 118), (596, 186)]), fill=a_, width=int(c_ * k * S))
+            d.line(q([(600, 172), (500, 190), (384, 196)]), fill=a_, width=int(c_ * k * S), joint="curve")
+
+
+def _epic(ref: str) -> Image.Image:
+    """Objects of the Koroghlu epic, drawn on a larger canvas."""
+    S = SS
+    im, d = new_layer(700 * S, 560 * S)
+    ow = 6 * S
+    white, gold, wood, paper_, steel = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#FBF5E4"), color("#C9D2DC")
+
+    def el(x0, y0, x1, y1, c, w=ow):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=INK, width=w)
+
+    def pg(pts, c, w=ow):
+        q = [(x * S, y * S) for x, y in pts]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def star(x, y, r, c=gold, n=4):
+        pg([(x + (r if j % 2 == 0 else r * 0.36) * math.sin(math.pi * j / n), y - (r if j % 2 == 0 else r * 0.36) * math.cos(math.pi * j / n)) for j in range(2 * n)], c, 3 * S)
+    if ref == "qirat":
+        _horse(d, S, ow, color("#DDE1E6"), color("#4A4C58"), saddle=color("#B3362E"))
+    elif ref == "wild_horse":  # Qirat / the sea stallion without a saddle
+        _horse(d, S, ow, color("#DDE1E6"), color("#4A4C58"))
+    elif ref == "durat":
+        _horse(d, S, ow, color("#B9743C"), color("#3A2418"), saddle=color("#2F5F8A"))
+    elif ref == "foals":  # two skinny, unpromising foals
+        _horse(d, S, ow, color("#C9CDD3"), color("#5A5C66"), 0, 190, 0.66, lean=True)
+        _horse(d, S, ow, color("#B9743C"), color("#3A2418"), 250, 225, 0.6, lean=True)
+    elif ref in ("calf", "ox"):
+        ox_ = ref == "ox"
+        c, sp = (color("#8A5A3A"), color("#6B4229")) if ox_ else (color("#F1E7D6"), color("#B06A3C"))
+        for x in (190, 440):
+            pg([(x, 340), (x + 48, 340), (x + 42, 500), (x + 4, 500)], shade(c, 0.75))
+        ln([(112, 240), (70, 300), (78, 400)], INK, 16)
+        pg([(100, 235), (150, 200), (300, 195 if ox_ else 208), (440, 180), (500, 215), (505, 320), (460, 385), (150, 385), (104, 330)], c)
+        for x0, y0, x1, y1 in ((170, 225, 270, 310), (330, 270, 410, 345)):
+            d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=sp)
+        for x in (140, 395):
+            pg([(x, 350), (x + 54, 350), (x + 46, 512), (x + 6, 512)], c)
+            pg([(x + 4, 500), (x + 48, 500), (x + 52, 530), (x, 530)], (58, 46, 42, 255))
+        if ox_:
+            pg([(505, 150), (470, 110), (478, 60), (500, 100), (535, 135)], paper_)
+            pg([(580, 140), (625, 110), (625, 55), (598, 92), (556, 132)], paper_)
+        pg([(478, 150), (540, 128), (600, 150), (628, 235), (600, 282), (535, 284), (494, 240)], c)
+        pg([(482, 160), (430, 150), (440, 188), (486, 196)], sp)
+        el(548, 224, 640, 292, color("#E8B7A0"))
+        for x in (575, 610):
+            el(x, 246, x + 13, 264, INK, 1)
+        for x in (520, 575):
+            el(x, 172, x + 30, 206, white, 4 * S)
+            el(x + 10, 180, x + 25, 200, INK, 1)
+    elif ref == "sky_stone":  # meteorite with a fiery trail and sparks
+        for w_, c in ((150, color("#E8622E")), (105, color("#F2A632")), (60, color("#FBE38A"))):
+            pg([(60, 40), (430 - w_ * 0.6, 300 + w_ * 0.55), (430 + w_ * 0.55, 300 - w_ * 0.6)], c, 4 * S)
+        pg([(330, 330), (380, 255), (470, 240), (560, 285), (585, 380), (530, 465), (430, 480), (345, 430)], color("#4A4E5C"))
+        for x, y, r in ((420, 330, 32), (505, 385, 40), (430, 420, 22)):
+            el(x - r, y - r, x + r, y + r, color("#363A46"), 3 * S)
+        for x, y, r in ((620, 250, 36), (280, 470, 28), (620, 480, 22)):
+            star(x, y, r)
+    elif ref == "misri_sword":  # curved, shining lightning sword, upright
+        for k in range(12):
+            a = math.radians(k * 30)
+            ln([(350 + 175 * math.cos(a), 240 + 175 * math.sin(a)), (350 + 245 * math.cos(a), 240 + 245 * math.sin(a))], gold, 9)
+        pg([(322, 420), (300, 300), (305, 190), (345, 80), (420, 15), (395, 120), (375, 220), (372, 310), (382, 420)], steel)
+        ln([(345, 410), (330, 300), (335, 200), (365, 105)], white, 9)
+        pg([(268, 408), (436, 408), (448, 440), (256, 440)], gold)
+        pg([(328, 440), (376, 440), (380, 520), (324, 520)], color("#6B2A22"))
+        for y in (458, 480, 502):
+            ln([(328, y), (376, y)], gold, 5)
+        el(320, 508, 384, 556, gold)
+    elif ref == "awl":  # shoemaker's awl
+        pg([(330, 250), (370, 250), (353, 520), (347, 520)], steel)
+        pg([(300, 90), (400, 90), (418, 170), (385, 255), (315, 255), (282, 170)], wood)
+        el(310, 60, 390, 112, shade(wood, 1.15))
+        ln([(322, 225), (378, 225)], gold, 12)
+        star(460, 470, 34)
+    elif ref in ("musket", "musket_shot"):  # long matchlock gun (shot = with a puff of smoke)
+        for x, y, r in ((632, 180, 46), (585, 140, 36), (650, 120, 30)) if ref == "musket_shot" else ():
+            el(x - r, y - r, x + r, y + r, color("#D9D9D6"), 4 * S)
+        pg([(120, 300), (560, 190), (566, 212), (130, 330)], steel)
+        pg([(20, 340), (75, 298), (300, 250), (420, 226), (425, 246), (310, 282), (180, 325), (90, 410), (45, 420)], wood)
+        for x, y in ((250, 262), (380, 232), (480, 211)):
+            ln([(x, y - 4), (x + 8, y + 32)], gold, 11)
+        d.arc([190 * S, 290 * S, 250 * S, 350 * S], 0, 200, fill=INK, width=8 * S)
+        ln([(195, 285), (180, 245), (210, 232)], INK, 10)
+    elif ref == "saz":
+        ln([(200, 400), (610, 90)], INK, 34)
+        ln([(200, 400), (610, 90)], color("#6B3F22"), 21)
+        for k in range(7):
+            x, y = 330 + k * 36, 302 - k * 27
+            ln([(x - 9, y - 13), (x + 9, y + 13)], paper_, 4)
+        pts = []
+        for k in range(36):
+            a = 2 * math.pi * k / 36
+            u, v = 150 * math.cos(a), 105 * math.sin(a) * (1 - 0.34 * math.cos(a))
+            pts.append((200 + u * 0.8 + v * 0.6, 400 - u * 0.6 + v * 0.8))
+        pg(pts, color("#C27A34"))
+        pg([(200 + (x - 200) * 0.72, 400 + (y - 400) * 0.72) for x, y in pts], color("#E0A45A"), 4 * S)
+        el(225, 355, 262, 392, color("#5A3418"), 3 * S)
+        for o in (-6, 0, 6):
+            ln([(140 + o, 445 + o), (606 + o, 92 + o)], paper_, 2)
+        for x, y in ((585, 80), (620, 60), (640, 100)):
+            el(x - 12, y - 12, x + 12, y + 12, gold, 3 * S)
+    elif ref == "seal_letter":
+        pg([(150, 90), (520, 60), (555, 440), (185, 480)], paper_)
+        for k in range(5):
+            ln([(205 + k * 4, 160 + k * 44), (480 + k * 4, 138 + k * 44)], color("#9A938A"), 8)
+        for a in (-0.5, 0.0):
+            pg([(470 + 60 * a, 400), (520 + 60 * a, 400), (500 + 90 * a, 540), (470 + 90 * a, 515)], color("#8E2A26"), 4 * S)
+        el(405, 325, 565, 485, color("#C8322E"))
+        el(432, 352, 538, 458, color("#A8262A"), 4 * S)
+        for k in range(3):  # calligraphic monogram
+            ln([(455 + k * 14, 432), (462 + k * 14, 385), (476 + k * 14, 378)], gold, 6)
+        ln([(448, 425), (485, 440), (522, 418)], gold, 7)
+    elif ref == "treasure":
+        d.chord([40 * S, 130 * S, 660 * S, 760 * S], 180, 360, fill=gold, outline=INK, width=ow)
+        for k in range(34):
+            a, q = k * 2.399, (k / 34) ** 0.5
+            x, y = 350 + 270 * q * math.cos(a), 400 - 210 * abs(q * math.sin(a))
+            el(x - 27, y - 19, x + 27, y + 19, color("#F7CC52") if k % 3 else color("#E0982A"), 4 * S)
+        for x, y, c in ((210, 300, "#C8322E"), (350, 200, "#2FA37A"), (480, 310, "#3F7FC9")):
+            pg([(x - 34, y), (x - 18, y - 26), (x + 18, y - 26), (x + 34, y), (x, y + 40)], color(c), 4 * S)
+        for x, y, r in ((120, 150, 36), (570, 130, 42), (350, 90, 28)):
+            star(x, y, r, white)
+    elif ref == "plov":  # huge cauldron of plov
+        d.pieslice([110 * S, 80 * S, 590 * S, 555 * S], 0, 180, fill=color("#3A3A44"), outline=INK, width=ow)
+        pg([(130, 300), (200, 190), (300, 135), (410, 140), (510, 195), (570, 300)], color("#F6E3A0"))
+        for k in range(26):
+            x, y = 180 + (k * 137) % 340, 215 + (k * 53) % 75
+            ln([(x, y), (x + 15, y - 6)], color("#E0A92E") if k % 3 else white, 6)
+        for x, y in ((290, 185), (390, 195), (450, 240), (240, 240)):
+            pg([(x - 26, y), (x, y - 20), (x + 28, y - 4), (x + 16, y + 20), (x - 18, y + 18)], color("#8A4A2A"), 4 * S)
+        el(90, 280, 610, 350, color("#54545F"))
+        for x in (90, 610):
+            d.arc([(x - 40) * S, 290 * S, (x + 40) * S, 380 * S], 0, 360, fill=INK, width=12 * S)
+        for x in (260, 350, 440):
+            d.arc([(x - 22) * S, 20 * S, (x + 22) * S, 78 * S], 90, 270, fill=steel, width=9 * S)
+            d.arc([(x - 22) * S, 68 * S, (x + 22) * S, 126 * S], 270, 90, fill=steel, width=9 * S)
+    elif ref == "foam_spring":  # Goshabulag: twin spring foaming under two colliding stars
+        star(290, 80, 60, n=5)
+        star(400, 95, 66, color("#FBE38A"), n=5)
+        for a in range(200, 341, 28):
+            x, y = 345 + 105 * math.cos(math.radians(a)), 92 + 80 * math.sin(math.radians(a))
+            ln([(x, y), (x + 26 * math.cos(math.radians(a)), y + 26 * math.sin(math.radians(a)))], gold, 8)
+        pg([(70, 520), (100, 330), (200, 250), (330, 235), (480, 250), (590, 330), (640, 520)], color("#8A8F98"))
+        for x in (235, 420):
+            pg([(x - 32, 300), (x + 32, 300), (x + 46, 470), (x - 46, 470)], color("#8EC5EA"))
+            ln([(x - 10, 312), (x - 16, 440)], white, 8)
+        for k in range(17):
+            x = 90 + k * 33
+            r = 30 + (k * 7) % 16
+            el(x - r, 490 - r - (k % 3) * 10, x + r, 490 + r - (k % 3) * 10, white, 4 * S)
+    elif ref == "ferman":  # sultan's order scroll: WANTED
+        pg([(170, 60), (530, 60), (530, 480), (170, 480)], paper_)
+        for y in (60, 480):
+            d.rounded_rectangle([140 * S, (y - 24) * S, 560 * S, (y + 24) * S], radius=22 * S, fill=color("#E0C48C"), outline=INK, width=ow)
+        d.text((350 * S, 132 * S), "1580", font=font("display", 74 * S), fill=color("#8E2A26"), anchor="mm")
+        d.text((350 * S, 208 * S), "TUTUN!", font=font("display", 82 * S), fill=INK, anchor="mm")
+        for k in range(4):
+            ln([(215, 270 + k * 36), (485 - (k % 2) * 60, 270 + k * 36)], color("#9A938A"), 8)
+        el(425, 375, 505, 455, color("#C8322E"))
+    elif ref == "epic_book":
+        pg([(130, 90), (500, 90), (540, 120), (540, 510), (170, 510), (130, 480)], paper_)
+        pg([(130, 90), (500, 90), (500, 480), (130, 480)], color("#7A2A2E"))
+        d.rectangle([155 * S, 115 * S, 475 * S, 455 * S], outline=gold, width=7 * S)
+        d.text((315 * S, 185 * S), "KOROĞLU", font=font("display", 66 * S), fill=gold, anchor="mm")
+        d.text((315 * S, 400 * S), "1842", font=font("display", 78 * S), fill=paper_, anchor="mm")
+        d.arc([240 * S, 225 * S, 390 * S, 375 * S], 300, 90, fill=paper_, width=13 * S)
+        ln([(262, 335), (300, 362)], gold, 12)
     out = downsample(im)
     return out.crop(out.getbbox())
 

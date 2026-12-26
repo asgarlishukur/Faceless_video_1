@@ -554,6 +554,163 @@ def ship_cabin() -> Image.Image:
     return im
 
 
+def chenlibel(time="day", fort=True, seed=61) -> Image.Image:
+    """Koroghlu's mountain home: two snow-capped peaks, mist in the pass, a stone fortress on the ridge, grass in front."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([890, 90, 1050, 250], fill=P("red") if ev else P("cream"))
+    rock = shade(P("sky_dark"), 0.78)
+    for px, top, w in ((380, 130, 620), (1540, 90, 680)):  # the two peaks
+        d.polygon([(px - w, 700), (px, top), (px + w, 700)], fill=rock)
+        d.polygon([(px, top), (px + w, 700), (px + w * 0.2, 700)], fill=shade(rock, 0.84))
+        h = 700 - top
+        snow = [(px, top)] + [(px + w * q, top + h * v) for q, v in ((0.32, 0.32), (0.22, 0.27), (0.13, 0.38), (0.04, 0.28), (-0.06, 0.4), (-0.15, 0.27), (-0.24, 0.36), (-0.32, 0.32))]
+        d.polygon(snow, fill=P("white"))
+        d.line(snow + [snow[0]], fill=INK, width=5, joint="curve")
+        d.line([(px - w, 700), (px, top), (px + w, 700)], fill=INK, width=6, joint="curve")
+    mist = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    md = ImageDraw.Draw(mist)
+    for x, y, w in ((620, 560, 700), (980, 610, 820), (200, 620, 560), (1500, 590, 640)):
+        md.rounded_rectangle([x - w / 2, y - 26, x + w / 2, y + 26], radius=26, fill=P("white")[:3] + (150,))
+    im.alpha_composite(mist)
+    for k, (base, col) in enumerate(((660, P("grass_dark")), (770, P("grass")))):
+        hp = [(0, H)] + [(i * 40, base + 34 * math.sin(i * 0.19 + k * 2.3)) for i in range(W // 40 + 2)] + [(W, H)]
+        d.polygon(hp, fill=col)
+        d.line(hp[1:-1], fill=INK, width=5)
+        if k == 0 and fort:  # fortress between the hills
+            st = P("cream_dark")
+            for x0, x1, y0 in ((820, 1120, 560), (770, 850, 480), (1090, 1170, 480)):
+                d.rectangle([x0, y0, x1, 720], fill=st, outline=INK, width=5)
+                n = 3 if x1 - x0 < 100 else 7
+                for j in range(n):
+                    q = (x1 - x0) / (2 * n - 1)
+                    d.rectangle([x0 + 2 * j * q, y0 - 24, x0 + (2 * j + 1) * q, y0], fill=st, outline=INK, width=4)
+            d.pieslice([925, 610, 1015, 730], 180, 360, fill=P("brown"), outline=INK, width=5)
+            d.line([(970, 536), (970, 440)], fill=INK, width=7)
+            d.polygon([(972, 442), (1050, 464), (972, 488)], fill=P("red"), outline=INK)
+    d.rectangle([0, 900, W, H], fill=shade(P("grass"), 0.86))
+    for _ in range(80):
+        px, py = rng.randint(0, W), rng.randint(800, H)
+        d.line([(px, py), (px + 5, py - 16)], fill=P("grass_dark"), width=4)
+    return im
+
+
+def mill(seed=67) -> Image.Image:
+    """Inside an old water mill: stone wall, big wooden wheel, turning millstones, flour sacks, dusted floor."""
+    rng = random.Random(seed)
+    wall = shade(P("cream_dark"), 0.92)
+    im = _vgrad(wall, shade(wall, 0.85))
+    d = ImageDraw.Draw(im)
+    for r in range(9):  # stones
+        x = -60 - (r % 2) * 70
+        while x < W:
+            w = rng.randint(130, 210)
+            d.rounded_rectangle([x, r * 92, x + w, r * 92 + 86], radius=22, fill=shade(wall, rng.choice((0.9, 1.0, 1.06))), outline=shade(wall, 0.68), width=4)
+            x += w + 6
+    for x in (0, W - 60):
+        d.rectangle([x, 0, x + 60, 820], fill=P("brown"), outline=INK, width=6)
+    d.rectangle([0, 0, W, 62], fill=P("brown"), outline=INK, width=6)
+    cx, cy, r = 1560, 420, 260  # wheel
+    for k in range(12):
+        a = math.radians(k * 30)
+        d.line([(cx, cy), (cx + r * math.cos(a), cy + r * math.sin(a))], fill=INK, width=24)
+        d.line([(cx, cy), (cx + r * math.cos(a), cy + r * math.sin(a))], fill=P("brown"), width=14)
+        px, py = cx + (r + 22) * math.cos(a), cy + (r + 22) * math.sin(a)
+        d.rectangle([px - 24, py - 24, px + 24, py + 24], fill=P("mustard_dark"), outline=INK, width=5)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=32)
+    d.ellipse([cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6], outline=P("mustard_dark"), width=20)
+    d.ellipse([cx - 40, cy - 40, cx + 40, cy + 40], fill=P("mustard_dark"), outline=INK, width=6)
+    d.polygon([(330, 180), (610, 180), (520, 400), (420, 400)], fill=P("brown"), outline=INK)  # hopper
+    d.line([(330, 180), (610, 180), (520, 400), (420, 400), (330, 180)], fill=INK, width=6, joint="curve")
+    for y0, c in ((560, (138, 134, 128, 255)), (450, (166, 161, 152, 255))):
+        d.rounded_rectangle([250, y0, 690, y0 + 105], radius=26, fill=c, outline=INK, width=6)
+    d.rectangle([220, 665, 720, 820], fill=P("brown"), outline=INK, width=6)
+    d.rectangle([0, 820, W, H], fill=P("mustard_dark"), outline=INK, width=6)
+    for y in (890, 975):
+        d.line([(0, y), (W, y)], fill=shade(P("mustard_dark"), 0.75), width=5)
+    for sx, s in ((95, 1.0), (890, 0.9), (1080, 0.75)):  # flour sacks
+        w, h = 180 * s, 230 * s
+        d.rounded_rectangle([sx, 850 - h, sx + w, 855], radius=int(46 * s), fill=P("cream"), outline=INK, width=6)
+        d.polygon([(sx + w * 0.3, 850 - h - 36 * s), (sx + w * 0.7, 850 - h - 36 * s), (sx + w * 0.58, 850 - h + 12), (sx + w * 0.42, 850 - h + 12)], fill=P("white"), outline=INK)
+        d.text((sx + w / 2, 850 - h * 0.45), "UN", font=font("display", int(62 * s)), fill=P("brown"), anchor="mm")
+    for _ in range(70):
+        px, py = rng.randint(0, W), rng.randint(845, H)
+        q = rng.randint(4, 14)
+        d.ellipse([px - 2 * q, py - q / 2, px + 2 * q, py + q / 2], fill=P("white"))
+    return im
+
+
+def stable(dark=False, seed=71) -> Image.Image:
+    """Wooden stable: planks, stalls, straw, a small window; dark = closed for forty days, one thin ray of light."""
+    rng = random.Random(seed)
+    k_ = 0.5 if dark else 1.0
+    wood = shade(P("brown"), k_)
+    im = _vgrad(wood, shade(wood, 0.85))
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 120):
+        d.rectangle([x, 0, x + 120, 780], fill=shade(wood, rng.choice((0.9, 1.0, 1.12))), outline=shade(wood, 0.6), width=5)
+    if not dark:
+        d.rectangle([840, 150, 1080, 340], fill=P("sky"), outline=INK, width=10)
+        d.line([(960, 150), (960, 340)], fill=INK, width=8)
+    for x in (300, 1620):  # posts
+        d.rectangle([x - 32, 0, x + 32, 800], fill=shade(P("mustard_dark"), k_), outline=INK, width=6)
+    d.rectangle([0, 60, W, 110], fill=shade(P("mustard_dark"), k_), outline=INK, width=6)
+    for x0, x1 in ((0, 268), (1652, W)):  # stall boards
+        for y in (520, 610, 700):
+            d.rectangle([x0, y, x1, y + 52], fill=shade(P("mustard_dark"), k_ * 0.9), outline=INK, width=5)
+    d.rectangle([0, 790, W, H], fill=shade(P("mustard"), k_), outline=INK, width=6)
+    for _ in range(260):
+        px, py = rng.randint(0, W), rng.randint(805, H)
+        a = rng.uniform(-0.6, 0.6)
+        d.line([(px, py), (px + 46 * math.cos(a), py + 46 * math.sin(a))], fill=shade(P("mustard"), k_ * rng.choice((0.75, 0.88, 1.15))), width=5)
+    if dark:
+        ray = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(ray).polygon([(1330, 200), (1340, 200), (1120, 860), (900, 860)], fill=(255, 236, 170, 120))
+        im.alpha_composite(ray)
+        d.ellipse([1322, 190, 1348, 216], fill=(255, 246, 210, 255))
+    return im
+
+
+def ottoman(time="day") -> Image.Image:
+    """Eastern palace hall (Istanbul / a pasha's court): pointed arches, blue tiles, hanging lamps, carpet."""
+    ev = time == "evening"
+    wall = P("cream")
+    im = _vgrad(wall, shade(wall, 0.9))
+    d = ImageDraw.Draw(im)
+    tile = shade(P("sky_dark"), 0.8)
+    d.rectangle([0, 0, W, 130], fill=tile, outline=INK, width=6)
+    for x in range(0, W, 96):
+        d.polygon([(x + 48, 18), (x + 84, 65), (x + 48, 112), (x + 12, 65)], fill=P("cream"), outline=INK)
+        d.ellipse([x + 34, 51, x + 62, 79], fill=P("red"))
+    for cx in (360, 960, 1560):  # pointed arches with a garden / night sky outside
+        w, y0, y1 = 200, 330, 800
+        pts = [(cx - w, y1), (cx - w, y0 + 120)]
+        for q in range(0, 11):
+            t = q / 10
+            pts.append((cx - w + w * t, y0 + 120 - 170 * math.sin(t * math.pi / 2) ** 0.8 - (18 * t if t > 0.8 else 0)))
+        pts += [(2 * cx - x, y) for x, y in reversed(pts)]
+        d.polygon(pts, fill=shade(P("sky_dark"), 0.55) if ev else P("sky"))
+        d.rectangle([cx - w, 690, cx + w, y1], fill=P("grass_dark"))
+        for bx in (-120, 0, 120):
+            d.ellipse([cx + bx - 80, 610, cx + bx + 80, 770], fill=P("grass_dark"), outline=INK, width=4)
+        d.line(pts + [pts[0]], fill=INK, width=22, joint="curve")
+        d.line(pts + [pts[0]], fill=P("mustard"), width=12, joint="curve")
+    for x in (660, 1260):  # columns + lamps
+        d.rectangle([x - 34, 250, x + 34, 800], fill=P("white"), outline=INK, width=6)
+        d.rectangle([x - 52, 226, x + 52, 262], fill=P("mustard"), outline=INK, width=6)
+    for x in (120, 1800):
+        d.line([(x, 130), (x, 260)], fill=INK, width=6)
+        d.ellipse([x - 44, 250, x + 44, 350], fill=P("mustard"), outline=INK, width=6)
+    d.rectangle([0, 800, W, H], fill=P("red_dark"), outline=INK, width=6)
+    for y in (826, 1050):
+        d.line([(0, y), (W, y)], fill=P("mustard"), width=9)
+    for x in range(40, W, 180):
+        d.polygon([(x + 70, 880), (x + 130, 940), (x + 70, 1000), (x + 10, 940)], fill=P("red"), outline=P("mustard"), width=6)
+    return im
+
+
 def pitch_topdown() -> Image.Image:
     im = Image.new("RGBA", (W, H), P("grass"))
     d = ImageDraw.Draw(im)
@@ -609,6 +766,14 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = lake(p.get("time", "day"))
     elif kind == "jungle":
         im = jungle(p.get("time", "day"))
+    elif kind == "chenlibel":
+        im = chenlibel(p.get("time", "day"), p.get("fort", True))
+    elif kind == "mill":
+        im = mill()
+    elif kind == "stable":
+        im = stable(p.get("dark", False))
+    elif kind == "ottoman":
+        im = ottoman(p.get("time", "day"))
     elif kind == "ship_cabin":
         im = ship_cabin()
     elif kind == "pitch_topdown":

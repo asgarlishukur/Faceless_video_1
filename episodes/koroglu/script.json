@@ -1,0 +1,272 @@
+{
+ "title": "Mən Koroğlu: Keçəl Həmzə atımı gözümün qabağında apardı",
+ "question": "How did a blind man's son become the hero whose roar scattered armies, and how did a bald trickster steal his horse in front of him?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Koroğlu, yəni kor kişinin oğlu. Bir nərə çəkirdim, qoşun dağılırdı! Amma məni bir keçəl aldatdı! Keçəl Həmzə gözümün qabağında atıma mindi, getdi. Mən isə dəyirmanda, un içində qaldım! Sultanın kağızında quldur yazılıb, dastanda qəhrəmanam, operada isə tenor! Hamısını özüm danışacam!",
+   "claims": [
+    {
+     "text": "The name means son of the blind man; Hamza steals his horse in the epic",
+     "sources": [
+      "iran"
+     ]
+    },
+    {
+     "text": "Ottoman registers list him as a brigand; Hajibeyov wrote an opera about him",
+     "sources": [
+      "tdv"
+     ]
+    }
+   ],
+   "visual_idea": "Roar vs bald trickster"
+  },
+  {
+   "id": "b02",
+   "purpose": "childhood",
+   "narration": "Əsl adım Rövşəndir. Atam Alı kişi Həsən xanın ilxısına baxırdı. Atı ondan yaxşı tanıyan yox idi! Dastan deyir ki, bir gün dəryadan iki ayğır çıxdı, ilxıya qarışdı, sonra yenə suya girdi. İki dayça doğuldu! Dayçalar arıq, uzun, eybəcər! Xan paşaya iki at bağışlamaq istədi. Atam məhz bu ikisini seçdi! Paşa güldü, xan özündən çıxdı. Atama danışmağa macal vermədilər, gözlərini aldılar. Xan dayçaları da verdi: al, bu da zəhmət haqqın! İki arıq at, bir kor ata, düşdük yola. Elə buna görə adım Koroğlu qaldı.",
+   "claims": [
+    {
+     "text": "Epic: father Ali kishi kept Hasan khan's herd; two stallions came from the sea; he chose two scrawny foals and was blinded; the foals were given as payment",
+     "sources": [
+      "epic"
+     ]
+    }
+   ],
+   "visual_idea": "Two foals"
+  },
+  {
+   "id": "b03",
+   "purpose": "horses",
+   "narration": "Atam dedi: dayçaları qaranlıq tövlədə saxla! Qırx gün, qırx gecə üstlərinə işıq düşməsin! Vaxt tamam oldu. Atam əlini Qıratın belinə çəkdi, dedi: burada çuxur var! Axtardım: pərdədə iynə boyda deşik! Atam dedi: iynə boyda deşikdən dəvə boyda soyuq gələr! Kor kişi mənim iki gözümdən yaxşı görürdü! Sonra atları sulu şumda çapdım. Düratın dırnağında azca palçıq qaldı. Qıratın dırnağı isə tərtəmiz! Deməli, birinci Qırat, ikinci Dürat!",
+   "claims": [
+    {
+     "text": "Epic: forty days and nights in a dark stable; a needle-sized hole; the horses tested on a watered field",
+     "sources": [
+      "epic"
+     ]
+    }
+   ],
+   "visual_idea": "Dark stable"
+  },
+  {
+   "id": "b04",
+   "purpose": "sword",
+   "narration": "On altıncı əsr. Mən Koroğlu, hələ dəcəl bir oğlanam. Çöldə bir daş tapdım, buzova atdım. Dəymədi, amma buzov yıxıldı, öldü! Atam əvvəl buzovun pulunu verdirdi. Sonra daşı əlinə aldı, dedi: oğul, bu daş deyil, göydən düşən ildırımdır! Birinci ustaya dedi: bundan mənə bir biz düzəlt! Usta güldü: daşdan biz olar? Çəkici vurdu, daş mum kimi yumşaldı! İkinci usta yeddi günə qılınc düzəltdi. Gəldik, bizə par-par yanan bir qılınc uzatdı. Mən sevindim! Atam cibindən həmin bizi çıxartdı, qılıncın ağzına basdı... tıq, deşildi! Dedi: usta, bu mənim daşım deyil! Usta ağardı! Gözü görən usta kor kişini aldada bilmədi. Əsl qılıncı gətirib özü verdi! Adını qoyduq Misri qılınc. Atam dedi: indi sənə bir igid səsi lazımdır. Onu da bulaqdan içəcəksən...",
+   "claims": [
+    {
+     "text": "Epic: a stone thrown at a calf turned out to be a lightning stone; one smith made an awl, the second a sword and tried to swap it; Ali kishi exposed him with the awl; named Misri sword",
+     "sources": [
+      "epic"
+     ]
+    }
+   ],
+   "visual_idea": "Awl test"
+  },
+  {
+   "id": "b05",
+   "purpose": "spring",
+   "narration": "Yurd axtarırdıq. Atam soruşdu: iki yanında qarlı dağ var, hava da çənli? Dedim: var! Dedi: bura Çənlibeldir! Dağda Qoşabulaq var. Yeddi ildən bir göydə iki ulduz toqquşur, su köpüklənir. O köpük atamın gözünün dərmanı idi! Qabı doldurdum... və özüm içdim! Bir də doldurmaq istədim, köpük çəkilmişdi. Dastanda ən böyük günahım budur. Atam dedi: gözümün dərmanı əldən çıxdı. Amma sən həm igid, həm aşıq olacaqsan! Sonra dünyasını dəyişdi. Onu Qoşabulağın yanında basdırdım.",
+   "claims": [
+    {
+     "text": "Epic: Chenlibel recognised by its two snowy sides and mist; the Goshabulag foam appears every seven years; Rovshan drank it himself; Ali kishi buried by the spring",
+     "sources": [
+      "epic"
+     ]
+    }
+   ],
+   "visual_idea": "Foam"
+  },
+  {
+   "id": "b06",
+   "purpose": "band",
+   "narration": "Yolda qabağıma bir dəstə atlı çıxdı. Başçısı Dəli Həsən idi! Atımı lağa qoydu, dedi: düş, ver o atı! Qılıncla vuruşduq, alınmadı. Toppuzla vuruşduq, alınmadı. Nizə ilə, yenə heç nə! Axırda güləşdik, kürəyini yerə vurdum! Həsən ah çəkdi. Dedim: bir qaşıq qandan ötrü? Dedi: yox! And içmişəm, kim məni yıxsa, ona ömürlük qardaşam! Yeddi ilin xəzinəsini də verdi, mağara dolu qızıl! Beləcə, dəlilər başıma yığıldı. Bizdə dəli ağılsız yox, qorxmaz deməkdir!",
+   "claims": [
+    {
+     "text": "Epic: Deli Hasan fought him with sword, mace, spear and wrestling, then swore brotherhood and gave a cave of treasure",
+     "sources": [
+      "hasan"
+     ]
+    }
+   ],
+   "visual_idea": "Wrestling"
+  },
+  {
+   "id": "b07",
+   "purpose": "Nigar",
+   "narration": "Bir gün İstanbuldan məktub gəldi, sultanın qızından! Yazmışdı: mən Nigaram. Doğrudan igidsənsə, gəl məni apar! Getdim İstanbula. Bir ustaya sultanın saxta möhürünü kəsdirdim, özümə də çavuş paltarı aldım! Qapıçılar möhürü görən kimi iki qat olub torpağa düşdülər! Mən də şax-şax saraya girdim! Nigar məni tanıdı, oturtdum Qıratın tərkinə. At bağın hasarını tullandı, ver əlini Çənlibel! Qardaşı dalımızca çapdı, bir yumruqla atdan saldım! Nigar yalvardı, bağışladım. Axı qaynımdır! O gündən Çənlibelin xanımı Nigar oldu. Övladımız olmadı, Eyvazı oğulluğa götürdük. Xandan, tacirdən yol haqqı alırdıq, yoxsula əl tuturduq.",
+   "claims": [
+    {
+     "text": "Epic: Nigar's letter from Istanbul, a forged seal and a chavush costume, escape on Qirat, her brother spared",
+     "sources": [
+      "istanbul"
+     ]
+    },
+    {
+     "text": "Nigar has no child and adopts Eyvaz",
+     "sources": [
+      "dergi"
+     ]
+    }
+   ],
+   "visual_idea": "Seal"
+  },
+  {
+   "id": "b08",
+   "purpose": "Hamza",
+   "narration": "Çənlibel. Mən Koroğlu, dağların ağası. Toqat paşası car çəkdi: kim Qıratı gətirsə, qızım onundur! Əl qaldıran bir nəfər oldu: Keçəl Həmzə! Həmzə gəlib ağladı: paşa haqqımı yedi! Yazığım gəldi, tövlənin açarını verdim. Dəlilər dedi: inanma! Mən inandım... Bir gecə Həmzə Düratla qaçdı! Mindim Qırata, düşdüm dalınca. O isə qabaqda bir dəyirman gördü. Dəyirmançıya dedi: Koroğlu gəlir! Atlarına qotur düşüb, dərmanı da dəyirmançı beynidir! Yazıq paltarını Həmzəyə verib gizləndi. Həmzə üz-gözünü una batırıb qapıda durdu. Çatdım, cilovu unlu kişiyə atdım: ay dəyirmançı, tut bu atı! Özüm içəri cumdum: çıx bura, keçəl! İçəridən səs gəldi: çıxmaram! Mənim sənin atlarına dərman olası beynim yoxdur! Dedim: nə beyin, nə dərman? Çölə çıxdım... Həmzə Qıratın belindədir! Dedi: bir ay süfrənin qırıq-quruğunu yedim, bəsdir! Qılınc əlimdə, amma at keçəldə! Sazı götürüb yalvardım: Həmzə, incitmə Qıratı! O getdi. Mən isə atımın dalınca Toqata düşdüm...",
+   "claims": [
+    {
+     "text": "Epic: Hamza tricks the miller by saying a miller's brain cures the horses' mange, swaps clothes, covers himself in flour and takes Qirat's reins",
+     "sources": [
+      "hemze"
+     ]
+    }
+   ],
+   "visual_idea": "Flour face"
+  },
+  {
+   "id": "b09",
+   "purpose": "Tokat",
+   "narration": "Amma əvvəl evdə dava düşdü. Dəlilər küsdü, Nigar küsdü. Üç gün yatdım, bir tikə yemədim! Sonra aşıq paltarında Toqata getdim. Bir qarıya dedim: on nəfərlik plov bişir! Az qala hamısını özüm yedim! Həmzə artıq bəy idi, paşanın qızını almışdı! Qırat isə heç kimi yaxına qoymurdu. Paşa dedi: aşıq, bu atı ram edə bilərsən? Dedim: bir sınayaq! Qırat məni görən kimi kişnədi! Mindim belinə: paşa, sağ ol! Aşıq da mənəm, Koroğlu da! Qoşunu yardıq, çayı keçdik, gəldik Çənlibelə!",
+   "claims": [
+    {
+     "text": "Epic: three days of sulking, dressed as an ashig, a meal for ten, Hamza made a bey, tames Qirat and escapes",
+     "sources": [
+      "hemze2"
+     ]
+    }
+   ],
+   "visual_idea": "Plov"
+  },
+  {
+   "id": "b10",
+   "purpose": "documents",
+   "narration": "İndi isə dastan yox, sənəd. 1580-ci ildən 1585-ə qədər sultanın dəftərlərində Rövşən adlı bir adam haqqında səkkiz yazı var. Ayaması Koroğlu! İttiham: yol kəsmək, ev basmaq, adam öldürmək. Qazılara əmr getdi: tutun! Tuta bilmədilər! Kəndi Boluda, Gerede tərəfdə idi. Sonra Toqat yolundakı Çamlıbeldə karvanlardan yol haqqı yığıb! Təbrizli tarixçi Arakel də yazıb: aşıqların mahnı qoşduğu Koroğlu budur! Bəlkə mənəm, bəlkə adaşım. Alimlər hələ də mübahisə edir! Nağılım Anadoludan Orta Asiyaya yayıldı. Türkmən deyir: Görogludur, yəni gor oğlu, qəbirdə doğulub! Bir igidə iki tərcümeyi-hal!",
+   "claims": [
+    {
+     "text": "Eight Ottoman register documents dated 1580-1585 name Rushen from Gerede near Bolu; ordered caught, never caught; later Chamlibel on the Sivas-Tokat road",
+     "sources": [
+      "tdv"
+     ]
+    },
+    {
+     "text": "Arakel of Tabriz lists Koroghlu, whose songs minstrels still sang; whether they are the same man is disputed; Turkmen variant: son of the grave",
+     "sources": [
+      "iran"
+     ]
+    }
+   ],
+   "visual_idea": "Order scroll"
+  },
+  {
+   "id": "b11",
+   "purpose": "old age",
+   "narration": "Çənlibel. Mən Koroğlu, daha qocalmışam. Dəliləri evə buraxdım. Qıratın nallarını çıxartdım, dedim: get, sən də dincəl! Nigarla yol gedirəm. Bir çobanın əlində qəribə bir şey gördüm: yarısı ağac, yarısı dəmir. Dedim: bu nədir? Dedi: tüfəngdir, uzaqdan öldürür! Mən inanmadım. Dedim: yalan danışma! Onda o öküzü vur, görüm! Bir tappıltı... öküz yıxıldı! Nə güləşdi, nə nərə çəkdi. Barmağını tərpətdi, vəssalam! Sazı götürüb oxudum: mən qocalmışam, yoxsa zaman dəyişib? Əlim titrəyir, gözüm seçmir. Misri qılıncı yerə atdım. Dedim: bu gündən Koroğlu yoxdur! İgidin yerini tüfəng tutdu. Mən getdim. Nigar isə əyildi, qılıncı götürüb xəlvətcə gizlətdi. Bilirdi ki, lazım olacaq...",
+   "claims": [
+    {
+     "text": "Epic: he dismissed his men, unshod Qirat, met a herdsman with a rifle, did not believe him until an ox was shot, threw down the sword; Nigar hid it",
+     "sources": [
+      "qoca"
+     ]
+    }
+   ],
+   "visual_idea": "Rifle"
+  },
+  {
+   "id": "b12",
+   "purpose": "return",
+   "narration": "Haqlı çıxdı! Yolda doqquz atıcı bizi tutdu, qollarımı bağladı. Nərə çəkdim, kəndirlər qırıldı! Nigar qılıncı mənə ötürdü! Aşıq Cünun xəbər gətirdi: paşalar Çənlibelə gəlir! Dəlilər özləri qayıtdı, Qırat da çöldən gəldi! Qoşunu qovduq! Dedim: paşalar, xanlar durduqca mən Koroğluluğu yerə qoya bilmərəm! Başqa rəvayətdə məni şah öldürür, bir başqasında isə qeybə çəkilirəm. Mən bu sonluğu seçirəm!",
+   "claims": [
+    {
+     "text": "Epic: nine marksmen, ropes broken by his roar, Ashig Junun's warning, his men return, he will stay Koroghlu while pashas and khans exist",
+     "sources": [
+      "qoca"
+     ]
+    },
+    {
+     "text": "Other variants: killed by Shah Abbas, or vanishes among the Forty",
+     "sources": [
+      "tdv"
+     ]
+    }
+   ],
+   "visual_idea": "Three endings"
+  },
+  {
+   "id": "b13",
+   "purpose": "afterlife",
+   "narration": "1842-ci ildə dastanım ingiliscə çap olundu. Amerikalı şair Lonqfello Qıratın tullanışına şeir həsr etdi! 1937-ci ildə Üzeyir bəy mənə opera yazdı, Bülbül oxudu! Dağda nərə çəkən adam oldu tenor! Səksəninci illərin sonunda operamın üvertürası azadlıq hərəkatının himni kimi səsləndi. Tüfəng qılıncı susdurdu, musiqini susdura bilmədi! Mən Koroğlu. Qoşundan qorxmayın, paşadan qorxmayın! Amma atınızın cilovunu üzü unlu adama verməyin!",
+   "claims": [
+    {
+     "text": "Chodzko's English edition 1842; Longfellow's The Leap of Roushan Beg",
+     "sources": [
+      "iran"
+     ]
+    },
+    {
+     "text": "Opera premiered in Baku on 30 April 1937; Bulbul in the lead; the overture became an unofficial anthem of the independence movement in the late 1980s",
+     "sources": [
+      "opera"
+     ]
+    }
+   ],
+   "visual_idea": "Tenor"
+  }
+ ],
+ "cast": [
+  {
+   "id": "koroglu",
+   "name": "Koroğlu",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult",
+    "elder"
+   ]
+  },
+  {
+   "id": "nigar",
+   "name": "Nigar xanım",
+   "role": "wife",
+   "age_variants": [
+    "adult",
+    "elder"
+   ]
+  },
+  {
+   "id": "hemze",
+   "name": "Keçəl Həmzə",
+   "role": "trickster",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Gerede",
+   "lon": 32.2,
+   "lat": 40.8,
+   "source": "tdv"
+  }
+ ],
+ "thumbnail": {
+  "text": "ATIM HANI?",
+  "numeral": "1580"
+ },
+ "sources": {
+  "epic": "https://enene.musigi-dunya.az/dastan/koroglu.pdf",
+  "hasan": "https://portal.azertag.az/az/node/8138",
+  "istanbul": "https://portal.azertag.az/az/node/8192",
+  "hemze": "https://www.azadliq.org/a/24178120.html",
+  "hemze2": "https://portal.azertag.az/az/node/9130",
+  "qoca": "https://portal.azertag.az/az/node/9497",
+  "tdv": "https://islamansiklopedisi.org.tr/koroglu",
+  "iran": "https://iranicaonline.org/articles/kroglu-i-literary-tradition",
+  "dergi": "https://dergipark.org.tr/en/download/article-file/288727",
+  "opera": "https://en.wikipedia.org/wiki/Koroghlu_(opera)"
+ }
+}
