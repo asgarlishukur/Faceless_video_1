@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from functools import lru_cache
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from .draw import INK, SS, color, downsample, font, new_layer, shade
 
@@ -82,6 +82,50 @@ def _static(ref: str) -> Image.Image:
         _D.Draw(mask).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
         im.paste(ball, (0, 0), mask)
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=ow)
+    elif ref == "ball80s":  # white 1980s match ball with dark panels
+        cx, cy, r = 160 * S, 200 * S, 85 * S
+        ball, bd = new_layer(320 * S, 320 * S)
+        bd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color("#FBF8F0"))
+        dark = color("#2B2135")
+
+        def pent(px, py, pr, rot):
+            return [(px + pr * math.cos(math.radians(rot + 72 * k)), py + pr * math.sin(math.radians(rot + 72 * k))) for k in range(5)]
+        for k in range(5):
+            a = math.radians(-90 + 72 * k)
+            bd.line([(cx + r * 0.3 * math.cos(a), cy + r * 0.3 * math.sin(a)), (cx + r * math.cos(a), cy + r * math.sin(a))], fill=dark, width=5 * S)
+            bd.polygon(pent(cx + r * 0.98 * math.cos(a), cy + r * 0.98 * math.sin(a), r * 0.33, -90 + 72 * k), fill=dark)
+        bd.polygon(pent(cx, cy, r * 0.34, -90), fill=dark)
+        mask = Image.new("L", ball.size, 0)
+        ImageDraw.Draw(mask).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+        im.paste(ball, (0, 0), mask)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=ow)
+    elif ref == "jersey":  # blue football shirt with a glittery silver 10
+        b = color("#2F55B0")
+        d.polygon([(110 * S, 40 * S), (210 * S, 40 * S), (300 * S, 95 * S), (265 * S, 155 * S), (232 * S, 135 * S), (232 * S, 300 * S),
+                   (88 * S, 300 * S), (88 * S, 135 * S), (55 * S, 155 * S), (20 * S, 95 * S)], fill=b, outline=INK, width=ow)
+        for x in (112, 148, 184):
+            d.rectangle([x * S, 125 * S, (x + 14) * S, 296 * S], fill=shade(b, 0.88))
+        d.polygon([(125 * S, 40 * S), (195 * S, 40 * S), (160 * S, 78 * S)], fill=color("#FBF8F0"), outline=INK, width=4 * S)
+        d.text((160 * S, 205 * S), "10", font=font("display", 120 * S), fill=color("#D9DDE6"), anchor="mm", stroke_width=4 * S, stroke_fill=INK)
+        for sx, sy in ((108, 160), (215, 170), (200, 265), (118, 255)):  # glitter
+            d.polygon([(sx * S, (sy - 13) * S), ((sx + 4) * S, (sy - 4) * S), ((sx + 13) * S, sy * S), ((sx + 4) * S, (sy + 4) * S), (sx * S, (sy + 13) * S),
+                       ((sx - 4) * S, (sy + 4) * S), ((sx - 13) * S, sy * S), ((sx - 4) * S, (sy - 4) * S)], fill=(255, 255, 255, 255))
+    elif ref == "earring":  # sparkling diamond stud
+        g = color("#CFE9F5")
+        top, mid, tip = 90 * S, 140 * S, 280 * S
+        d.polygon([(105 * S, top), (215 * S, top), (265 * S, mid), (160 * S, tip), (55 * S, mid)], fill=g, outline=INK, width=ow)
+        d.line([(55 * S, mid), (265 * S, mid)], fill=INK, width=4 * S)
+        for x0, x1 in ((105, 125), (215, 195)):
+            d.line([(x0 * S, top), (x1 * S, mid), (160 * S, tip)], fill=INK, width=4 * S)
+        d.line([(125 * S, mid), (160 * S, top), (195 * S, mid)], fill=INK, width=4 * S)
+        d.polygon([(130 * S, 150 * S), (160 * S, 150 * S), (155 * S, 235 * S)], fill=(255, 255, 255, 170))
+        for sx, sy, q in ((40, 70, 24), (285, 90, 18), (255, 235, 16)):
+            d.polygon([(sx * S, (sy - q) * S), ((sx + q / 4) * S, (sy - q / 4) * S), ((sx + q) * S, sy * S), ((sx + q / 4) * S, (sy + q / 4) * S), (sx * S, (sy + q) * S),
+                       ((sx - q / 4) * S, (sy + q / 4) * S), ((sx - q) * S, sy * S), ((sx - q / 4) * S, (sy - q / 4) * S)], fill=color("#F2B632"), outline=INK)
+    elif ref in ("pigeon", "tiger", "gorilla", "cage", "bathtub", "rolls", "gift_box", "money", "ice_glove"):
+        return _big(ref)
+    elif ref in SCIENCE:
+        return _science(ref)
     elif ref == "newspaper":
         d.polygon([(40 * S, 120 * S), (270 * S, 100 * S), (285 * S, 280 * S), (55 * S, 300 * S)], fill=color("#F2EEE4"), outline=INK, width=ow)
         d.rectangle([70 * S, 130 * S, 250 * S, 160 * S], fill=color("#2B2135"))
@@ -158,6 +202,334 @@ def _static(ref: str) -> Image.Image:
         d.polygon([(60 * S, 180 * S), (260 * S, 180 * S), (250 * S, 290 * S), (70 * S, 290 * S)], fill=color("wood"), outline=INK, width=ow)
         d.rectangle([150 * S, 110 * S, 170 * S, 180 * S], fill=shade("wood", 0.8), outline=INK, width=ow // 2)
         d.rounded_rectangle([110 * S, 100 * S, 210 * S, 125 * S], radius=10 * S, fill=shade("wood", 0.9), outline=INK, width=ow // 2)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+def _big(ref: str) -> Image.Image:
+    """Animals and rich-boxer objects, drawn on a larger canvas."""
+    S = SS
+    im, d = new_layer(620 * S, 520 * S)
+    ow = 6 * S
+
+    def el(x0, y0, x1, y1, c, w=ow, o=INK):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=o, width=w)
+
+    def pg(pts, c, w=ow):
+        q = [(x * S, y * S) for x, y in pts]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+    white = (255, 255, 255, 255)
+    if ref == "pigeon":
+        g, g2 = color("#9FB0C2"), color("#6F8299")
+        for x in (270, 310):
+            ln([(x, 380), (x, 440), (x + 22, 440)], INK, 12)
+            ln([(x, 380), (x, 440), (x + 22, 440)], color("#E0705A"), 6)
+        pg([(150, 290), (40, 330), (50, 375), (190, 360)], g2)
+        el(130, 210, 410, 400, g)
+        pg([(330, 270), (345, 150), (430, 150), (415, 300)], color("#5FA08A"))
+        el(330, 90, 450, 205, g)
+        pg([(445, 135), (495, 152), (445, 168)], color("#F2B632"), 4 * S)
+        el(385, 122, 415, 152, color("#F28C3A"), 3 * S)
+        el(394, 131, 406, 143, INK)
+        pg([(170, 270), (320, 260), (270, 345), (120, 350)], g2)
+        ln([(165, 325), (285, 312)], INK, 8)
+        ln([(190, 296), (300, 285)], INK, 8)
+    elif ref == "tiger":
+        w, st, pk = color("#FAF6EC"), color("#2B2530"), color("#F0A0A8")
+        ln([(150, 440), (70, 420), (60, 340), (95, 310)], INK, 40)
+        ln([(150, 440), (70, 420), (60, 340), (95, 310)], w, 28)
+        for a_, b_ in (((52, 385), (82, 378)), ((50, 350), (80, 350)), ((85, 440), (95, 412))):
+            ln([a_, b_], st, 9)
+        el(130, 190, 430, 490, w)
+        for x in (210, 330):
+            d.rounded_rectangle([x * S, 330 * S, (x + 74) * S, 495 * S], radius=30 * S, fill=w, outline=INK, width=ow)
+            for q_ in (375, 410, 445):
+                ln([(x + 4, q_), (x + 28, q_ + 8)], st, 8)
+        for y in (250, 290, 330):
+            ln([(140 + (y - 250) * 0.0, y + 14), (195, y)], st, 11)
+            ln([(424, y + 14), (372, y)], st, 11)
+        for sx in (-1, 1):
+            el(300 + sx * 95 - 36, 28, 300 + sx * 95 + 36, 100, w)
+            el(300 + sx * 95 - 18, 46, 300 + sx * 95 + 18, 84, pk, 0)
+        el(170, 40, 430, 270, w)
+        for x0, x1 in ((300, 300), (270, 278), (330, 322)):
+            ln([(x0, 50 if x0 == 300 else 56), (x1, 96)], st, 11)
+        for sx in (-1, 1):
+            for y in (140, 170, 200):
+                ln([(300 + sx * 122, y), (300 + sx * 86, y + 6)], st, 10)
+            el(300 + sx * 50 - 23, 118, 300 + sx * 50 + 23, 166, color("#9FD3EA"), 5 * S)
+            el(300 + sx * 50 - 9, 130, 300 + sx * 50 + 9, 156, INK)
+            el(300 + sx * 27 - 32, 186, 300 + sx * 27 + 32, 240, white, 4 * S)
+            for y in (206, 220):
+                ln([(300 + sx * 44, y), (300 + sx * 96, y + (y - 212))], INK, 2.5)
+        pg([(278, 172), (322, 172), (300, 198)], pk, 4 * S)
+    elif ref == "gorilla":
+        f, sk, sl = color("#3A3640"), color("#6E6570"), color("#A9ADB5")
+        el(110, 170, 510, 500, f)
+        d.chord([150 * S, 176 * S, 470 * S, 420 * S], 200, 340, fill=sl)
+        for x in (70, 440):
+            d.rounded_rectangle([x * S, 220 * S, (x + 110) * S, 490 * S], radius=52 * S, fill=f, outline=INK, width=ow)
+            d.rounded_rectangle([(x - 4) * S, 440 * S, (x + 114) * S, 500 * S], radius=26 * S, fill=sk, outline=INK, width=ow)
+        el(230, 300, 390, 450, shade(f, 1.35), 0)
+        el(195, 25, 425, 285, f)
+        pg([(235, 60), (310, 5), (385, 60)], f)
+        el(218, 110, 402, 270, sk, 4 * S)
+        d.rounded_rectangle([225 * S, 108 * S, 395 * S, 142 * S], radius=16 * S, fill=f, outline=INK, width=3 * S)
+        for sx in (-1, 1):
+            el(310 + sx * 40 - 15, 140, 310 + sx * 40 + 15, 168, white, 3 * S)
+            el(310 + sx * 40 - 6, 147, 310 + sx * 40 + 6, 162, INK)
+            el(310 + sx * 16 - 9, 184, 310 + sx * 16 + 9, 200, INK)
+        d.arc([255 * S, 215 * S, 365 * S, 270 * S], 200, 340, fill=INK, width=6 * S)
+    elif ref == "cage":
+        d.rectangle([20 * S, 20 * S, 600 * S, 48 * S], fill=color("#8C929C"), outline=INK, width=ow)
+        d.rectangle([20 * S, 480 * S, 600 * S, 508 * S], fill=color("#8C929C"), outline=INK, width=ow)
+        for x in range(35, 600, 88):
+            d.rectangle([x * S, 40 * S, (x + 20) * S, 488 * S], fill=color("#B4BAC4"), outline=INK, width=4 * S)
+    elif ref == "bathtub":
+        g = color("#F2B632")
+        for x in (150, 440):
+            pg([(x, 420), (x + 50, 420), (x + 38, 480), (x + 8, 480)], shade(g, 0.8))
+        pg([(70, 230), (550, 230), (505, 400), (460, 435), (160, 435), (115, 400)], g)
+        d.rounded_rectangle([45 * S, 205 * S, 575 * S, 248 * S], radius=20 * S, fill=shade(g, 1.12), outline=INK, width=ow)
+        for k, (x, y, r) in enumerate(((130, 190, 34), (185, 170, 44), (250, 185, 38), (315, 165, 48), (385, 186, 38), (445, 172, 42), (500, 195, 30))):
+            el(x - r, y - r, x + r, y + r, white, 4 * S)
+        d.rounded_rectangle([45 * S, 205 * S, 575 * S, 248 * S], radius=20 * S, fill=shade(g, 1.12), outline=INK, width=ow)
+        ln([(130, 285), (155, 375)], color("#FBE3A0"), 14)
+        ln([(170, 285), (180, 335)], color("#FBE3A0"), 8)
+    elif ref == "rolls":
+        c = color("#C9CED6")
+        pg([(170, 270), (215, 180), (420, 180), (475, 270)], shade(c, 0.95))
+        pg([(200, 262), (232, 198), (312, 198), (312, 262)], color("#8EC5EA"), 4 * S)
+        pg([(328, 262), (328, 198), (408, 198), (448, 262)], color("#8EC5EA"), 4 * S)
+        d.rounded_rectangle([25 * S, 262 * S, 600 * S, 375 * S], radius=26 * S, fill=c, outline=INK, width=ow)
+        ln([(40, 312), (590, 312)], shade(c, 0.7), 5)
+        d.rectangle([568 * S, 262 * S, 604 * S, 352 * S], fill=color("#EEF1F5"), outline=INK, width=4 * S)  # grille
+        for y in (280, 298, 316, 334):
+            ln([(572, y), (600, y)], INK, 2.5)
+        pg([(574, 262), (586, 232), (596, 262)], color("#F2B632"), 3 * S)
+        el(528, 278, 562, 312, color("#FFF2B8"), 4 * S)
+        d.rounded_rectangle([18 * S, 352 * S, 612 * S, 380 * S], radius=10 * S, fill=color("#EEF1F5"), outline=INK, width=4 * S)
+        for x in (140, 480):
+            el(x - 56, 322, x + 56, 434, INK)
+            el(x - 30, 348, x + 30, 408, color("#EEF1F5"), 4 * S)
+            el(x - 9, 369, x + 9, 387, INK)
+        ln([(330, 292), (358, 292)], INK, 6)
+    elif ref == "gift_box":
+        r = color("#C8322E")
+        pg([(170, 90), (440, 60), (450, 110), (180, 142)], shade(r, 1.1))
+        ear = color("#8A5636")
+        el(245, 135, 365, 300, ear)
+        d.arc([268 * S, 158 * S, 345 * S, 270 * S], 150, 60, fill=shade(ear, 0.6), width=9 * S)
+        el(282, 205, 320, 250, shade(ear, 0.65), 0)
+        d.rectangle([165 * S, 255 * S, 455 * S, 470 * S], fill=r, outline=INK, width=ow)
+        d.rectangle([288 * S, 258 * S, 332 * S, 467 * S], fill=color("#F2B632"), outline=INK, width=4 * S)
+    elif ref == "money":
+        g = color("#5FA56A")
+        for k in range(5):
+            y = 380 - k * 42
+            x = 140 + (k % 2) * 14
+            d.rounded_rectangle([x * S, y * S, (x + 320) * S, (y + 58) * S], radius=8 * S, fill=shade(g, 0.8 + 0.08 * k), outline=INK, width=ow)
+            d.rectangle([(x + 130) * S, y * S, (x + 190) * S, (y + 58) * S], fill=color("#F4EFE0"), outline=INK, width=3 * S)
+        d.text((300 * S, 240 * S), "$", font=font("display", 52 * S), fill=INK, anchor="mm")
+    elif ref == "ice_glove":
+        c = color("#BFE3F0")
+        for x, y, r_ in ((205, 110, 30), (270, 75, 32), (335, 85, 32), (395, 130, 28)):
+            d.rounded_rectangle([(x - r_) * S, y * S, (x + r_) * S, 330 * S], radius=r_ * S, fill=c, outline=INK, width=ow)
+        d.rounded_rectangle([170 * S, 230 * S, 430 * S, 430 * S], radius=70 * S, fill=c, outline=INK, width=ow)
+        d.rectangle([182 * S, 236 * S, 418 * S, 300 * S], fill=c)
+        d.rounded_rectangle([255 * S, 420 * S, 345 * S, 480 * S], radius=12 * S, fill=c, outline=INK, width=ow)
+        ln([(248, 424), (352, 424)], color("#C8322E"), 12)
+        for x, y in ((230, 330), (300, 300), (360, 350), (290, 375)):
+            d.rounded_rectangle([(x - 22) * S, (y - 20) * S, (x + 22) * S, (y + 20) * S], radius=6 * S, fill=(255, 255, 255, 230), outline=INK, width=3 * S)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+SCIENCE = ("compass", "violin", "parrot", "brain_jar", "sailboat", "nobel", "letter", "sundial", "sandals", "baby", "chair", "drawer", "buick", "hut", "eclipse", "cooler")
+
+
+def _science(ref: str) -> Image.Image:
+    """Objects from a scientist's life (Einstein episode), drawn on a larger canvas."""
+    S = SS
+    im, d = new_layer(620 * S, 520 * S)
+    ow = 6 * S
+    white, gold, wood, paper_ = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#FBF5E4")
+
+    def el(x0, y0, x1, y1, c, w=ow, o=INK):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=o, width=w)
+
+    def pg(pts, c, w=ow):
+        q = [(x * S, y * S) for x, y in pts]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def rr(x0, y0, x1, y1, c, r=12, w=ow):
+        d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=c, outline=INK, width=w)
+    if ref == "compass":
+        rr(280, 20, 340, 80, gold, 20)
+        el(120, 60, 500, 440, gold)
+        el(155, 95, 465, 405, paper_)
+        for k in range(12):
+            a = math.radians(k * 30)
+            r0 = 126 if k % 3 else 112
+            ln([(310 + r0 * math.cos(a), 250 + r0 * math.sin(a)), (310 + 142 * math.cos(a), 250 + 142 * math.sin(a))], INK, 5)
+        pg([(385, 145), (328, 262), (292, 238)], color("#C8322E"), 4 * S)
+        pg([(235, 355), (292, 238), (328, 262)], color("#5C7FA8"), 4 * S)
+        el(294, 234, 326, 266, gold, 4 * S)
+    elif ref == "violin":
+        w = color("#B5602C")
+        ln([(300, 20), (300, 260)], INK, 40)
+        el(215, 170, 385, 320, w)
+        el(185, 280, 415, 500, w)
+        d.rectangle([232 * S, 262 * S, 368 * S, 340 * S], fill=w)
+        el(196, 268, 236, 330, (0, 0, 0, 0), 0, None)
+        ln([(300, 20), (300, 300)], color("#3A2A22"), 28)
+        for x in (291, 297, 303, 309):
+            ln([(x, 40), (x, 440)], paper_, 2)
+        rr(262, 372, 338, 384, color("#E8C98A"), 4, 3 * S)
+        for q in (-1, 1):
+            d.arc([(300 + q * 58 - 14) * S, 330 * S, (300 + q * 58 + 14) * S, 405 * S], 90 if q == 1 else 270, 270 if q == 1 else 90, fill=INK, width=6 * S)
+            ln([(300 + q * 14, 45), (300 + q * 40, 45)], INK, 12)
+        ln([(470, 60), (520, 490)], INK, 12)
+        ln([(470, 60), (520, 490)], wood, 6)
+    elif ref == "parrot":
+        g, r = color("#3FA65A"), color("#D8433A")
+        ln([(120, 455), (500, 455)], INK, 22)
+        ln([(120, 455), (500, 455)], wood, 12)
+        pg([(300, 380), (360, 380), (400, 510), (330, 515)], color("#2F6FB5"))
+        el(220, 170, 400, 440, g)
+        pg([(330, 220), (400, 270), (395, 400), (340, 380)], color("#2F6FB5"))
+        el(215, 60, 385, 230, r)
+        el(222, 100, 302, 190, white, 4 * S)
+        el(248, 122, 282, 160, INK)
+        ln([(236, 112), (292, 128)], INK, 7)  # a gloomy eyelid
+        pg([(228, 135), (165, 165), (185, 225), (215, 195), (240, 185)], gold)
+        for x in (270, 330):
+            ln([(x, 430), (x, 462)], INK, 14)
+    elif ref == "brain_jar":
+        rr(170, 90, 450, 500, color("#CFEAF0"), 40)
+        d.rounded_rectangle([180 * S, 170 * S, 440 * S, 490 * S], radius=34 * S, fill=color("#F3DFA0"))
+        pk = color("#F0A3AC")
+        for x, y, q in ((250, 290, 62), (310, 262, 66), (370, 290, 62), (275, 350, 60), (345, 350, 60)):
+            el(x - q, y - q, x + q, y + q, pk, 5 * S)
+        for x, y, q in ((250, 290, 56), (310, 262, 60), (370, 290, 56), (275, 350, 54), (345, 350, 54)):
+            el(x - q, y - q, x + q, y + q, pk, 0)
+        for box, a0, a1 in (((215, 250, 285, 320), 150, 350), ((270, 215, 345, 290), 170, 20), ((335, 255, 405, 325), 200, 40), ((240, 320, 310, 390), 180, 20), ((315, 320, 385, 385), 160, 10)):
+            d.arc([v * S for v in box], a0, a1, fill=shade(pk, 0.65), width=7 * S)
+        rr(155, 45, 465, 110, color("#8C929C"), 14)
+        rr(225, 425, 395, 480, paper_, 6, 4 * S)
+        d.text((310 * S, 452 * S), "A. E.", font=font("display", 40 * S), fill=INK, anchor="mm")
+        ln([(200, 190), (200, 400)], white, 10)
+    elif ref == "sailboat":
+        ln([(300, 30), (300, 400)], INK, 14)
+        pg([(312, 40), (312, 350), (510, 350)], paper_)
+        pg([(288, 80), (288, 350), (150, 350)], color("#E9B949"))
+        pg([(80, 385), (550, 385), (480, 490), (160, 490)], wood)
+        ln([(100, 415), (530, 415)], paper_, 8)
+        d.text((315 * S, 452 * S), "TİNEF", font=font("display", 42 * S), fill=paper_, anchor="mm")
+    elif ref == "nobel":
+        pg([(230, 20), (290, 20), (330, 190), (280, 200)], color("#2F6FB5"))
+        pg([(390, 20), (330, 20), (290, 190), (340, 200)], color("#2F6FB5"))
+        el(160, 160, 460, 460, gold)
+        el(186, 186, 434, 434, None, 5 * S, shade(gold, 0.7))
+        gd = shade(gold, 0.72)
+        el(262, 222, 352, 330, gd, 0)
+        d.chord([225 * S, 325 * S, 395 * S, 480 * S], 180, 360, fill=gd)
+        d.text((310 * S, 400 * S), "NOBEL", font=font("display", 44 * S), fill=paper_, anchor="mm", stroke_width=3 * S, stroke_fill=INK)
+    elif ref == "letter":
+        pg([(130, 40), (470, 20), (500, 480), (160, 500)], paper_)
+        ln([(170, 95), (330, 86)], INK, 12)
+        for k in range(8):
+            y = 145 + k * 32
+            ln([(174 + k * 2, y), (438 + (k % 3) * 8, y - 14)], color("#9A938A"), 7)
+        ln([(300, 440), (330, 405), (345, 445), (375, 400), (395, 440), (450, 420)], color("#2E4FA8"), 7)
+    elif ref == "sundial":
+        st = color("#B9B2A2")
+        pg([(250, 260), (370, 260), (390, 470), (230, 470)], st)
+        rr(195, 455, 425, 505, shade(st, 0.9), 8)
+        el(110, 170, 510, 310, st)
+        el(140, 186, 480, 290, shade(st, 1.12), 4 * S)
+        for k in range(9):
+            a = math.radians(180 + k * 22.5)
+            ln([(310 + 130 * math.cos(a), 240 + 40 * math.sin(a)), (310 + 156 * math.cos(a), 240 + 47 * math.sin(a))], INK, 5)
+        pg([(310, 252), (310, 90), (400, 246)], gold)
+    elif ref == "sandals":
+        for x in (120, 340):
+            el(x, 130, x + 170, 480, color("#C98B4E"))
+            el(x + 18, 150, x + 152, 462, shade(color("#C98B4E"), 1.2), 3 * S)
+            for a_, b_ in (((x + 8, 250), (x + 162, 210)), ((x + 8, 210), (x + 162, 250)), ((x + 10, 370), (x + 160, 370))):
+                ln([a_, b_], INK, 34)
+                ln([a_, b_], color("#7A4A2A"), 22)
+    elif ref == "baby":
+        rr(110, 260, 510, 480, wood, 50)
+        el(180, 160, 440, 420, paper_)
+        el(225, 120, 395, 290, color("#F3CDAE"))
+        for q in (-1, 1):
+            el(310 + q * 34 - 11, 190, 310 + q * 34 + 11, 216, INK)
+        d.arc([285 * S, 215 * S, 335 * S, 255 * S], 20, 160, fill=INK, width=6 * S)
+        d.arc([290 * S, 96 * S, 340 * S, 146 * S], 120, 380, fill=color("#5A3A24"), width=9 * S)
+        rr(110, 320, 510, 480, color("#E79AAE"), 40)
+        for x in (190, 310, 430):
+            el(x - 16, 385, x + 16, 417, white, 0)
+    elif ref == "chair":
+        for a_, b_ in (((190, 40), (190, 490)), ((400, 290), (420, 490)), ((250, 300), (250, 480)), ((370, 40), (370, 300))):
+            ln([a_, b_], INK, 36)
+            ln([a_, b_], wood, 24)
+        for y in (80, 150, 220):
+            rr(180, y, 382, y + 34, wood, 8)
+        rr(165, 280, 440, 325, shade(wood, 1.15), 10)
+    elif ref == "drawer":
+        rr(70, 60, 550, 500, wood, 14)
+        rr(100, 90, 520, 200, shade(wood, 1.12), 8)
+        el(290, 132, 330, 160, gold, 4 * S)
+        for k, (x, y) in enumerate(((150, 215), (230, 195), (310, 210), (390, 198))):
+            pg([(x, y), (x + 95, y - 12), (x + 105, y + 110), (x + 8, y + 115)], paper_, 4 * S)
+            ln([(x + 18, y + 28), (x + 82, y + 20)], color("#9A938A"), 6)
+            ln([(x + 20, y + 48), (x + 84, y + 40)], color("#9A938A"), 6)
+        rr(80, 290, 540, 440, shade(wood, 1.2), 8)
+        rr(180, 325, 440, 400, paper_, 6, 4 * S)
+        d.text((310 * S, 362 * S), "FİZİKA", font=font("display", 52 * S), fill=INK, anchor="mm")
+    elif ref == "buick":
+        c = color("#7A2E3A")
+        pg([(170, 270), (225, 185), (430, 185), (490, 270)], c)
+        pg([(200, 262), (240, 202), (318, 202), (318, 262)], color("#8EC5EA"), 4 * S)
+        pg([(334, 262), (334, 202), (418, 202), (458, 262)], color("#8EC5EA"), 4 * S)
+        rr(25, 262, 600, 378, c, 26)
+        ln([(40, 320), (590, 320)], color("#C9CED6"), 8)
+        el(556, 285, 594, 315, color("#FFF2B8"), 4 * S)
+        for x in (140, 480):
+            el(x - 56, 322, x + 56, 434, INK)
+            el(x - 28, 350, x + 28, 406, color("#C9CED6"), 4 * S)
+    elif ref == "hut":
+        rr(110, 230, 510, 490, wood, 4)
+        for y in (280, 330, 380, 430):
+            ln([(116, y), (504, y)], shade(wood, 0.7), 5)
+        pg([(60, 245), (310, 50), (560, 245)], color("#D9A53C"))
+        rr(270, 330, 350, 490, color("#5A3A24"), 4)
+        rr(150, 300, 230, 370, color("#8EC5EA"), 4)
+        rr(390, 300, 470, 370, color("#8EC5EA"), 4)
+    elif ref == "eclipse":
+        for k in range(16):
+            a = math.radians(k * 22.5)
+            q = 250 if k % 2 else 215
+            pg([(310 + 165 * math.cos(a - 0.12), 260 + 165 * math.sin(a - 0.12)), (310 + q * math.cos(a), 260 + q * math.sin(a)), (310 + 165 * math.cos(a + 0.12), 260 + 165 * math.sin(a + 0.12))], gold, 4 * S)
+        el(140, 90, 480, 430, gold)
+        el(165, 115, 455, 405, color("#241C3A"))
+    elif ref == "cooler":
+        rr(90, 60, 530, 270, color("#2F7FB5"), 18)
+        rr(75, 30, 545, 100, paper_, 16)
+        rr(230, 150, 390, 210, paper_, 8, 4 * S)
+        d.text((310 * S, 180 * S), "PİVƏ", font=font("display", 44 * S), fill=INK, anchor="mm")
+        rr(130, 270, 490, 500, color("#C99A5E"), 4)
+        ln([(130, 330), (490, 330)], shade(color("#C99A5E"), 0.7), 5)
+        d.text((310 * S, 420 * S), "BEYİN?", font=font("display", 58 * S), fill=INK, anchor="mm")
     out = downsample(im)
     return out.crop(out.getbbox())
 
