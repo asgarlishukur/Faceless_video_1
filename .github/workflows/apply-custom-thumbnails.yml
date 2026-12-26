@@ -5,6 +5,7 @@ on:
     inputs:
       apply: {description: "true = set on YouTube; false = only list matches", default: "true"}
       only_by_id: {description: "true = only the exact per-video entries (map.json _by_id)", default: "false"}
+      only_files: {description: "limit to thumbnail files starting with this, e.g. einstein (empty = all)", default: ""}
       force: {description: "true = re-set thumbnails on ALL matching videos, also old ones (normally false: each video is set only once)", default: "false"}
       seed: {description: "one-time: mark the current state as already applied, change nothing", default: "false"}
 jobs:
@@ -22,6 +23,7 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       APPLY: ${{ inputs.apply }}
       ONLY_BY_ID: ${{ inputs.only_by_id }}
+      ONLY_FILES: ${{ inputs.only_files }}
       FORCE: ${{ inputs.force }}
       SEED: ${{ inputs.seed }}
     steps:

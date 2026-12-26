@@ -5,7 +5,8 @@ map.json "_by_id" {video_id: file} sets an exact file on one video (wins over ke
 env: APPLY=true|false (false = only list what would change); ONLY_BY_ID=true skips the keyword pass.
 Owner rule 2026-12-15: a thumbnail is set ONCE per video. A ledger in R2 (custom_thumbs_applied.json: video_id -> file@md5)
 remembers what is already on each video; those videos are skipped and not even listed. Only new videos (or a changed
-image file) are touched. FORCE=true re-sets everything (never use without the owner asking)."""
+image file) are touched. FORCE=true re-sets everything (never use without the owner asking).
+ONLY_FILES=prefix limits the run to thumbnail files starting with that prefix (e.g. "einstein"); nothing else is touched."""
 import json
 import os
 import re
@@ -76,12 +77,15 @@ raw = json.loads((CUSTOM_THUMBS / "map.json").read_text())
 mapping = {k: v for k, v in raw.items() if not k.startswith("_")}
 # notes also start with "_", but a real video id may too (e.g. _XzBUpCdP3s): keep every 11-character YouTube id
 by_id = {k: v for k, v in raw.get("_by_id", {}).items() if re.fullmatch(r"[A-Za-z0-9_-]{11}", k)}
+only_files = os.environ.get("ONLY_FILES", "").strip()
 only_by_id = os.environ.get("ONLY_BY_ID", "false") == "true"
 titles = {v["id"]: v["snippet"]["title"] for v in videos}
 lines = []
 
 
 def set_thumb(vid, name):
+    if only_files and not name.startswith(only_files):
+        return
     tag = f"{name}@{_md5(name)}"
     if ledger.get(vid) == tag and not force:
         return  # already on this video: do not touch it again (no new edit on old videos)
