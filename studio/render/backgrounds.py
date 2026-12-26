@@ -429,6 +429,83 @@ def cell() -> Image.Image:
     return im
 
 
+def office(seed=41) -> Image.Image:
+    """Early 1900s office: panelled wall, shelves full of folders, tall window, long wooden desk behind the people."""
+    rng = random.Random(seed)
+    im = _vgrad(P("cream"), P("cream_dark"))
+    d = ImageDraw.Draw(im)
+    wood = P("brown")
+    d.rectangle([0, 560, W, 790], fill=shade(P("mustard_dark"), 0.95), outline=INK, width=6)
+    for x in range(60, W, 230):
+        d.rectangle([x, 600, x + 180, 760], outline=shade(P("mustard_dark"), 0.7), width=5)
+    for sx in (70, 1330):  # shelves with coloured folders
+        d.rectangle([sx, 90, sx + 520, 560], fill=wood, outline=INK, width=8)
+        for r in range(3):
+            y0 = 112 + r * 148
+            d.rectangle([sx + 20, y0, sx + 500, y0 + 128], fill=shade(wood, 0.55), outline=INK, width=5)
+            x = sx + 28
+            while x < sx + 460:
+                w, h = rng.randint(22, 40), rng.randint(84, 118)
+                d.rectangle([x, y0 + 126 - h, x + w, y0 + 126], fill=rng.choice([P("red"), P("sky"), P("mustard"), P("cream"), P("sky_dark")]), outline=INK, width=4)
+                x += w + 3
+    d.rectangle([780, 100, 1140, 540], fill=P("sky"), outline=INK, width=12)
+    d.line([(960, 100), (960, 540)], fill=INK, width=10)
+    d.line([(780, 310), (1140, 310)], fill=INK, width=10)
+    d.rectangle([0, 790, W, H], fill=shade(wood, 0.85))
+    d.line([(0, 790), (W, 790)], fill=INK, width=6)
+    for y in (860, 940, 1020):
+        d.line([(0, y), (W, y)], fill=shade(wood, 0.65), width=4)
+    return im
+
+
+def classroom(formula="", seed=43) -> Image.Image:
+    """Lecture room with a big blackboard; `formula` is written on the board in chalk."""
+    im = _vgrad(P("cream"), P("cream_dark"))
+    d = ImageDraw.Draw(im)
+    bd = color("#2F5A48")
+    d.rectangle([190, 70, W - 190, 640], fill=P("brown"), outline=INK, width=8)
+    d.rectangle([220, 100, W - 220, 610], fill=bd, outline=INK, width=6)
+    ch_ = shade(bd, 1.55)
+    for x, y, t in ((330, 190, "a² + b² = c²"), (1450, 200, "∑ x / n"), (360, 540, "v = s : t"), (1480, 540, "π = 3,14")):
+        d.text((x + 60, y), t, font=font("body", 46), fill=ch_, anchor="mm")
+    d.arc([1380, 280, 1560, 460], 0, 330, fill=ch_, width=5)
+    d.polygon([(330, 440), (330, 280), (520, 440)], outline=ch_, width=5)
+    if formula:
+        d.text((W / 2, 340), str(formula), font=font("display", 200), fill=P("cream"), anchor="mm")
+    d.rectangle([300, 640, W - 300, 668], fill=P("brown"), outline=INK, width=5)
+    d.rectangle([0, 790, W, H], fill=shade(P("mustard_dark"), 0.85))
+    d.line([(0, 790), (W, 790)], fill=INK, width=6)
+    for x in range(-200, W + 200, 240):
+        d.line([(x, H), (W / 2 + (x - W / 2) * 0.7, 790)], fill=shade(P("mustard_dark"), 0.65), width=4)
+    return im
+
+
+def lake(time="day", seed=47) -> Image.Image:
+    """Open water with a green far shore; people stand on a wooden pier in front."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1500, 80, 1670, 250], fill=P("red") if ev else P("cream"))
+    for x, y, s_ in ((330, 170, 1.0), (980, 120, 0.8)):
+        for dx, r in ((-70, 40), (0, 58), (70, 42)):
+            d.ellipse([x + dx * s_ - r * s_, y - r * s_, x + dx * s_ + r * s_, y + r * s_], fill=P("white"))
+    hp = [(0, 520)] + [(i * 60, 440 + 34 * math.sin(i * 0.5) + 16 * math.sin(i * 1.3)) for i in range(W // 60 + 2)] + [(W, 520)]
+    d.polygon(hp, fill=P("grass_dark"))
+    d.line(hp[1:-1], fill=INK, width=5)
+    sea = shade(P("sky_dark"), 0.95)
+    d.rectangle([0, 515, W, H], fill=sea)
+    d.line([(0, 515), (W, 515)], fill=INK, width=5)
+    for _ in range(70):
+        x, y = rng.randint(0, W), rng.randint(540, 860)
+        w = 20 + (y - 520) * 0.16
+        d.arc([x - w, y - 9, x + w, y + 9], 200, 340, fill=shade(sea, 1.35), width=4)
+    d.rectangle([0, 890, W, H], fill=P("mustard_dark"), outline=INK, width=6)
+    for x in range(0, W + 1, 160):
+        d.line([(x, 890), (x - 40, H)], fill=shade(P("mustard_dark"), 0.65), width=5)
+    return im
+
+
 def pitch_topdown() -> Image.Image:
     im = Image.new("RGBA", (W, H), P("grass"))
     d = ImageDraw.Draw(im)
@@ -476,6 +553,12 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = rooftop(p.get("time", "day"))
     elif kind == "cell":
         im = cell()
+    elif kind == "office":
+        im = office()
+    elif kind == "classroom":
+        im = classroom(p.get("formula", ""))
+    elif kind == "lake":
+        im = lake(p.get("time", "day"))
     elif kind == "pitch_topdown":
         im = pitch_topdown()
     elif kind == "map":

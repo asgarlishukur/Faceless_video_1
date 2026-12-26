@@ -1,0 +1,439 @@
+{
+ "title": "Mən Albert Eynşteyn: Öldüm, beynimi oğurladılar",
+ "question": "How did a third-class patent clerk rewrite physics, and why did his brain spend decades in a cardboard box?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "cold open",
+   "narration": "Mən Albert Eynşteyn. Deyirlər, dünyanın ən ağıllı adamı. Öldüm, elə o gün beynimi oğurladılar! İki yüz qırx yerə böldülər, bankaya yığdılar, pivə soyuducusunun altında gizlətdilər! Sağ olanda da rahatlıq yox idi. Başıma pul qoydular, mənə prezidentlik təklif etdilər. Mən isə heç corab da geymirdim!",
+   "claims": [
+    {
+     "text": "Einstein's brain was removed after death, cut into about 240 blocks and kept in jars",
+     "sources": [
+      "brain"
+     ]
+    },
+    {
+     "text": "The jars sat in a cider box under a beer cooler",
+     "sources": [
+      "npr"
+     ]
+    }
+   ],
+   "visual_idea": "Brain jar"
+  },
+  {
+   "id": "b02",
+   "purpose": "childhood",
+   "narration": "1879-cu il, Almaniyanın Ulm şəhəri. Doğuldum, başım o qədər yekə idi ki, evdəkilər qorxdu! Danışmağı gec öyrəndim. Məni həkimə apardılar. Qulluqçumuz mənə ləqəb də qoymuşdu: Küt! İki yaşımda bacım doğuldu. Körpəyə baxdım, baxdım, dedim: yaxşı, bəs bunun təkərləri hanı? Əsəbi uşaq idim. Beş yaşımda müəlliməmə stul atdım! Qaçdı, bir də qayıtmadı. İlk uğurlu təcrübəm!",
+   "claims": [
+    {
+     "text": "Born 14 March 1879 in Ulm; slow to talk, parents consulted a doctor",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "The maid called him 'der Depperte'; asked where his newborn sister's wheels were; threw a chair at a tutor at about five",
+     "sources": [
+      "isaacson"
+     ]
+    },
+    {
+     "text": "His newborn head looked misshapen and alarmed the family",
+     "sources": [
+      "mf"
+     ]
+    }
+   ],
+   "visual_idea": "Wheels"
+  },
+  {
+   "id": "b03",
+   "purpose": "curiosity",
+   "narration": "Bir gün xəstə yatırdım, atam mənə kompas verdi. Əqrəb özü fırlanır! Həyəcandan titrədim. Dedim: burada gizli nəsə var! Hamı deyir ki, mən riyaziyyatdan kəsilmişəm. Yalandır! On beş yaşımda ali riyaziyyatı artıq bilirdim! Mən instituta girəndə xarici dildən, zoologiyadan, botanikadan kəsildim. Kainatı başa düşdüm, qurbağanı yox!",
+   "claims": [
+    {
+     "text": "Trembled with excitement at a compass his father gave him while sick; never failed maths, mastered calculus before 15",
+     "sources": [
+      "isaacson"
+     ]
+    },
+    {
+     "text": "Failed the language, zoology and botany parts of the Zurich entrance exam",
+     "sources": [
+      "mf"
+     ]
+    }
+   ],
+   "visual_idea": "Compass"
+  },
+  {
+   "id": "b04",
+   "purpose": "jobless",
+   "narration": "1900-cü il, Sürix. Dərsdən qaçdığıma görə professor mənə elə zəmanət yazdı ki, heç kim işə götürmədi! İki il iş axtardım. Axırda dostumun atası kömək etdi: Bernə, patent idarəsinə düzəldim. Üçüncü dərəcəli məmur!",
+   "claims": [
+    {
+     "text": "A professor angry at skipped classes wrote poor references; patent clerk third class from 1902",
+     "sources": [
+      "nova"
+     ]
+    },
+    {
+     "text": "Marcel Grossmann's father helped him get the Bern post",
+     "sources": [
+      "wiki_en"
+     ]
+    }
+   ],
+   "visual_idea": "Reference letter"
+  },
+  {
+   "id": "b05",
+   "purpose": "miracle year",
+   "narration": "Başqalarının ixtiralarını yoxlayırdım. İşimi tez qurtarırdım, qalan vaxtı xəlvətcə öz fizikamı yazırdım. Müdir gələndə vərəqləri siyirməyə atırdım. Siyirmənin adı da var idi: nəzəri fizika şöbəsi! Dedim: vəzifəmi artırın. Müdir dedi: yox, sən hələ maşınlardan baş çıxarmırsan! 1905-ci il. Həmin siyirmədən bir ildə dörd məqalə çıxdı. Fizika alt-üst oldu! Biri nisbilik nəzəriyyəsi idi. Biri də o məşhur düstur: E bərabərdir em se kvadrat! Sadə dildə: balaca bir şeydə nəhəng enerji yatır. Məndə də elədir, sadəcə səhərlər bilinmir! Kainatı dəyişdim, bir il sonra vəzifəm də artdı. İkinci dərəcəli məmur oldum! Bu arada oğlum doğulmuşdu. Bərbərə vaxt qalmırdı. Getmədim, getmədim... və bu saç alındı!",
+   "claims": [
+    {
+     "text": "Kept physics notes in a drawer he called his department of theoretical physics; promotion refused in 1904",
+     "sources": [
+      "nova"
+     ]
+    },
+    {
+     "text": "Published four groundbreaking papers in 1905",
+     "sources": [
+      "history"
+     ]
+    },
+    {
+     "text": "Promoted to technical expert second class in 1906",
+     "sources": [
+      "dpma"
+     ]
+    },
+    {
+     "text": "Stopped visiting barbers after his son was born in 1904",
+     "sources": [
+      "mf"
+     ]
+    }
+   ],
+   "visual_idea": "Drawer"
+  },
+  {
+   "id": "b06",
+   "purpose": "marriage",
+   "narration": "1914-cü il, Berlin. Mən Albert Eynşteyn, evliyəm. Amma könlüm başqasındadır: Elza. Özü də xalam qızı! Arvadım Milevaya siyahı yazdım. Şərtlər! Bir: paltarım həmişə səliqəli olsun. İki: gündə üç dəfə yemək, özü də otağıma! Üç: məndən mehribanlıq gözləmə. Dörd: sus deyəndə sus! Fizikada dahi, evdə sıfır! Mileva əvvəl razı oldu. Sonra uşaqları götürüb Sürixə qayıtdı. Vağzalda ağladım. Boşanmaq üçün ona təklif verdim: Nobel mükafatı alsam, pulun hamısı sənin! Bircə problem var idi: mənim Nobelim yox idi! Hələ almamışdım! 1919-cu ildə boşandıq, Elza ilə evləndim. Üç il sonra Nobel gəldi! Pul Milevaya getdi, Sürixdə ev aldı. Əvvəl xərclədim, sonra qazandım! Gəl bunu riyaziyyatla izah elə!",
+   "claims": [
+    {
+     "text": "Elsa was his first cousin on the mother's side; relationship began in 1912; married June 1919",
+     "sources": [
+      "elsa"
+     ]
+    },
+    {
+     "text": "Sent Mileva a list of conditions in 1914; she agreed, then left Berlin for Zurich; he wept at the station",
+     "sources": [
+      "oc"
+     ]
+    },
+    {
+     "text": "Promised her the Nobel money before winning; received it in 1922 and transferred it; she bought a house in Zurich",
+     "sources": [
+      "arxiv"
+     ]
+    }
+   ],
+   "visual_idea": "List of conditions"
+  },
+  {
+   "id": "b07",
+   "purpose": "fame",
+   "narration": "1919-cu il. Demişdim ki, Günəş işığı əyir. İngilislər Günəş tutulmasını gözlədi, ölçdü... düz çıxdı! Qəzet yazdı: göydə işıqlar əyilib! Səhər durdum, dünyanın ən məşhur alimiyəm! Prinstonda mühazirə oxudum. Birinci gün dörd yüz adam gəldi. Dördüncü gün zal demək olar boş idi!",
+   "claims": [
+    {
+     "text": "The 1919 eclipse expedition supported general relativity; New York Times: Lights All Askew in the Heavens; Princeton lecture audience fell from about 400 to an almost empty room by the fourth day",
+     "sources": [
+      "smith"
+     ]
+    }
+   ],
+   "visual_idea": "Eclipse"
+  },
+  {
+   "id": "b08",
+   "purpose": "Tokyo",
+   "narration": "1922-ci il, Tokio. Kuryer otelə mənə məktub gətirdi. Xırda pulum yox idi. Bir kağıza bir cümlə yazıb verdim. Yazdım: sakit həyat uğur dalınca qaçmaqdan çox sevinc gətirir. Dedim: saxla, bəlkə nə vaxtsa bahalaşar! 2017-ci ildə o kağız satıldı. Bir milyon beş yüz altmış min dollara! Yəqin tarixin ən bahalı çaypulusu!",
+   "claims": [
+    {
+     "text": "Gave a Tokyo courier a note on happiness instead of a tip in 1922; it sold for $1.56 million in 2017",
+     "sources": [
+      "note"
+     ]
+    }
+   ],
+   "visual_idea": "Note"
+  },
+  {
+   "id": "b09",
+   "purpose": "exile",
+   "narration": "1933-cü il. Almaniyada hakimiyyətə Hitler gəldi. Mən yəhudiyəm. Evimi axtardılar, kitablarımı yandırdılar. Bir jurnal şəklimi çap elədi, altında da yazı: hələ asılmayıb! Başıma beş min dollar qoydular. Dedim: bilməzdim ki, başım bu qədər bahadır! İngiltərədə taxta daxmada gizləndim, yanımda da silahlı keşikçilər. Payızda okeanı keçdim. Amerika, Prinston! Bir daha Almaniyaya qayıtmadım.",
+   "claims": [
+    {
+     "text": "In 1933 his Berlin home was raided, his works burned; a magazine listed him as 'not yet hanged' with a $5,000 bounty; moved to Princeton in October 1933",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Hid in a wooden hut in Norfolk with armed guards; said he had no idea his head was worth all that",
+     "sources": [
+      "time"
+     ]
+    }
+   ],
+   "visual_idea": "Hut"
+  },
+  {
+   "id": "b10",
+   "purpose": "Princeton",
+   "narration": "Prinstonda corabdan imtina etdim. Baş barmağım onsuz da həmişə deşirdi! Dostum soruşdu: corabın hanı? Dedim: qab içindəki ətdən yaxşı olsa, ayıb olar! Küçədə saxlayırdılar: nisbiliyi izah elə! Deyirdim: bağışlayın, məni həmişə professor Eynşteynlə səhv salırlar! Qonşu qız riyaziyyat tapşırığını gətirdi, mənə şirniyyat təklif etdi. Dedim: olmaz, müəlliminə haqsızlıqdır! Peçenye verib yola saldım.",
+   "claims": [
+    {
+     "text": "Sock joke: containers better than the meat; refused a girl's homework bribe and gave her cookies",
+     "sources": [
+      "paw"
+     ]
+    },
+    {
+     "text": "Stopped wearing socks because his big toe made holes",
+     "sources": [
+      "mf"
+     ]
+    },
+    {
+     "text": "Told people in the street he was always mistaken for Professor Einstein",
+     "sources": [
+      "street"
+     ]
+    }
+   ],
+   "visual_idea": "Socks"
+  },
+  {
+   "id": "b11",
+   "purpose": "summer 1939",
+   "narration": "1939-cu ilin yayı, Amerika. Mən Albert Eynşteyn, dükana girdim. Dedim: mənə sandal lazımdır! Aksentim o qədər ağır idi ki, satıcı günəş saatı eşitdi! Məni bağçasına apardı: buyurun, bu da günəş saatı! Güldüm, ayağımı göstərdim: bura, bura! Bir dollar otuz beş sentə sandal aldım. Sonra yelkənli qayığıma mindim. Adını özüm qoymuşam: Tinef. Yəni zibil! Qırx ildir yelkən sürürəm, amma üzmək bilmirəm! Bacımla çıxdıq, külək əsdi, qayıq aşdı! Bizi on beş yaşlı qonşu oğlan xilas etdi! Fizikanın qanunlarını mən yazmışam, amma dəniz onları oxumayıb!",
+   "claims": [
+    {
+     "text": "Shopkeeper David Rothman heard 'sundial' instead of 'sandals' and showed him a garden sundial; sandals cost $1.35; he and his sister capsized, neither could swim, a 15-year-old neighbour rescued them",
+     "sources": [
+      "suffolk"
+     ]
+    },
+    {
+     "text": "Learned to sail at 18 without being able to swim; his boat was called Tinef, Yiddish for junk",
+     "sources": [
+      "sound"
+     ]
+    }
+   ],
+   "visual_idea": "Sundial"
+  },
+  {
+   "id": "b12",
+   "purpose": "letter",
+   "narration": "Həmin yay alim dostlarım gəldi: Almaniya atom bombası düzəldə bilər! Prezident Ruzveltə məktub imzaladım. Bombanı mən düzəltmədim, o layihədə yox idim. Amma həmin imzaya sonra çox peşman oldum.",
+   "claims": [
+    {
+     "text": "Signed the 1939 letter to Roosevelt after Szilard visited",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Later regretted the letter",
+     "sources": [
+      "history"
+     ]
+    }
+   ],
+   "visual_idea": "Letter, sober"
+  },
+  {
+   "id": "b13",
+   "purpose": "FBI",
+   "narration": "Amerikanın federal agentləri məni iyirmi iki il izlədi! Haqqımda min səkkiz yüz səhifə yığdılar. Biri yazdı ki, ölüm şüası düzəldirəm! Yoxladılar, cəfəngiyat çıxdı. Mən qayığı düz sürə bilmirəm, nə ölüm şüası!",
+   "claims": [
+    {
+     "text": "Watched for 22 years, file of 1,800 pages",
+     "sources": [
+      "history"
+     ]
+    },
+    {
+     "text": "A newspaper claimed he was helping to build a death ray; military intelligence called it rubbish",
+     "sources": [
+      "inverse"
+     ]
+    }
+   ],
+   "visual_idea": "Agent"
+  },
+  {
+   "id": "b14",
+   "purpose": "tongue",
+   "narration": "1951-ci il, yetmiş iki yaşım oldu. Bütün axşam fotoqraflar dedi: gülümsə! Maşına mindim, yenə: gülümsə! Mən də dilimi çıxartdım! Redaktorlar mübahisə elədi: çap edək, etməyək? Mən isə doqquz dənə sifariş verdim!",
+   "claims": [
+    {
+     "text": "Tongue photo by Arthur Sasse on his 72nd birthday, 14 March 1951; editors debated using it; Einstein asked for nine prints",
+     "sources": [
+      "sasse"
+     ]
+    }
+   ],
+   "visual_idea": "Tongue"
+  },
+  {
+   "id": "b15",
+   "purpose": "presidency",
+   "narration": "1952-ci il. İsrail mənə prezidentlik təklif etdi! Dedim: yox, insanlarla işləməyi bacarmıram. Arvadıma yazdığım siyahı yadınızdadır? Deyirlər, baş nazir köməkçisindən soruşurmuş: bəs razı olsa, nə edəcəyik?",
+   "claims": [
+    {
+     "text": "Declined the presidency of Israel in November 1952, citing lack of aptitude for dealing with people; Ben-Gurion: tell me what to do if he says yes",
+     "sources": [
+      "israel"
+     ]
+    }
+   ],
+   "visual_idea": "Offer"
+  },
+  {
+   "id": "b16",
+   "purpose": "parrot",
+   "narration": "Yetmiş beş yaşımda mənə tutuquşu bağışladılar. Baxdım: quş depressiyadadır! Ona lətifələr danışdım. Gülmədi.",
+   "claims": [
+    {
+     "text": "Got a parrot for his 75th birthday, thought it was depressed and told it bad jokes",
+     "sources": [
+      "nbc"
+     ]
+    }
+   ],
+   "visual_idea": "Parrot"
+  },
+  {
+   "id": "b17",
+   "purpose": "the brain",
+   "narration": "1955-ci il, Prinston. Mən Albert Eynşteyn, yetmiş altı yaşım var. Əməliyyatdan imtina etdim: ömrü süni uzatmaq zövqsüzlükdür! Aprelin on səkkizində öldüm. Məni yandırdılar, külümü səpdilər. Amma hamısını yox! Həkim Tomas Harvi beynimi götürmüşdü! Gözlərimi də göz həkimimə verdi. Oğlumdan icazəni sonra aldı! Beynimi iki yüz qırx yerə böldü, iki bankaya yığdı. İşdən qovuldu, bankalar da onunla getdi! İyirmi ildən çox itkin düşdü. Bir jurnalist tapdı: karton qutuda, pivə soyuducusunun altında! Harvi qocaldı, bankanı baqaja qoydu, bütün Amerikanı keçib nəvəmin yanına getdi. Nəvəm dedi: yox, sağ ol! Axırda beynim yenə Prinstona qayıtdı. Nisbilik budur: mən yatmışam, beynim gəzir!",
+   "claims": [
+    {
+     "text": "Refused surgery, died 18 April 1955 aged 76, cremated and ashes scattered",
+     "sources": [
+      "wiki_en"
+     ]
+    },
+    {
+     "text": "Thomas Harvey removed the brain; the son's consent came afterwards; eyes went to his ophthalmologist; found by journalist Steven Levy in 1978",
+     "sources": [
+      "brain"
+     ]
+    },
+    {
+     "text": "Kept in a cider box under a beer cooler; 1997 road trip in a Buick; granddaughter did not want it; returned to Princeton",
+     "sources": [
+      "npr"
+     ]
+    }
+   ],
+   "visual_idea": "Road trip"
+  },
+  {
+   "id": "b18",
+   "purpose": "close",
+   "narration": "Alimlər o beyində dahiliyi çox axtardı. Nahaq yerə! O, uşaqlıqdakı kompasda idi. Mən Albert Eynşteyn. Sizə bir məsləhətim var: həmişə sual verin. Corab isə vacib deyil! Hə, bir də gözlərim... Deyirlər, hələ də Nyu-Yorkda bir seyfdədir. Baxıram sizə!",
+   "claims": [
+    {
+     "text": "He traced his curiosity to the compass",
+     "sources": [
+      "isaacson"
+     ]
+    },
+    {
+     "text": "Rumour says his eyes are in a New York safe deposit box",
+     "sources": [
+      "tifo"
+     ]
+    }
+   ],
+   "visual_idea": "Compass"
+  }
+ ],
+ "cast": [
+  {
+   "id": "einstein",
+   "name": "Albert Eynşteyn",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult",
+    "elder"
+   ]
+  },
+  {
+   "id": "mileva",
+   "name": "Mileva",
+   "role": "wife",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "harvey",
+   "name": "Tomas Harvi",
+   "role": "pathologist",
+   "age_variants": [
+    "adult",
+    "elder"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Princeton",
+   "lon": -74.66,
+   "lat": 40.35,
+   "source": "wiki_en"
+  }
+ ],
+ "thumbnail": {
+  "text": "BEYNİM HANI?",
+  "numeral": "240"
+ },
+ "sources": {
+  "wiki_en": "https://en.wikipedia.org/wiki/Albert_Einstein",
+  "brain": "https://en.wikipedia.org/wiki/Einstein's_brain",
+  "npr": "https://www.nprillinois.org/2005-04-17/the-long-strange-journey-of-einsteins-brain",
+  "tifo": "https://www.todayifoundout.com/index.php/2015/01/theft-fifty-year-journey-einsteins-brain/",
+  "isaacson": "https://erenow.org/biographies/einsteinhislifeanduniverse/3.php",
+  "mf": "https://www.mentalfloss.com/article/573985/albert-einstein-facts",
+  "nova": "https://www.pbs.org/wgbh/nova/article/einstein-the-nobody",
+  "history": "https://www.history.com/news/9-things-you-may-not-know-about-albert-einstein",
+  "dpma": "https://dpma.de/english/our_office/publications/milestones/greatinventors/einstein/index.html",
+  "elsa": "https://en.wikipedia.org/wiki/Elsa_Einstein",
+  "oc": "https://www.openculture.com/2013/12/albert-einstein-imposes-on-his-first-wife-a-cruel-list-of-marital-demands.html",
+  "arxiv": "https://arxiv.org/pdf/2112.13519.pdf",
+  "smith": "https://www.smithsonianmag.com/science-nature/one-hundred-years-ago-einsteins-theory-relativity-baffled-press-public-180973427/",
+  "note": "https://www.npr.org/sections/thetwo-way/2017/10/25/560004689/einsteins-note-on-happiness-given-to-bellboy-in-1922-fetches-1-6-million",
+  "time": "https://time.com/5684504/einstein-england/",
+  "paw": "https://paw.princeton.edu/article/allbert-einstein-gentle-touch-genius",
+  "street": "https://en.wikipedia.org/wiki/Albert_Einstein",
+  "suffolk": "https://suffolktimes.timesreview.com/2023/07/a-closer-look-at-albert-einsteins-famous-summer-in-southold/",
+  "sound": "https://soundingsonline.com/voices/the-scientist-sailor/",
+  "inverse": "https://www.inverse.com/science/fbi-obsessed-with-einstein",
+  "sasse": "https://en.wikipedia.org/wiki/Arthur_Sasse",
+  "israel": "https://www.history.com/articles/albert-einstein-presidency-israel",
+  "nbc": "https://www.nbcnews.com/id/wbna4829521"
+ }
+}
