@@ -124,6 +124,8 @@ def _static(ref: str) -> Image.Image:
                        ((sx - q / 4) * S, (sy + q / 4) * S), ((sx - q) * S, sy * S), ((sx - q / 4) * S, (sy - q / 4) * S)], fill=color("#F2B632"), outline=INK)
     elif ref in ("pigeon", "tiger", "gorilla", "cage", "bathtub", "rolls", "gift_box", "money", "ice_glove"):
         return _big(ref)
+    elif ref in REBEL:
+        return _rebel(ref)
     elif ref in SCIENCE:
         return _science(ref)
     elif ref == "newspaper":
@@ -530,6 +532,199 @@ def _science(ref: str) -> Image.Image:
         rr(130, 270, 490, 500, color("#C99A5E"), 4)
         ln([(130, 330), (490, 330)], shade(color("#C99A5E"), 0.7), 5)
         d.text((310 * S, 420 * S), "BEYİN?", font=font("display", 58 * S), fill=INK, anchor="mm")
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+REBEL = ("motorcycle", "toilet", "melons", "raft", "yacht", "banknote", "camera", "two_boxes", "tooth", "tshirt", "bazooka", "rugby_ball", "armored_train", "long_cigar", "soup", "leaf_trail")
+
+
+def _rebel(ref: str) -> Image.Image:
+    """Objects from a travelling rebel's life (Che Guevara episode), drawn on a larger canvas."""
+    S = SS
+    im, d = new_layer(700 * S, 520 * S)
+    ow = 6 * S
+    white, gold, wood, paper_, steel = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#FBF5E4"), color("#9AA3AE")
+
+    def el(x0, y0, x1, y1, c, w=ow, o=INK):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=o, width=w)
+
+    def pg(pts, c, w=ow):
+        q = [(x * S, y * S) for x, y in pts]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def rr(x0, y0, x1, y1, c, r=12, w=ow):
+        d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=c, outline=INK, width=w)
+
+    def txt(x, y, t, size, c=INK):
+        d.text((x * S, y * S), t, font=font("display", size * S), fill=c, anchor="mm")
+    if ref == "motorcycle":
+        for x in (150, 550):
+            el(x - 105, 290, x + 105, 500, color("#2B2B33"))
+            el(x - 76, 319, x + 76, 471, color("#E9E1CC"))
+            for k in range(8):
+                a = math.radians(k * 22.5)
+                ln([(x - 74 * math.cos(a), 395 - 74 * math.sin(a)), (x + 74 * math.cos(a), 395 + 74 * math.sin(a))], steel, 4)
+            el(x - 18, 377, x + 18, 413, steel)
+        for c, w in ((INK, 26), (steel, 15)):
+            ln([(550, 395), (480, 180)], c, w)
+            ln([(150, 395), (300, 380), (440, 390)], c, w)
+            ln([(150, 395), (240, 260)], c, w)
+        rr(290, 300, 430, 420, steel, 18)  # engine
+        for y in (325, 350, 375):
+            ln([(300, y), (420, y)], INK, 5)
+        ln([(400, 420), (110, 440)], INK, 30)
+        ln([(400, 420), (110, 440)], color("#C9CED6"), 18)  # exhaust
+        pg([(270, 215), (450, 200), (490, 245), (450, 300), (290, 300)], color("#8A2F2A"))  # tank
+        txt(384, 252, "PODEROSA", 30, gold)
+        pg([(110, 230), (285, 222), (300, 262), (130, 272)], color("#5A3A24"))  # seat
+        rr(70, 150, 190, 232, wood, 18)  # bags
+        rr(96, 95, 172, 152, color("#7F8F5A"), 20)
+        ln([(130, 152), (130, 230)], INK, 6)
+        ln([(485, 195), (455, 120), (400, 125)], INK, 20)
+        el(480, 160, 550, 232, gold)
+    elif ref == "toilet":
+        rr(230, 20, 470, 190, white, 16)
+        rr(330, 8, 370, 28, steel, 6, 3 * S)
+        rr(210, 200, 490, 250, color("#E8EEF2"), 20)
+        pg([(225, 250), (475, 250), (425, 400), (420, 490), (280, 490), (275, 400)], white)
+        rr(255, 470, 445, 505, white, 10)
+        for x, h in ((130, 60), (570, 40), (170, 210)):
+            d.arc([(x - 25) * S, h * S, (x + 25) * S, (h + 60) * S], 90, 270, fill=color("#7FA35A"), width=9 * S)
+            d.arc([(x - 25) * S, (h + 52) * S, (x + 25) * S, (h + 112) * S], 270, 90, fill=color("#7FA35A"), width=9 * S)
+    elif ref == "melons":
+        for x, y, r in ((190, 390, 110), (490, 395, 105), (340, 250, 112)):
+            el(x - r, y - r, x + r, y + r, color("#5E9B4A"))
+            for q in (0.35, 0.72):
+                d.arc([(x - r * q) * S, (y - r + 5) * S, (x + r * q) * S, (y + r - 5) * S], 0, 360, fill=shade(color("#5E9B4A"), 0.65), width=7 * S)
+        d.pieslice([350 * S, 330 * S, 650 * S, 520 * S], 0, 180, fill=color("#5E9B4A"), outline=INK, width=ow)
+        d.pieslice([375 * S, 340 * S, 625 * S, 495 * S], 0, 180, fill=color("#F2A65A"))
+    elif ref == "raft":
+        pg([(170, 180), (350, 90), (530, 180)], color("#D9A53C"))
+        for x in (190, 510):
+            ln([(x, 180), (x, 380)], INK, 18)
+            ln([(x, 180), (x, 380)], wood, 9)
+        for k in range(7):
+            rr(40 + k * 88, 380, 128 + k * 88, 440, wood if k % 2 else shade(wood, 1.15), 20)
+        ln([(50, 398), (650, 398)], color("#E8D7A8"), 9)
+        rr(215, 250, 485, 325, paper_, 8)
+        txt(350, 288, "MAMBO-TANQO", 33)
+        ln([(620, 60), (600, 500)], INK, 14)
+    elif ref == "yacht":
+        pg([(30, 330), (680, 290), (610, 460), (110, 470)], white)
+        ln([(70, 400), (640, 375)], color("#2F6FB5"), 12)
+        pg([(170, 322), (200, 210), (480, 200), (520, 300)], paper_)
+        for x in (225, 305, 385):
+            rr(x, 230, x + 58, 282, color("#8EC5EA"), 6, 4 * S)
+        rr(260, 130, 430, 205, paper_, 8)
+        ln([(345, 130), (345, 30)], INK, 9)
+        pg([(345, 35), (425, 58), (345, 82)], color("#C8322E"), 4 * S)
+        txt(350, 428, "GRANMA", 48)
+    elif ref == "banknote":
+        g = color("#7FB08A")
+        rr(30, 130, 670, 430, g, 14)
+        rr(56, 156, 644, 404, color("#DCE9D2"), 10, 4 * S)
+        el(80, 185, 270, 375, g, 4 * S)
+        txt(175, 282, "10", 100, paper_)
+        txt(455, 205, "KUBA MİLLİ BANKI", 38)
+        ln([(330, 372), (600, 372)], INK, 4)
+        d.text((465 * S, 310 * S), "Che", font=font("display", 130 * S), fill=color("#2E4FA8"), anchor="mm")
+    elif ref == "camera":
+        rr(90, 150, 610, 470, color("#2B2B33"), 30)
+        rr(90, 150, 610, 225, color("#C9CED6"), 24)
+        rr(270, 95, 430, 160, color("#C9CED6"), 12)
+        rr(130, 120, 200, 155, steel, 8)
+        el(230, 210, 470, 450, steel)
+        el(262, 242, 438, 418, color("#22304E"))
+        el(300, 280, 400, 380, color("#5C9CC0"), 4 * S)
+        el(318, 292, 350, 324, white, 0)
+    elif ref == "two_boxes":
+        rr(20, 230, 330, 480, paper_, 12)
+        rr(120, 190, 230, 236, paper_, 10)
+        d.rectangle([150 * S, 265 * S, 200 * S, 395 * S], fill=color("#C8322E"))
+        d.rectangle([110 * S, 305 * S, 240 * S, 355 * S], fill=color("#C8322E"))
+        txt(175, 435, "DƏRMAN", 46)
+        rr(370, 230, 680, 480, color("#6E7440"), 6)
+        rr(360, 205, 690, 262, shade(color("#6E7440"), 1.2), 6)
+        for x in (450, 505, 560):
+            pg([(x, 385), (x, 325), (x + 16, 290), (x + 32, 325), (x + 32, 385)], gold, 4 * S)
+        txt(525, 435, "PATRON", 46, paper_)
+    elif ref == "tooth":
+        pg([(220, 90), (290, 60), (350, 90), (410, 60), (480, 90), (490, 220), (450, 340), (425, 480), (385, 470), (350, 340), (315, 470), (275, 480), (250, 340), (210, 220)], white)
+        for q in (-1, 1):
+            el(350 + q * 55 - 15, 165, 350 + q * 55 + 15, 200, INK)
+            ln([(350 + q * 85, 135), (350 + q * 35, 152)], INK, 9)
+        d.arc([310 * S, 215 * S, 390 * S, 265 * S], 200, 340, fill=INK, width=8 * S)
+        for c, w in ((INK, 34), (steel, 22)):
+            ln([(660, 60), (520, 130), (478, 110)], c, w)
+            ln([(660, 170), (520, 130), (486, 175)], c, w)
+    elif ref == "tshirt":
+        pg([(230, 60), (290, 95), (410, 95), (470, 60), (620, 150), (560, 260), (500, 225), (500, 490), (200, 490), (200, 225), (140, 260), (80, 150)], color("#C8322E"))
+        el(275, 200, 425, 370, INK, 0)
+        pg([(255, 330), (270, 215), (430, 215), (445, 330), (400, 390), (300, 390)], INK, 0 or 2 * S)
+        el(300, 235, 400, 360, color("#F3CDAE"), 0)
+        pg([(262, 238), (285, 175), (390, 165), (440, 232)], INK, 2 * S)
+        d.chord([298 * S, 280 * S, 402 * S, 385 * S], 15, 165, fill=INK)
+        pg([(300, 325), (326, 318), (350, 324), (374, 318), (400, 325), (388, 372), (350, 392), (312, 372)], INK, 1 * S)
+        el(336, 334, 364, 344, color("#F3CDAE"), 0)
+        star = [(350 + (17 if j % 2 == 0 else 7) * math.sin(math.pi * j / 5), 203 - (17 if j % 2 == 0 else 7) * math.cos(math.pi * j / 5)) for j in range(10)]
+        d.polygon([(x * S, y * S) for x, y in star], fill=gold)
+        for q in (-1, 1):
+            el(350 + q * 20 - 6, 280, 350 + q * 20 + 6, 292, INK, 0)
+        pg([(520, 330), (670, 300), (690, 390), (540, 420)], gold)
+        txt(606, 360, "-20%", 54)
+    elif ref == "bazooka":
+        rr(60, 190, 560, 270, color("#6E7440"), 16)
+        rr(30, 175, 90, 285, shade(color("#6E7440"), 0.8), 10)
+        rr(530, 175, 590, 285, shade(color("#6E7440"), 0.8), 10)
+        rr(250, 270, 285, 370, wood, 8)
+        rr(370, 270, 405, 350, wood, 8)
+        rr(290, 140, 350, 192, steel, 8)
+        for k in range(8):
+            a = math.radians(k * 45)
+            pg([(640 + 14 * math.cos(a - 0.6), 230 + 14 * math.sin(a - 0.6)), (640 + 56 * math.cos(a), 230 + 56 * math.sin(a)), (640 + 14 * math.cos(a + 0.6), 230 + 14 * math.sin(a + 0.6))], gold, 3 * S)
+    elif ref == "rugby_ball":
+        el(110, 170, 590, 460, color("#A5572E"))
+        ln([(230, 230), (470, 230)], paper_, 9)
+        for x in (260, 305, 350, 395, 440):
+            ln([(x, 208), (x, 252)], paper_, 9)
+        for x in (190, 510):
+            d.arc([(x - 30) * S, 212 * S, (x + 30) * S, 418 * S], 90 if x < 350 else 270, 270 if x < 350 else 450, fill=paper_, width=9 * S)
+    elif ref == "armored_train":
+        ln([(10, 500), (690, 440)], INK, 12)
+        for q, (x, y) in enumerate(((60, 210), (370, 120))):
+            sk = 45 if q else -25
+            pg([(x, y + sk), (x + 270, y), (x + 290, y + 190), (x + 20, y + 190 + sk)], shade(steel, 0.8 + 0.12 * q))
+            for k in range(3):
+                pg([(x + 40 + k * 78, y + 62 + sk * 0.6), (x + 92 + k * 78, y + 56 + sk * 0.5), (x + 94 + k * 78, y + 84 + sk * 0.5), (x + 42 + k * 78, y + 90 + sk * 0.6)], INK, 2 * S)
+            for k in (60, 210):
+                el(x + k - 34, y + 170 + sk * 0.6, x + k + 34, y + 238 + sk * 0.6, color("#3A3A44"))
+        pg([(255, 400), (350, 310), (470, 380), (430, 500), (290, 500)], color("#B89D6B"))
+    elif ref == "long_cigar":
+        rr(20, 235, 640, 300, color("#7A4A2A"), 30)
+        rr(130, 232, 200, 303, gold, 4)
+        txt(165, 268, "1", 46)
+        el(610, 232, 672, 303, color("#F0783C"))
+        for x in (560, 600):
+            d.arc([(x - 40) * S, 60 * S, (x + 40) * S, 220 * S], 90, 280, fill=color("#C9CED6"), width=12 * S)
+    elif ref == "soup":
+        d.chord([130 * S, 150 * S, 570 * S, 490 * S], 0, 180, fill=color("#5C7FA8"), outline=INK, width=ow)
+        el(130, 270, 570, 370, color("#5C7FA8"))
+        el(155, 283, 545, 357, color("#E0B060"), 4 * S)
+        rr(280, 470, 420, 500, color("#5C7FA8"), 8)
+        for x in (260, 350, 440):
+            d.arc([(x - 25) * S, 90 * S, (x + 25) * S, 170 * S], 90, 270, fill=steel, width=9 * S)
+            d.arc([(x - 25) * S, 160 * S, (x + 25) * S, 240 * S], 270, 90, fill=steel, width=9 * S)
+    elif ref == "leaf_trail":  # chewed sugar-cane peel left on the path
+        for k, (x, y) in enumerate(((70, 440), (190, 470), (310, 430), (430, 465), (550, 430), (640, 465))):
+            a = 0.5 * (-1) ** k
+            pts = _rot([(x - 60, y - 14), (x + 60, y - 14), (x + 60, y + 14), (x - 60, y + 14)], x, y, a)
+            pg(pts, color("#C9C46A") if k % 2 else color("#9DB85A"), 4 * S)
+            ln([((pts[0][0] + pts[3][0]) / 2, (pts[0][1] + pts[3][1]) / 2), (x, y)], INK, 3)
     out = downsample(im)
     return out.crop(out.getbbox())
 

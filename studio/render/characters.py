@@ -64,12 +64,12 @@ DRESSES = ("dress", "gown", "halter_dress", "coat_dress", "robe", "long_coat", "
 MALE_SKIRTS = ("toga", "tunic", "roman_armor")  # ancient men's draped/short garments: bare legs + sandals, no heels
 COATS = ("long_coat", "deel", "armor")  # men's knee/midi coats worn over trousers + boots
 SLEEVES = {"dress": "short", "gown": "short", "halter_dress": "none", "coat_dress": "long", "robe": "short",
-           "uniform": "long", "suit": "long", "skirt_suit": "long", "long_coat": "long", "deel": "long", "armor": "long", "toga": "short", "tunic": "short", "roman_armor": "short", "overalls": "long", "siren_suit": "long", "tshirt": "short", "longsleeve": "long", "bare": "none"}
+           "uniform": "long", "suit": "long", "skirt_suit": "long", "long_coat": "long", "deel": "long", "armor": "long", "toga": "short", "tunic": "short", "roman_armor": "short", "overalls": "long", "siren_suit": "long", "fatigues": "long", "tshirt": "short", "longsleeve": "long", "bare": "none"}
 FLARE = {"gown": 1.0, "robe": 1.0, "halter_dress": 0.8, "dress": 0.66, "coat_dress": 0.56, "long_coat": 0.56, "deel": 0.62, "armor": 0.6, "toga": 0.72, "tunic": 0.56, "roman_armor": 0.58, "uniform": 0.52, "skirt_suit": 0.5}
 LENGTH = {"gown": "floor", "robe": "floor", "halter_dress": "midi", "dress": "knee", "coat_dress": "knee", "long_coat": "knee", "deel": "midi", "armor": "knee", "toga": "floor", "tunic": "knee", "roman_armor": "knee", "uniform": "knee", "skirt_suit": "knee"}
 GOLD, GOLD_D = (240, 190, 60, 255), (190, 135, 30, 255)
 WHITE = (255, 255, 255, 255)
-FRAMING = ("wild", "cleo_bob", "big_curls", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
+FRAMING = ("shaggy", "wild", "cleo_bob", "big_curls", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
 TALL_TOP = 0.55  # head diameters of headroom above the head for crowns / tall hats / buns (cropped away when unused)
 
 
@@ -137,7 +137,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     if bare:
         shirt = skin
     trim = color(outfit.get("trim", "#F4EFE6")) if ost else color(lk["shirt"]["trim"])
-    pants = shirt if ost in ("uniform", "suit", "overalls", "siren_suit") else color(lk["pants"]["color"])
+    pants = shirt if ost in ("uniform", "suit", "overalls", "siren_suit", "fatigues") else color(lk["pants"]["color"])
     skirt = ost in DRESSES or (ost in ("uniform", "skirt_suit") and outfit.get("bottom", "skirt" if ost == "skirt_suit" else "trousers") == "skirt")
     sleeves = outfit.get("sleeves") or SLEEVES.get(ost or lk["shirt"].get("style", "tshirt"), "short")
     hand_col = WHITE if "gloves" in items else skin
@@ -175,7 +175,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         thick_line(d, [(x, hip_y), end], limb * (0.85 if skirt and not coat_m else 1.05), skin, INK, ow)
         if coat_m:
             thick_line(d, [(x, hip_y), (end[0], end[1] - limb * 0.5)], limb * 1.3, color(outfit.get("pants", "#2B2B33")), INK, ow)
-        if not skirt and ost not in ("suit", "uniform", "overalls", "siren_suit") and not coat_m:
+        if not skirt and ost not in ("suit", "uniform", "overalls", "siren_suit", "fatigues") and not coat_m:
             sock_top = (x + (end[0] - x) * 0.62, hip_y + (end[1] - hip_y) * 0.62)
             thick_line(d, [sock_top, (end[0], end[1] - limb * 0.45)], limb * 1.12, color(lk["socks"]), INK, ow)
         fx = end[0] + 8 * S
@@ -257,7 +257,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 y = waist_y + (hem_y - waist_y) * (0.15 + 0.22 * j)
                 d.ellipse([cx - 6 * S, y - 6 * S, cx + 6 * S, y + 6 * S], fill=trim, outline=INK, width=2 * S)
     else:
-        long_pants = ost in ("suit", "uniform", "overalls", "siren_suit") or lk["pants"]["style"] == "trousers"
+        long_pants = ost in ("suit", "uniform", "overalls", "siren_suit", "fatigues") or lk["pants"]["style"] == "trousers"
         pants_bottom = hip_y + (leg_len * (0.82 if long_pants else 0.30))
         if long_pants:
             for side in (-1, 1):
@@ -533,6 +533,19 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.line([(cx, torso_top + 26 * S), (cx, hip_y)], fill=(200, 200, 205, 255), width=2 * S)
             by = hip_y - 18 * S
             d.rectangle([cx - tw_top + 3 * S, by - 8 * S, cx + tw_top - 3 * S, by + 8 * S], fill=shade(shirt, 0.75), outline=INK, width=2 * S)
+        elif ost == "fatigues":  # guerrilla field uniform: open collar over a T-shirt, two flap pockets, web belt
+            d.polygon([(cx - 24 * S, torso_top), (cx + 24 * S, torso_top), (cx, torso_top + 40 * S)], fill=trim, outline=INK)
+            for side in (-1, 1):
+                pts = [(cx, torso_top + 42 * S), (cx + side * 24 * S, torso_top - 4 * S), (cx + side * 52 * S, torso_top + 8 * S), (cx + side * 30 * S, torso_top + 36 * S)]
+                d.polygon(pts, fill=shade(shirt, 1.12))
+                d.line(pts + [pts[0]], fill=INK, width=3 * S, joint="curve")
+                px, py = cx + side * tw_top * 0.52, torso_top + (hip_y - torso_top) * 0.38
+                d.rectangle([px - 21 * S, py, px + 21 * S, py + 36 * S], fill=shade(shirt, 0.92), outline=INK, width=3 * S)
+                d.polygon([(px - 23 * S, py - 3 * S), (px + 23 * S, py - 3 * S), (px + 20 * S, py + 12 * S), (px, py + 17 * S), (px - 20 * S, py + 12 * S)], fill=shade(shirt, 0.82), outline=INK)
+            d.line([(cx, torso_top + 42 * S), (cx, hip_y - 26 * S)], fill=shade(shirt, 0.6), width=3 * S)
+            by = hip_y - 16 * S
+            d.rectangle([cx - tw_top + 3 * S, by - 10 * S, cx + tw_top - 3 * S, by + 10 * S], fill=color(outfit.get("belt", "#5A4326")), outline=INK, width=3 * S)
+            d.rectangle([cx - 13 * S, by - 12 * S, cx + 13 * S, by + 12 * S], fill=GOLD, outline=INK, width=3 * S)
         elif ost == "overalls":
             d.rectangle([cx - tw_top * 0.6, torso_top + 40 * S, cx + tw_top * 0.6, hip_y], fill=shade(shirt, 0.9), outline=INK, width=3 * S)
         elif bare:  # chest + stomach muscle lines
@@ -556,6 +569,15 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.polygon([(bx - 3 * S, by_), (bx - 10 * S, by_ + 26 * S), (bx - 2 * S, by_ + 22 * S)], fill=bc_, outline=INK)
         d.polygon([(bx + 3 * S, by_), (bx + 10 * S, by_ + 26 * S), (bx + 2 * S, by_ + 22 * S)], fill=bc_, outline=INK)
         d.ellipse([bx - 5 * S, by_ - 5 * S, bx + 5 * S, by_ + 5 * S], fill=shade(bc_, 0.75), outline=INK, width=2 * S)
+    if "sling" in items:  # injured arm in a black cloth sling (Che at Santa Clara, 1958)
+        slc = color(items["sling"] or "#2A2A30")
+        y0_ = torso_top + (hip_y - torso_top) * 0.42
+        d.line([(cx + tw_top * 0.45, torso_top + 4 * S), (cx - tw_top * 0.85, y0_ + 8 * S)], fill=INK, width=16 * S)
+        d.line([(cx + tw_top * 0.45, torso_top + 4 * S), (cx - tw_top * 0.85, y0_ + 8 * S)], fill=slc, width=11 * S)
+        pts = [(cx - tw_top * 1.25, y0_), (cx + tw_top * 0.45, y0_ - 8 * S), (cx + tw_top * 0.5, y0_ + 34 * S), (cx - tw_top * 1.0, y0_ + 60 * S)]
+        d.polygon(pts, fill=slc)
+        d.line(pts + [pts[0], pts[1]], fill=INK, width=ow, joint="curve")
+        d.ellipse([cx + tw_top * 0.38, y0_ - 8 * S, cx + tw_top * 0.38 + limb * 1.2, y0_ - 8 * S + limb * 1.2], fill=skin, outline=INK, width=ow)
     if "sash" in items:  # Garter-style sash over the left shoulder
         sc = color(items["sash"] or "#2E5BBA")
         d.polygon([(cx - tw_top * 0.75, torso_top + 2 * S), (cx - tw_top * 0.35, torso_top), (cx + tw_top, (waist_y if skirt else hip_y) - 20 * S),
@@ -651,6 +673,13 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 a = math.radians(j * 36)
                 px, py = lx + hr * 0.155 * math.cos(a), ly + hr * 0.255 * math.sin(a)
                 d.line([(px - hr * 0.04, py - hr * 0.03), (px + hr * 0.04, py + hr * 0.03)], fill=shade(hair, 0.6) if sum(hair[:3]) > 300 else shade(hair, 2.2), width=2 * S)
+    if style == "shaggy":  # Che Guevara: uneven dark locks down over the ears and nape
+        for k in range(9):
+            q_ = -1 + k / 4
+            bx_, w_ = cx + q_ * hr * 0.9, hr * 0.2
+            tip = head_cy + hr * (0.72 if k % 2 else 0.58)
+            d.polygon([(bx_ - w_, head_cy - hr * 0.3), (bx_ + w_, head_cy - hr * 0.3), (bx_ + q_ * hr * 0.2, tip)], fill=hair, outline=INK)
+        d.rectangle([hx0 - hr * 0.1, head_cy - hr * 0.5, hx1 + hr * 0.1, head_cy + hr * 0.3], fill=hair)
     if style == "big_curls":  # voluminous 1980s curls down to the nape (young Maradona)
         for deg in range(140, 401, 20):
             a = math.radians(deg)
@@ -734,6 +763,16 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             a = math.radians(205 + k * 21.5)
             d.line([(cx + hr * 0.74 * math.cos(a), head_cy + hr * 0.8 * math.sin(a)), (cx + hr * (1.0 + 0.16 * vol) * math.cos(a + 0.06), head_cy - hr * 0.05 + hr * (1.0 + 0.16 * vol) * math.sin(a + 0.06))],
                    fill=st_, width=3 * S)
+    elif style == "shaggy":  # parted fringe swept to both sides, locks in front of the ears
+        d.chord([hx0 - hr * 0.1, hy0 - hr * 0.14, hx1 + hr * 0.1, head_cy + hr * 0.3], 180, 360, fill=hair)
+        for x0_, x1_, tx_, ty_ in ((-0.98, -0.5, -0.86, -0.12), (-0.66, -0.16, -0.62, -0.26), (-0.3, 0.2, -0.3, -0.34), (0.1, 0.6, 0.42, -0.3), (0.5, 0.98, 0.84, -0.12)):
+            d.polygon([(cx + hr * x0_, head_cy - hr * 0.5), (cx + hr * x1_, head_cy - hr * 0.5), (cx + hr * tx_, head_cy + hr * ty_)], fill=hair)
+        for side in (-1, 1):
+            x = cx + side * hr * 0.97
+            d.polygon([(x - hr * 0.13, head_cy - hr * 0.5), (x + hr * 0.13, head_cy - hr * 0.5), (x + side * hr * 0.1, head_cy + hr * 0.46), (x - side * hr * 0.1, head_cy + hr * 0.24)], fill=hair)
+        for a0_ in (205, 235, 265, 300, 328):  # loose strand lines
+            a = math.radians(a0_)
+            d.line([(cx + hr * 0.62 * math.cos(a), head_cy + hr * 0.72 * math.sin(a)), (cx + hr * 0.98 * math.cos(a), head_cy + hr * 1.0 * math.sin(a))], fill=shade(hair, 1.9), width=3 * S)
     elif style == "side_part":
         d.chord([hx0 - 4, hy0 - hr * 0.1, hx1 + 4, head_cy + hr * 0.5], 180, 360, fill=hair)
         d.polygon([(cx - hr * 0.2, hy0 + hr * 0.05), (hx1, hy0 + hr * 0.3), (hx1, head_cy - hr * 0.05)], fill=hair)
@@ -844,6 +883,12 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.polygon([(mx - hr * 0.14, my + hr * 0.12), (mx + hr * 0.14, my + hr * 0.12), (mx + hr * 0.1, hy1 + hr * 0.25), (mx + hr * 0.02, hy1 + hr * 0.62),
                        (mx - hr * 0.06, hy1 + hr * 0.3)], fill=hair, outline=INK)
             d.line([(mx, my + hr * 0.2), (mx + hr * 0.02, hy1 + hr * 0.45)], fill=shade(hair, 0.8), width=2 * S)
+        elif bstyle == "patchy":  # thin uneven beard along the jaw, fuller on the chin (Che Guevara)
+            outer = [(cx + hr * 0.01 + hr * 0.96 * math.cos(math.radians(a_)), head_cy + hr * (1.0 + (0.1 if 65 <= a_ <= 115 else 0.0)) * math.sin(math.radians(a_))) for a_ in range(14, 167, 8)]
+            inner = [(cx + hr * 0.04 + hr * (0.8 if (a_ // 8) % 2 else 0.74) * math.cos(math.radians(a_)), head_cy + hr * (0.84 if (a_ // 8) % 2 else 0.78) * math.sin(math.radians(a_))) for a_ in range(158, 13, -8)]
+            d.polygon(outer + inner, fill=hair)
+            d.line(outer, fill=INK, width=ow // 2 + 1, joint="curve")
+            d.polygon([(mx - hr * 0.2, my + hr * 0.24), (mx - hr * 0.05, my + hr * 0.16), (mx + hr * 0.05, my + hr * 0.16), (mx + hr * 0.2, my + hr * 0.24), (mx + hr * 0.26, hy1 + hr * 0.02), (mx - hr * 0.3, hy1 + hr * 0.02)], fill=hair)
         elif bstyle == "goatee":
             d.ellipse([mx - hr * 0.2, my + hr * 0.08, mx + hr * 0.2, hy1 + hr * 0.12], fill=hair)
         elif bstyle == "stubble":
@@ -928,6 +973,9 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 pts_ = [(mx, ny + hr * 0.12), (mx + side * hr * 0.2, ny + hr * 0.15), (mx + side * hr * 0.32, ny + hr * 0.3), (mx + side * hr * 0.36, my + hr * 0.32)]
                 d.line(pts_, fill=INK, width=int(ow * 2.1), joint="curve")
                 d.line(pts_, fill=hair, width=int(ow * 1.3), joint="curve")
+        elif ms == "thin":  # sparse moustache with a gap in the middle, drooping to the mouth corners (Che Guevara)
+            for side in (-1, 1):
+                d.polygon([(mx + side * hr * 0.04, ny + hr * 0.13), (mx + side * hr * 0.22, ny + hr * 0.12), (mx + side * hr * 0.38, ny + hr * 0.3), (mx + side * hr * 0.33, ny + hr * 0.33), (mx + side * hr * 0.18, ny + hr * 0.21), (mx + side * hr * 0.05, ny + hr * 0.2)], fill=hair)
         elif ms == "walrus":  # big bushy moustache covering the upper lip (Einstein)
             pts_ = [(mx, ny + hr * 0.1), (mx + hr * 0.2, ny + hr * 0.1), (mx + hr * 0.4, ny + hr * 0.26), (mx + hr * 0.36, ny + hr * 0.36), (mx + hr * 0.2, ny + hr * 0.32),
                     (mx, ny + hr * 0.3), (mx - hr * 0.2, ny + hr * 0.32), (mx - hr * 0.36, ny + hr * 0.36), (mx - hr * 0.4, ny + hr * 0.26), (mx - hr * 0.2, ny + hr * 0.1)]
@@ -1221,7 +1269,25 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.rounded_rectangle([cx - hr * 0.25, hy0 - hr * 0.28, cx + hr * 0.6, hy0 + hr * 0.12], radius=6 * S, fill=pc_, outline=INK, width=ow)
         d.rectangle([cx - hr * 0.24, hy0 - hr * 0.02, cx + hr * 0.59, hy0 + hr * 0.06], fill=GOLD)
     elif hat == "beret":
-        d.ellipse([cx - hr * 1.0, hy0 - hr * 0.25, cx + hr * 0.9, hy0 + hr * 0.3], fill=hc, outline=INK, width=ow)
+        if isinstance(lk.get("hat"), dict) and lk["hat"].get("star"):  # guerrilla beret: soft crown falling to one side, band, metal star (Che Guevara)
+            ctl = [(0.9, 0.62), (0.99, 0.42), (0.86, 0.1), (0.42, -0.14), (-0.2, -0.24), (-0.85, -0.16), (-1.26, 0.1), (-1.24, 0.36), (-0.95, 0.5), (-0.8, 0.6)]
+            crown = []
+            for j in range(1, len(ctl) - 2):  # smooth (Catmull-Rom) felt outline
+                p0_, p1_, p2_, p3_ = ctl[j - 1:j + 3]
+                for q in (0, 0.2, 0.4, 0.6, 0.8, 1.0):
+                    crown.append(tuple(o_ + hr * 0.5 * (2 * p1_[i] + (p2_[i] - p0_[i]) * q + (2 * p0_[i] - 5 * p1_[i] + 4 * p2_[i] - p3_[i]) * q * q + (3 * p1_[i] - p0_[i] - 3 * p2_[i] + p3_[i]) * q ** 3)
+                                       for i, o_ in enumerate((cx, hy0))))
+            d.polygon(crown, fill=hc)
+            d.line(crown, fill=INK, width=ow, joint="curve")
+            band = [(cx - hr * 0.97 + j * hr * 0.196, hy0 + hr * (0.52 - 0.13 * math.sin(math.pi * j / 10))) for j in range(11)]
+            d.line(band, fill=INK, width=int(hr * 0.17), joint="curve")
+            d.line(band, fill=shade(hc, 0.62), width=int(hr * 0.1), joint="curve")
+            sx_, sy_ = cx + hr * 0.12, hy0 + hr * 0.12
+            star = [(sx_ + hr * (0.19 if j % 2 == 0 else 0.08) * math.sin(math.pi * j / 5), sy_ - hr * (0.19 if j % 2 == 0 else 0.08) * math.cos(math.pi * j / 5)) for j in range(10)]
+            d.polygon(star, fill=GOLD)
+            d.line(star + [star[0]], fill=INK, width=3 * S, joint="curve")
+        else:
+            d.ellipse([cx - hr * 1.0, hy0 - hr * 0.25, cx + hr * 0.9, hy0 + hr * 0.3], fill=hc, outline=INK, width=ow)
     elif hat == "turban":
         d.ellipse([cx - hr * 1.0, hy0 - hr * 0.45, cx + hr * 1.0, hy0 + hr * 0.5], fill=hc, outline=INK, width=ow)
         for k in range(3):

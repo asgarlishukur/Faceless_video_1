@@ -506,6 +506,54 @@ def lake(time="day", seed=47) -> Image.Image:
     return im
 
 
+def jungle(time="day", seed=53) -> Image.Image:
+    """Tropical mountains: misty green ridges, dense foliage, palms, an earth path in front."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1430, 80, 1590, 240], fill=P("red") if ev else P("cream"))
+    for k, (base, col) in enumerate(((430, shade(P("grass_dark"), 1.25)), (540, P("grass")), (660, P("grass_dark")))):
+        hp = [(0, H)] + [(i * 40, base + 70 * math.sin(i * 0.17 + k * 2.1) + 24 * math.sin(i * 0.61 + k)) for i in range(W // 40 + 2)] + [(W, H)]
+        d.polygon(hp, fill=col)
+        d.line(hp[1:-1], fill=INK, width=5)
+    for x, b, s in ((150, 800, 1.15), (1770, 800, 1.2), (560, 740, 0.7), (1330, 750, 0.75)):
+        _palm_tree(d, x, b, s, P("brown"), shade(P("grass_dark"), 0.8))
+    for x in range(-40, W + 80, 110):  # bushes along the path
+        r = rng.randint(70, 110)
+        y = 830 + rng.randint(-10, 20)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=shade(P("grass_dark"), rng.choice((0.75, 0.88, 1.0))), outline=INK, width=5)
+    d.rectangle([0, 860, W, H], fill=P("mustard_dark"), outline=INK, width=6)
+    for _ in range(60):
+        px, py = rng.randint(0, W), rng.randint(890, H)
+        d.line([(px, py), (px + rng.randint(14, 34), py)], fill=shade(P("mustard_dark"), 0.75), width=4)
+    return im
+
+
+def ship_cabin() -> Image.Image:
+    """Inside an old cargo ship: riveted steel wall, round portholes with the sea, pipes, plank floor."""
+    im = _vgrad(shade(P("sky"), 0.92), shade(P("sky"), 0.8))
+    d = ImageDraw.Draw(im)
+    for x in range(0, W + 1, 320):
+        d.line([(x, 0), (x, 790)], fill=shade(P("sky"), 0.6), width=6)
+        for y in range(40, 790, 75):
+            d.ellipse([x + 14, y, x + 26, y + 12], fill=shade(P("sky"), 0.6))
+    for y, w_ in ((60, 44), (120, 26)):
+        d.rectangle([0, y, W, y + w_], fill=P("mustard_dark"), outline=INK, width=5)
+    for cx in (480, 1440):
+        d.ellipse([cx - 150, 230, cx + 150, 530], fill=P("mustard"), outline=INK, width=8)
+        d.ellipse([cx - 112, 268, cx + 112, 492], fill=P("cream"), outline=INK, width=6)
+        d.chord([cx - 112, 268, cx + 112, 492], 5, 175, fill=P("sky_dark"), outline=INK, width=5)
+        for k in range(8):
+            a = math.radians(k * 45 + 22)
+            d.ellipse([cx + 131 * math.cos(a) - 8, 380 + 131 * math.sin(a) - 8, cx + 131 * math.cos(a) + 8, 380 + 131 * math.sin(a) + 8], fill=INK)
+    d.rectangle([0, 790, W, H], fill=P("brown"))
+    d.line([(0, 790), (W, 790)], fill=INK, width=8)
+    for y in (850, 920, 1000):
+        d.line([(0, y), (W, y)], fill=shade(P("brown"), 0.65), width=5)
+    return im
+
+
 def pitch_topdown() -> Image.Image:
     im = Image.new("RGBA", (W, H), P("grass"))
     d = ImageDraw.Draw(im)
@@ -559,6 +607,10 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = classroom(p.get("formula", ""))
     elif kind == "lake":
         im = lake(p.get("time", "day"))
+    elif kind == "jungle":
+        im = jungle(p.get("time", "day"))
+    elif kind == "ship_cabin":
+        im = ship_cabin()
     elif kind == "pitch_topdown":
         im = pitch_topdown()
     elif kind == "map":
