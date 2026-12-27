@@ -39,7 +39,12 @@ def tt_caption(doc: dict, info: dict, main_id: str | None) -> str:
     for a, b in {**(cfg.get("name_fix") or {}), **(cfg.get("text_fix") or {})}.items():
         title = title.replace(a, b)
     base = build_metadata(doc, {"timeline": [{"id": x["id"], "start": 0.0} for x in doc["scenes"]]}, "az")
-    tags = list(dict.fromkeys(base["hashtags"][:3] + TT_TAGS))[:8]
+    names = []
+    for t in base["hashtags"][:3]:  # the famous name in the hashtags too
+        for a, b in (cfg.get("name_fix") or {}).items():
+            t = t.replace(a.replace(" ", ""), b.replace(" ", ""))
+        names.append(t)
+    tags = list(dict.fromkeys(names + TT_TAGS))[:8]
     hint = CHANNEL_HINT + (f" (youtu.be/{main_id})" if main_id else "")
     return f"{title}\n{hint}\n{' '.join(tags)}"
 
