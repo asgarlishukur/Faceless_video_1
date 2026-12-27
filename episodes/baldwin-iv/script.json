@@ -1,0 +1,253 @@
+{
+ "title": "Mən Cüzamlı Kral: bir əllə Səlahəddini necə qaçırtdım",
+ "question": "How did a boy king with leprosy and one working hand beat Saladin at sixteen, hold Jerusalem for eleven years and relieve a besieged wedding from a litter, and did he ever wear a mask?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Dördüncü Balduin! On üç yaşımda kral oldum, on altı yaşımda Səlahəddin Əyyubini döyüşdə qaçırtdım! Özü də bir əllə! O biri əlim heç nə hiss eləmirdi. Həkimlər bunun adını qoydu: cüzam. Kinoda mənə gümüş maska taxıblar. Çox qəşəng maskadır! Amma mən onu ömrümdə görməmişəm! Mənim əsl hekayəmdə bir uşaq oyunu var, bir dəvə var, bir də dəvətsiz qonaqla toy var. Başlayaq oyundan!",
+   "claims": [
+    {
+     "text": "King at 13, beat Saladin at Montgisard at 16; right hand numb from leprosy",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "The silver mask is a film invention",
+     "sources": [
+      "mask"
+     ]
+    }
+   ],
+   "visual_idea": "Mask gag"
+  },
+  {
+   "id": "b02",
+   "purpose": "childhood",
+   "narration": "Min yüz altmış birinci ildə doğulmuşam. Xaç atam əmim Üçüncü Balduin idi. Soruşdular: uşağa nə hədiyyə verirsən? Dedi: Qüds krallığını! Zarafat eləyirdi! İki ildən sonra əmim övladsız öldü. Zarafat düz çıxdı, taxt bizim evə gəldi! Bəylər atam Amalrikə şərt qoydu: taxta çıxırsansa, əvvəl arvadından ayrıl! Ayrıldı. Anam Aqnes gedəndə iki yaşım vardı. Bacım Sibillanı monastıra oxumağa verdilər. Sarayda bir mən qaldım, bir də nağıllar. Tarixə qulaq asmaqdan doymurdum! Dilim bir az dolaşırdı, amma yaddaşım dəmir kimi idi! Yaxşılığı da unutmurdum, pisliyi də!",
+   "claims": [
+    {
+     "text": "Born 1161; Baldwin III joked that his christening gift was the kingdom of Jerusalem and died childless in 1163; parents' marriage annulled; raised without mother and sister; loved stories, stuttered, excellent memory",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Gift"
+  },
+  {
+   "id": "b03",
+   "purpose": "illness",
+   "narration": "Mən Dördüncü Balduin, doqquz yaşım var. Müəllimim Vilyam məni saray uşaqları ilə oynamağa buraxdı. Oyun belə idi: kim o birinin qolunu daha bərk çimdikləyər! Uşaqlar qışqırır, ağlayır... mən isə sakit dururam! Vilyam əvvəl sevindi: nə dözümlü uşaqdır! Sonra baxdı ki, dözmürəm. Mən heç hiss eləmirəm! Sağ əlim, bir də qolumun yarısı yatmışdı. Çimdiklə, dişlə, xəbərim yoxdur! Atam məşhur ərəb həkimi Əbu Süleyman Davudu çağırdı. Yağ sürtdülər, dərman verdilər. Kömək eləmədi. Cəngavər at sürməlidir! Cilov bir əldə, qılınc tutmağa əl qalmır. Həkimin qohumu Əbülxeyr sirri açdı: atı dizinlə idarə elə! Öyrəndim! Dizimlə sağa, dizimlə sola, dördnala irəli! Elə çapırdım ki, görən deməzdi bir əlim yatıb! Atı dizlə idarə eləmək olur. Dörd ildən sonra isə başıma elə bir şey qoydular ki, ona diz də kömək eləmirdi...",
+   "claims": [
+    {
+     "text": "At nine, tutored by William of Tyre, he did not feel the pinches of playmates; half of right arm and hand numb",
+     "sources": [
+      "hek"
+     ]
+    },
+    {
+     "text": "Abu Sulayman Dawud treated him; his relative Abul'Khair taught him to ride with his knees",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Pinching game"
+  },
+  {
+   "id": "b04",
+   "purpose": "boy king",
+   "narration": "Min yüz yetmiş dördüncü ilin iyulu. Atam səfərdən xəstə qayıtdı və öldü. On üç yaşım vardı. Bəylər üç gün otaqdan çıxmadı. Biri dedi xəstədir, biri dedi uşaqdır. Axırda hamısı bir ad çəkdi: Balduin! Atamın ölümündən dörd gün sonra başıma tac qoydular. Tac böyük, mən balaca, krallığın hər tərəfi də düşmən! Dövləti əvvəl Mil de Plansi idarə elədi. Heç kimi saymırdı! Üç aydan sonra gecə küçədə axırına çıxdılar. Sonra Tripoli qrafı Raymond gəldi: mən kralın qohumuyam, mən idarə eləyim! Şura iki gün mübahisə elədi, sədrlik eləyən isə mən idim! Bu vaxt xəstəliyim üzə çıxdı. O dövrdə cüzamlını adamlardan ayırırdılar. Mənim adamlarım isə yanımdan getmədi! Bilirdim ki, ömrüm uzun olmayacaq. Taxta varis lazım idi. Bacım Sibillaya igid bir ər tapdıq: Uzunqılınc Qulyelmo! Dedim: gəl taxtı da götür! Götürmədi. Bir neçə aydan sonra bərk xəstələndi və öldü. Mən də yanına getdim, mən də yoluxdum!",
+   "claims": [
+    {
+     "text": "Amalric died 11 July 1174; High Court deliberated three days; crowned 15 July; Miles of Plancy murdered in October; Raymond named regent after a two-day debate chaired by the king; never segregated; William Longsword declined the throne and died June 1177, Baldwin fell ill too",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Big crown"
+  },
+  {
+   "id": "b05",
+   "purpose": "Montgisard 1177",
+   "narration": "Min yüz yetmiş yeddinci il. Mən Dördüncü Balduin, on altı yaşım var. Ordum şimalda, Suriyada! Səlahəddin isə iyirmi altı min nəfərlə gəlir! Qızdırmadan təzə durmuşam, əllərim sarğıdadır. Topladığım cəngavər isə beş yüz də deyil! Əsqəlan qalasına girib qapını bağladım. Səlahəddin fikirləşdi ki, bu uşaq oradan çıxmaz. Keçib Qüdsə tərəf getdi, qoşunu da yola səpələndi! Uşaq çıxdı! Qəzzadakı tampliyerləri çağırdım, sahil yolu ilə dalınca düşdüm! İyirmi beş noyabr, Monjizar. Məni atdan endirdilər, xaçın qarşısında diz çöküb dua elədim. Qalxanda bütün ordu qışqırdı! Hücum! Sarğılı əlimlə ön sırada vuruşdum! Səlahəddinin dağılmış qoşunu düzülməyə vaxt tapmadı! Deyirlər, Səlahəddin bir dəvəyə minib zorla xilas oldu! Dəvə elə qaçırdı ki, dabanından toz çıxırdı! Misirə qoşununun onda biri çatdı. Bizim də itkimiz ağır idi: min yüz adam. Qələbə ucuz olmur. Qüds məni bayramla qarşıladı! Səlahəddin isə Misirdə oturub bu günü yadında saxladı. O, qayıdacaqdı...",
+   "claims": [
+    {
+     "text": "80 Templars and 375 other knights; William of Tyre gives Saladin 26,000; Baldwin with bandaged hands knelt before the True Cross; Saladin escaped reportedly on a camel; about a tenth of his army returned; 1,100 Christians killed",
+     "sources": [
+      "mont"
+     ]
+    }
+   ],
+   "visual_idea": "Camel"
+  },
+  {
+   "id": "b06",
+   "purpose": "1179",
+   "narration": "Min yüz yetmiş doqquzda qayıtdı! Aprel ayında qəfil toqquşma oldu. Qoca sərkərdəm Onfrua məni qoruyub özü həlak oldu. İyunda döyüşdə atdan yıxıldım. Özüm qalxa bilmədim. Bir cəngavər məni belinə aldı, düşmənin arasından çıxartdı! İordan çayının üstündə qala tikirdik. Səlahəddin elçi göndərdi: altmış min dinar verirəm, tikmə! Dedim: yox! Yüz min verdi! Yenə yox! Ömrümün ən bahalı sözü bu oldu! Avqustda Səlahəddin özü gəldi. Divarın altından tunel qazdırıb od vurdurdu. Tunel dar çıxdı, divar uçmadı! İndi odu söndürmək lazım idi. Dedi: hər vedrə suya bir qızıl! Əsgərlər vedrələrlə elə qaçdı, od özü çaşdı! Tuneli genişləndirdi, divar uçdu. Mən köməyə yarım günlük yolda idim. Çatmadım...",
+   "claims": [
+    {
+     "text": "Humphrey of Toron fatally wounded protecting the king in April; in June the king was unhorsed and carried off on a knight's back",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "60,000 then 100,000 dinars refused; first mine too narrow, one gold piece per bucket of water; king half a day away",
+     "sources": [
+      "jac"
+     ]
+    }
+   ],
+   "visual_idea": "Bucket of gold"
+  },
+  {
+   "id": "b07",
+   "purpose": "Guy and Raynald",
+   "narration": "Bədənim zəifləyirdi. Fransa kralına məktub yazdım: əlimdə güc qalmayıb, bu krallığa adam göndər! Gələn olmadı. Min yüz səksəninci ilin Pasxası. Raymond atlılarla Qüdsə gəlir, bacımın ərini özü seçmək istəyir. Mənim yerimə də göz dikiblər! Mən onları qabaqladım! Bacımı fransız Gi de Lüzinyana verdim. Elə tələsdim ki, toyu Pasxa həftəsində elədik! Yaraşıqlı oğlandır, amma başqa xasiyyətini hələ görməmişdim. O yaz Səlahəddinlə də iki illik sülh bağladım. Rahat nəfəs aldım! Amma məndə bir Reno vardı! Kərək qalasının sahibi. Sülhün ortasında Misirdən gələn karvanı soydu! Dedim: malı qaytar! Dedi: qaytarmıram! Krala bax, tabeliyində olana bax! Sülh də karvanla birlikdə getdi.",
+   "claims": [
+    {
+     "text": "Letter to the king of France; Easter 1180 march of Raymond and Bohemond; Sibylla married to Guy; two-year truce; Raynald seized a caravan and refused restitution",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Caravan"
+  },
+  {
+   "id": "b08",
+   "purpose": "1183",
+   "narration": "Min yüz səksən üçdə əllərim də, ayaqlarım da sözümə baxmadı. Gözlərim görmədi. İyirmi iki yaşım vardı. Dedilər: dincəl, taxtı ver! Dedim: layiqli adam tapmayınca vermərəm! Başım işləyir, vəssalam! Yerimə Gini qoydum. Səlahəddin gəldi, Gi ordunun başında durdu. Səkkiz gün baxdılar bir-birinə. Döyüş olmadı! Ona dedim: Tir şəhərini mənə ver, Qüdsü götür! Dedi: vermirəm! Krallığı etibar elədim, bir şəhəri qısqandı! Gini işdən çıxartdım! Beş yaşlı bacıoğluma tac qoyduq. Adı da Balduin! Beşinci Balduin, beş yaşında!",
+   "claims": [
+    {
+     "text": "Could not walk or use hands, went blind; would not abdicate without a successor; Guy refused to exchange Tyre; Baldwin V crowned 20 November 1183",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Armies faced each other about eight days without a pitched battle",
+     "sources": [
+      "fule"
+     ]
+    }
+   ],
+   "visual_idea": "Fifth at five"
+  },
+  {
+   "id": "b09",
+   "purpose": "Kerak wedding",
+   "narration": "Min yüz səksən üçüncü ilin payızı. Mən Dördüncü Balduin, bu gün Kərək qalasında bacım İzabellanın toyudur! Musiqi çalınır, qonaqlar oynayır. Birdən divarın dibində Səlahəddin! Dəvətnaməsiz, amma bütün ordusu ilə! Daşatanlar işə düşdü! Rəvayətə görə, bəyin anası Stefani toy yeməyindən bir sini düzəldib Səlahəddinə göndərdi! Səlahəddin yeməyi götürdü, soruşdu: gənclər hansı qüllədədir? Sonra əmr verdi: o qülləyə daş atmayın! Bir qüllədə toy gedir, o birinə daş yağır! Belə toy heç kimin yadından çıxmaz! Xəbər mənə çatdı. Gözüm görmür, ayağım tutmur. Davud qülləsində tonqal yandırtdım: dözün, gəlirəm! Taxt-rəvanımı iki atın arasına bağladılar, ordunun başında getdim! Səlahəddin eşitdi ki, kral özü gəlir. Yığışıb getdi! Qalaya çatdım: toy salamat, qüllə salamat! Bu qapını mənə açdılar. Amma bir qapı da vardı, onu üzümə öz yeznəm bağladı...",
+   "claims": [
+    {
+     "text": "Ernoul's story: dishes sent to Saladin, newlyweds' tower spared; beacon on the Tower of David; king in a litter; siege lifted early December 1183",
+     "sources": [
+      "kerak"
+     ]
+    }
+   ],
+   "visual_idea": "Uninvited guest"
+  },
+  {
+   "id": "b10",
+   "purpose": "Ascalon",
+   "narration": "Gini saraya çağırdım. Cavab göndərdi: gələ bilmirəm, xəstəyəm! Bunu kimə deyir? Mənə! Durdum özüm getdim Əsqəlana. Taxt-rəvanda, düz qapısının ağzına! Gi isə qapını açmadı! Camaat baxır: sağlam adam içəridə gizlənib, xəstə kral çöldə gözləyir! Mən də Yafa şəhərini əlindən aldım! Elə həmin il Səlahəddin yenə Kərəyə gəldi. Taxt-rəvanı hazırladım, yola düşdüm. O da yenə getdi!",
+   "claims": [
+    {
+     "text": "Guy pleaded ill health and kept the gates of Ascalon shut; the king took Jaffa; second siege of Kerak 1184 lifted when he approached",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Closed gate"
+  },
+  {
+   "id": "b11",
+   "purpose": "death",
+   "narration": "Min yüz səksən beşinci ilin yazı. Daha qalxa bilmirdim. Bəyləri yığdım, balaca Balduini Raymonda tapşırdım. İyirmi üç yaşım vardı. Qüdsdə, atamın yanında uyudum. On bir il kral oldum, bir qarış da torpaq itirmədim! Balaca Balduin bir ildən sonra öldü. Taxta kim çıxdısa, yaxşı tanıyırsınız: qapını açmayan Gi! Hittində bütün ordunu uduzdu. Min yüz səksən yeddidə Səlahəddin Qüdsü aldı. Mən gedəndən cəmi iki il sonra!",
+   "claims": [
+    {
+     "text": "Raymond regent; died spring 1185, buried in the Holy Sepulchre near his father; no territory lost; Baldwin V died the next year, Guy became king, Hattin and fall of Jerusalem 1187",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Two years"
+  },
+  {
+   "id": "b12",
+   "purpose": "legacy",
+   "narration": "Səlahəddinin öz katibi yazıb ki, xəstə olsam da, adamlarım mənə axıra qədər sadiq qaldı. Bunu düşmən yazır! Qaldı maska! O dövrün heç bir kitabında yoxdur. Onu mənə iki min beşinci ildə Hollivud taxıb! Müəllimim Vilyam isə yazıb ki, atama oxşayırdım, yaraşıqlı oğlan idim! Bunu niyəsə kinoda demədilər! Mən Dördüncü Balduin. Bir əllə qoşun, iki dizlə at idarə elədim! Məsləhətim budur: toya dəvətsiz getməyin, gələn qonağa da qapını bağlamayın!",
+   "claims": [
+    {
+     "text": "Imad al-Din wrote that the Franks stayed loyal to him; William says he had his father's good looks",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "No chronicle describes a mask",
+     "sources": [
+      "mask"
+     ]
+    }
+   ],
+   "visual_idea": "Mask"
+  }
+ ],
+ "cast": [
+  {
+   "id": "baldwin",
+   "name": "IV Balduin",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "saladin",
+   "name": "Səlahəddin Əyyubi",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "guy",
+   "name": "Gi de Lüzinyan",
+   "role": "brother-in-law",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Qüds",
+   "lon": 35.23,
+   "lat": 31.78,
+   "source": "wiki"
+  }
+ ],
+ "thumbnail": {
+  "text": "BİR ƏLLƏ KRAL",
+  "numeral": "1177"
+ },
+ "sources": {
+  "wiki": "https://en.wikipedia.org/wiki/Baldwin_IV_of_Jerusalem",
+  "mont": "https://en.wikipedia.org/wiki/Battle_of_Montgisard",
+  "jac": "https://en.wikipedia.org/wiki/Siege_of_Jacob%27s_Ford",
+  "kerak": "https://en.wikipedia.org/wiki/Siege_of_Kerak_(1183)",
+  "fule": "https://en.wikipedia.org/wiki/Battle_of_al-Fule",
+  "hek": "https://hekint.org/2017/01/30/the-remarkable-baldwin-iv-leper-and-king-of-jerusalem/",
+  "mask": "https://www.thecollector.com/baldwin-iv-jerusalem-leprosy/"
+ }
+}

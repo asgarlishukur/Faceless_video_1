@@ -770,14 +770,22 @@ def camp(time="day", snow=False, seed=83) -> Image.Image:
     return im
 
 
-def fortress(time="day", seed=89) -> Image.Image:
-    """Diyarbakir (Amid): black basalt walls, two round towers, battlements and an open arched gate."""
+def fortress(time="day", stone="black", gate="open", seed=89) -> Image.Image:
+    """Two round towers, battlements and an arched gate; stone black = Diyarbakir basalt, sand = crusader castle / Ascalon."""
     rng = random.Random(seed)
     ev = time == "evening"
     im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
     d = ImageDraw.Draw(im)
     d.ellipse([190, 70, 340, 220], fill=P("red") if ev else P("cream"))
-    st = (92, 90, 100, 255)
+    st = (208, 176, 122, 255) if stone == "sand" else (92, 90, 100, 255)
+    if time == "night":
+        im = _vgrad(shade(P("sky_dark"), 0.38), shade(P("sky_dark"), 0.8))
+        d = ImageDraw.Draw(im)
+        d.ellipse([190, 70, 320, 200], fill=P("cream"), outline=INK, width=5)
+        for _ in range(60):
+            x, y, r = rng.randint(0, W), rng.randint(0, 380), rng.randint(2, 5)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=P("cream"))
+        st = shade(st, 0.6)
 
     def wall(x0, y0, x1, y1, col, merlon):
         d.rectangle([x0, y0, x1, y1], fill=col, outline=INK, width=6)
@@ -807,10 +815,21 @@ def fortress(time="day", seed=89) -> Image.Image:
     d.pieslice([810, 460, 1110, 760], 180, 360, fill=(48, 40, 44, 255), outline=INK, width=8)
     d.rectangle([806, 606, 816, 840], fill=INK)
     d.rectangle([1104, 606, 1114, 840], fill=INK)
-    for x0, x1 in ((742, 812), (1108, 1178)):  # open gate leaves
-        d.rectangle([x0, 560, x1, 840], fill=P("brown"), outline=INK, width=6)
-        for y in (620, 700, 780):
-            d.line([(x0, y), (x1, y)], fill=INK, width=6)
+    if gate == "closed":
+        d.pieslice([818, 468, 1102, 752], 180, 360, fill=P("brown"), outline=INK, width=6)
+        d.rectangle([818, 606, 1102, 840], fill=P("brown"), outline=INK, width=6)
+        for x in range(860, 1100, 48):
+            d.line([(x, 520), (x, 836)], fill=shade(P("brown"), 0.7), width=5)
+        d.line([(960, 470), (960, 836)], fill=INK, width=8)
+        for y in (590, 760):
+            d.rectangle([818, y, 1102, y + 24], fill=(70, 66, 74, 255), outline=INK, width=4)
+        d.rounded_rectangle([926, 650, 994, 716], radius=10, fill=P("mustard"), outline=INK, width=5)
+        d.arc([936, 612, 984, 676], 180, 360, fill=INK, width=10)
+    else:
+        for x0, x1 in ((742, 812), (1108, 1178)):  # open gate leaves
+            d.rectangle([x0, 560, x1, 840], fill=P("brown"), outline=INK, width=6)
+            for y in (620, 700, 780):
+                d.line([(x0, y), (x1, y)], fill=INK, width=6)
     d.rectangle([0, 830, W, H], fill=P("mustard_dark"), outline=INK, width=6)
     d.polygon([(800, 836), (1120, 836), (1440, H), (480, H)], fill=shade(P("mustard"), 0.95))
     for _ in range(70):
@@ -846,6 +865,131 @@ def paper(c="cream") -> Image.Image:
 
 
 @lru_cache(maxsize=16)
+def jerusalem(time="day", seed=97) -> Image.Image:
+    """12th-century Jerusalem: sandstone wall, flat roofs, domes, cypresses and the Tower of David on the left."""
+    rng = random.Random(seed)
+    night, ev = time == "night", time == "evening"
+    k = 0.55 if night else 1.0
+    im = _vgrad(shade(P("sky_dark"), 0.38), shade(P("sky_dark"), 0.8)) if night else _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    if night:
+        for _ in range(70):
+            x, y, r = rng.randint(0, W), rng.randint(0, 380), rng.randint(2, 5)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=P("cream"))
+        d.ellipse([1560, 70, 1690, 200], fill=P("cream"), outline=INK, width=5)
+    else:
+        d.ellipse([1540, 70, 1700, 230], fill=P("red") if ev else P("cream"))
+    st = shade((222, 194, 142, 255), k)
+    hp = [(0, H)] + [(i * 40, 520 + 40 * math.sin(i * 0.11 + 1)) for i in range(W // 40 + 2)] + [(W, H)]
+    d.polygon(hp, fill=shade(P("mustard_dark"), 0.8 * k))
+    for x, y, w, h in [(rng.randint(0, 1800), rng.randint(430, 610), rng.randint(110, 190), 0) for _ in range(34)]:  # houses
+        c = shade(st, rng.choice((0.86, 0.95, 1.05)))
+        d.rectangle([x, y, x + w, 760], fill=c, outline=INK, width=4)
+        if rng.random() < 0.35:
+            d.chord([x + 14, y - 40, x + w - 14, y + 40], 180, 360, fill=shade(c, 1.08), outline=INK, width=4)
+        for wx in range(int(x + 22), int(x + w - 26), 44):
+            d.rounded_rectangle([wx, y + 34, wx + 16, y + 62], radius=8, fill=P("mustard") if night else shade(P("brown"), 0.7))
+    for cx, r, top, c in ((820, 105, 330, P("sky_dark")), (1290, 130, 300, P("mustard"))):  # two big domes
+        d.rectangle([cx - r - 20, top + r, cx + r + 20, 740], fill=shade(st, 1.06), outline=INK, width=5)
+        for q in range(-2, 3):
+            d.rounded_rectangle([cx + q * r * 0.42 - 13, top + r + 34, cx + q * r * 0.42 + 13, top + r + 92], radius=12, fill=shade(P("brown"), 0.65))
+        d.chord([cx - r, top - 10, cx + r, top + 2 * r + 10], 180, 360, fill=shade(c, k), outline=INK, width=6)
+        d.line([(cx, top - 10), (cx, top - 58)], fill=INK, width=7)
+    for x, y in ((610, 640), (1060, 650), (1540, 640), (1700, 660)):  # cypresses
+        d.polygon([(x - 26, y + 90), (x, y - 100), (x + 26, y + 90)], fill=shade(P("grass_dark"), 0.8 * k), outline=INK)
+    d.rectangle([190, 250, 420, 760], fill=shade(st, 0.94), outline=INK, width=6)  # Tower of David
+    for j in range(5):
+        d.rectangle([184 + j * 50, 212, 214 + j * 50, 254], fill=shade(st, 0.94), outline=INK, width=5)
+    for y in range(300, 740, 56):
+        d.line([(194, y), (416, y)], fill=shade(st, 0.8), width=4)
+    d.rounded_rectangle([290, 360, 320, 440], radius=14, fill=INK)
+    d.rectangle([0, 700, W, 850], fill=st, outline=INK, width=6)  # city wall
+    for x in range(0, W, 96):
+        d.rectangle([x, 660, x + 52, 704], fill=st, outline=INK, width=5)
+    for r_, y in enumerate((736, 774, 812)):
+        d.line([(0, y), (W, y)], fill=shade(st, 0.84), width=4)
+        for x in range((r_ % 2) * 60, W, 120):
+            d.line([(x, y), (x, y + 36)], fill=shade(st, 0.84), width=4)
+    d.rectangle([0, 846, W, H], fill=shade(P("cream_dark"), k), outline=INK, width=6)
+    for _ in range(60):
+        px, py, q = rng.randint(0, W), rng.randint(865, H), rng.randint(4, 11)
+        d.ellipse([px - 2 * q, py - q / 2, px + 2 * q, py + q / 2], fill=shade(P("cream_dark"), 0.86 * k))
+    return im
+
+
+def crusader_hall(time="day", feast=False) -> Image.Image:
+    """Stone hall of the kings of Jerusalem: round arches, narrow windows, banners, torches; feast = garlands + a long table."""
+    ev = time == "evening"
+    k = 0.74 if ev else 1.0
+    st = shade((214, 198, 168, 255), k)
+    im = _vgrad(shade(st, 0.9), st)
+    d = ImageDraw.Draw(im)
+    for r_, y in enumerate(range(0, 800, 80)):
+        d.line([(0, y), (W, y)], fill=shade(st, 0.88), width=4)
+        for x in range((r_ % 2) * 90, W, 180):
+            d.line([(x, y), (x, y + 80)], fill=shade(st, 0.88), width=4)
+    for cx in (300, 960, 1620):  # round arches with a narrow window
+        d.pieslice([cx - 210, 170, cx + 210, 590], 180, 360, fill=shade(st, 0.78), outline=INK, width=6)
+        d.rectangle([cx - 210, 380, cx + 210, 800], fill=shade(st, 0.78), outline=INK, width=6)
+        d.rectangle([cx - 204, 372, cx + 204, 392], fill=shade(st, 0.78))
+        d.rounded_rectangle([cx - 46, 300, cx + 46, 600], radius=46, fill=shade(P("sky_dark"), 0.45) if ev else P("sky"), outline=INK, width=8)
+        d.line([(cx, 304), (cx, 596)], fill=INK, width=6)
+    for cx, c in ((630, P("sky_dark")), (1290, P("sky_dark"))):  # pillars + long banners
+        d.rectangle([cx - 56, 120, cx + 56, 800], fill=shade(st, 1.08), outline=INK, width=6)
+        d.rectangle([cx - 80, 100, cx + 80, 150], fill=shade(st, 1.14), outline=INK, width=6)
+        d.polygon([(cx - 64, 190), (cx + 64, 190), (cx + 64, 520), (cx, 570), (cx - 64, 520)], fill=P("white"), outline=INK)
+        d.line([(cx - 64, 190), (cx + 64, 190), (cx + 64, 520), (cx, 570), (cx - 64, 520), (cx - 64, 190)], fill=INK, width=6)
+        d.line([(cx, 270), (cx, 430)], fill=P("mustard"), width=20)
+        d.line([(cx - 46, 340), (cx + 46, 340)], fill=P("mustard"), width=20)
+    for x in (70, 1850):  # torches
+        d.line([(x, 470), (x, 560)], fill=P("brown"), width=18)
+        d.polygon([(x - 30, 470), (x - 12, 400), (x, 430), (x + 14, 380), (x + 30, 470)], fill=P("red"), outline=INK)
+        d.polygon([(x - 13, 468), (x + 2, 425), (x + 14, 468)], fill=P("mustard"))
+    d.rectangle([0, 800, W, H], fill=shade(P("brown"), 0.85 * k), outline=INK, width=6)
+    d.polygon([(700, 806), (1220, 806), (1420, H), (500, H)], fill=shade(P("red_dark"), k), outline=INK)
+    for q in (0.06, 0.94):
+        d.line([(700 + 520 * q, 806), (500 + 920 * q, H)], fill=P("mustard"), width=10)
+    if feast:
+        for j in range(4):  # garlands
+            x0 = j * 480
+            pts = [(x0 + i * 24, 150 + 90 * math.sin(math.pi * i / 20)) for i in range(21)]
+            d.line(pts, fill=P("grass_dark"), width=16, joint="curve")
+            for i in range(1, 20, 3):
+                x, y = pts[i]
+                d.ellipse([x - 17, y - 17, x + 17, y + 17], fill=(P("red"), P("mustard"), P("white"))[i % 3], outline=INK, width=4)
+        d.rectangle([330, 690, 1590, 740], fill=P("white"), outline=INK, width=6)
+        d.rectangle([350, 740, 1570, 806], fill=shade(P("white"), 0.9), outline=INK, width=6)
+        for j, x in enumerate(range(420, 1560, 160)):
+            d.ellipse([x - 56, 664, x + 56, 706], fill=P("mustard"), outline=INK, width=5)
+            c = (P("brown"), P("red"), P("grass"))[j % 3]
+            d.chord([x - 40, 628, x + 40, 712], 180, 360, fill=c, outline=INK, width=5)
+    return im
+
+
+def holyland(time="day", seed=101) -> Image.Image:
+    """Dry sunny hills of Palestine with olive trees and a dusty road (marches, Montgisard)."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1440, 80, 1610, 250], fill=P("red") if ev else P("mustard"))
+    for base, amp, f, ph, c in ((500, 60, 0.13, 0.5, shade(P("mustard_dark"), 0.8)), (610, 42, 0.17, 2.4, P("mustard_dark")), (720, 22, 0.12, 4.0, P("cream_dark"))):
+        hp = [(0, H)] + [(i * 40, base + amp * math.sin(i * f + ph)) for i in range(W // 40 + 2)] + [(W, H)]
+        d.polygon(hp, fill=c)
+        d.line(hp[1:-1], fill=INK, width=5)
+    for x, y, q in ((170, 700, 1.0), (520, 660, 0.7), (1010, 640, 0.6), (1420, 665, 0.75), (1770, 705, 1.05)):  # olive trees
+        d.line([(x, y + 60 * q), (x + 8 * q, y - 40 * q)], fill=INK, width=int(34 * q))
+        d.line([(x, y + 58 * q), (x + 8 * q, y - 40 * q)], fill=P("brown"), width=int(22 * q))
+        for ox, oy, r in ((-60, -60, 52), (62, -64, 54), (0, -110, 64), (0, -50, 56)):
+            d.ellipse([x + (ox - r) * q, y + (oy - r) * q, x + (ox + r) * q, y + (oy + r) * q], fill=P("grass_dark"), outline=INK, width=4)
+        d.ellipse([x - 70 * q, y - 120 * q, x + 70 * q, y - 30 * q], fill=P("grass_dark"))
+    d.polygon([(880, 742), (1010, 742), (1500, H), (420, H)], fill=P("cream"))
+    for _ in range(80):
+        px, py, q = rng.randint(0, W), rng.randint(780, H), rng.randint(4, 12)
+        d.ellipse([px - 2 * q, py - q / 2, px + 2 * q, py + q / 2], fill=shade(P("cream_dark"), 0.84))
+    return im
+
+
 def _bg(kind: str, key: tuple) -> Image.Image:
     p = dict(key)
     if kind == "stadium":
@@ -885,7 +1029,13 @@ def _bg(kind: str, key: tuple) -> Image.Image:
     elif kind == "camp":
         im = camp(p.get("time", "day"), p.get("snow", False))
     elif kind == "fortress":
-        im = fortress(p.get("time", "day"))
+        im = fortress(p.get("time", "day"), p.get("stone", "black"), p.get("gate", "open"))
+    elif kind == "jerusalem":
+        im = jerusalem(p.get("time", "day"))
+    elif kind == "crusader_hall":
+        im = crusader_hall(p.get("time", "day"), p.get("feast", False))
+    elif kind == "holyland":
+        im = holyland(p.get("time", "day"))
     elif kind == "ship_cabin":
         im = ship_cabin()
     elif kind == "pitch_topdown":

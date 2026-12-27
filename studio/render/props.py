@@ -128,6 +128,8 @@ def _static(ref: str) -> Image.Image:
         return _epic(ref)
     elif ref in STEPPE:
         return _steppe(ref)
+    elif ref in CRUSADE:
+        return _crusade(ref)
     elif ref in REBEL:
         return _rebel(ref)
     elif ref in SCIENCE:
@@ -931,6 +933,217 @@ def _steppe(ref: str) -> Image.Image:
         pg([(326, 322), (350, 308), (378, 320), (352, 334)], gold, 3 * S)
         for x in (290, 352, 414):
             ln([(x, 262), (x + (x - 352) * 0.3, 215)], gold, 8)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+CRUSADE = ("litter", "silver_mask", "true_cross", "camel", "feast_tray", "beacon", "mangonel", "dinar_sack", "crown_gold", "crown_small", "water_bucket", "wedding_tower", "film_clapper", "stone_castle", "throne_back", "throne_front")
+
+
+def _crusade(ref: str) -> Image.Image:
+    """Objects of the kingdom of Jerusalem (Baldwin IV)."""
+    S = SS
+    wide = ref == "litter"
+    im, d = new_layer((1200 if wide else 700) * S, 640 * S)
+    ow = 6 * S
+    white, gold, wood, steel, sand = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#C9D2DC"), color("#D8B77C")
+
+    def el(x0, y0, x1, y1, c, w=ow):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=INK if w else None, width=w)
+
+    def pg(pts, c, w=ow, smooth=False):
+        q = [(x * S, y * S) for x, y in (_smooth(pts) if smooth else pts)]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def rr(x0, y0, x1, y1, c, r=10, w=ow):
+        d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=c, outline=INK, width=w)
+
+    def txt(x, y, t, size, c=INK):
+        d.text((x * S, y * S), t, font=font("display", size * S), fill=c, anchor="mm")
+
+    def flame(x, y, k):
+        pg([(x - 70 * k, y), (x - 84 * k, y - 70 * k), (x - 40 * k, y - 120 * k), (x - 26 * k, y - 80 * k), (x + 6 * k, y - 190 * k), (x + 44 * k, y - 96 * k), (x + 64 * k, y - 128 * k), (x + 84 * k, y - 56 * k), (x + 66 * k, y)], color("#E8542E"), smooth=True)
+        pg([(x - 36 * k, y), (x - 34 * k, y - 48 * k), (x + 2 * k, y - 104 * k), (x + 36 * k, y - 44 * k), (x + 34 * k, y)], gold, 3 * S, smooth=True)
+    if wide:  # royal litter hung between two horses; a riding character is placed behind it, in the open middle
+        _horse(d, S, ow, color("#B9743C"), color("#3A2418"), 0, 190, 0.74)
+        _horse(d, S, ow, color("#DDE1E6"), color("#4A4C58"), 700, 190, 0.74)
+        for c, w in ((INK, 26), (wood, 15)):
+            ln([(130, 392), (1090, 392)], c, w)
+        rr(440, 350, 770, 470, color("#2E5BBA"), 18)
+        d.rectangle([452 * S, 366 * S, 758 * S, 384 * S], fill=gold)
+        for x in range(470, 760, 45):
+            pg([(x, 402), (x + 15, 422), (x, 442), (x - 15, 422)], gold, 3 * S)
+        for x in (520, 690):
+            ln([(x, 470), (x, 500)], gold, 10)
+            el(x - 12, 492, x + 12, 516, gold, 3 * S)
+    elif ref == "silver_mask":
+        c = color("#CBD3DD")
+        pg([(350, 40), (500, 80), (560, 210), (545, 370), (470, 510), (350, 585), (230, 510), (155, 370), (140, 210), (200, 80)], c, smooth=True)
+        ln([(200, 250), (205, 170), (260, 105)], white, 18)
+        for x in (258, 442):
+            el(x - 62, 235, x + 62, 300, INK, 0)
+            d.arc([(x - 85) * S, 170 * S, (x + 85) * S, 320 * S], 205, 335, fill=shade(c, 0.62), width=12 * S)
+        ln([(345, 225), (385, 385), (325, 395)], shade(c, 0.62), 11)
+        el(285, 430, 415, 482, shade(c, 0.8))
+        ln([(296, 456), (404, 456)], INK, 6)
+        d.arc([215 * S, 60 * S, 485 * S, 190 * S], 200, 340, fill=shade(c, 0.74), width=9 * S)
+    elif ref == "true_cross":  # jewelled gold reliquary cross on a staff
+        for c, w in ((INK, 34), (wood, 22)):
+            ln([(350, 330), (350, 630)], c, w)
+        for g, c in ((10, INK), (0, gold)):
+            d.rectangle([(312 - g) * S, (30 - g) * S, (388 + g) * S, (400 + g) * S], fill=c)
+            d.rectangle([(200 - g) * S, (128 - g) * S, (500 + g) * S, (204 + g) * S], fill=c)
+        for x, y, c in ((350, 70, "#C8322E"), (240, 166, "#2E5BBA"), (460, 166, "#2E5BBA"), (350, 166, "#2F8F5B"), (350, 270, "#C8322E"), (350, 350, "#2E5BBA")):
+            el(x - 19, y - 19, x + 19, y + 19, color(c), 4 * S)
+        for a in range(0, 360, 45):
+            q = math.radians(a + 22.5)
+            ln([(350 + 175 * math.cos(q), 166 + 140 * math.sin(q)), (350 + 225 * math.cos(q), 166 + 180 * math.sin(q))], gold, 9)
+    elif ref == "camel":  # fast riding camel, facing right
+        c = color("#D9A860")
+        for x, dx in ((225, -34), (430, 34)):
+            pg([(x, 360), (x + 40, 360), (x + 26 + dx, 480), (x + 26 + dx, 600), (x + 2 + dx, 600), (x + dx, 480)], shade(c, 0.72))
+        ln([(118, 300), (82, 360), (92, 410)], INK, 13)
+        pg([(110, 320), (140, 255), (215, 235), (260, 130), (320, 120), (370, 225), (440, 250), (490, 300), (530, 270), (548, 160), (560, 90), (600, 80), (606, 160), (590, 280), (540, 370), (460, 400), (200, 400), (125, 375)], c, smooth=True)
+        for x, dx in ((170, 26), (400, -20)):
+            pg([(x, 370), (x + 48, 370), (x + 34 + dx, 490), (x + 34 + dx, 612), (x + 4 + dx, 612), (x + 4 + dx, 490)], c)
+        pg([(548, 100), (560, 52), (610, 42), (668, 76), (680, 108), (640, 124), (580, 122)], c, smooth=True)
+        pg([(556, 62), (546, 28), (578, 48)], c, 4 * S)
+        el(596, 62, 622, 88, white, 3 * S)
+        el(606, 68, 620, 84, INK, 0)
+        ln([(640, 104), (672, 102)], INK, 5)
+        pg([(222, 238), (262, 130), (320, 120), (372, 226), (388, 330), (210, 330)], color("#C8322E"))
+        ln([(214, 306), (384, 306)], gold, 13)
+        for x in (235, 285, 335, 372):
+            el(x - 10, 326, x + 10, 350, gold, 3 * S)
+        ln([(560, 118), (480, 200), (380, 220)], color("#8A4A2A"), 8)
+        for y in (470, 520, 570):  # speed lines
+            ln([(20, y), (110, y)], INK, 8)
+    elif ref == "feast_tray":  # wedding dishes on a big tray
+        el(40, 400, 660, 560, gold)
+        el(80, 415, 620, 530, shade(gold, 1.12), 4 * S)
+        pg([(200, 440), (190, 340), (260, 290), (370, 290), (430, 350), (420, 440), (310, 470)], color("#B8652E"), smooth=True)  # roast
+        for x0, x1 in ((205, 130), (410, 485)):
+            ln([(x0, 380), (x1, 320)], INK, 30)
+            ln([(x0, 380), (x1, 320)], color("#C97A3E"), 18)
+            el(x1 - 20, 300, x1 + 20, 340, white, 4 * S)
+        for x, y in ((520, 440), (560, 420), (540, 395), (585, 450)):
+            el(x - 24, y - 24, x + 24, y + 24, color("#7A3E8A"), 4 * S)
+        for x in (110, 150):
+            el(x - 26, 420, x + 26, 472, color("#C8322E"), 4 * S)
+        for x in (260, 320, 380):  # steam
+            ln([(x, 250), (x + 16, 215), (x - 6, 180), (x + 12, 140)], steel, 11)
+    elif ref == "beacon":  # signal fire on a stone tower
+        pg([(200, 250), (500, 250), (530, 620), (170, 620)], sand)
+        for y in (320, 390, 460, 530):
+            ln([(196 - (y - 250) * 0.08, y), (504 + (y - 250) * 0.08, y)], shade(sand, 0.8), 6)
+        for x in (190, 270, 350, 430):
+            rr(x, 200, x + 56, 256, sand, 3)
+        rr(330, 370, 370, 470, INK, 18)
+        flame(345, 215, 1.1)
+    elif ref == "mangonel":  # stone thrower
+        for x in (110, 520):
+            el(x, 500, x + 110, 610, wood)
+            el(x + 35, 535, x + 75, 575, steel, 4 * S)
+        rr(70, 460, 650, 515, wood, 6)
+        for x in (230, 390):
+            ln([(x, 465), (330, 220)], INK, 34)
+            ln([(x, 465), (330, 220)], wood, 22)
+        ln([(170, 480), (560, 110)], INK, 32)
+        ln([(170, 480), (560, 110)], shade(wood, 1.25), 20)
+        d.chord([500 * S, 30 * S, 640 * S, 170 * S], 0, 180, fill=shade(wood, 0.7), outline=INK, width=ow)
+        el(520, 30, 620, 122, color("#9A9AA2"))
+        el(305, 195, 355, 245, steel)
+    elif ref == "dinar_sack":
+        pg([(200, 230), (130, 380), (150, 560), (350, 600), (550, 560), (570, 380), (500, 230), (350, 210)], color("#B08A55"), smooth=True)
+        pg([(230, 225), (190, 130), (290, 165), (350, 120), (410, 165), (510, 130), (470, 225)], color("#B08A55"))
+        ln([(215, 228), (485, 228)], INK, 28)
+        ln([(215, 228), (485, 228)], color("#C8322E"), 17)
+        el(250, 300, 450, 500, gold)
+        el(275, 325, 425, 475, shade(gold, 1.15), 4 * S)
+        txt(350, 402, "D", 120, color("#8A5A14"))
+        for x, y in ((90, 575), (590, 580), (640, 545)):
+            el(x - 46, y - 24, x + 46, y + 24, gold)
+    elif ref in ("crown_gold", "crown_small"):
+        s = 1.0 if ref == "crown_gold" else 0.45
+        q = lambda x, y: (350 + (x - 350) * s, 560 + (y - 560) * s)
+        pg([q(*p) for p in ((90, 540), (60, 220), (190, 360), (230, 130), (320, 330), (350, 80), (380, 330), (470, 130), (510, 360), (640, 220), (610, 540))], gold)
+        x0, y0 = q(86, 460)
+        x1, y1 = q(614, 560)
+        rr(x0, y0, x1, y1, shade(gold, 0.86), 12 * s)
+        for x, y in ((60, 220), (230, 130), (350, 80), (470, 130), (640, 220)):
+            x, y = q(x, y)
+            el(x - 24 * s, y - 24 * s, x + 24 * s, y + 24 * s, white, int(4 * S))
+        for x, c in ((180, "#C8322E"), (265, "#2E5BBA"), (350, "#2F8F5B"), (435, "#2E5BBA"), (520, "#C8322E")):
+            x, y = q(x, 510)
+            el(x - 25 * s, y - 25 * s, x + 25 * s, y + 25 * s, color(c), int(4 * S))
+    elif ref == "water_bucket":  # one bucket of water = one gold coin (Jacob's Ford)
+        d.arc([150 * S, 130 * S, 430 * S, 470 * S], 180, 360, fill=INK, width=14 * S)
+        pg([(130, 300), (450, 300), (410, 590), (170, 590)], wood)
+        el(130, 262, 450, 338, color("#6FB4DE"))
+        for y in (400, 520):
+            ln([(146 + (y - 400) * 0.13, y), (434 - (y - 400) * 0.13, y)], steel, 17)
+        el(470, 330, 670, 530, gold)
+        el(495, 355, 645, 505, shade(gold, 1.15), 4 * S)
+        txt(570, 432, "1", 120, color("#8A5A14"))
+        txt(460, 200, "=", 100)
+    elif ref == "wedding_tower":  # the newly-weds' tower: garland, lit window, hearts
+        pg([(190, 200), (510, 200), (530, 625), (170, 625)], sand)
+        for y in range(270, 620, 60):
+            ln([(192 - (y - 200) * 0.045, y), (508 + (y - 200) * 0.045, y)], shade(sand, 0.82), 6)
+        for x in (170, 265, 360, 455):
+            rr(x, 140, x + 68, 206, sand, 3)
+        rr(290, 310, 410, 480, gold, 58)
+        ln([(350, 316), (350, 476)], INK, 7)
+        ln([(294, 400), (406, 400)], INK, 7)
+        pts = [(190 + 20 * k, 225 + 48 * math.sin(math.pi * k / 16)) for k in range(17)]
+        ln(pts, color("#4F8A3C"), 15)
+        for k in range(1, 16, 3):
+            x, y = pts[k]
+            el(x - 15, y - 15, x + 15, y + 15, color("#C8322E") if k % 2 else white, 3 * S)
+        for x, y, r in ((110, 210, 34), (590, 150, 42), (620, 330, 26)):
+            pg([(x, y + r), (x - r, y - r * 0.1), (x - r * 0.8, y - r * 0.8), (x - r * 0.3, y - r * 0.8), (x, y - r * 0.35), (x + r * 0.3, y - r * 0.8), (x + r * 0.8, y - r * 0.8), (x + r, y - r * 0.1)], color("#E2566A"), 4 * S)
+    elif ref == "throne_back":  # drawn behind a seated (riding) character
+        pg([(150, 620), (150, 170), (230, 90), (350, 40), (470, 90), (550, 170), (550, 620)], wood)
+        pg([(190, 620), (190, 190), (250, 125), (350, 85), (450, 125), (510, 190), (510, 620)], color("#8E2B2E"))
+        for x, y in ((150, 160), (350, 34), (550, 160)):
+            el(x - 26, y - 26, x + 26, y + 26, gold)
+    elif ref == "throne_front":  # seat, armrests and a blanket over the knees, drawn in front of the character
+        for x in (110, 520):
+            rr(x, 330, x + 70, 620, wood, 10)
+            rr(x - 14, 310, x + 84, 358, shade(wood, 1.2), 18)
+        pg([(175, 390), (525, 390), (540, 600), (160, 600)], color("#2E5BBA"), smooth=False)
+        ln([(164, 572), (536, 572)], gold, 17)
+        for x in range(215, 500, 67):
+            pg([(x, 450), (x + 20, 480), (x, 510), (x - 20, 480)], gold, 3 * S)
+        rr(100, 596, 600, 630, wood, 6)
+    elif ref == "film_clapper":
+        rr(90, 240, 610, 590, color("#2B2B33"), 14)
+        pg([(80, 150), (600, 80), (612, 150), (92, 222)], color("#2B2B33"))
+        for k in range(4):
+            x = 130 + k * 130
+            pg([(x, 145 - k * 17), (x + 55, 138 - k * 17), (x + 30, 212 - k * 17), (x - 25, 219 - k * 17)], white, 2 * S)
+        txt(350, 340, "HOLLİVUD", 88, white)
+        txt(350, 480, "2005", 150, gold)
+    elif ref == "stone_castle":  # unfinished castle with scaffolding (Chastellet)
+        rr(90, 330, 610, 620, sand, 3)
+        for y in (390, 450, 510, 570):
+            ln([(94, y), (606, y)], shade(sand, 0.82), 6)
+        rr(60, 190, 210, 620, shade(sand, 1.08), 3)
+        for x in (60, 113, 166):
+            rr(x, 145, x + 44, 196, shade(sand, 1.08), 3)
+        pg([(500, 620), (500, 300), (550, 270), (590, 330), (650, 290), (650, 620)], shade(sand, 1.08))
+        d.pieslice([280 * S, 430 * S, 430 * S, 580 * S], 180, 360, fill=INK)
+        d.rectangle([280 * S, 504 * S, 430 * S, 616 * S], fill=INK)
+        for x in (470, 575, 680):
+            ln([(x, 620), (x, 180)], INK, 16)
+            ln([(x, 620), (x, 180)], wood, 8)
+        for y in (250, 400):
+            ln([(455, y), (694, y)], INK, 18)
+            ln([(455, y), (694, y)], wood, 10)
     out = downsample(im)
     return out.crop(out.getbbox())
 
