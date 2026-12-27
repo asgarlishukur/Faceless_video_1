@@ -19,7 +19,7 @@ from studio.publish import tiktok  # noqa: E402
 
 
 TT_TAGS = ["#tarix", "#azərbaycan", "#maraqlı", "#bilirdinmi", "#fyp", "#keşfet"]
-CHANNEL_HINT = "Tam video YouTube-da: FunHistory"
+CHANNEL_HINT = "Tam video YouTube-da: Men Filankes"
 
 
 def tt_cfg() -> dict:
