@@ -126,6 +126,8 @@ def _static(ref: str) -> Image.Image:
         return _big(ref)
     elif ref in EPIC:
         return _epic(ref)
+    elif ref in STEPPE:
+        return _steppe(ref)
     elif ref in REBEL:
         return _rebel(ref)
     elif ref in SCIENCE:
@@ -752,6 +754,183 @@ def _epic(ref: str) -> Image.Image:
         d.text((315 * S, 400 * S), "1842", font=font("display", 78 * S), fill=paper_, anchor="mm")
         d.arc([240 * S, 225 * S, 390 * S, 375 * S], 300, 90, fill=paper_, width=13 * S)
         ln([(262, 335), (300, 362)], gold, 12)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+STEPPE = ("white_sheep", "black_sheep", "elephant", "giraffe", "lion", "bat", "cannon", "cannon_shot", "cargo_crate", "law_book", "feed_trough")
+
+
+def _smooth(pts, n=6):
+    """Closed Catmull-Rom curve through the points."""
+    out, m = [], len(pts)
+    for i in range(m):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % m], pts[(i + 2) % m]
+        for j in range(n):
+            t = j / n
+            out.append(tuple(0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t ** 3) for k in (0, 1)))
+    return out
+
+
+def _steppe(ref: str) -> Image.Image:
+    """Objects of the Aq Qoyunlu court and wars (Uzun Hasan)."""
+    S = SS
+    im, d = new_layer(700 * S, 640 * S)
+    ow = 6 * S
+    white, gold, wood, steel = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#C9D2DC")
+
+    def el(x0, y0, x1, y1, c, w=ow):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=INK if w else None, width=w)
+
+    def pg(pts, c, w=ow, smooth=False):
+        q = [(x * S, y * S) for x, y in (_smooth(pts) if smooth else pts)]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def rr(x0, y0, x1, y1, c, r=10, w=ow):
+        d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=c, outline=INK, width=w)
+
+    def txt(x, y, t, size, c=INK):
+        d.text((x * S, y * S), t, font=font("display", size * S), fill=c, anchor="mm")
+
+    def eye(x, y, r=13):
+        el(x - r, y - r, x + r, y + r, white, 3 * S)
+        el(x - r * 0.2, y - r * 0.55, x + r * 0.85, y + r * 0.55, INK, 0)
+    if ref in ("white_sheep", "black_sheep"):
+        wool, face = (color("#FBF7EC"), color("#E9C9A8")) if ref == "white_sheep" else (color("#4A4650"), color("#8A7A78"))
+        for x in (210, 270, 420, 480):
+            rr(x - 17, 420, x + 17, 560, face, 10)
+        blobs = [(350 + 175 * math.cos(k * math.pi / 6), 330 + 100 * math.sin(k * math.pi / 6)) for k in range(12)]
+        for x, y in blobs:
+            el(x - 62, y - 62, x + 62, y + 62, wool)
+        el(180, 235, 520, 425, wool, 0)
+        el(478, 170, 632, 350, face)
+        pg([(490, 235), (430, 250), (440, 285), (498, 270)], face)
+        for x, y in ((500, 190), (550, 165), (600, 190)):
+            el(x - 36, y - 32, x + 36, y + 32, wool)
+        eye(552, 248)
+        eye(602, 248)
+        ln([(560, 308), (580, 318), (604, 308)], INK, 6)
+    elif ref == "elephant":
+        g = color("#A9B2BE")
+        for x in (215, 420):
+            rr(x, 380, x + 78, 590, shade(g, 0.76), 16)
+        ln([(98, 260), (62, 330), (72, 410)], INK, 15)
+        pg([(95, 280), (130, 180), (250, 135), (380, 140), (480, 180), (510, 290), (480, 400), (380, 440), (200, 440), (115, 390)], g, smooth=True)
+        for x in (140, 345):
+            rr(x, 385, x + 88, 605, g, 16)
+            for j in (0, 1, 2):
+                el(x + 6 + j * 27, 578, x + 30 + j * 27, 606, color("#F4EFE6"), 3 * S)
+        pg([(205, 138), (375, 134), (395, 330), (190, 330)], color("#C8322E"))
+        ln([(196, 308), (392, 308)], gold, 13)
+        for x in (225, 275, 325, 370):
+            el(x - 11, 326, x + 11, 352, gold, 3 * S)
+        pg([(450, 130), (530, 95), (600, 130), (625, 210), (640, 320), (650, 420), (690, 455), (672, 492), (612, 470), (590, 390), (570, 300), (500, 300), (450, 230)], g, smooth=True)
+        pg([(570, 295), (600, 345), (660, 350), (612, 372), (560, 330)], white, 4 * S)
+        pg([(430, 130), (375, 170), (370, 270), (420, 330), (480, 290), (495, 180)], shade(g, 0.88), smooth=True)
+        eye(556, 190, 15)
+    elif ref == "giraffe":
+        c, sp = color("#F2C25E"), color("#A8602C")
+        for x in (215, 395):
+            rr(x, 400, x + 34, 600, shade(c, 0.78), 10)
+        pg([(170, 330), (250, 290), (350, 290), (420, 260), (470, 90), (530, 90), (500, 280), (470, 400), (380, 430), (220, 430), (165, 400)], c)
+        for x in (180, 430):
+            rr(x, 400, x + 38, 610, c, 10)
+        pg([(465, 100), (480, 40), (540, 30), (640, 80), (640, 118), (540, 128)], c, smooth=True)
+        for x in (490, 520):
+            ln([(x, 45), (x - 4, 8)], INK, 12)
+            el(x - 16, 0, x + 8, 22, sp, 3 * S)
+        pg([(470, 62), (425, 48), (440, 82)], c)
+        eye(540, 68)
+        for x, y, r in ((225, 345, 24), (290, 330, 26), (350, 345, 22), (260, 395, 22), (330, 398, 24), (410, 340, 26), (400, 400, 20), (455, 260, 20), (470, 200, 18), (490, 145, 15)):
+            pg([(x - r, y - r * 0.4), (x, y - r), (x + r, y - r * 0.3), (x + r * 0.7, y + r * 0.8), (x - r * 0.6, y + r * 0.8)], sp, 2 * S)
+    elif ref == "lion":
+        c, mane = color("#E9AE52"), color("#9A5226")
+        ln([(190, 540), (90, 520), (80, 420)], INK, 26)
+        ln([(190, 540), (90, 520), (80, 420)], c, 14)
+        el(52, 372, 108, 436, mane)
+        pg([(200, 560), (190, 420), (260, 300), (420, 300), (480, 420), (490, 580), (220, 585)], c, smooth=True)
+        for x in (330, 430):
+            rr(x, 430, x + 62, 590, c, 22)
+        for k in range(14):
+            a = k * 2 * math.pi / 14
+            x, y = 390 + 128 * math.cos(a), 215 + 122 * math.sin(a)
+            el(x - 52, y - 52, x + 52, y + 52, mane)
+        el(270, 100, 510, 330, mane, 0)
+        for x in (308, 472):
+            el(x - 28, 98, x + 28, 154, c)
+        el(290, 115, 490, 320, c)
+        eye(352, 200, 18)
+        eye(432, 200, 18)
+        el(340, 235, 444, 305, color("#F8E3BC"), 3 * S)
+        pg([(374, 232), (412, 232), (393, 256)], INK, 2 * S)
+        ln([(393, 256), (393, 272), (370, 284)], INK, 5)
+        ln([(393, 272), (416, 284)], INK, 5)
+    elif ref == "bat":
+        c = color("#5A4E6E")
+        for q in (-1, 1):
+            pg([(350 + q * x, y) for x, y in ((40, 250), (150, 130), (320, 150), (330, 320), (260, 280), (210, 350), (150, 300), (90, 370), (40, 340))], c)
+            pg([(350 + q * x, y) for x, y in ((25, 180), (75, 90), (92, 200))], shade(c, 1.2))
+        el(262, 165, 438, 400, shade(c, 1.2))
+        for x in (315, 385):  # sleepy half-closed eyes
+            el(x - 25, 225, x + 25, 275, white, 4 * S)
+            d.chord([(x - 25) * S, 225 * S, (x + 25) * S, 275 * S], 180, 360, fill=shade(c, 1.05), outline=INK, width=4 * S)
+            el(x - 8, 252, x + 8, 268, INK, 0)
+        ln([(322, 315), (350, 326), (378, 315)], INK, 6)
+        for x in (334, 360):
+            pg([(x, 320), (x + 12, 320), (x + 6, 340)], white, 2 * S)
+        txt(480, 90, "Z", 80, gold)
+        txt(545, 40, "Z", 56, gold)
+    elif ref in ("cannon", "cannon_shot"):
+        b = color("#C08A3A")
+        pg([(60, 470), (110, 390), (420, 390), (440, 450), (180, 500), (60, 520)], wood)
+        pg([(110, 300), (150, 270), (540, 215), (556, 330), (150, 400), (110, 370)], b)
+        el(66, 312, 118, 362, b)
+        for x, y0, y1 in ((190, 262, 396), (330, 243, 372), (450, 226, 352)):
+            ln([(x, y0), (x + 6, y1)], shade(b, 0.65), 15)
+        pg([(535, 200), (585, 194), (602, 336), (550, 344)], shade(b, 1.12))
+        el(172, 360, 388, 576, wood)
+        el(202, 390, 358, 546, shade(wood, 1.35))
+        for k in range(8):
+            a = math.radians(k * 45)
+            ln([(280, 468), (280 + 82 * math.cos(a), 468 + 82 * math.sin(a))], INK, 11)
+        el(250, 438, 310, 498, steel)
+        if ref == "cannon_shot":
+            for x, y, r in ((620, 230, 52), (655, 180, 40), (650, 285, 44), (600, 165, 34)):
+                el(x - r, y - r, x + r, y + r, white, 4 * S)
+            pg([(592, 215), (640, 238), (690, 262), (642, 278), (598, 312), (612, 264)], color("#F0783C"), 4 * S)
+    elif ref == "cargo_crate":
+        rr(90, 180, 610, 570, wood, 8)
+        for y in (275, 375, 475):
+            ln([(96, y), (604, y)], shade(wood, 0.65), 7)
+        for x in (90, 550):
+            rr(x, 170, x + 60, 580, shade(wood, 0.8), 6)
+        rr(180, 250, 520, 490, color("#F3E7C8"), 10)
+        txt(350, 318, "16 TOP", 86, color("#8E2A26"))
+        txt(350, 420, "1000 TÜFƏNG", 50)
+    elif ref == "law_book":
+        pg([(120, 80), (510, 80), (560, 115), (560, 570), (170, 570), (120, 535)], color("#FBF5E4"))
+        pg([(120, 80), (510, 80), (510, 535), (120, 535)], color("#2F6B52"))
+        d.rectangle([148 * S, 108 * S, 482 * S, 507 * S], outline=gold, width=8 * S)
+        txt(315, 200, "QANUN", 82, gold)
+        txt(315, 278, "NAMƏ", 82, gold)
+        pg([(315, 335), (375, 405), (315, 475), (255, 405)], gold, 4 * S)
+        el(290, 380, 340, 430, color("#C8322E"), 4 * S)
+    elif ref == "feed_trough":
+        for x in (130, 510):
+            ln([(x, 420), (x - 40, 580)], INK, 34)
+            ln([(x, 420), (x - 40, 580)], wood, 22)
+            ln([(x + 20, 420), (x + 60, 580)], INK, 34)
+            ln([(x + 20, 420), (x + 60, 580)], wood, 22)
+        pg([(50, 290), (650, 290), (600, 470), (100, 470)], wood)
+        pg([(50, 290), (650, 290), (610, 345), (90, 345)], shade(wood, 0.55))
+        ln([(110, 405), (590, 405)], shade(wood, 0.7), 7)
+        pg([(326, 322), (350, 308), (378, 320), (352, 334)], gold, 3 * S)
+        for x in (290, 352, 414):
+            ln([(x, 262), (x + (x - 352) * 0.3, 215)], gold, 8)
     out = downsample(im)
     return out.crop(out.getbbox())
 

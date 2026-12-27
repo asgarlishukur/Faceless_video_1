@@ -107,6 +107,9 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     import math
     Hpx, head_ratio = AGE.get(lk["age"], AGE["adult"])
     S = SS
+    tall = lk.get("build") == "tall"  # long, lean body with a normal-sized head (Uzun Hasan)
+    if tall:
+        Hpx, head_ratio = int(Hpx * 1.17), head_ratio / 1.17
     Ht = Hpx * S
     head_d = Ht * head_ratio
     pad = int(head_d * TALL_TOP)
@@ -127,6 +130,8 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         torso_w *= 1.32
     elif lk.get("build") == "strong":  # broad, muscular boxer
         torso_w *= 1.16
+    elif tall:
+        torso_w *= 0.78
     outfit = lk.get("outfit") or {}
     ost = outfit.get("style")
     if ost in (None, "", "shirt"):
