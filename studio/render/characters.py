@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from functools import lru_cache
 
 from PIL import Image, ImageDraw
@@ -119,8 +120,46 @@ def _open_crown(d, cx, y, hr, S, ow):
         d.ellipse([x - hr * 0.075, y - hr * 0.03, x + hr * 0.075, y + hr * 0.12], fill=c, outline=INK, width=2 * S)
 
 
+def _qizilbash_taj(d, cx, hy0, hr, S, ow, cap, cloth, plume=None, jewel=False):
+    """Taj-e Haydari (Safavid Qizilbash crown): tall red baton on a red cap with 12 folds, white turban wound round the base.
+    plume=hex adds the shah's heron feathers, jewel=True a gold clasp with a gem and a gold tip."""
+    dark, lit = shade(cap, 0.62), shade(cap, 1.25)
+    if plume:  # feathers behind the baton
+        for side, k in ((-1, 1.0), (1, 1.0), (-1, 0.7), (1, 0.7)):
+            x0, y0 = cx + side * hr * 0.42, hy0 - hr * 0.2
+            fe = [(x0 - side * hr * 0.06, y0), (x0 - side * hr * 0.02, y0 - hr * 0.55 * k), (x0 + side * hr * 0.12, y0 - hr * 1.0 * k), (x0 + side * hr * 0.4, y0 - hr * 1.32 * k),
+                  (x0 + side * hr * 0.74, y0 - hr * 1.36 * k), (x0 + side * hr * 0.56, y0 - hr * 1.02 * k), (x0 + side * hr * 0.42, y0 - hr * 0.6 * k), (x0 + side * hr * 0.24, y0)]
+            d.polygon(fe, fill=plume)
+            d.line(fe + [fe[0]], fill=INK, width=ow // 2 + 1, joint="curve")
+            d.line([(x0 + side * hr * 0.1, y0), (x0 + side * hr * 0.24, y0 - hr * 0.7 * k), (x0 + side * hr * 0.6, y0 - hr * 1.26 * k)], fill=shade(plume, 2.2), width=3 * S)
+    # profile of the folded cap flowing into the baton: (half width, height above the head top), in head radii
+    prof = [(0.8, 0.16), (0.76, -0.3), (0.62, -0.56), (0.4, -0.74), (0.25, -0.86), (0.2, -1.0), (0.19, -1.4), (0.2, -1.66), (0.15, -1.76), (0.0, -1.79)]
+    side_ = [(w, y) for w, y in prof]
+    body = [(cx - w * hr, hy0 + y * hr) for w, y in side_] + [(cx + w * hr, hy0 + y * hr) for w, y in reversed(side_[:-1])]
+    d.polygon(body, fill=cap)
+    for j in range(1, 6):  # the seams of the front 6 of 12 folds
+        q = math.sin(math.radians(-90 + j * 30))
+        d.line([(cx + w * hr * q, hy0 + y * hr) for w, y in side_[:-2]], fill=dark, width=5 * S, joint="curve")
+    d.line([(cx - w * hr * 0.72, hy0 + y * hr) for w, y in side_[1:4]], fill=lit, width=5 * S, joint="curve")
+    d.line([(cx - 0.1 * hr, hy0 - 1.05 * hr), (cx - 0.1 * hr, hy0 - 1.6 * hr)], fill=lit, width=5 * S)
+    d.line(body + [body[0]], fill=INK, width=ow, joint="curve")
+    if jewel:
+        d.rounded_rectangle([cx - hr * 0.26, hy0 - hr * 1.02, cx + hr * 0.26, hy0 - hr * 0.9], radius=4 * S, fill=GOLD, outline=INK, width=ow // 2 + 1)
+        d.ellipse([cx - hr * 0.11, hy0 - hr * 1.88, cx + hr * 0.11, hy0 - hr * 1.68], fill=GOLD, outline=INK, width=ow // 2 + 1)
+    # turban: crossing folds of white cloth
+    d.rounded_rectangle([cx - hr * 1.12, hy0 - hr * 0.26, cx + hr * 1.12, hy0 + hr * 0.52], radius=hr * 0.36, fill=cloth, outline=INK, width=ow)
+    sh = shade(cloth, 0.78)
+    for k in range(4):
+        y = hy0 - hr * 0.1 + k * hr * 0.17
+        d.line([(cx - hr * (1.02 - 0.05 * k), y + hr * 0.1), (cx - hr * 0.35, y + hr * 0.02), (cx + hr * 0.25, y - hr * 0.09)], fill=sh, width=4 * S, joint="curve")
+        d.line([(cx + hr * 1.02, y + hr * 0.08), (cx + hr * 0.6, y + hr * 0.04), (cx + hr * 0.25, y - hr * 0.09)], fill=sh, width=4 * S, joint="curve")
+    if jewel:
+        d.ellipse([cx - hr * 0.2, hy0 - hr * 0.12, cx + hr * 0.2, hy0 + hr * 0.3], fill=GOLD, outline=INK, width=ow // 2 + 2)
+        d.ellipse([cx - hr * 0.1, hy0 - hr * 0.02, cx + hr * 0.1, hy0 + hr * 0.2], fill=(40, 150, 110, 255), outline=INK, width=2 * S)
+
+
 def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, facing: str = "right", look_dir: int = 0) -> Image.Image:
-    import math
+
     Hpx, head_ratio = AGE.get(lk["age"], AGE["adult"])
     S = SS
     tall = lk.get("build") == "tall"  # long, lean body with a normal-sized head (Uzun Hasan)
@@ -128,7 +167,7 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         Hpx, head_ratio = int(Hpx * 1.17), head_ratio / 1.17
     Ht = Hpx * S
     head_d = Ht * head_ratio
-    pad = int(head_d * TALL_TOP)
+    pad = int(head_d * (0.98 if _hat(lk)[0] == "qizilbash_taj" else TALL_TOP))  # the Qizilbash baton is taller than any other hat
     Wd = int(Ht * 0.82)
     im, d = new_layer(Wd, Ht + 20 * S + pad)
     cx = Wd / 2
@@ -196,7 +235,8 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     for side in (-1, 1):
         x = cx + side * leg_dx
         end = (x + (60 * S if kick and side == 1 else 0), foot_y - (60 * S if kick and side == 1 else 0))
-        thick_line(d, [(x, hip_y), end], limb * (0.85 if skirt and not coat_m else 1.05), skin, INK, ow)
+        if not coat_m:  # coat wearers have trousers + boots: no bare leg (it peeked out under the shoes)
+            thick_line(d, [(x, hip_y), end], limb * (0.85 if skirt else 1.05), skin, INK, ow)
         if coat_m:
             thick_line(d, [(x, hip_y), (end[0], end[1] - limb * 0.5)], limb * 1.3, color(outfit.get("pants", "#2B2B33")), INK, ow)
         if not skirt and ost not in ("suit", "uniform", "overalls", "siren_suit", "fatigues") and not coat_m:
@@ -1498,6 +1538,9 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.line(star + [star[0]], fill=INK, width=3 * S, joint="curve")
         else:
             d.ellipse([cx - hr * 1.0, hy0 - hr * 0.25, cx + hr * 0.9, hy0 + hr * 0.3], fill=hc, outline=INK, width=ow)
+    elif hat == "qizilbash_taj":
+        ho = lk["hat"] if isinstance(lk.get("hat"), dict) else {}
+        _qizilbash_taj(d, cx, hy0, hr, S, ow, color(ho.get("color") or "#D3242B"), color(ho.get("cloth") or "#FBF7EC"), color(ho["plume"]) if ho.get("plume") else None, bool(ho.get("jewel")))
     elif hat == "turban":
         d.ellipse([cx - hr * 1.0, hy0 - hr * 0.45, cx + hr * 1.0, hy0 + hr * 0.5], fill=hc, outline=INK, width=ow)
         for k in range(3):

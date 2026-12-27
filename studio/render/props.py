@@ -130,6 +130,8 @@ def _static(ref: str) -> Image.Image:
         return _steppe(ref)
     elif ref in CRUSADE:
         return _crusade(ref)
+    elif ref in SAFAVID:
+        return _safavid(ref)
     elif ref in REBEL:
         return _rebel(ref)
     elif ref in SCIENCE:
@@ -1144,6 +1146,202 @@ def _crusade(ref: str) -> Image.Image:
         for y in (250, 400):
             ln([(455, y), (694, y)], INK, 18)
             ln([(455, y), (694, y)], wood, 10)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+SAFAVID = ("bundle", "tree_basket", "red_taj", "opium_box", "spinning_wheel", "beggar_set", "bear", "apple_pole", "divan_book", "black_flag", "broken_bridge", "chained_guns", "ruby_earrings", "war_drum")
+
+
+def _safavid(ref: str) -> Image.Image:
+    """Objects of Shah Ismail's story (hidden basket, Qizilbash crown, insult gifts, Chaldiran guns...)."""
+    from .characters import _qizilbash_taj
+
+    S = SS
+    im, d = new_layer(900 * S, 660 * S)
+    ow = 6 * S
+    white, gold, wood, steel, red = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#C9D2DC"), color("#D3242B")
+
+    def el(x0, y0, x1, y1, c, w=ow):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=INK if w else None, width=w)
+
+    def pg(pts, c, w=ow, smooth=False):
+        q = [(x * S, y * S) for x, y in (_smooth(pts) if smooth else pts)]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def rr(x0, y0, x1, y1, c, r=10, w=ow):
+        d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=c, outline=INK, width=w)
+
+    def txt(x, y, t, size, c=INK):
+        d.text((x * S, y * S), t, font=font("display", size * S), fill=c, anchor="mm")
+
+    def wheel(cx, cy, r, spokes=8, w=20):
+        d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], outline=INK, width=(w + 8) * S)
+        d.ellipse([(cx - r + 4) * S, (cy - r + 4) * S, (cx + r - 4) * S, (cy + r - 4) * S], outline=wood, width=w * S)
+        for k in range(spokes):
+            a = math.pi * 2 * k / spokes
+            p1 = (cx + (r - w) * math.cos(a), cy + (r - w) * math.sin(a))
+            ln([(cx, cy), p1], INK, 13)
+            ln([(cx, cy), p1], wood, 7)
+        el(cx - 20, cy - 20, cx + 20, cy + 20, gold)
+
+    if ref == "bundle":  # cloth parcel tied with a knot
+        c = color("#7A3E8A")
+        pg([(170, 600), (140, 430), (260, 290), (450, 250), (640, 290), (760, 430), (730, 600), (450, 640)], c, smooth=True)
+        for q in (-1, 1):
+            pg([(450, 250), (450 + q * 90, 110), (450 + q * 230, 60), (450 + q * 250, 160), (450 + q * 130, 250)], shade(c, 1.2), smooth=True)
+            ln([(450 + q * 30, 290), (450 + q * 120, 400), (450 + q * 150, 560)], shade(c, 0.65), 8)
+        for x, y in ((260, 470), (380, 540), (520, 540), (640, 470), (330, 380), (570, 380)):
+            el(x - 17, y - 17, x + 17, y + 17, gold, 3 * S)
+        el(395, 210, 505, 300, shade(c, 0.85))
+    elif ref == "tree_basket":  # ironwood tree, a basket hanging from the branch, two eyes looking out
+        leaf = color("#4F7F45")
+        pg([(110, 650), (150, 430), (130, 220), (210, 200), (240, 420), (290, 650)], color("#7A4E30"), smooth=True)
+        ln([(190, 300), (420, 215), (640, 205)], INK, 46)
+        ln([(190, 300), (420, 215), (640, 205)], color("#7A4E30"), 33)
+        for x, y, r in ((90, 170, 90), (220, 95, 105), (380, 90, 95), (530, 105, 85), (660, 150, 75), (300, 175, 60)):
+            el(x - r, y - r * 0.85, x + r, y + r * 0.85, leaf)
+        for x, y, r in ((150, 130, 80), (300, 95, 80), (450, 100, 70), (590, 130, 60)):
+            el(x - r, y - r * 0.7, x + r, y + r * 0.7, shade(leaf, 1.15), 0)
+        for x in (455, 645):
+            ln([(550, 215), (x, 440)], INK, 10)
+            ln([(550, 215), (x, 440)], color("#E8D7A8"), 5)
+        el(465, 345, 635, 505, color("#3A2A20"))
+        for x in (520, 580):  # the hidden boy's eyes
+            el(x - 21, 395, x + 21, 440, white, 4 * S)
+            el(x - 6, 408, x + 12, 430, INK, 0)
+        pg([(440, 445), (660, 445), (630, 580), (470, 580)], color("#D9A53C"))
+        for y in (478, 512, 546):
+            ln([(452, y), (648, y)], shade(color("#D9A53C"), 0.65), 6)
+        for x in range(480, 640, 34):
+            ln([(x, 450), (x + 4, 576)], shade(color("#D9A53C"), 0.65), 5)
+    elif ref == "red_taj":  # the crown itself, big, with the numbered folds
+        _qizilbash_taj(d, 450 * S, 420 * S, 215 * S, S, 7 * S, red, color("#FBF7EC"), color("#2B2B33"), True)
+    elif ref == "opium_box":
+        rr(200, 330, 700, 620, gold, 26)
+        rr(224, 354, 676, 596, shade(gold, 1.12), 18, 4 * S)
+        pg([(200, 330), (235, 150), (735, 120), (700, 330)], shade(gold, 0.85))
+        for x in (300, 400, 500, 600):
+            el(x - 58, 268, x + 58, 372, color("#6A4A32"))
+        rr(190, 330, 710, 372, gold, 8)
+        rr(275, 420, 625, 540, color("#FBF7EC"), 12)
+        txt(450, 482, "TİRYƏK", 88, color("#8E2B2E"))
+    elif ref == "spinning_wheel":
+        for x in (330, 560):
+            ln([(450, 330), (x, 640)], INK, 34)
+            ln([(450, 330), (x, 640)], wood, 22)
+        wheel(450, 270, 220, 10, 26)
+        rr(620, 470, 860, 505, wood, 6)
+        ln([(820, 500), (820, 645)], INK, 26)
+        ln([(820, 500), (820, 645)], wood, 15)
+        pg([(690, 300), (735, 380), (720, 470), (660, 470), (645, 380)], white, smooth=True)
+        ln([(690, 300), (690, 250)], INK, 9)
+        ln([(660, 385), (560, 90)], white, 4)
+    elif ref == "beggar_set":  # dervish staff and begging bowl
+        ln([(250, 645), (300, 60)], INK, 36)
+        ln([(250, 645), (300, 60)], wood, 23)
+        d.arc([195 * S, 20 * S, 315 * S, 130 * S], 150, 370, fill=INK, width=36 * S)
+        d.arc([201 * S, 26 * S, 309 * S, 124 * S], 150, 370, fill=wood, width=23 * S)
+        pg([(400, 430), (430, 560), (530, 630), (680, 620), (780, 540), (820, 410), (610, 450)], color("#8A5A34"), smooth=True)
+        el(400, 385, 822, 470, color("#4A2E1E"))
+        d.arc([420 * S, 230 * S, 800 * S, 620 * S], 190, 350, fill=INK, width=9 * S)
+        txt(610, 540, "0", 100, gold)
+    elif ref == "bear":
+        fur = color("#7A5034")
+        el(230, 230, 670, 640, fur)
+        el(320, 330, 580, 610, shade(fur, 1.35), 0)
+        for q in (-1, 1):
+            pg([(450 + q * 190, 330), (450 + q * 330, 180), (450 + q * 380, 110), (450 + q * 310, 90), (450 + q * 240, 170), (450 + q * 130, 290)], fur, smooth=True)
+            for k in range(3):
+                ln([(450 + q * (320 + k * 24), 100 + k * 6), (450 + q * (325 + k * 28), 66 + k * 8)], white, 9)
+            el(450 + q * 120 - 48, 30, 450 + q * 120 + 48, 126, fur)
+            el(450 + q * 120 - 22, 56, 450 + q * 120 + 22, 100, shade(fur, 1.4), 0)
+            el(450 + q * 100 - 70, 590, 450 + q * 100 + 70, 652, shade(fur, 0.85))
+        el(290, 50, 610, 330, fur)
+        for q in (-1, 1):
+            el(450 + q * 68 - 24, 140, 450 + q * 68 + 24, 192, white, 4 * S)
+            el(450 + q * 62 - 11, 154, 450 + q * 62 + 11, 182, INK, 0)
+            ln([(450 + q * 100, 112), (450 + q * 38, 134)], INK, 11)
+        el(370, 190, 530, 312, shade(fur, 1.4))
+        el(418, 196, 482, 238, INK, 0)
+        d.chord([400 * S, 232 * S, 500 * S, 304 * S], 0, 180, fill=color("#8E2B2E"), outline=INK, width=4 * S)
+        for x in (420, 466):
+            pg([(x, 268), (x + 14, 268), (x + 7, 286)], white, 2 * S)
+    elif ref == "apple_pole":  # archery game: apples on a tall pole, one split by an arrow
+        ln([(450, 650), (450, 190)], INK, 30)
+        ln([(450, 650), (450, 190)], wood, 19)
+        rr(250, 176, 650, 208, wood, 8)
+        for x in (290, 370, 530, 610):
+            el(x - 34, 112, x + 34, 178, red)
+            ln([(x, 116), (x + 8, 92)], INK, 7)
+        pg([(414, 122), (440, 96), (440, 172), (418, 168)], red)
+        pg([(486, 122), (460, 96), (460, 172), (482, 168)], red)
+        ln([(170, 170), (640, 112)], INK, 12)
+        pg([(640, 92), (690, 106), (645, 130)], steel, 4 * S)
+        for k in range(3):
+            ln([(180 + k * 20, 168 - k * 2), (160 + k * 20, 140 - k * 2)], gold, 8)
+            ln([(180 + k * 20, 168 - k * 2), (166 + k * 20, 198 - k * 2)], gold, 8)
+    elif ref == "divan_book":
+        rr(230, 90, 690, 630, color("#1F6B5A"), 18)
+        rr(230, 90, 278, 630, shade(color("#1F6B5A"), 0.7), 18)
+        rr(306, 122, 664, 598, shade(color("#1F6B5A"), 1.12), 10, 4 * S)
+        pg([(485, 180), (560, 300), (485, 420), (410, 300)], gold)
+        pg([(485, 225), (530, 300), (485, 375), (440, 300)], red, 4 * S)
+        txt(485, 490, "XƏTAİ", 104, gold)
+        txt(485, 562, "DİVANI", 56, white)
+    elif ref == "black_flag":
+        ln([(200, 650), (200, 30)], INK, 24)
+        ln([(200, 650), (200, 30)], wood, 14)
+        el(180, 6, 220, 50, gold)
+        pg([(210, 70), (360, 40), (520, 95), (760, 60), (690, 200), (770, 330), (520, 360), (360, 310), (210, 350)], color("#26222B"), smooth=True)
+        ln([(250, 180), (380, 150), (520, 205), (650, 190)], color("#4A4552"), 8)
+    elif ref == "broken_bridge":
+        st = color("#B9A078")
+        for q in (-1, 1):
+            c = 450
+            pts = [(c + q * 440, 330), (c + q * 170, 250), (c + q * 120, 290), (c + q * 150, 330), (c + q * 105, 370), (c + q * 190, 400), (c + q * 230, 620), (c + q * 440, 620)]
+            pg(pts, st)
+            d.pieslice([(c + q * 330 - 70) * S, 420 * S, (c + q * 330 + 70) * S, 700 * S], 180, 360, fill=color("#4F8FB8"), outline=INK, width=ow)
+            for y in (370, 410):
+                ln([(c + q * 250, y), (c + q * 430, y + 6)], shade(st, 0.75), 5)
+        for x, y in ((420, 420), (480, 350), (450, 510)):
+            pg([(x - 26, y), (x, y - 24), (x + 28, y - 4), (x + 8, y + 24)], shade(st, 0.9))
+        rr(10, 610, 890, 650, color("#4F8FB8"), 14)
+    elif ref == "chained_guns":  # the Ottoman gun line: bronze barrels on carriages, chained together
+        for k, x in enumerate((30, 320, 610)):
+            br = color("#B8853A")
+            rr(x + 20, 330, x + 235, 400, wood, 10)
+            pg([(x + 8, 300), (x + 40, 190), (x + 150, 220), (x + 262, 222), (x + 262, 300), (x + 150, 316)], br, smooth=False)
+            rr(x + 236, 208, x + 272, 314, shade(br, 1.15), 8)
+            wheel(x + 125, 440, 92, 8, 16)
+        for x0 in (265, 555):
+            for j in range(6):
+                q = j / 5
+                y = 400 + 60 * math.sin(math.pi * q)
+                d.ellipse([(x0 - 14 + 105 * q - 17) * S, (y - 11) * S, (x0 - 14 + 105 * q + 17) * S, (y + 11) * S], outline=INK, width=12 * S)
+                d.ellipse([(x0 - 14 + 105 * q - 14) * S, (y - 8) * S, (x0 - 14 + 105 * q + 14) * S, (y + 8) * S], outline=steel, width=6 * S)
+    elif ref == "ruby_earrings":
+        for x in (280, 620):
+            d.arc([(x - 60) * S, 30 * S, (x + 60) * S, 190 * S], 150, 400, fill=INK, width=24 * S)
+            d.arc([(x - 56) * S, 34 * S, (x + 56) * S, 186 * S], 150, 400, fill=gold, width=15 * S)
+            el(x - 42, 180, x + 42, 250, gold)
+            pg([(x, 250), (x + 105, 400), (x, 610), (x - 105, 400)], color("#C81E3C"))
+            pg([(x, 285), (x + 40, 395), (x, 470), (x - 40, 395)], color("#F05A72"), 3 * S)
+            ln([(x - 100, 400), (x + 100, 400)], INK, 4)
+    else:  # war_drum
+        pg([(230, 200), (670, 200), (610, 600), (290, 600)], red)
+        el(220, 130, 680, 270, color("#F3E6C8"))
+        for k in range(5):
+            x = 270 + k * 72
+            ln([(x, 270), (x + 36, 520), (x + 72, 270)], gold, 8)
+        for q in (-1, 1):
+            ln([(450 + q * 330, 20), (450 + q * 90, 180)], INK, 24)
+            ln([(450 + q * 330, 20), (450 + q * 90, 180)], wood, 14)
+            el(450 + q * 90 - 28, 158, 450 + q * 90 + 28, 208, white)
     out = downsample(im)
     return out.crop(out.getbbox())
 

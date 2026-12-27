@@ -1,0 +1,295 @@
+{
+ "title": "Mən Şah İsmayıl Xətai: səbətdən taxta, 14 yaşında şah",
+ "question": "How did a seven-year-old fugitive hidden in a basket become shah at fourteen, why did his men wear red crowns with twelve folds, and what went wrong at Chaldiran?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Şah İsmayıl Xətai! On dörd yaşımda taxta çıxdım! Yeddi yaşımda isə məni ağacdan asılan səbətdə gizlədirdilər! Başımdakı bu qırmızı papağa baxın! On iki dilimi var. Düşmən onu uzaqdan görəndə atının cilovunu çəkirdi! Gündüz qılınc vururdum, gecə şeir yazırdım. Bir xandan dilənçi kasası aldım, bir sultana tiryək qutusu göndərdim! Sonra qabağıma topları zəncirlə bağlanmış bir ordu çıxdı. Hamısını danışacam! Papaqdan başlayıram!",
+   "claims": [
+    {
+     "text": "Crowned in Tabriz in 1501 at 14; red crown with twelve folds",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Hidden in a basket hung from a tree at Lahijan (legend)",
+     "sources": [
+      "lent"
+     ]
+    }
+   ],
+   "visual_idea": "Red crown"
+  },
+  {
+   "id": "b02",
+   "purpose": "childhood",
+   "narration": "Min dörd yüz səksən yeddinci ildə Ərdəbildə doğulmuşam. Babam Uzun Həsən, böyük Ağqoyunlu padşahı! Nənəm Despina, Trabzon imperatorunun qızı! Atam Şeyx Heydər Səfəvi təriqətinin başçısı idi. Deyirlər, bu papağı yuxuda görüb! On iki dilim, on iki imam. Müridlərinə də geyindirdi! Osmanlı baxdı, dedi: Qızılbaş! Yəni qırmızı baş. Ayama kimi dedilər, biz isə ad kimi götürdük! Bir yaşımda atam döyüşdə həlak oldu. Bizi isə anamın öz qohumları qalaya saldı! Uzun Həsən görsəydi, hamısının qulağını çəkərdi! Altı yaşımda buraxdılar, sonra peşman olub dalımızca düşdülər! Qardaşım Sultanəli təriqəti mənə tapşırdı, döyüşə getdi. Qayıtmadı.",
+   "claims": [
+    {
+     "text": "Born 17 July 1487 in Ardabil; grandson of Uzun Hasan and Theodora (Despina) of Trebizond; father killed 1488",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Haydar is said to have seen the 12-sided red cap in a dream; Ottomans called its wearers Qizilbash, red head",
+     "sources": [
+      "taj"
+     ]
+    },
+    {
+     "text": "Imprisoned at Estakhr, released August 1493, then pursued; Sultan Ali was killed after passing him the leadership",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "visual_idea": "Crown from a dream"
+  },
+  {
+   "id": "b03",
+   "purpose": "hiding",
+   "narration": "Mən Şah İsmayıl, yeddi yaşım var. Hələ şah deyiləm, qaçaq uşağam! Padşah Rüstəm məni hər yerdə axtarır! Adamlarım məni Xəzər sahilinə, Gilan meşələrinə apardı. Lahican hakimi Mirzə Əli dedi: bu uşaq mənim qonağımdır! Rüstəm üç yüz atlı göndərdi! Dedilər: uşağı ver, yoxsa özümüz taparıq! Rəvayətə görə, Mirzə Əli məni bir səbətə qoydu, səbəti də ağacdan asdı! Yellənirəm, səsimi çıxarmıram! Sonra Qurana and içdi: İsmayıl Gilan torpağında deyil! Düz deyirdi! Mən torpaqda yox, havada idim! Atlılar kolun dibinə baxdı, daşın altına baxdı. Yuxarı baxan olmadı! Əliboş qayıtdılar! Lahicanda beş il gizləndim. Oxudum, qılınc öyrəndim. On iki yaşımda meşədən çıxdım. Bir siyahım vardı, birinci sətirdə Şirvanşah yazılmışdı...",
+   "claims": [
+    {
+     "text": "Rustam's 300 horsemen, the basket on an iron tree and Mirza Ali's oath on the Quran",
+     "sources": [
+      "lent"
+     ]
+    },
+    {
+     "text": "In Gilan from the age of seven, left in 1499 at twelve",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "visual_idea": "Basket"
+  },
+  {
+   "id": "b04",
+   "purpose": "Shirvan",
+   "narration": "Min beş yüzüncü il. On üç yaşım var. Ərzincanda dalımda yeddi min qırmızı papaq vardı! Yolda qabağıma ayı çıxdı! Deyirlər, bir oxla yıxdım. Ondan sonra mənə uşaq deyən olmadı! Kür çayını keçdik, Şirvana girdik. Qabağımızda Şirvanşah Fərrux Yəsar, iyirmi yeddi min nəfər! Hər birimizə dördü düşür! Cabanı düzündə vuruşduq. Atamla döyüşən Şirvanşah bu dəfə mənimlə döyüşdü. O köhnə hesab orada bağlandı! Sonra Bakıya gəldim! Dəniz bir tərəfdə, Qız qalası bir tərəfdə. Divar möhkəm idi, mənim yeddi minim ondan da möhkəm! Bakı mənim oldu!",
+   "claims": [
+    {
+     "text": "7,000 Qizilbash at Erzincan in 1500; Farrukh Yassar with 27,000 defeated and killed, Baku taken",
+     "sources": [
+      "jabani"
+     ]
+    },
+    {
+     "text": "Killed a bear with an arrow (story)",
+     "sources": [
+      "dafato"
+     ]
+    }
+   ],
+   "visual_idea": "Bear"
+  },
+  {
+   "id": "b05",
+   "purpose": "Tabriz 1501",
+   "narration": "Min beş yüz birdə Şərurda dayım oğlu Əlvənd qabağıma çıxdı. Onun da qoşunu məndən dörd dəfə çox! Üstümə az adamla gələn yox idi! Onu da uddum! Əlvənd qaçdı, Təbrizin qapısı açıldı! Təbrizdə taxta çıxdım. On dörd yaşım vardı! Başqası bu yaşda dərsdən qaçır, mən dövlət qurdum! Başımda o qırmızı tac! On iki dilim, ağ sarıq, qara lələk! Sarayda da öz dilimizdə, türkcə danışırdıq! On iki imam şiəliyini dövlətin rəsmi məzhəbi elan elədim. O qərarın izi beş yüz ildən sonra da qalır.",
+   "claims": [
+    {
+     "text": "Alvand's army over four times larger at Sharur; Tabriz; Twelver Shi'ism as state religion",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "visual_idea": "Shah at 14"
+  },
+  {
+   "id": "b06",
+   "purpose": "poet and looks",
+   "narration": "Gecələr qılıncı kənara qoyub qələm götürürdüm. Təxəllüsüm Xətai! Öz dilimizdə bir divan şeir yazdım! Qış getdi, yenə bahar gəldi! Bu misranı beş yüz il qabaq mən yazmışam. Hələ də hər yaz düz çıxır! Bir italyan səyyah yazıb: ağbəniz, qırmızısaç, yaraşıqlı, solaxay! Saqqalı yoxdur, tək bığı var. Döyüş xoruzu kimi igiddir! Ox yarışında dirəyə on alma düzürdülər. Yeddisini vururdum! Qalan üçünü də yeyirdim! Şirazı, Diyarbəkiri, Bağdadı götürdüm. Babam Uzun Həsənin dağılan torpağını yığdım, üstünə öz payımı da qoydum!",
+   "claims": [
+    {
+     "text": "Pen name Khatai, Turkic divan; fair, reddish hair, moustache only, left-handed, brave as a game cock, seven of ten apples",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Shiraz 1503, Diyarbakir 1507, Baghdad 1508",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Apples"
+  },
+  {
+   "id": "b07",
+   "purpose": "Merv 1510",
+   "narration": "Min beş yüz onuncu il. Mən Şah İsmayıl, iyirmi üç yaşım var. Özbək xanı Şeybani mənə bağlama göndərib! Açdım: bir əsa, bir dilənçi kasası! Deyir: sən dərviş nəslisən, şahlıq sənlik deyil, get ata sənətini davam elə! Mən də ona bağlama göndərdim: bir cəhrə, bir iy! Dedim: ya meydana çıx, ya otur evdə, yun əyir! On yeddi min nəfərlə Mərvə gəldim. Xan qalaya girib qapını bağladı. Divar hündür, səbrim qısa! Mən də qorxmuş kimi elədim! Çadırları yığdıq, geri çəkildik. Xan sevindi: qaçırlar! Otuz min nəfərlə qaladan çıxdı! Çayı keçən kimi arxasında körpünü uçurtdum! Geri yol yoxdur! Mən də atı çevirdim. Qırmızı papaqlar hər tərəfdən çıxdı! Şeybani o düzdən qayıtmadı. Kəlləsini qızıla tutdurub qədəh elədim. Zəmanə sərt idi, mən də ondan geri qalmırdım! Bir dənə də olsun döyüş uduzmamışdım! Əsgərlərim elə bilirdi ki, məni ox tutmur. Qonşum Sultan Səlim isə top tökdürürdü...",
+   "claims": [
+    {
+     "text": "Staff and begging bowl answered with a spinning wheel and spindle",
+     "sources": [
+      "gifts"
+     ]
+    },
+    {
+     "text": "Withdrew from Merv, bridge destroyed behind the khan, 17,000 against about 30,000; gold-mounted skull cup",
+     "sources": [
+      "merv"
+     ]
+    }
+   ],
+   "visual_idea": "Insult parcels"
+  },
+  {
+   "id": "b08",
+   "purpose": "letters",
+   "narration": "Səlimin ayaması Yavuz idi, yəni sərt! Anadoluda minlərlə adam qırmızı papaq geyib mənə bağlanmışdı. Sultan buna dözmürdü. Bir-birimizə məktub yazırdıq. Gülməlisi bu idi: Osmanlı sultanı mənə farsca yazır, mən isə ona türkcə şeir göndərirəm! Bir məktubu elə ağır idi ki, dedim: bunu sultan yazmaz, mirzəsi tiryək atıb yazıb! Ona qızıl qutuda tiryək göndərdim! Səlim cavab yazdı: gizlənən adama dəbilqə yox, çadra yaraşar! Bu söz mənə toxundu. Atı yəhərlədim!",
+   "claims": [
+    {
+     "text": "Selim's veil line and Ismail's opium box for the scribes",
+     "sources": [
+      "letters"
+     ]
+    },
+    {
+     "text": "Ismail sent a Turkish poem, Selim answered in Persian",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Opium box"
+  },
+  {
+   "id": "b09",
+   "purpose": "Chaldiran 1514",
+   "narration": "Min beş yüz on dörd, iyirmi üç avqust, Çaldıran düzü. Mən Şah İsmayıl, qabağımda Sultan Səlim, yüz minlik ordu! Məndə qırx min nəfər, qılınc, nizə. Onlarda yüzdən çox top! Özü də hamısı zəncirlə bir-birinə bağlı! Sərkərdələrim dedi: şahım, gecə basaq, topları düzməyə qoymayaq! Dedim: mən karvan basan quldur deyiləm! Gözləyəcəyik! Hücum elədik! Qabağıma pəhləvan Malqoçoğlu çıxdı. Salnaməçilərimiz yazır ki, bir zərbə ilə yıxdım! Sonra toplar guruldadı! Qılınc topa çatmır! Yaralandım, atım yıxıldı, yeniçərilər üstümə gəlir! Birdən bir igid qışqırdı: şah mənəm! Sultanəli Mirzə, üzü eynən mənim üzüm! Yeniçərilər onun dalınca düşdü! Xızır ağa mənə başqa at gətirdi. Mindim, çıxdım! Babam Uzun Həsəni də vaxtilə oxşarı xilas eləmişdi. Nəslimizin üzü tanışdır! Canımı qurtardım. Amma düşərgədə bir nəfər qalmışdı, ondan xəbər gəlmirdi: xanımım Taclı Bəyim...",
+   "claims": [
+    {
+     "text": "23 August 1514; guns chained; refused a night attack: not a caravan robber; Malkochoglu; wounded; Sultanali Mirza posed as the shah; Khizir agha brought a horse",
+     "sources": [
+      "chal"
+     ]
+    },
+    {
+     "text": "100,000 Ottomans and 40,000 Safavids",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "visual_idea": "The double"
+  },
+  {
+   "id": "b10",
+   "purpose": "aftermath",
+   "narration": "Osmanlı yazır: əsir düşdü. Bizimkilər yazır: itmişdi, tapıldı. Bir rəvayətdə isə yaqut sırğalarını verib azad olub! Səlim Təbrizə girdi. Cümə xütbəsində xətib çaşdı, onun yox, mənim adımı çəkdi: Sultan Şah İsmayıl! Məscid dondu! Səlim dedi: dəyməyin, dili öyrəşib! Yeniçərilər isə qışdan qorxub deyinirdi. Bir həftədən sonra yığışıb getdilər. Təbriz yenə mənim!",
+   "claims": [
+    {
+     "text": "Accounts of Tajlu differ: captured, lost and found, or ransomed with ruby earrings; Selim in Tabriz 5 to 13 September",
+     "sources": [
+      "iranica"
+     ]
+    },
+    {
+     "text": "The preacher named Ismail; Selim spared him",
+     "sources": [
+      "sermon"
+     ]
+    }
+   ],
+   "visual_idea": "Wrong name"
+  },
+  {
+   "id": "b11",
+   "purpose": "last years",
+   "narration": "Amma içimdə nəsə qırıldı. Qara geyindim, qara sarıq bağladım, bayraqları da qaraya boyatdım. Bir də orduya başçılıq eləmədim. Ov, şərab, şeir... On dörd yaşında dövlət quran adam iyirmi yeddi yaşında yoruldu. Min beş yüz iyirmi dördüncü ilin mayı. Otuz altı yaşım vardı. Ərdəbildə, ulu babalarımın yanında uyudum.",
+   "claims": [
+    {
+     "text": "Black clothes, turban and banners; never led an army again; died 23 May 1524 aged 36, buried at Ardabil",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "visual_idea": "Black flag"
+  },
+  {
+   "id": "b12",
+   "purpose": "legacy",
+   "narration": "Oğlum Təhmasib on yaşında taxta çıxdı. Bizim ailədə uşaqlar tez işə düzəlir! Çaldıranı da unutmadı, orduya top aldı! Adıma dastan qoşdular: Şah İsmayıl və Gülzar! Orada atam gözümü çıxardır. Halbuki mən atamı bir yaşımda itirmişəm! Qurduğum dövlət iki yüz ildən çox yaşadı. Məni isə hamı bir şeydən tanıyır: qırmızı tacdan! Mən Şah İsmayıl Xətai. Səbətdə yelləndim, taxtda oturdum, şeir yazdım! Məsləhətim budur: axtardığınızı tapmırsınızsa, bir dəfə də yuxarı baxın!",
+   "claims": [
+    {
+     "text": "Tahmasp succeeded him at ten and adopted cannon",
+     "sources": [
+      "chalen"
+     ]
+    },
+    {
+     "text": "Folk epic: Gulzar, and a father who blinds the hero",
+     "sources": [
+      "dastan"
+     ]
+    }
+   ],
+   "visual_idea": "Look up"
+  }
+ ],
+ "cast": [
+  {
+   "id": "ismail",
+   "name": "Şah İsmayıl",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "selim",
+   "name": "Sultan Səlim",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "shaybani",
+   "name": "Şeybani xan",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Təbriz",
+   "lon": 46.29,
+   "lat": 38.08,
+   "source": "wiki"
+  }
+ ],
+ "thumbnail": {
+  "text": "14 YAŞINDA ŞAH",
+  "numeral": "1501"
+ },
+ "sources": {
+  "wiki": "https://en.wikipedia.org/wiki/Ismail_I",
+  "iranica": "https://mail.iranicaonline.org/articles/esmail-i-safawi",
+  "taj": "https://en.wikipedia.org/wiki/Taj-e_Haydari",
+  "lent": "https://lent.az/xeber/siyaset/xeber_demiragacdaki_besikden_boyuk_imperiya_taxtina_____arasdirma_-151545",
+  "jabani": "https://en.wikipedia.org/wiki/Battle_of_Jabani",
+  "dafato": "https://www.dafato.com/en/history/biographies/ismail-i",
+  "gifts": "https://azeemnama.blogspot.com/2010",
+  "merv": "https://qizilbastalis.wordpress.com/2018/11/30/352/",
+  "letters": "https://dtarihi.com/yavuz-sultan-selim-ile-sah-ismailin-mektuplasmalari/",
+  "chal": "https://az.m.wikipedia.org/wiki/%C3%87ald%C4%B1ran_d%C3%B6y%C3%BC%C5%9F%C3%BC",
+  "chalen": "https://en.wikipedia.org/wiki/Battle_of_Chaldiran",
+  "sermon": "https://wp.azcp.org/wp-content/uploads/2023/07/Sefeviler_III_cild_SHah_Ismayil_Sefevi.pdf",
+  "dastan": "https://en.wikipedia.org/wiki/Shah_Ismail_(dastan)"
+ }
+}

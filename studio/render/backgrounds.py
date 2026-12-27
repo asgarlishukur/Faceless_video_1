@@ -966,6 +966,72 @@ def crusader_hall(time="day", feast=False) -> Image.Image:
     return im
 
 
+def gilan(time="day", seed=211) -> Image.Image:
+    """Misty Caspian forest of Gilan / Lahijan: thick ironwood trunks, ferns, a mossy path."""
+    rng = random.Random(seed)
+    ev = time == "evening"
+    leaf = shade(P("grass_dark"), 0.8 if ev else 1.0)
+    im = _vgrad(P("mustard") if ev else shade(P("sky"), 1.05), P("cream"))
+    d = ImageDraw.Draw(im)
+    for base, q in ((470, 1.35), (590, 1.15)):
+        hp = [(0, H)] + [(i * 40, base + 55 * math.sin(i * 0.19 + q * 3)) for i in range(W // 40 + 2)] + [(W, H)]
+        d.polygon(hp, fill=shade(leaf, q))
+        d.line(hp[1:-1], fill=INK, width=4)
+    for x, w_, k in ((70, 58, 0.8), (430, 34, 1.1), (760, 26, 1.25), (1170, 28, 1.25), (1500, 36, 1.1), (1850, 60, 0.8)):  # trunks
+        c = shade(P("brown"), k)
+        d.polygon([(x - w_, 0), (x + w_, 0), (x + w_ * 1.05, 700), (x + w_ * 1.7, 860), (x - w_ * 1.7, 860), (x - w_ * 1.05, 700)], fill=c, outline=INK, width=6)
+        for j in range(5):
+            y = 120 + j * 135 + rng.randint(-20, 20)
+            d.line([(x - w_ * 0.4, y), (x - w_ * 0.2, y + 60)], fill=shade(c, 0.7), width=5)
+    for x in range(-60, W + 120, 150):  # canopy
+        r = rng.randint(105, 150)
+        y = rng.randint(-40, 20)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=shade(leaf, rng.choice((0.8, 0.95, 1.1))), outline=INK, width=5)
+    d.rectangle([0, 850, W, H], fill=shade(P("grass_dark"), 1.15), outline=INK, width=6)
+    d.polygon([(780, 853), (1130, 853), (1480, H), (440, H)], fill=P("mustard_dark"))
+    for x in range(20, W, 130):  # ferns along the path
+        if 560 < x < 1340:
+            continue
+        for a in (-60, -30, 0, 30, 60):
+            ex, ey = x + 70 * math.sin(math.radians(a)), 905 - 78 * math.cos(math.radians(a))
+            d.line([(x, 912), (ex, ey)], fill=INK, width=15)
+            d.line([(x, 912), (ex, ey)], fill=shade(leaf, 0.85), width=8)
+    return im
+
+
+def baku(time="day") -> Image.Image:
+    """Medieval Baku: Caspian Sea, sandstone city walls and the Maiden Tower."""
+    ev = time == "evening"
+    st = shade(P("mustard_dark"), 1.15)
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([300, 90, 470, 260], fill=P("red") if ev else P("mustard"))
+    d.rectangle([0, 520, W, 800], fill=P("sky_dark"), outline=INK, width=5)
+    for k in range(34):
+        x, y = (k * 173) % W, 545 + (k * 67) % 200
+        d.arc([x, y, x + 70, y + 22], 200, 340, fill=P("white"), width=5)
+    d.rectangle([0, 560, 760, 830], fill=st, outline=INK, width=7)  # wall
+    for x in range(0, 760, 76):
+        d.rounded_rectangle([x + 4, 512, x + 50, 572], radius=16, fill=st, outline=INK, width=6)
+    for y in range(610, 830, 48):
+        d.line([(4, y), (756, y)], fill=shade(st, 0.78), width=4)
+    d.pieslice([300, 640, 460, 800], 180, 360, fill=INK)
+    d.rectangle([300, 718, 460, 830], fill=INK)
+    tw = shade(st, 0.94)  # Maiden Tower: ribbed cylinder + solid buttress
+    d.polygon([(1650, 360), (1800, 360), (1830, 830), (1650, 830)], fill=shade(tw, 0.85), outline=INK, width=7)
+    d.rectangle([1360, 250, 1680, 830], fill=tw, outline=INK, width=8)
+    d.ellipse([1360, 222, 1680, 282], fill=shade(tw, 1.12), outline=INK, width=7)
+    for y in range(300, 820, 26):
+        d.arc([1362, y - 16, 1678, y + 22], 8, 172, fill=shade(tw, 0.74), width=6)
+    for y in (380, 520, 660):
+        d.rounded_rectangle([1508, y, 1534, y + 62], radius=12, fill=INK)
+    d.rectangle([0, 826, W, H], fill=P("cream_dark"), outline=INK, width=6)
+    for k in range(60):
+        px, py = (k * 331) % W, 860 + (k * 97) % 210
+        d.line([(px, py), (px + 26, py)], fill=shade(P("cream_dark"), 0.8), width=4)
+    return im
+
+
 def holyland(time="day", seed=101) -> Image.Image:
     """Dry sunny hills of Palestine with olive trees and a dusty road (marches, Montgisard)."""
     rng = random.Random(seed)
@@ -1036,6 +1102,10 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = crusader_hall(p.get("time", "day"), p.get("feast", False))
     elif kind == "holyland":
         im = holyland(p.get("time", "day"))
+    elif kind == "gilan":
+        im = gilan(p.get("time", "day"))
+    elif kind == "baku":
+        im = baku(p.get("time", "day"))
     elif kind == "ship_cabin":
         im = ship_cabin()
     elif kind == "pitch_topdown":
