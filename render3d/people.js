@@ -119,7 +119,7 @@ export class Character {
     this.mouthTex = canvasTex(512, 512, () => {}); this.mouthY = L.mustache ? -.46 : -.42;
     const mg = new THREE.SphereGeometry(1, 60, 48, 0, Math.PI), p0 = mg.attributes.position.clone(); wrap(mg, () => 1.006); const mu = mg.attributes.uv; for (let i = 0; i < mu.count; i++) mu.setXY(i, p0.getX(i) * .75 + .5, (p0.getY(i) - this.mouthY) * .75 + .5);
     const mm = mesh(mg, new THREE.MeshStandardMaterial({ map: this.mouthTex, transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), H); mm.castShadow = false;
-    mesh(wrap(new THREE.SphereGeometry(1, 220, 160), (x, y, z) => .955 + HAIR[L.hair](x, y, z, Math.atan2(Math.abs(x), z)) * (L.hat && !['tiara', 'laurel', 'crown'].includes(L.hat) ? 1 - .85 * (['headscarf', 'nemes'].includes(L.hat) ? 1 : (L.kind ? smooth(.30, .46, y) : smooth(.50, .62, y))) : 1)), hm, H);
+    mesh(wrap(new THREE.SphereGeometry(1, 220, 160), (x, y, z) => .955 + HAIR[L.hair](x, y, z, Math.atan2(Math.abs(x), z)) * (L.hat && !['tiara', 'laurel', 'crown', 'cobra'].includes(L.hat) ? 1 - .85 * (['headscarf', 'nemes'].includes(L.hat) ? 1 : (L.kind ? smooth(.30, .46, y) : smooth(.50, .62, y))) : 1)), hm, H);
     if (L.stubble) mesh(wrap(new THREE.SphereGeometry(1, 120, 90), (x, y, z) => .955 + .055 * smooth(-.30, -.42, y) * smooth(-.35, 0, z)), mat(L.stubble, { roughness: 1 }), H);
     if (['full', 'walrus', 'small'].includes(L.mustache)) { // thick brush over the lip
       const wd = { full: .27, walrus: .34, small: .09 }[L.mustache], dr = L.mustache === 'walrus' ? .15 : .05, rr = L.mustache === 'walrus' ? .036 : .029;

@@ -12,10 +12,10 @@
   "library": "Dark library full of books, chandelier",
   "classroom": "Blackboard. formula: text on the board",
   "prison": "Stone cell with a barred window. time",
-  "palace": "Throne hall. style: europe | ottoman | persia | rome | egypt | mongol; throne: false; time",
+  "palace": "Throne hall. style: europe | ottoman | persia | rome | egypt | mongol | hatti (Hittite); throne: false; time",
   "tent": "Inside a commander's tent. time",
   "village": "Village. time (snow = winter), kind: europe | clay",
-  "field": "Open country. kind: meadow | steppe | desert | mountains; time",
+  "field": "Open country. kind: meadow | steppe | desert | mountains; time; pyramids: false (desert)",
   "camp": "Army or nomad camp. time, kind (as field), color (tents), flag (colour or list of stripes)",
   "battlefield": "Cannons, sandbags, smoke. time, side (flag colour)",
   "fortress": "Castle wall and gate. time, color",
@@ -33,7 +33,14 @@
   "hospital": "Hospital ward",
   "airfield": "Airfield with a hangar and a biplane. time",
   "market": "Eastern market with a donkey. time",
-  "map": "Real map on a board: needs one map element (bbox, focus) + map_pin / map_route actions"
+  "map": "Real map on a board: needs one map element (bbox, focus) + map_pin / map_route actions",
+  "nile": "Bank of the Nile: river, palms, pyramids. time",
+  "temple": "Egyptian temple gate with colossi and obelisks. time",
+  "abu_simbel": "Rock temple with four colossi. time; whole: true = before the earthquake; sand: true = buried; cranes: true = the 1960s move",
+  "kadesh": "Ancient battle plain with a walled town. time; dust: true = attacking chariots",
+  "tomb_hall": "Painted Egyptian tomb with the golden coffin. empty: true = robbed",
+  "museum": "Bright museum hall with a king's statue and visitors. statue: false",
+  "airport": "1970s airport, jet, guard of honour. time"
  },
  "times": [
   "day",
@@ -176,7 +183,21 @@
   "cage",
   "heart",
   "skull",
-  "brain"
+  "brain",
+  "pyramid",
+  "obelisk",
+  "palm",
+  "colossus",
+  "stone_head",
+  "cartouche",
+  "silver_tablet",
+  "well",
+  "sarcophagus",
+  "mummy",
+  "goat_shaft",
+  "chariot",
+  "nile_boat",
+  "jet"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -204,7 +225,13 @@
   "chair": "color",
   "newspaper": "head",
   "contract": "head",
-  "poster": "head"
+  "poster": "head",
+  "colossus": "color, seated: false, headless: true, hat",
+  "stone_head": "color, hat, fallen: true",
+  "cartouche": "deep: true",
+  "well": "water: true",
+  "mummy": "lying: true",
+  "chariot": "color"
  },
  "prop_text": [
   "letter",
@@ -219,7 +246,9 @@
   "box",
   "crate",
   "bag",
-  "tomb"
+  "tomb",
+  "cartouche",
+  "silver_tablet"
  ],
  "poses": [
   "stand",
@@ -283,7 +312,8 @@
   "horse",
   "camel",
   "donkey",
-  "elephant"
+  "elephant",
+  "chariot"
  ],
  "look": {
   "face": [
@@ -312,7 +342,9 @@
    "braids",
    "updo",
    "waved_bob",
-   "cleo_bob"
+   "cleo_bob",
+   "shaved",
+   "sidelock"
   ],
   "mustache": [
    "neat",
@@ -371,7 +403,9 @@
    "chokha",
    "armor",
    "roman_armor",
-   "overalls"
+   "overalls",
+   "kilt",
+   "wraps"
   ],
   "hat": [
    "top_hat",
@@ -404,7 +438,14 @@
    "laurel",
    "nemes",
    "mongol_helmet",
-   "nasal_helm"
+   "nasal_helm",
+   "khepresh",
+   "hedjet",
+   "pschent",
+   "vulture_crown",
+   "cobra_band",
+   "horned_helmet",
+   "hittite_hat"
   ],
   "accessories": [
    "bow_tie",
@@ -423,7 +464,9 @@
    "longsword",
    "cigar",
    "pipe",
-   "glasses"
+   "glasses",
+   "false_beard",
+   "crook"
   ]
  }
 }

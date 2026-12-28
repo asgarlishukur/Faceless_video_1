@@ -35,6 +35,7 @@ A render needs no GPU; `tests/test_3d.py` renders one small scene.
 - `play.js` plays any scene (director, actors, overlays); `render_scene.js` runs it in headless Chromium and pipes frames to ffmpeg
 - `people.js` puppets, `wardrobe.js` clothes, hats, beards; `acting.js` poses and faces
 - `places.js` settings, `sets.js` lights and street pieces, `props.js` props, `kit.js` helpers, `overlay.js` plates, slips and captions
+- `egypt.js` everything for ancient Egypt: temples, Abu Simbel, Kadesh, tomb hall, statues, cartouche, chariot (`ride: "chariot"`), mummies
 - To add a prop, place or pose: write it in its file **and** list it in `catalog.json` (a test compares the two)
 - `film.js`, `look.js`, `render.js`, `index.html`: the hand-made sample the owner approved (v3), kept as the reference.
   `THREE_DIR=render3d/node_modules/three node render3d/render.js stills /tmp/out 0.8,5.7 0.5`
