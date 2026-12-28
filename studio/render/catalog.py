@@ -5,6 +5,8 @@ rejects any scenes.json that uses something not listed here.
 """
 from __future__ import annotations
 
+from .plevna import PLEVNA as _PLEVNA_PROPS
+
 BACKGROUNDS = {
     "stadium": {"params": {"time": ["day", "night"], "crowd": "bool", "numeral": "string"}, "desc": "Stadium side view: stands with crowd, pitch, floodlights."},
     "home_interior": {"params": {"mood": ["warm", "evening"]}, "desc": "Modest family room: wall, window, table, framed picture."},
@@ -34,6 +36,7 @@ BACKGROUNDS = {
     "istanbul": {"params": {"time": ["day", "evening"]}, "desc": "Istanbul c. 1910: Bosphorus, houses, mosque domes and minarets, stone quay."},
     "desert": {"params": {"time": ["day", "evening"]}, "desc": "Libyan desert front: dunes, palms, black Bedouin tents, a strip of sea."},
     "moscow": {"params": {"time": ["day", "evening"]}, "desc": "Moscow embankment 1920: red Kremlin wall and towers, golden onion domes, river."},
+    "plevna": {"params": {"time": ["day", "evening", "night"], "snow": "bool", "river": "bool", "flags": "bool"}, "desc": "Plevna 1877: hills with earth redoubts, trench parapet, little town with minarets; snow = siege winter, river = stone bridge over the Vid instead of the town, flags false = after the surrender."},
     "airfield": {"params": {"time": ["day", "evening"]}, "desc": "Grass airfield 1919: hangar, windsock, clouds."},
     "pitch_topdown": {"params": {}, "desc": "Top-down tactical pitch for formations and movement arrows."},
     "paper": {"params": {"color": "palette"}, "desc": "Plain textured paper colour card; for titles, questions, timelines."},
@@ -181,6 +184,8 @@ PROPS = {
     "basket": {"states": [], "desc": "Woven basket of figs with a small cartoon snake peeking out."},
     "coin": {"states": [], "desc": "Big gold coin with a queen's profile."},
 }
+
+PROPS.update({k: {"states": [], "desc": v} for k, v in _PLEVNA_PROPS.items()})
 
 TEXT_STYLES = ["title", "subtitle", "label", "year", "question", "tag", "headline", "fact"]
 

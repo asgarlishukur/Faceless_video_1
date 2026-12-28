@@ -7,6 +7,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw
 
 from .draw import INK, SS, color, downsample, font, new_layer, shade
+from .plevna import PLEVNA, plevna_prop
 
 
 def _rot(pts, cx, cy, ang):
@@ -130,6 +131,8 @@ def _static(ref: str) -> Image.Image:
         return _steppe(ref)
     elif ref in CRUSADE:
         return _crusade(ref)
+    elif ref in PLEVNA:
+        return plevna_prop(ref)
     elif ref in ENVER:
         return _enver(ref)
     elif ref in SAFAVID:
