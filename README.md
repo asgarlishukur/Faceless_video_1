@@ -107,5 +107,7 @@ No Claude API cost: the owner names a person in the claude.ai project chat; Clau
 shows a costume sheet, writes `scenes.json` and commits `episodes/<dir>/{episode.json, script.json, scenes.json}`.
 Then the **chat-episode** workflow (input `dir`) does voice, render, QA, private upload and Shorts.
 `config/channel.yaml` `llm.provider: none` blocks every Claude API call; there is no schedule (weekly cron removed).
-Free local check before dispatch: `python tools/chat_check.py episodes/<dir> --sheet sheet.jpg`.
+Free local check before dispatch: `python tools/chat_check.py episodes/<dir> --sheet sheet.jpg --stills stills.jpg`.
+**Look:** new episodes are 3D puppets (owner approved 2026-12-28): put `"style": "3d"` at the top of `scenes.json`. `"style": "2d"`
+selects the old flat renderer; older episodes without the field stay 2D. Names, options and a worked example: [render3d/README.md](render3d/README.md).
 `episode.json`: `{"person": "...", "angle": "...", "question": "...", "category": "...", "id": "chat-<dir>"}`.

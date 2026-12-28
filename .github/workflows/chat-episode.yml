@@ -51,6 +51,17 @@ jobs:
           done
           command -v ffmpeg && dpkg -s espeak-ng >/dev/null
       - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install the 3D renderer (three.js + headless Chromium), needed by episodes with "style" 3d
+        timeout-minutes: 12
+        run: |
+          cd render3d
+          for i in 1 2 3; do
+            timeout 120 npm ci --no-audit --no-fund && timeout 300 npx playwright install --with-deps chromium && break
+            echo "3D install attempt $i failed, retrying"; sleep 10
+          done
+          test -d node_modules/three
       - name: read the person's name from episodes/<dir>/episode.json
         run: |
           test -f "episodes/$EP_DIR/scenes.json" && test -f "episodes/$EP_DIR/episode.json"
@@ -59,6 +70,8 @@ jobs:
         run: |
           python -m studio.notify --pin "▶️ Başladı — $EP_PERSON (run ${{ github.run_id }})" || true
       - run: python -m pytest -q tests
+      - name: check scenes.json (style, names, anchors) before anything is paid
+        run: python tools/chat_check.py "episodes/$EP_DIR"
       - name: preflight (one tiny call to every service)
         run: python -m studio.preflight
       - name: produce the episode (Telegram heartbeat every 5 min)

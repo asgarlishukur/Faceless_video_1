@@ -87,6 +87,8 @@ def run_technical_qa(mp4: Path, report: dict, cfg: dict | None = None) -> list[d
             add("pacing", "scene shorter than 1.5s", s["start"], s["id"], "warning")
         for li in s["render"]["layout_issues"]:
             add("text_layout", li, s["start"], s["id"])
+        for note in s["render"].get("layout_notes", []):  # 3D camera: worth a look, never worth stopping a finished video
+            add("framing", note, s["start"], s["id"], "warning")
         acts = s["render"]["actions"]
         if not acts:
             add("motion", "scene has no word-synced action", s["start"], s["id"], "warning")

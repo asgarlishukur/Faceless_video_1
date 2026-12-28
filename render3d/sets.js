@@ -4,7 +4,7 @@ import { V, mat, mesh, box, cyl, ball, tube, lathe, canvasTex, rnd, dynamo, bulb
 import { Character } from './people.js';
 import { PASSERS } from './look.js';
 
-function lights(s, { key = 2.6, keyC = '#FFF1DC', sky = '#EAF0FF', ground = '#B08A68', hemi = 1.15, pos = [3.2, 5.2, 4.2], size = 4.5, at = [0, .8, 0], rim = .7, rimC = '#BFD6FF' } = {}) {
+export function lights(s, { key = 2.6, keyC = '#FFF1DC', sky = '#EAF0FF', ground = '#B08A68', hemi = 1.15, pos = [3.2, 5.2, 4.2], size = 4.5, at = [0, .8, 0], rim = .7, rimC = '#BFD6FF' } = {}) {
   s.hemi = new THREE.HemisphereLight(sky, ground, hemi); s.add(s.hemi);
   const k = new THREE.DirectionalLight(keyC, key); k.position.set(...pos).add(V(...at)); k.target.position.set(...at); s.add(k, k.target);
   k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 7; k.shadow.bias = -.0004; k.shadow.normalBias = .025;
@@ -12,8 +12,8 @@ function lights(s, { key = 2.6, keyC = '#FFF1DC', sky = '#EAF0FF', ground = '#B0
   const r = new THREE.DirectionalLight(rimC, rim); r.position.set(-4, 3.5, -4); s.add(r); s.keyLight = k; s.environmentIntensity = .35; return s;
 }
 // painted corner shading: cheap, stable ambient occlusion for walls and floors
-const shade = (w, h, base, draw) => new THREE.MeshStandardMaterial({ roughness: .9, map: canvasTex(w, h, (g) => { g.fillStyle = base; g.fillRect(0, 0, w, h); draw?.(g, w, h); }) });
-const edge = (g, x0, y0, x1, y1, a, w, h, c = '60,34,20') => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(0, 0, w, h); };
+export const shade = (w, h, base, draw) => new THREE.MeshStandardMaterial({ roughness: .9, map: canvasTex(w, h, (g) => { g.fillStyle = base; g.fillRect(0, 0, w, h); draw?.(g, w, h); }) });
+export const edge = (g, x0, y0, x1, y1, a, w, h, c = '60,34,20') => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(0, 0, w, h); };
 export const contact = (p, x, z, r = .34, a = .42) => {
   const t = canvasTex(128, 128, (g) => { const q = g.createRadialGradient(64, 64, 6, 64, 64, 64); q.addColorStop(0, `rgba(40,20,20,${a})`); q.addColorStop(1, 'rgba(40,20,20,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, .006, z); p.add(m); return m;
@@ -82,7 +82,7 @@ export function hall() { // 24 machines
   return s;
 }
 
-function facade(p, x, w, h, col, trim, z = -3.2, seed = 1) {
+export function facade(p, x, w, h, col, trim, z = -3.2, seed = 1) {
   const g = new THREE.Group(); p.add(g); g.position.set(x, 0, z); const R = rnd(seed);
   box(g, w, h, 1.2, new THREE.MeshStandardMaterial({ color: col, roughness: .95 }), [0, h / 2, -.6], null, .03);
   box(g, w + .18, .2, 1.4, trim, [0, h, -.55]); box(g, w + .06, .1, 1.3, trim, [0, h - .28, -.55]);

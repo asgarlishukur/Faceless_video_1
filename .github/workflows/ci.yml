@@ -17,6 +17,17 @@ jobs:
           done
           command -v ffmpeg && dpkg -s espeak-ng >/dev/null
       - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install the 3D renderer (three.js + headless Chromium)
+        timeout-minutes: 12
+        run: |
+          cd render3d
+          for i in 1 2 3; do
+            timeout 120 npm ci --no-audit --no-fund && timeout 300 npx playwright install --with-deps chromium && break
+            echo "3D install attempt $i failed, retrying"; sleep 10
+          done
+          test -d node_modules/three
       - run: python -m pytest -q tests
       - run: python -m studio pilot --preview
       - uses: actions/upload-artifact@v4

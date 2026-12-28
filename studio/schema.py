@@ -10,6 +10,16 @@ import jsonschema
 from .render import catalog as C
 from .text_norm import norm_token, tokenize
 
+CATALOG_3D = json.loads((Path(__file__).resolve().parents[1] / "render3d" / "catalog.json").read_text(encoding="utf-8"))
+
+
+def _either(two_d, three_d) -> list:
+    """Names of both styles; validate() then checks the ones of the episode's own style."""
+    return list(dict.fromkeys([*two_d, *three_d]))
+
+
+POSES, EXPRESSIONS = _either(C.POSES, CATALOG_3D["poses"]), _either(C.EXPRESSIONS, CATALOG_3D["expressions"])
+
 ANCHOR = {
     "type": "object",
     "properties": {
@@ -35,6 +45,7 @@ SCHEMA = {
         "title": {"type": "string"},
         "question": {"type": "string"},
         "lexicon": {"type": "object", "additionalProperties": {"type": "string"}},
+        "style": {"enum": ["2d", "3d"]},  # renderer: 3d = render3d/ (three.js puppets), 2d = studio/render (paper cut-outs)
         "theme": {"enum": ["neon80s", "paper"]},
         "shorts": {"type": "array", "maxItems": 5, "items": {"type": "object", "required": ["start_scene"],
                    "properties": {"start_scene": {"type": "string"}, "end_scene": {"type": "string"},
@@ -72,7 +83,7 @@ SCHEMA = {
                     "purpose": {"type": "string"},
                     "chapter": {"type": "string"},
                     "background": {"type": "object", "required": ["type"],
-                                   "properties": {"type": {"enum": list(C.BACKGROUNDS)}, "params": {"type": "object"}}},
+                                   "properties": {"type": {"enum": _either(C.BACKGROUNDS, CATALOG_3D["places"])}, "params": {"type": "object"}}},
                     "narration": {"type": "object", "required": ["text"],
                                   "properties": {"text": {"type": "string", "minLength": 1}, "say": {"type": "string"},
                                                  "voice": {"enum": ["hero", "reporter"]}}},
@@ -89,10 +100,10 @@ SCHEMA = {
                             "required": ["id", "kind"],
                             "properties": {
                                 "id": {"type": "string"}, "kind": {"enum": list(C.ELEMENT_KINDS)},
-                                "ref": {"type": "string"}, "text": {"type": "string"}, "style": {"enum": C.TEXT_STYLES},
+                                "ref": {"type": "string"}, "text": {"type": "string"}, "style": {"enum": _either(C.TEXT_STYLES, CATALOG_3D["text_styles"])},
                                 "x": {"type": "number"}, "y": {"type": "number"}, "scale": {"type": "number", "minimum": 0.1, "maximum": 4},
                                 "visible": {"type": "boolean"}, "facing": {"enum": ["left", "right"]}, "speaker": {"type": "boolean"},
-                                "pose": {"enum": C.POSES}, "expression": {"enum": C.EXPRESSIONS}, "state": {"type": "string"},
+                                "pose": {"enum": POSES}, "expression": {"enum": EXPRESSIONS}, "state": {"type": "string"},
                                 "layer": {"enum": ["world", "ui"]}, "params": {"type": "object"},
                             },
                             "additionalProperties": False,
@@ -159,6 +170,20 @@ def _check_param(name, spec, value, where, rep):
         rep.errors.append(f"{where}: unknown sfx {value!r}")
 
 
+def _check_2d_names(doc: dict, rep: ValidationReport):
+    for s in doc["scenes"]:
+        if s["background"]["type"] not in C.BACKGROUNDS:
+            rep.errors.append(f"{s['id']}: background {s['background']['type']!r} exists only in the 3D style (add \"style\": \"3d\")")
+        for el in s["elements"]:
+            for key, names in (("style", C.TEXT_STYLES), ("pose", C.POSES), ("expression", C.EXPRESSIONS)):
+                if el.get(key) and el[key] not in names:
+                    rep.errors.append(f"{s['id']}/{el['id']}: {key} {el[key]!r} not in {names}")
+        for i, a in enumerate(s["actions"]):
+            for key, names in (("pose", C.POSES), ("expression", C.EXPRESSIONS)):
+                if a["do"] == key and (a.get("params") or {}).get(key) not in names:
+                    rep.errors.append(f"{s['id']}/actions[{i}] {key}: param `{key}`={(a.get('params') or {}).get(key)!r} not in {names}")
+
+
 def validate(doc: dict, assets_ok=None) -> ValidationReport:
     rep = ValidationReport()
     v = jsonschema.Draft202012Validator(SCHEMA)
@@ -167,6 +192,13 @@ def validate(doc: dict, assets_ok=None) -> ValidationReport:
     if rep.errors:
         return rep
     cast = doc["cast"]
+    three_d = doc.get("style") == "3d"
+    if three_d:
+        from .render.three_d import check
+
+        rep.errors += check(doc)
+    else:
+        _check_2d_names(doc, rep)
     scene_ids = set()
     for s in doc["scenes"]:
         sid = s["id"]
@@ -183,7 +215,7 @@ def validate(doc: dict, assets_ok=None) -> ValidationReport:
             els[el["id"]] = el
             if el["kind"] == "character" and el.get("ref") not in cast:
                 rep.errors.append(f"{sid}/{el['id']}: character ref {el.get('ref')!r} not in cast")
-            if el["kind"] == "prop" and el.get("ref") not in C.PROPS:
+            if not three_d and el["kind"] == "prop" and el.get("ref") not in C.PROPS:
                 rep.errors.append(f"{sid}/{el['id']}: prop {el.get('ref')!r} not in catalog {list(C.PROPS)}")
             if el["kind"] == "text" and not el.get("text"):
                 rep.errors.append(f"{sid}/{el['id']}: text element without text")
@@ -204,9 +236,9 @@ def validate(doc: dict, assets_ok=None) -> ValidationReport:
             for pname, pval in (a.get("params") or {}).items():
                 if pname not in spec["params"]:
                     rep.errors.append(f"{where}: unsupported param {pname!r}")
-                else:
+                elif pname not in ("pose", "expression"):  # names are checked per style
                     _check_param(pname, spec["params"][pname], pval, where, rep)
-            if a["do"] == "set_state" and kind == "prop":
+            if not three_d and a["do"] == "set_state" and kind == "prop":
                 states = C.PROPS[els[tgt]["ref"]]["states"]
                 if (a.get("params") or {}).get("state") not in states:
                     rep.errors.append(f"{where}: prop {els[tgt]['ref']} has states {states}")

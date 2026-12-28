@@ -57,6 +57,7 @@ video_qa:
 render:
   burn_captions: true
   music: true
+  style: 3d                     # look of NEW episodes (owner approved 2026-12-28): 3d = render3d/ puppets, 2d = paper cut-outs. The episode says it itself: scenes.json "style"; without it = 2d (all older videos)
   theme: paper                  # owner approved 2026-12-08: cut-paper texture, earth palette, hard cuts only (studio/render/style.py THEMES)
   sfx: story                    # all | story | none. 2026-12-08 owner: no whoosh/pop transition sounds; story = only deliberate sounds (whistle, cheer)
   workers: 4

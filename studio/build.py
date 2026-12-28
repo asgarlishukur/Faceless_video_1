@@ -17,6 +17,7 @@ from . import config
 from .audio import mix_episode
 from .costs import CostLedger
 from .qa.technical import run_technical_qa
+from .render import three_d
 from .render.engine import SceneTiming, keep_sfx, render_segment, resolve_actions, segment_hash
 from .schema import validate
 from .subtitles import write_srt
@@ -25,10 +26,13 @@ from .voiceover import voice_scene
 
 
 def _render_job(args):
-    doc, scene, timing_d, out, burn, preview = args
+    doc, scene, timing_d, out, burn, preview, voice_wav = args
     timing = SceneTiming(**timing_d)
     t0 = time.time()
-    rep = render_segment(doc, scene, timing, Path(out), burn, preview)
+    if three_d.is_3d(doc):
+        rep = three_d.render_segment(doc, scene, timing, Path(out), burn, preview, voice_wav)
+    else:
+        rep = render_segment(doc, scene, timing, Path(out), burn, preview)
     rep["render_seconds"] = round(time.time() - t0, 1)
     Path(out).with_suffix(".json").write_text(json.dumps(rep, indent=1))
     return rep
@@ -100,18 +104,19 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
         start += timing.duration
 
     # 2. render segments (parallel, cached by content hash)
-    log("2/5 render scenes")
+    log(f"2/5 render scenes ({doc.get('style', '2d')})")
+    hash_of = three_d.segment_hash if three_d.is_3d(doc) else segment_hash
     burn = cfg["render"].get("burn_captions", True)
     jobs, seg_paths = [], []
     for sc, tl in zip(doc["scenes"], timeline):
         timing = SceneTiming(**tl["timing"])
-        h = segment_hash(doc, sc, timing, burn) + ("p" if preview else "")
+        h = hash_of(doc, sc, timing, burn) + ("p" if preview else "")
         seg = build / "segments" / f"{sc['id']}_{h}.mp4"
         seg_paths.append(seg)
         tl["segment"] = str(seg)
         if seg.exists() and seg.with_suffix(".json").exists() and not (only_scenes and sc["id"] in only_scenes):
             continue
-        jobs.append((doc, sc, tl["timing"], str(seg), burn, preview))
+        jobs.append((doc, sc, tl["timing"], str(seg), burn, preview, tl["voice_wav"]))
     t0 = time.time()
     if jobs:
         with ProcessPoolExecutor(max_workers=workers or cfg["render"].get("workers", 4)) as ex:
@@ -146,7 +151,11 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
     srt = ep_dir / f"{doc['episode_id']}.az.srt"
     write_srt([(tl["start"], tl["timing"]["words"]) for tl in timeline], srt)
     thumb = ep_dir / "thumbnail.jpg"
-    make_thumbnail(doc, thumb)
+    if three_d.is_3d(doc):  # a frame of the video; the owner's own thumbnail replaces it on YouTube
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{timeline[0]['duration'] * 0.6:.2f}", "-i", str(final), "-frames:v", "1",
+                        "-vf", "scale=1280:720", "-q:v", "3", str(thumb)], check=True)
+    else:
+        make_thumbnail(doc, thumb)
 
     # 5. technical QA
     log("5/5 technical QA")

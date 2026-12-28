@@ -233,3 +233,4 @@ episodes/*/costs.json
 .env
 client_secret*.json
 token*.json
+render3d/node_modules/

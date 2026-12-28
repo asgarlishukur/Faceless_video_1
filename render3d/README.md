@@ -1,20 +1,44 @@
-# render3d: 3D puppet style (sample v3)
+# render3d: the 3D puppet style
 
-A style sample, not part of the pipeline yet. Draws the "Edison joke" part of the Tesla episode in 3D with three.js, reusing the
-episode's own paid voice-over (`samples/clip.m4a` + `samples/clip.json`, made by the free `shorts-list` workflow with `audio_source`).
-No AI video model, no paid API. All models are built from code.
+The channel's look since 2026-12-28 (approved by the owner). Everything is built from code with three.js: no AI video model, no paid API.
+`studio/render/three_d.py` calls it once per scene, so voice, sound, captions timing, QA, Shorts and resuming work as before.
 
-- `kit.js` helpers, limbs, machines; `people.js` puppets (head shapes, hair, faces, scarf, hats, walk)
-- `sets.js` places and lights; `look.js` the cast; `film.js` the shots, timed to the words
-- `render.js` renders: `npm i three@0.180` somewhere, then
+## How an episode picks it
+
+`"style": "3d"` at the top level of `scenes.json`; `"2d"` is the old flat renderer. `tools/chat_check.py` refuses a new episode
+without the field. Scenes, elements, actions, word anchors and `cast` looks have the same format in both styles.
+Differences in 3D:
+
+- Allowed names are in `catalog.json` (places, props, poses, expressions, text styles, looks). Validation rejects any other name.
+- Backgrounds are real settings. Most take `"params": {"time": "day|morning|evening|night|storm|snow"}`; `places` in the catalog lists the other options.
+- Camera shots, gestures, lip-sync and the hero's yellow scarf are automatic (the hero is whoever has `"speaker": true`).
+- `set_state` exists only in 2D.
+
+Character `params`: `hold` (a prop in the hand) with `hold_scale` (its size in metres), `ride` (a mount), `tag` (a name plate).
+Any element: `z` (metres towards the camera). Props with writing on them (`prop_text`) take `"text"`.
+Text style `quote` is the paper slip for another person's words. The rest is in `prop_params`.
+
+Worked example: `episodes/style-3d-sample/scenes.json`.
+
+## Free checks
 
 ```
-THREE_DIR=<dir>/node_modules/three node render3d/render.js stills /tmp/out 0.8,5.7 0.5
-THREE_DIR=<dir>/node_modules/three node render3d/render.js film /tmp/film.mp4 30 4
+cd render3d && npm ci && npx playwright install --with-deps chromium && cd ..
+python tools/chat_check.py episodes/<dir> --sheet cast.jpg               # everyone's looks
+python tools/chat_check.py episodes/<dir> --stills scenes.jpg [ids...]   # two frames of every scene (or of the named ones)
 ```
 
-About 6 frames per second at 1920x1080 on 4 CPU cores, no GPU.
+A render needs no GPU; `tests/test_3d.py` renders one small scene.
 
-Our look, chosen by the owner step by step: bright full-frame sets (v1) with accents from our palette (petrol green, brass, copper, plum),
-tall puppets with a head shape per person and black bead eyes, the hero always in the channel's yellow scarf, brass plates for titles,
-typed paper slips for other people's lines, word-by-word slab captions, camera arcs. The dark museum-miniature sets of v2 are in git (57549cd).
+## Files
+
+- `play.js` plays any scene (director, actors, overlays); `render_scene.js` runs it in headless Chromium and pipes frames to ffmpeg
+- `people.js` puppets, `wardrobe.js` clothes, hats, beards; `acting.js` poses and faces
+- `places.js` settings, `sets.js` lights and street pieces, `props.js` props, `kit.js` helpers, `overlay.js` plates, slips and captions
+- To add a prop, place or pose: write it in its file **and** list it in `catalog.json` (a test compares the two)
+- `film.js`, `look.js`, `render.js`, `index.html`: the hand-made sample the owner approved (v3), kept as the reference.
+  `THREE_DIR=render3d/node_modules/three node render3d/render.js stills /tmp/out 0.8,5.7 0.5`
+
+The look: bright full-frame sets with petrol green, brass, copper and plum accents; tall puppets with a head shape per person and black
+bead eyes; brass plates for titles; typed paper slips for quotes; word-by-word slab captions. The owner rejected round heads with big
+white eyes and pill captions (too close to the reference video) and dark miniature sets (the background disappears).

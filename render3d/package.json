@@ -1,0 +1,6 @@
+{
+  "name": "render3d",
+  "private": true,
+  "description": "3D cartoon style renderer (three.js in headless Chromium)",
+  "dependencies": { "playwright": "1.63.0", "three": "0.180.0" }
+}
