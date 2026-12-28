@@ -1,18 +1,36 @@
 name: shorts-list
-# Free and read-only: prints what every uploaded Short really says (for writing thumbnail prompts).
-on: workflow_dispatch
+# Free. Default: read-only, prints what every uploaded Short really says (for writing thumbnail prompts).
+# With audio_source set: instead copies that episode's own audio + word timings for a run of scenes to samples/ on this branch.
+on:
+  workflow_dispatch:
+    inputs:
+      audio_source: {description: "Episode id substring (empty = just list Shorts)", default: ""}
+      start_scene: {description: "First scene id", default: ""}
+      end_scene: {description: "Last scene id", default: ""}
+permissions:
+  contents: write
 jobs:
   list:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
       S3_BUCKET: ${{ secrets.S3_BUCKET }}
       S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      SOURCE: ${{ inputs.audio_source }}
+      START_SCENE: ${{ inputs.start_scene }}
+      END_SCENE: ${{ inputs.end_scene }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q boto3
-      - run: python -u tools/shorts_list.py
+      - if: ${{ !inputs.audio_source }}
+        run: python -u tools/shorts_list.py
+      - if: ${{ inputs.audio_source }}
+        run: |
+          timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python -u tools/export_clip_audio.py
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add -f samples/clip.m4a samples/clip.json && git commit -m "Clip audio for a style sample" && git push origin "HEAD:$GITHUB_REF_NAME"
