@@ -95,7 +95,16 @@ POSTED_KEY = "tiktok/posted.json"
 GAP_S = 90  # seconds between uploads, so the TikTok inbox order matches the numbering
 
 
-def guide(idx: int, tag: str, cap: str, mp4: Path, log=print):
+def cover_file(e: dict, which: str) -> Path | None:
+    """The owner-made cover of this Short (assets/custom_thumbnails, mapped by its YouTube id), if there is one."""
+    v = ((e.get("meta") or {}).get("shorts") or {}).get(which.replace("short", ""))
+    vid = v.get("id") or v.get("video_id") if isinstance(v, dict) else v
+    d = Path(__file__).resolve().parents[1] / "assets" / "custom_thumbnails"
+    name = json.loads((d / "map.json").read_text()).get("_by_id", {}).get(vid)
+    return d / name if name and (d / name).exists() else None
+
+
+def guide(idx: int, tag: str, cap: str, mp4: Path, log=print, cover: Path | None = None):
     """Telegram: one message per video with its first frame (what the TikTok inbox shows), number and caption."""
     import subprocess
     from html import escape
@@ -109,6 +118,10 @@ def guide(idx: int, tag: str, cap: str, mp4: Path, log=print):
     text = (f"🎵 <b>TikTok #{idx}</b>: {escape(ep.replace('manual-', '').replace('-', ' ').title())}, Short {which[-1]}\n"
             f"TikTok inbox-da bu kadrla açılan video. Yazını kopyalayın:\n\n<code>{escape(cap)}</code>")
     notify.send(text, photo=png if png.exists() else None, log=log)
+    if cover:
+        ok = notify.send(f"🖼 Yuxarıdakı videonun (#{idx}) üzlüyü budur. Şəkli yadda saxlayın, TikTok-da üzlük kimi seçin.",
+                         photo=cover, log=log)
+        print(f"   cover {cover.name}: {'sent' if ok else 'NOT sent'}")
 
 
 def _short_file(s3, bucket, pre, tag):
@@ -234,7 +247,7 @@ def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
     lines = []
     for w in items:
         tag = f"{e['id']}/{w}"
-        if tag in posted:
+        if tag in posted and os.environ.get("RESEND") != "true":
             print(f"skip {tag}: already sent to TikTok")
             continue
         if w == "main":
@@ -256,7 +269,7 @@ def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
         if ok:
             posted[tag] = {"publish_id": pid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "caption": cap}
             s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
-            guide(len(posted), tag, cap, mp4)
+            guide(list(posted).index(tag) + 1, tag, cap, mp4, cover=cover_file(e, w))
         lines.append(f"{'✅' if ok else '❌ ' + str(st.get('fail_reason') or st.get('status'))}\n<code>{escape(cap)}</code>")
         if not ok:
             break
