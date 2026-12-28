@@ -130,6 +130,8 @@ def _static(ref: str) -> Image.Image:
         return _steppe(ref)
     elif ref in CRUSADE:
         return _crusade(ref)
+    elif ref in ENVER:
+        return _enver(ref)
     elif ref in SAFAVID:
         return _safavid(ref)
     elif ref in REBEL:
@@ -1342,6 +1344,213 @@ def _safavid(ref: str) -> Image.Image:
             ln([(450 + q * 330, 20), (450 + q * 90, 180)], INK, 24)
             ln([(450 + q * 330, 20), (450 + q * 90, 180)], wood, 14)
             el(450 + q * 90 - 28, 158, 450 + q * 90 + 28, 208, white)
+    out = downsample(im)
+    return out.crop(out.getbbox())
+
+
+ENVER = ("enveriye", "biplane", "crashed_plane", "yavuz", "steamer", "alphabet_book", "love_letters", "portrait_easel", "gold_seal", "postcard", "telegram", "kit_1911", "deer")
+
+
+def _enver(ref: str) -> Image.Image:
+    """Objects of Enver Pasha's story (kabalak hat, planes that never arrive, Yavuz, his alphabet, letters to Naciye...)."""
+    from .characters import _kabalak
+
+    S = SS
+    im, d = new_layer(900 * S, 660 * S)
+    ow = 6 * S
+    white, gold, wood, steel, red, cream, khaki = (255, 255, 255, 255), color("#F2B632"), color("#A8693A"), color("#8FA0B0"), color("#C8322E"), color("#F6EBD2"), color("#A79A6A")
+
+    def el(x0, y0, x1, y1, c, w=ow):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=c, outline=INK if w else None, width=w)
+
+    def pg(pts, c, w=ow, smooth=False):
+        q = [(x * S, y * S) for x, y in (_smooth(pts) if smooth else pts)]
+        d.polygon(q, fill=c)
+        d.line(q + [q[0], q[1]], fill=INK, width=w, joint="curve")
+
+    def ln(pts, c=INK, w=6):
+        d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint="curve")
+
+    def rr(x0, y0, x1, y1, c, r=10, w=ow):
+        d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=c, outline=INK, width=w)
+
+    def txt(x, y, t, size, c=INK, f="display"):
+        d.text((x * S, y * S), t, font=font(f, size * S), fill=c, anchor="mm")
+
+    def heart(x, y, r, c=red):
+        pts = [(x + r * 16 * math.sin(t) ** 3 / 17, y - r * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17) for t in [math.pi * 2 * k / 40 for k in range(40)]]
+        pg(pts, c, 3 * S)
+
+    def smoke(pts, c):
+        for x, y, r in pts:
+            el(x - r, y - r, x + r, y + r, c, 4 * S)
+
+    if ref == "enveriye":  # the hat itself on a small wooden stand
+        rr(330, 590, 570, 640, wood)
+        rr(420, 470, 480, 600, wood, 4)
+        _kabalak(d, 450 * S, 370 * S, 270 * S, S, ow, khaki)
+    elif ref in ("biplane", "crashed_plane"):
+        body = color("#D9C08A")
+        rr(330, 90, 700, 122, body, 14)  # upper wing
+        for x in (380, 650):
+            ln([(x, 120), (x - 20, 330)], INK, 9)
+        ln([(380, 120), (630, 330)], INK, 4)
+        ln([(650, 120), (360, 330)], INK, 4)
+        pg([(760, 230), (800, 280), (760, 350), (560, 370), (150, 300), (120, 270), (160, 245), (560, 225)], body, smooth=False)
+        pg([(110, 130), (170, 130), (225, 262), (130, 268)], red)  # tail fin
+        pg([(60, 268), (230, 262), (230, 288), (70, 292)], shade(body, 0.85))
+        rr(300, 325, 680, 357, shade(body, 0.92), 14)  # lower wing
+        el(745, 225, 805, 350, steel)
+        el(480, 200, 580, 262, shade(wood, 0.6))
+        ln([(560, 355), (600, 440)], INK, 10)
+        ln([(660, 355), (620, 440)], INK, 10)
+        el(565, 400, 655, 490, shade(INK, 1.6))
+        el(592, 427, 628, 463, cream)
+        ln([(170, 300), (150, 350)], INK, 10)
+        if ref == "biplane":
+            el(800, 130, 826, 290, wood, 4 * S)
+            el(800, 285, 826, 445, wood, 4 * S)
+            el(790, 268, 832, 308, gold)
+        else:
+            pg([(805, 280), (840, 180), (870, 150), (850, 220), (826, 290)], wood, 4 * S)
+            im = im.rotate(-24, resample=Image.BICUBIC, center=(500 * S, 330 * S), translate=(0, 55 * S))
+            d = ImageDraw.Draw(im)
+            smoke([(735, 215, 50), (790, 150, 44), (745, 95, 38), (800, 60, 30)], color("#8C8A90"))
+            pg([(480, 655), (560, 600), (630, 615), (690, 560), (760, 540), (830, 590), (895, 655)], color("#8A7250"), smooth=False)
+            for x, y in ((290, 90), (370, 40), (460, 30)):  # cartoon stars
+                pg([(x + (26 if j % 2 == 0 else 11) * math.sin(math.pi * j / 5), y - (26 if j % 2 == 0 else 11) * math.cos(math.pi * j / 5)) for j in range(10)], gold, 3 * S)
+    elif ref in ("yavuz", "steamer"):
+        war = ref == "yavuz"
+        hull = steel if war else color("#2F4A6A")
+        smoke([(330, 70, 40), (270, 45, 32), (520, 60, 40), (460, 34, 30)], color("#8C8A90"))
+        for x in (330, 520):  # funnels
+            rr(x - 34, 110, x + 34, 330, shade(steel, 0.8) if war else red, 6)
+            rr(x - 34, 110, x + 34, 150, color("#3A3440"), 6)
+        rr(240, 300, 640, 400, shade(steel, 1.15) if war else cream, 10)
+        for x in range(280, 630, 60):
+            el(x, 330, x + 32, 362, color("#86C1DA"), 3 * S)
+        ln([(690, 390), (690, 120)], INK, 10)
+        if war:
+            for x, q in ((700, 1), (180, -1)):  # big gun turrets
+                ln([(x, 350), (x + q * 150, 318)], INK, 30)
+                ln([(x, 350), (x + q * 146, 319)], shade(steel, 0.75), 20)
+                rr(x - 60, 330, x + 60, 402, shade(steel, 0.9), 18)
+            pg([(690, 120), (840, 120), (840, 210), (690, 210)], red, 4 * S)
+            el(724, 134, 786, 196, white, 0)
+            el(742, 140, 796, 190, red, 0)
+            el(786, 154, 808, 176, white, 0)
+        else:  # Italian tricolour
+            for k, c in enumerate((color("#2E8B57"), white, red)):
+                pg([(690 + 50 * k, 120), (740 + 50 * k, 120), (740 + 50 * k, 210), (690 + 50 * k, 210)], c, 3 * S)
+        pg([(40, 396), (870, 396), (800, 560), (110, 560)], hull)
+        ln([(80, 500), (824, 500)], red if war else white, 12)
+        if war:
+            txt(450, 448, "YAVUZ", 60, white)
+        for x in range(30, 860, 100):
+            pg([(x, 600), (x + 25, 550), (x + 50, 566), (x + 75, 550), (x + 100, 600)], color("#5FA3C4"), 4 * S)
+    elif ref == "alphabet_book":
+        pg([(120, 60), (740, 60), (780, 100), (780, 620), (160, 620), (120, 580)], shade(cream, 0.85))
+        rr(120, 50, 740, 585, color("#2F7F6A"), 16)
+        rr(155, 85, 705, 550, cream, 10)
+        txt(430, 150, "ƏLİFBA", 88, red)
+        for k in range(9):  # separate cards, one letter each
+            x, y = 200 + (k % 3) * 165, 215 + (k // 3) * 108
+            rr(x, y, x + 130, y + 92, (gold, color("#86C1DA"), color("#EE8E7A"))[(k + k // 3) % 3], 12, 4 * S)
+            txt(x + 65, y + 44, "ƏNVƏRPAŞA"[k], 66)
+    elif ref == "love_letters":
+        for k in range(7):
+            y = 600 - k * 58
+            q = (0, 22, -16, 14, -22, 10, 0)[k]
+            rr(170 + q, y - 44, 700 + q, y + 8, cream if k % 2 else color("#F3D9C0"), 8)
+        ln([(435, 230), (435, 606)], red, 26)
+        pg([(170, 30), (700, 30), (700, 256), (170, 256)], cream)
+        ln([(170, 30), (435, 170), (700, 30)], INK, 7)
+        heart(435, 160, 62)
+        rr(610, 330, 860, 470, gold, 24)
+        txt(735, 398, "417", 104)
+    elif ref == "portrait_easel":
+        for pts in ([(300, 640), (430, 20)], [(600, 640), (470, 20)], [(450, 60), (450, 600)]):
+            ln(pts, INK, 28)
+            ln(pts, wood, 17)
+        rr(230, 90, 670, 500, cream, 6)
+        rr(215, 500, 685, 535, wood, 6)
+        el(340, 170, 560, 420, color("#E8B893"))  # a proud but clumsy portrait: crossed eyes, crooked nose, huge ears
+        el(300, 270, 350, 350, color("#E8B893"))
+        el(552, 250, 610, 350, color("#E8B893"))
+        el(385, 250, 435, 300, white, 4 * S)
+        el(462, 235, 525, 298, white, 4 * S)
+        el(412, 268, 430, 286, INK, 0)
+        el(466, 262, 486, 282, INK, 0)
+        ln([(450, 290), (482, 345), (440, 350)], INK, 8)
+        ln([(390, 385), (430, 372), (480, 392), (520, 366)], red, 12)
+        pg([(340, 230), (360, 140), (450, 180), (520, 130), (565, 225), (450, 200)], color("#5A3420"))
+        txt(580, 468, "Altman", 36, red)
+    elif ref == "gold_seal":
+        el(170, 60, 730, 620, gold)
+        el(215, 105, 685, 575, shade(gold, 0.86))
+        el(330, 190, 560, 420, cream, 4 * S)
+        el(385, 200, 590, 405, shade(gold, 0.86), 0)
+        pg([(520 + (46 if j % 2 == 0 else 19) * math.sin(math.pi * j / 5), 305 - (46 if j % 2 == 0 else 19) * math.cos(math.pi * j / 5)) for j in range(10)], cream, 4 * S)
+        txt(450, 455, "BAŞ", 58)
+        txt(450, 510, "KOMANDAN", 52)
+        for k in range(24):
+            a = math.pi * 2 * k / 24
+            el(450 + 258 * math.cos(a) - 12, 340 + 258 * math.sin(a) - 12, 450 + 258 * math.cos(a) + 12, 340 + 258 * math.sin(a) + 12, cream, 3 * S)
+    elif ref == "postcard":
+        rr(90, 90, 810, 580, cream, 10)
+        rr(125, 125, 775, 480, color("#86C1DA"), 6)
+        for x in (310, 590):  # two moustached officers
+            pg([(x - 115, 478), (x - 95, 385), (x + 95, 385), (x + 115, 478)], color("#5C6B4A"))
+            el(x - 72, 235, x + 72, 395, color("#F0C6A2"))
+            pg([(x - 70, 275), (x - 55, 175), (x + 55, 175), (x + 70, 275)], color("#4A3A30"))
+            el(x - 34, 298, x - 14, 322, INK, 0)
+            el(x + 14, 298, x + 34, 322, INK, 0)
+            ln([(x - 50, 325), (x - 34, 350), (x, 343), (x + 34, 350), (x + 50, 325)], INK, 13)
+        txt(450, 530, "HÜRRİYYƏT 1908", 60, red)
+        rr(690, 60, 840, 200, red, 4)
+        txt(765, 130, "10", 70, white)
+    elif ref == "deer":  # the stag that joined Niyazi Bey's band in 1908
+        c = color("#B8743C")
+        for x in (290, 350, 560, 620):
+            pg([(x, 420), (x + 34, 420), (x + 26, 640), (x + 6, 640)], shade(c, 0.85 if x in (350, 620) else 1.0))
+        pg([(240, 300), (330, 265), (560, 275), (660, 300), (670, 400), (600, 455), (320, 455), (240, 400)], c, smooth=True)
+        pg([(250, 300), (205, 285), (225, 350)], white)
+        pg([(570, 320), (640, 180), (720, 190), (690, 350)], c)
+        for q in (0, 1):  # antlers
+            x = 690 + 40 * q
+            for pts in ([(x, 130), (x - 40 + 50 * q, 60), (x - 30 + 60 * q, 10)], [(x - 22 + 28 * q, 90), (x - 80 + 160 * q, 50)]):
+                ln(pts, INK, 20)
+                ln(pts, color("#E4CFA2"), 11)
+        pg([(640, 165), (690, 125), (770, 150), (850, 215), (835, 245), (740, 245), (660, 230)], c, smooth=True)
+        pg([(650, 160), (590, 130), (620, 185)], c)
+        el(826, 205, 856, 232, INK, 0)
+        el(725, 160, 757, 194, white, 3 * S)
+        el(740, 168, 754, 184, INK, 0)
+        for x, y in ((360, 320), (430, 300), (500, 325), (400, 365), (470, 370), (330, 370)):
+            el(x - 11, y - 11, x + 11, y + 11, cream, 0)
+    elif ref == "telegram":
+        rr(110, 80, 790, 590, color("#F3E2B4"), 6)
+        rr(110, 80, 790, 185, red, 6)
+        txt(450, 130, "TELEQRAM", 72, white)
+        for k, w in enumerate((560, 500, 540, 360)):
+            rr(165, 240 + k * 74, 165 + w, 270 + k * 74, color("#6A5A4A"), 4, 2 * S)
+        el(600, 420, 760, 575, color("#D9A83A"))
+        txt(680, 496, "!", 110, red)
+    else:  # kit_1911: 100 liras, 100 cartridges, one pistol
+        el(60, 330, 330, 610, color("#B98A4A"))
+        pg([(140, 340), (120, 270), (270, 270), (250, 340)], color("#B98A4A"))
+        ln([(125, 335), (265, 335)], red, 16)
+        txt(195, 480, "100 L", 74)
+        rr(390, 400, 640, 610, color("#6E7A4A"), 8)
+        for k in range(5):
+            pg([(410 + k * 44, 402), (410 + k * 44, 330), (425 + k * 44, 290), (440 + k * 44, 330), (440 + k * 44, 402)], gold, 4 * S)
+        txt(515, 505, "100", 88, white)
+        gun = color("#5A5664")  # old service revolver
+        pg([(660, 160), (745, 170), (775, 275), (700, 290)], wood)
+        rr(440, 104, 660, 136, gun, 4)
+        pg([(640, 96), (735, 96), (760, 130), (745, 178), (640, 178)], gun)
+        rr(655, 88, 725, 168, shade(gun, 1.4), 12)
+        d.arc([610 * S, 135 * S, 680 * S, 215 * S], 0, 190, fill=INK, width=8 * S)
     out = downsample(im)
     return out.crop(out.getbbox())
 

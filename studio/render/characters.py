@@ -120,6 +120,29 @@ def _open_crown(d, cx, y, hr, S, ow):
         d.ellipse([x - hr * 0.075, y - hr * 0.03, x + hr * 0.075, y + hr * 0.12], fill=c, outline=INK, width=2 * S)
 
 
+def _kabalak(d, cx, hy0, hr, S, ow, c, badge=True):
+    """Enveriye / kabalak (Ottoman WWI headgear named after Enver Pasha): khaki cloth wound round a tall soft frame, folds crossing in a V, short brim."""
+    dk, lt = shade(c, 0.66), shade(c, 1.16)
+    body = [(cx + math.copysign(abs(math.cos(a)) ** 0.72, math.cos(a)) * hr, hy0 + (0.36 - 1.34 * math.sin(a) ** 0.95) * hr) for a in [math.pi * j / 40 for j in range(40, -1, -1)]]
+    d.polygon(body, fill=c)
+    for k in range(5):  # cloth bands from both sides meeting in the middle
+        v = 0.22 - k * 0.2
+        w = (0.99, 0.98, 0.93, 0.83, 0.68)[k]
+        d.line([(cx - w * hr, hy0 + (v - 0.06) * hr), (cx - w * 0.45 * hr, hy0 + (v - 0.1) * hr), (cx, hy0 + (v - 0.27) * hr)], fill=dk, width=5 * S, joint="curve")
+        d.line([(cx + w * hr, hy0 + (v - 0.06) * hr), (cx + w * 0.45 * hr, hy0 + (v - 0.1) * hr), (cx, hy0 + (v - 0.27) * hr)], fill=dk, width=5 * S, joint="curve")
+    d.line([(cx - hr * 0.74, hy0 - hr * 0.44), (cx - hr * 0.46, hy0 - hr * 0.7)], fill=lt, width=7 * S)
+    d.line(body, fill=INK, width=ow, joint="curve")
+    brim = [(cx - hr * 1.12, hy0 + hr * 0.4), (cx - hr * 1.0, hy0 + hr * 0.24), (cx, hy0 + hr * 0.16), (cx + hr * 1.0, hy0 + hr * 0.24), (cx + hr * 1.18, hy0 + hr * 0.42), (cx + hr * 0.6, hy0 + hr * 0.45), (cx, hy0 + hr * 0.42), (cx - hr * 0.6, hy0 + hr * 0.45)]
+    d.polygon(brim, fill=shade(c, 0.84))
+    d.line(brim + brim[:2], fill=INK, width=ow, joint="curve")
+    if badge:  # crescent and star
+        bx, by = cx, hy0 - hr * 0.02
+        d.ellipse([bx - hr * 0.19, by - hr * 0.19, bx + hr * 0.19, by + hr * 0.19], fill=INK)
+        d.ellipse([bx - hr * 0.15, by - hr * 0.15, bx + hr * 0.15, by + hr * 0.15], fill=GOLD)
+        d.ellipse([bx - hr * 0.05, by - hr * 0.11, bx + hr * 0.17, by + hr * 0.11], fill=INK)
+        d.ellipse([bx + hr * 0.02, by - hr * 0.045, bx + hr * 0.11, by + hr * 0.045], fill=GOLD)
+
+
 def _qizilbash_taj(d, cx, hy0, hr, S, ow, cap, cloth, plume=None, jewel=False):
     """Taj-e Haydari (Safavid Qizilbash crown): tall red baton on a red cap with 12 folds, white turban wound round the base.
     plume=hex adds the shah's heron feathers, jewel=True a gold clasp with a gem and a gold tip."""
@@ -236,7 +259,8 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         x = cx + side * leg_dx
         end = (x + (60 * S if kick and side == 1 else 0), foot_y - (60 * S if kick and side == 1 else 0))
         if not coat_m:  # coat wearers have trousers + boots: no bare leg (it peeked out under the shoes)
-            thick_line(d, [(x, hip_y), end], limb * (0.85 if skirt else 1.05), skin, INK, ow)
+            booted = ost in ("suit", "uniform", "overalls", "siren_suit", "fatigues")  # long trousers: the bare foot must not peek out under the shoe
+            thick_line(d, [(x, hip_y), (end[0], end[1] - limb * 0.5) if booted else end], limb * (0.85 if skirt else 1.05), skin, INK, ow)
         if coat_m:
             thick_line(d, [(x, hip_y), (end[0], end[1] - limb * 0.5)], limb * 1.3, color(outfit.get("pants", "#2B2B33")), INK, ow)
         if not skirt and ost not in ("suit", "uniform", "overalls", "siren_suit", "fatigues") and not coat_m:
@@ -744,6 +768,9 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         sc = color(items["sash"] or "#2E5BBA")
         d.polygon([(cx - tw_top * 0.75, torso_top + 2 * S), (cx - tw_top * 0.35, torso_top), (cx + tw_top, (waist_y if skirt else hip_y) - 20 * S),
                    (cx + tw_top * 0.95, (waist_y if skirt else hip_y) + 8 * S)], fill=sc, outline=INK)
+    if "epaulettes" in items:  # braided cord across the chest (the shoulder boards are drawn after the arms)
+        for q in (0.0, 0.09):
+            d.line([(cx - tw_top * 0.78, torso_top + 20 * S), (cx - tw_top * 0.55, torso_top + (hip_y - torso_top) * (0.42 + q)), (cx - tw_top * 0.1, torso_top + (hip_y - torso_top) * (0.24 + q))], fill=GOLD, width=5 * S, joint="curve")
     if "medals" in items:
         for j in range(3):
             mx_ = cx - tw_top * 0.62 + j * 22 * S
@@ -797,6 +824,13 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
     arm(1)
     if pose == "talk_c":
         arm(-1)
+    if "epaulettes" in items:  # general's gold shoulder boards, collar tabs and a braided cord
+        for side in (-1, 1):
+            ex_ = cx + side * torso_w * 0.47
+            d.rounded_rectangle([ex_ - 34 * S, (sh_y - limb * 0.95) - 2 * S, ex_ + 34 * S, (sh_y - limb * 0.95) + 20 * S], radius=9 * S, fill=GOLD, outline=INK, width=3 * S)
+            for j in range(5):
+                x_ = ex_ - 26 * S + j * 13 * S
+                d.line([(x_, (sh_y - limb * 0.95) + 20 * S), (x_, (sh_y - limb * 0.95) + 33 * S)], fill=GOLD_D, width=5 * S)
 
     if "cangue" in items:  # wooden cangue / neck yoke of a captive (young Temujin): square board locked around the neck
         wc = color(items["cangue"] or "#A0703F")
@@ -1142,6 +1176,12 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
                 d.polygon(top_ + low_, fill=hair)
                 d.line(top_ + low_, fill=INK, width=int(ow * 0.6), joint="curve")
                 d.line([(mx + side * hr * 0.1, ny + hr * 0.18), (mx + side * hr * 0.4, ny + hr * 0.28), (mx + side * hr * 0.6, ny + hr * 0.24)], fill=shade(hair, 0.75) if sum(hair[:3]) > 380 else shade(hair, 2.0), width=2 * S, joint="curve")
+        elif ms == "kaiser":  # waxed moustache with the tips turned straight up (Enver Pasha, Kaiser Wilhelm II)
+            for side in (-1, 1):
+                pts_ = [(mx, ny + hr * 0.12), (mx + side * hr * 0.18, ny + hr * 0.12), (mx + side * hr * 0.33, ny + hr * 0.13), (mx + side * hr * 0.43, ny + hr * 0.02), (mx + side * hr * 0.49, ny - hr * 0.06), (mx + side * hr * 0.6, ny - hr * 0.2),
+                        (mx + side * hr * 0.6, ny - hr * 0.02), (mx + side * hr * 0.52, ny + hr * 0.13), (mx + side * hr * 0.37, ny + hr * 0.23), (mx + side * hr * 0.18, ny + hr * 0.25), (mx, ny + hr * 0.2)]
+                d.polygon(pts_, fill=hair)
+                d.line(pts_, fill=INK, width=int(ow * 0.5), joint="curve")
         elif ms == "thin":  # sparse moustache with a gap in the middle, drooping to the mouth corners (Che Guevara)
             for side in (-1, 1):
                 d.polygon([(mx + side * hr * 0.04, ny + hr * 0.13), (mx + side * hr * 0.22, ny + hr * 0.12), (mx + side * hr * 0.38, ny + hr * 0.3), (mx + side * hr * 0.33, ny + hr * 0.33), (mx + side * hr * 0.18, ny + hr * 0.21), (mx + side * hr * 0.05, ny + hr * 0.2)], fill=hair)
@@ -1327,6 +1367,44 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         d.rounded_rectangle([cx - hr * 0.78, hy0 - hr * 0.45, cx + hr * 0.78, hy0 + hr * 0.3], radius=hr * 0.3, fill=hc, outline=INK, width=ow)
         d.line([(cx - hr * 0.2, hy0 - hr * 0.42), (cx, hy0 - hr * 0.25), (cx + hr * 0.2, hy0 - hr * 0.42)], fill=INK, width=4 * S)
         d.rectangle([cx - hr * 0.77, hy0 + hr * 0.08, cx + hr * 0.77, hy0 + hr * 0.24], fill=(30, 28, 32, 255))
+    elif hat == "kabalak":
+        _kabalak(d, cx, hy0, hr, S, ow, color(hat_c) if hat_c else color("#A79A6A"))
+    elif hat == "fez":
+        fc = color(hat_c) if hat_c else color("#B3262B")
+        fz = [(cx - hr * 0.86, hy0 + hr * 0.36), (cx - hr * 0.64, hy0 - hr * 0.6), (cx + hr * 0.64, hy0 - hr * 0.6), (cx + hr * 0.86, hy0 + hr * 0.36), (cx, hy0 + hr * 0.28)]
+        d.polygon(fz, fill=fc)
+        d.line(fz + fz[:2], fill=INK, width=ow, joint="curve")
+        d.ellipse([cx - hr * 0.64, hy0 - hr * 0.7, cx + hr * 0.64, hy0 - hr * 0.5], fill=shade(fc, 1.15), outline=INK, width=ow // 2 + 2)
+        d.line([(cx, hy0 - hr * 0.6), (cx + hr * 0.62, hy0 - hr * 0.5), (cx + hr * 0.8, hy0 - hr * 0.05)], fill=INK, width=6 * S, joint="curve")
+        d.polygon([(cx + hr * 0.8, hy0 - hr * 0.12), (cx + hr * 0.68, hy0 + hr * 0.2), (cx + hr * 0.94, hy0 + hr * 0.18)], fill=INK)
+    elif hat == "kalpak":  # Ottoman officer's lambskin kalpak (1909-1913): tapered, flat cloth top with gold braid, crescent badge
+        fc = color(hat_c) if hat_c else color("#4A3A30")
+        kp = [(cx - hr * 0.98, hy0 + hr * 0.36), (cx - hr * 0.74, hy0 - hr * 0.72), (cx + hr * 0.74, hy0 - hr * 0.72), (cx + hr * 0.98, hy0 + hr * 0.36), (cx, hy0 + hr * 0.29)]
+        d.polygon(kp, fill=fc)
+        for j in range(30):
+            v = (j * 0.37 + 0.1) % 1
+            fx_, fy_ = cx + hr * (0.68 + 0.18 * v) * (2 * ((j * 0.618) % 1) - 1), hy0 + hr * (-0.52 + 0.74 * v)
+            d.arc([fx_ - hr * 0.08, fy_ - hr * 0.06, fx_ + hr * 0.08, fy_ + hr * 0.06], 190 if j % 2 else 20, 380 if j % 2 else 200, fill=shade(fc, 1.6), width=3 * S)
+        d.line(kp + kp[:2], fill=INK, width=ow, joint="curve")
+        d.ellipse([cx - hr * 0.74, hy0 - hr * 0.84, cx + hr * 0.74, hy0 - hr * 0.6], fill=color("#B3262B"), outline=INK, width=ow // 2 + 2)
+        d.line([(cx - hr * 0.6, hy0 - hr * 0.72), (cx + hr * 0.6, hy0 - hr * 0.72)], fill=GOLD, width=4 * S)
+        d.ellipse([cx - hr * 0.2, hy0 - hr * 0.34, cx + hr * 0.2, hy0 + hr * 0.06], fill=GOLD, outline=INK, width=3 * S)
+        d.ellipse([cx - hr * 0.08, hy0 - hr * 0.26, cx + hr * 0.18, hy0 - hr * 0.02], fill=fc)
+    elif hat == "aviator":  # 1919 leather flying helmet with goggles pushed up
+        lc = color(hat_c) if hat_c else color("#7A4B2C")
+        for side in (-1, 1):
+            xo = cx + side * hr * 0.98
+            fl = [(xo + side * hr * 0.04, hy0 + hr * 0.3), (cx + side * hr * 0.74, hy0 + hr * 0.4), (cx + side * hr * 0.8, head_cy + hr * 0.4), (xo + side * hr * 0.02, head_cy + hr * 0.34)]
+            d.polygon(fl, fill=lc)
+            d.line(fl + [fl[0]], fill=INK, width=ow // 2 + 2, joint="curve")
+        d.chord([cx - hr * 1.03, hy0 - hr * 0.2, cx + hr * 1.03, hy0 + hr * 1.06], 180, 360, fill=lc, outline=INK, width=ow)
+        d.line([(cx, hy0 - hr * 0.18), (cx, hy0 + hr * 0.38)], fill=shade(lc, 0.65), width=4 * S)
+        d.line([(cx - hr * 0.98, hy0 + hr * 0.24), (cx + hr * 0.98, hy0 + hr * 0.24)], fill=INK, width=int(hr * 0.14))
+        for side in (-1, 1):
+            gx = cx + side * hr * 0.36
+            d.ellipse([gx - hr * 0.31, hy0 - hr * 0.04, gx + hr * 0.31, hy0 + hr * 0.46], fill=GOLD, outline=INK, width=ow // 2 + 2)
+            d.ellipse([gx - hr * 0.21, hy0 + hr * 0.05, gx + hr * 0.21, hy0 + hr * 0.37], fill=(176, 216, 232, 255), outline=INK, width=3 * S)
+            d.line([(gx - hr * 0.1, hy0 + hr * 0.26), (gx + hr * 0.04, hy0 + hr * 0.11)], fill=WHITE, width=5 * S)
     elif hat == "top_hat":
         d.ellipse([cx - hr * 1.15, hy0 + hr * 0.12, cx + hr * 1.15, hy0 + hr * 0.38], fill=hc, outline=INK, width=ow)
         d.rectangle([cx - hr * 0.62, hy0 - hr * 0.9, cx + hr * 0.62, hy0 + hr * 0.26], fill=hc, outline=INK, width=ow)

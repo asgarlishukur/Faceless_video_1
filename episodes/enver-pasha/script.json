@@ -1,0 +1,357 @@
+{
+ "title": "Mən Ənvər Paşa: papağım, Sarıqamış, Bakı və altı təyyarə",
+ "question": "How did Enver become war minister at 32, why does a hat carry his name, what happened at Sarikamish, and how did he end up dying on a horse in Central Asia?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Ənvər Paşa! Otuz iki yaşımda hərbi nazir oldum! Əsgərin papağı da mənim adımı daşıdı, əlifba da! Bu papağa yaxşı baxın! Adı ənvəriyyədir. Bığıma da baxın, ucları göyə qalxır! Moskvaya getmək üçün altı dəfə təyyarəyə mindim. Birində də ora çatmadım! İki dəfə də həbsxanaya düşdüm! Sarıqamışda isə bir generalın sözünə qulaq asmadım. Əvəzini minlərlə əsgər ödədi. Hamısını danışacam, bunu da gizlətməyəcəm.",
+   "claims": [
+    {
+     "text": "Minister of War from 3 January 1914; headgear called enveriye and a separated-letter script",
+     "sources": [
+      "tdv"
+     ]
+    }
+   ],
+   "visual_idea": "Hat"
+  },
+  {
+   "id": "b02",
+   "purpose": "youth and 1908",
+   "narration": "Min səkkiz yüz səksən birinci ildə İstanbulda doğulmuşam. Üç yaşımda məktəbə getdim! Yaşıdlarım yeriməyi öyrənir, mən yazmağı! Hərb məktəbini doqquzuncu bitirdim. Məni Balkan dağlarına göndərdilər. Quldur dəstələri ilə əlli dörd dəfə vuruşdum! Gizli bir cəmiyyətə on ikinci üzv yazıldım. Sultan Əbdülhəmid konstitusiyanı bağlamışdı, biz isə açmaq istəyirdik! Min doqquz yüz səkkizinci ildə dağa çıxdıq. Yoldaşım Niyazi bəyin dəstəsinə bir maral qoşuldu! Kəsmədilər, bələdçi elədilər! Sultana qırx səkkiz saat vaxt verdik. Həmin ay konstitusiya qayıtdı! Bir də baxdım, şəklim açıqcalarda gəzir! Hürriyyət qəhrəmanı oldum!",
+   "claims": [
+    {
+     "text": "Born 23 November 1881 in Istanbul, primary school at three, graduated ninth, 12th member of the secret society",
+     "sources": [
+      "tdv"
+     ]
+    },
+    {
+     "text": "54 engagements; ultimatum of 48 hours on 11 July 1908; constitution restored 24 July; postcards",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "A deer walked ahead of Niyazi's band and was treated as a guide",
+     "sources": [
+      "deer"
+     ]
+    }
+   ],
+   "visual_idea": "Deer"
+  },
+  {
+   "id": "b03",
+   "purpose": "Berlin and Libya",
+   "narration": "Sonra Berlinə getdim, hərbi attaşe kimi. Almanlardan çox şey götürdüm: nizam-intizam, bir az inad, bir də kayzer bığı! Bu arada İstanbulda nişanım oldu, sultan nəvəsi Naciyə ilə! Hər şey hazır idi, bircə nəfər çatmırdı: mən! Berlində idim! Min doqquz yüz on birdə İtaliya Liviyaya girdi. Durmadım, yola çıxdım! Yüz lirə, yüz patron, bir də tapança! Səhrada başıma iyirmi min nəfər yığıldı! Bir il italyanların qabağını kəsdik. Saqqal da buraxdım, istidə o da bir cəza idi! Qayıdanda geyimimi dəyişib İsgəndəriyyədən gəmiyə mindim. Gəmi də italyan gəmisi! Düşmən məni öz əli ilə Avropaya apardı!",
+   "claims": [
+    {
+     "text": "Engagement held in his absence while he was in Berlin",
+     "sources": [
+      "naciye"
+     ]
+    },
+    {
+     "text": "Went to Libya with 100 liras, 100 cartridges and a pistol",
+     "sources": [
+      "memoir"
+     ]
+    },
+    {
+     "text": "About 20,000 men; returned in disguise via Alexandria and on an Italian ship to Brindisi",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Italian ship"
+  },
+  {
+   "id": "b04",
+   "purpose": "1913",
+   "narration": "Min doqquz yüz on üç. Balkan müharibəsini uduzuruq. Əlli nəfərlə hökumət binasına girdim. Sədrəzəm Kamil Paşa istefa yazdı! Tapança görən adam tez yazır! O gün hərbi nazir Nazım Paşa güllədən öldü. Çevrilişə səs-küylə girirsən, çıxanda səsin batır. Yayda Ədirnəni geri aldıq! Camaat mənə yeni ad verdi: Ədirnə fatehi! Sonra rütbələr yağış kimi yağdı! Dekabrın on beşində polkovnik, yanvarın üçündə general! On doqquz günə! Üstəlik hərbi nazir!",
+   "claims": [
+    {
+     "text": "23 January 1913 raid with about fifty men; Kamil Pasha resigned at gunpoint, Nazim Pasha killed; Edirne retaken in July; colonel 15 December 1913, mirliva 3 January 1914",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "19 days"
+  },
+  {
+   "id": "b05",
+   "purpose": "minister",
+   "narration": "Mən Ənvər Paşa, otuz iki yaşım var, hərbi nazirəm! İlk işim bu oldu: mindən çox qoca zabiti evə göndərdim! Sonra papaqdan yapışdım! Parçanı hündür çərçivəyə doladılar, oldu təzə hərbi papaq! Əsgər də adını qoydu: ənvəriyyə! İngilislər öz kitabçasına yazdı: diqqət, bizim dəbilqəyə oxşayır, səhv salmayın! Düşmən ordusunda da papağım məşhur oldu! Papaqdan sonra əlifbaya keçdim! Ərəb hərfləri bir-birinə yapışır, oxuyanın gözü çıxır. Əmr elədim: hərflər ayrı yazılsın! Qırx beş hərf, hərəsi öz yerində! Orduda məktublar belə yazılmağa başladı. Yazan tər tökür, oxuyan tər tökür! Cəbhədə top atılır, bunlar hərf axtarır! Mustafa Kamal dedi: müharibə vaxtı hərflə oynamaq vaxtıdır?! Düz deyirdi. Əlifbam müharibədən sağ çıxmadı. Papağım çıxdı! O ilin martında Naciyə ilə toyumuz oldu. Bu dəfə özüm də gəldim!",
+   "claims": [
+    {
+     "text": "Retired over a thousand older officers",
+     "sources": [
+      "haberturk"
+     ]
+    },
+    {
+     "text": "British 1916 handbook: easily mistaken for the British khaki helmet; known as Enverie",
+     "sources": [
+      "helmet"
+     ]
+    },
+    {
+     "text": "45 isolated letters; Mustafa Kemal: is wartime a time to deal with letters?",
+     "sources": [
+      "script"
+     ]
+    },
+    {
+     "text": "Wedding 5 March 1914",
+     "sources": [
+      "naciye"
+     ]
+    }
+   ],
+   "visual_idea": "Alphabet"
+  },
+  {
+   "id": "b06",
+   "purpose": "entry into the war",
+   "narration": "Avqustda iki alman gəmisi Boğaza yaxınlaşdı, ingilislər də dallarınca! Hökumətdən soruşmadım. Dedim: buraxın içəri! Birinin adını Yavuz qoyduq, alman matroslarına fəs geyindirdik! Oldu Osmanlı donanması! Oktyabrda Yavuz Rusiya sahillərini topa tutdu. Biz də dünya müharibəsinə girdik. Girmək bir gecə çəkdi, çıxmaq dörd il.",
+   "claims": [
+    {
+     "text": "Admitted Goeben and Breslau without consulting the cabinet",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Goeben renamed Yavuz, German crews in fezzes; Black Sea raid 29 October 1914",
+     "sources": [
+      "goeben"
+     ]
+    }
+   ],
+   "visual_idea": "Germans in fezzes"
+  },
+  {
+   "id": "b07",
+   "purpose": "Sarikamish",
+   "narration": "Dekabrda Qafqaz cəbhəsinə getdim. Planım kağız üstündə gözəl idi: rusları Sarıqamışda mühasirəyə alacam! Komandan Həsən İzzət Paşa dedi: qışda bu dağa çıxmaq olmaz, əsgərin qış geyimi yoxdur. Mən tələsirdim. O istefa verdi, ordunu özüm götürdüm. Dekabrın iyirmi ikisi. Allahuəkbər dağları, çovğun. Aşırımı on dörd saata keçdilər. Çoxları o qarın içində qaldı. Sarıqamışın kənarına çatanda ordu artıq yorğun və donmuşdu. Şəhəri ala bilmədik. Yanvarda mən İstanbula qayıtdım. Onlar qayıtmadı. Ölənlərin sayına kimi iyirmi üç min deyir, kimi doxsan min. Hansı düz olsa da, əmri mən vermişdim.",
+   "claims": [
+    {
+     "text": "Hasan Izzet opposed a winter offensive for lack of winter equipment and resigned; 14-hour climb over Allahuekber; about 23,000 dead by burial records versus the 90,000 figure",
+     "sources": [
+      "sari"
+     ]
+    }
+   ],
+   "visual_idea": "Snow"
+  },
+  {
+   "id": "b08",
+   "purpose": "1915",
+   "narration": "Min doqquz yüz on beşdə hökumətimiz erməni əhalisini sürgün elədi. O qərarın arxasında duranlardan biri də mən idim. Yüz minlərlə insan həlak oldu. Tarixçilərin çoxu buna soyqırım deyir, Türkiyə bu adı qəbul eləmir. Müharibədən sonra İstanbulda məhkəmə mənə qiyabi ölüm hökmü verdi.",
+   "claims": [
+    {
+     "text": "Deportation of the Armenians; a principal perpetrator according to historians; sentenced to death in absentia",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Plain background"
+  },
+  {
+   "id": "b09",
+   "purpose": "Baku 1918",
+   "narration": "Mən Ənvər Paşa! Min doqquz yüz on səkkiz. Qafqazda çar getdi, Azərbaycan kömək istəyir. Kimi göndərim? Öz qardaşımı! Nuru, yığış! Mayın iyirmi beşində Nuru Gəncəyə çatdı. Üç gün sonra Azərbaycan müstəqilliyini elan elədi! Ordu quruldu, adı Qafqaz İslam Ordusu! Osmanlı əsgəri, Azərbaycan könüllüsü, çiyin-çiyinə! Göyçaydan Bakıya qədər döyüşə-döyüşə getdilər! Bakıda neft var, ona görə hamının gözü Bakıdadır! İngilislər də gəlmişdi. Sentyabrın on dördündə gecə gəmiyə minib getdilər! Sentyabrın on beşində Bakı alındı! Azərbaycan hökuməti Gəncədən öz paytaxtına köçdü! O il bu şəhərdə çox qan töküldü. Martda minlərlə müsəlman, sentyabrda minlərlə erməni öldürüldü. Teleqramda bir söz yazılır: alındı. Qalanını şəhər xatırlayır.",
+   "claims": [
+    {
+     "text": "Nuri Pasha, his brother, reached Ganja on 25 May 1918; Baku taken 15 September",
+     "sources": [
+      "nuri"
+     ]
+    },
+    {
+     "text": "British evacuated on the night of 14 September; army of Ottomans and Azerbaijanis",
+     "sources": [
+      "baku"
+     ]
+    },
+    {
+     "text": "Thousands of Muslims killed in the March Days, about 10,000 Armenians or more in September",
+     "sources": [
+      "march"
+     ]
+    }
+   ],
+   "visual_idea": "Brother"
+  },
+  {
+   "id": "b10",
+   "purpose": "flights",
+   "narration": "Dünya müharibəsini isə uduzduq. Noyabrda gecə ilə alman gəmisinə minib İstanbuldan çıxdıq. O şəhəri bir də sağ görmədim. Mən Ənvər Paşa, amma sənədimdə başqa ad yazılıb! Berlindən Moskvaya uçuram, guya həkiməm! Təyyarə Litvada yerə düşdü! İki ay həbsxanada yatdım. Çıxdım, yenə uçdum! Motor xarab oldu. Yenə uçdum! Geri qaytardılar. Yenə uçdum! Təyyarə havada dağılmağa başladı! Altıncı dəfə adımı dəyişdim: cənab Altman! Eynək də taxdım! Yenə tanımadılar, amma yenə tutdular! Dedim, boş oturmayım, rəssamam! Həbsxana rəisi də inandı! Məni evinə apardı, ailəsinin portretini çəkdirdi! Dünənki hərbi nazir bu gün rəssamlıqla çörək qazanır! Axırda təyyarəni atdım, quru yolla getdim. Min doqquz yüz iyirminin avqustunda Moskvaya çatdım! Altı uçuşun edə bilmədiyini yol elədi!",
+   "claims": [
+    {
+     "text": "Fled 1-2 November 1918; crash in Lithuania as a doctor named Mehmed Ali Sami, two months in prison; Altman; Moscow by August 1920",
+     "sources": [
+      "tdv"
+     ]
+    },
+    {
+     "text": "Six attempts by air, painted the prison warden's family, reached Moscow by land",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Six flights"
+  },
+  {
+   "id": "b11",
+   "purpose": "Moscow and Baku 1920",
+   "narration": "Moskvada əlimdən qələm düşmürdü, hər gördüyümün şəklini çəkirdim! Amerikalı jurnalist yazdı ki, onun portreti çox pis alınıb. Mən isə fəxrlə imzaladım! Sentyabrda Bakıya gəldim, Şərq xalqlarının qurultayına! Nümayəndə deyildim, bəyanatımı başqası oxudu. Zal qarışdı, sədr sakitlik istədi! Orada belə yazmışdım: Azərbaycan azərbaycanlılarındır! Paradda da ata mindim ki, camaat görsün. Gəlib dedilər: paşa, zəhmət olmasa, buradan gedin!",
+   "claims": [
+    {
+     "text": "Sketched every guest; signed a very bad portrait of Louise Bryant proudly",
+     "sources": [
+      "bryant"
+     ]
+    },
+    {
+     "text": "Statement read for him, uproar; Azerbaijan belongs to the Azerbaijanis",
+     "sources": [
+      "congress"
+     ]
+    },
+    {
+     "text": "Posed on horseback at the parade and was asked to leave",
+     "sources": [
+      "rosmer"
+     ]
+    }
+   ],
+   "visual_idea": "On horseback"
+  },
+  {
+   "id": "b12",
+   "purpose": "Turkestan",
+   "narration": "Lenin məni Buxaraya göndərdi ki, üsyanı yatırım. Getdim, üsyana özüm qoşuldum! Qızıl möhür də düzəltdirdim: bütün İslam ordularının baş komandanı! Möhür böyük idi, ordu kiçik! Amma fevralda Düşənbəni aldıq! Gecələr Naciyəyə məktub yazırdım. Dörd yüz on yeddi məktub! Cavab gecikəndə bütün səhifəni bir sözlə doldururdum: zalım, zalım, zalım! Birində yazmışdım: ölüm xəbərim gəlsə, inanmış kimi elə! İsveçrəyə, ailəmin yanına getmək istəyirdim. Oğlum Əli doğulmuşdu, üzünü hələ görməmişdim.",
+   "claims": [
+    {
+     "text": "Sent to Bukhara against the Basmachi and joined them; golden seal; Dushanbe taken",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "417 letters, calling her zalim again and again",
+     "sources": [
+      "letters"
+     ]
+    },
+    {
+     "text": "Asked her to pretend to believe a report of his death; planned to move to Switzerland",
+     "sources": [
+      "memoir"
+     ]
+    }
+   ],
+   "visual_idea": "417 letters"
+  },
+  {
+   "id": "b13",
+   "purpose": "death",
+   "narration": "Min doqquz yüz iyirmi iki, dörd avqust, Qurban bayramı. Əsgərləri bayrama buraxmışdım. Yanımda otuz atlı qalmışdı. Birdən qırmızı ordunun atəşi başladı. Qaçmaq da olardı. Atı irəli sürdüm. Qırx yaşım vardı. Naciyə son məktubumu elə həmin gün aldığını yazır. Bu dəfə xəbər doğru çıxdı. Oğlumu isə heç vaxt görmədim.",
+   "claims": [
+    {
+     "text": "4 August 1922, Eid al-Adha, a guard of about thirty horsemen",
+     "sources": [
+      "tdv"
+     ]
+    },
+    {
+     "text": "Naciye writes that his last letter arrived on 4 August 1922",
+     "sources": [
+      "memoir"
+     ]
+    }
+   ],
+   "visual_idea": "Charge"
+  },
+  {
+   "id": "b14",
+   "purpose": "legacy",
+   "narration": "Yetmiş dörd il Tacikistan torpağında yatdım. Min doqquz yüz doxsan altıda məni İstanbula qaytardılar. Yenə dörd avqustda! Kimi mənə qəhrəman deyir, kimi cani. Bu hekayədə Ədirnə də var, Bakı da var, Sarıqamış da, on beşinci il də. Birini götürüb o birini gizlətmək olmaz. Mən Ənvər Paşa. Əlifbam getdi, papağım qaldı! Məsləhətim budur: ağsaqqal desə ki, ora çıxma, soyuqdur, çıxmayın!",
+   "claims": [
+    {
+     "text": "Reburied in Istanbul on 4 August 1996",
+     "sources": [
+      "haberturk"
+     ]
+    }
+   ],
+   "visual_idea": "Hat remains"
+  }
+ ],
+ "cast": [
+  {
+   "id": "enver",
+   "name": "Ənvər Paşa",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "nuri",
+   "name": "Nuru Paşa",
+   "role": "brother",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "naciye",
+   "name": "Naciyə Sultan",
+   "role": "wife",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Sarıqamış",
+   "lon": 42.59,
+   "lat": 40.33,
+   "source": "sari"
+  }
+ ],
+ "thumbnail": {
+  "text": "32 YAŞINDA NAZİR",
+  "numeral": "1914"
+ },
+ "sources": {
+  "wiki": "https://en.wikipedia.org/wiki/Enver_Bey",
+  "tdv": "https://islamansiklopedisi.org.tr/enver-pasa",
+  "sari": "https://islamansiklopedisi.org.tr/sarikamis-harekati",
+  "deer": "https://indigodergisi.com/2018/07/resneli-niyazi-1908-devrimi-rehber-geyik/",
+  "naciye": "https://en.wikipedia.org/wiki/Naciye_Sultan",
+  "memoir": "https://strasam.org/en/history/turkish-history/enver-pasha-in-naciye-sultans-memoirs-3429",
+  "haberturk": "https://www.haberturk.com/enver-pasa-976232",
+  "helmet": "https://militarysunhelmets.com/?p=321",
+  "script": "https://en.wikipedia.org/wiki/Hur%C3%BBf-%C4%B1_munfas%C4%B1la",
+  "goeben": "https://en.wikipedia.org/wiki/SMS_Goeben",
+  "nuri": "https://en.wikipedia.org/wiki/Nuri_Killigil",
+  "baku": "https://en.wikipedia.org/wiki/Battle_of_Baku",
+  "march": "https://en.wikipedia.org/wiki/March_Days",
+  "bryant": "https://www.marxists.org/archive/bryant/works/1923-mom/pasha.htm",
+  "congress": "https://www.marxists.org/history/international/comintern/baku/ch04.htm",
+  "rosmer": "https://www.marxists.org/archive/rosmer/1955/xx/moscow2.html",
+  "letters": "https://www.sabah.com.tr/yazarlar/erhan-afyoncu/2016/04/10/imparatorlugun-cokusunun-ve-buyuk-askin-belgeleri"
+ }
+}

@@ -711,7 +711,7 @@ def ottoman(time="day") -> Image.Image:
     return im
 
 
-def camp(time="day", snow=False, seed=83) -> Image.Image:
+def camp(time="day", snow=False, tents=True, seed=83) -> Image.Image:
     """Medieval field camp: mountains, striped tents with pennants; night = moon and campfires, snow = winter."""
     rng = random.Random(seed)
     night = time == "night"
@@ -735,7 +735,7 @@ def camp(time="day", snow=False, seed=83) -> Image.Image:
     hp = [(0, H)] + [(i * 40, 650 + 18 * math.sin(i * 0.21)) for i in range(W // 40 + 2)] + [(W, H)]
     d.polygon(hp, fill=ground)
     d.line(hp[1:-1], fill=INK, width=5)
-    for i, (x, y, q) in enumerate(((620, 700, 0.62), (960, 690, 0.55), (1290, 700, 0.62), (240, 790, 1.0), (1680, 790, 1.0))):  # tents
+    for i, (x, y, q) in enumerate(((620, 700, 0.62), (960, 690, 0.55), (1290, 700, 0.62), (240, 790, 1.0), (1680, 790, 1.0)) if tents else ()):  # tents
         c = shade(P("red") if i % 2 else P("mustard"), 0.72 if night else 1.0)
         w, wall, roof = 190 * q, 130 * q, 165 * q
         d.rectangle([x - w, y - wall, x + w, y], fill=shade(P("cream"), 0.75 if night else 1.0), outline=INK, width=5)
@@ -751,7 +751,15 @@ def camp(time="day", snow=False, seed=83) -> Image.Image:
         d.polygon([(x + 2, top_ - 62 * q), (x + 62 * q, top_ - 44 * q), (x + 2, top_ - 26 * q)], fill=P("sky"), outline=INK)
         if snow:
             d.polygon([(x - w * 0.5, y - wall - roof * 0.55), (x, top_), (x + w * 0.5, y - wall - roof * 0.55), (x + w * 0.2, y - wall - roof * 0.42), (x - w * 0.15, y - wall - roof * 0.5)], fill=shade(P("white"), 0.8 if night else 1.0))
-    if night:
+    if not tents:  # bare mountain pass: snowy pines instead of the camp
+        for x, y, q in ((130, 800, 1.2), (330, 730, 0.8), (640, 705, 0.6), (1300, 705, 0.6), (1590, 735, 0.85), (1810, 805, 1.25)):
+            d.rectangle([x - 10 * q, y - 30 * q, x + 10 * q, y], fill=shade(P("brown"), k_), outline=INK, width=3)
+            for j in range(3):
+                w, y1 = (105 - 24 * j) * q, y - (25 + 68 * j) * q
+                d.polygon([(x - w, y1), (x, y1 - 115 * q), (x + w, y1)], fill=shade(P("grass_dark"), 0.7 * k_), outline=INK)
+                if snow:
+                    d.polygon([(x - w * 0.5, y1 - 57 * q), (x, y1 - 115 * q), (x + w * 0.5, y1 - 57 * q), (x + w * 0.15, y1 - 45 * q), (x - w * 0.2, y1 - 50 * q)], fill=shade(P("white"), 0.72 if night else 1.0))
+    if night and tents:
         for x in (800, 1130):  # campfires
             d.line([(x - 42, 738), (x + 42, 722)], fill=P("brown"), width=13)
             d.line([(x - 42, 722), (x + 42, 738)], fill=P("brown"), width=13)
@@ -999,6 +1007,146 @@ def gilan(time="day", seed=211) -> Image.Image:
     return im
 
 
+def istanbul(time="day") -> Image.Image:
+    """Istanbul c. 1910: the Bosphorus, hills of houses, domes and slim minarets, a stone quay in front."""
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    hill = shade(P("sky_dark"), 0.95 if ev else 1.15)
+    hp = [(0, 640)] + [(i * 60, 430 + 60 * math.sin(i * 0.31 + 0.8)) for i in range(W // 60 + 2)] + [(W, 640)]
+    d.polygon(hp, fill=hill)
+    rng = random.Random(311)
+    for x in range(0, W, 62):  # houses
+        h = rng.randint(50, 95)
+        c = rng.choice([P("cream"), P("mustard"), P("red"), P("cream_dark"), P("mustard_dark")])
+        d.rectangle([x, 640 - h, x + 58, 640], fill=shade(c, 0.95), outline=INK, width=4)
+        d.polygon([(x - 4, 640 - h), (x + 29, 640 - h - 30), (x + 62, 640 - h)], fill=P("red_dark"), outline=INK)
+        for wx in (12, 34):
+            d.rectangle([x + wx, 640 - h + 14, x + wx + 12, 640 - h + 34], fill=P("mustard") if ev else INK)
+    stone = P("cream_dark")
+    for cx, q in ((520, 0.88), (1420, 1.08)):  # mosques
+        for m in (-250, 250) if q < 1 else (-270, -200, 200, 270):  # minarets
+            x = cx + m * q
+            d.rectangle([x - 12, 560 - 380 * q, x + 12, 600], fill=stone, outline=INK, width=5)
+            d.rectangle([x - 20, 560 - 250 * q, x + 20, 575 - 250 * q], fill=stone, outline=INK, width=4)
+            d.polygon([(x - 15, 560 - 380 * q), (x, 560 - 470 * q), (x + 15, 560 - 380 * q)], fill=P("sky_dark"), outline=INK)
+        d.rectangle([cx - 175 * q, 470, cx + 175 * q, 610], fill=stone, outline=INK, width=6)
+        for sx in (-110, 110):
+            d.pieslice([cx + (sx - 75) * q, 470 - 62 * q, cx + (sx + 75) * q, 470 + 62 * q], 180, 360, fill=shade(P("sky_dark"), 0.95), outline=INK, width=5)
+        d.rectangle([cx - 104 * q, 425, cx + 104 * q, 474], fill=stone, outline=INK, width=5)
+        d.pieslice([cx - 120 * q, 440 - 130 * q, cx + 120 * q, 440 + 110 * q], 180, 360, fill=shade(P("sky_dark"), 0.85), outline=INK, width=6)
+        d.line([(cx, 440 - 130 * q), (cx, 440 - 175 * q)], fill=INK, width=6)
+        d.ellipse([cx - 11, 440 - 192 * q, cx + 11, 440 - 192 * q + 22], fill=P("mustard"), outline=INK, width=3)
+        for wx in range(-2, 3):
+            d.rounded_rectangle([cx + wx * 62 * q - 14, 510, cx + wx * 62 * q + 14, 575], radius=13, fill=INK)
+    d.rectangle([0, 638, W, 850], fill=P("sky_dark"), outline=INK, width=5)
+    for k in range(40):
+        x, y = (k * 173) % W, 655 + (k * 67) % 170
+        d.arc([x, y, x + 74, y + 20], 200, 340, fill=P("white"), width=5)
+    d.rectangle([0, 846, W, H], fill=P("cream_dark"), outline=INK, width=6)  # quay
+    for y in (920, 1000):
+        d.line([(0, y), (W, y)], fill=shade(P("cream_dark"), 0.8), width=4)
+    for k in range(26):
+        y = (850, 922, 1002)[k % 3]
+        d.line([(k * 78 + 20, y), (k * 78 + 20, y + 70)], fill=shade(P("cream_dark"), 0.8), width=4)
+    return im
+
+
+def desert(time="day") -> Image.Image:
+    """North African desert front (Libya 1911): dunes, palms, low Bedouin tents, a blue strip of the Mediterranean."""
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1530, 90, 1690, 250], fill=P("red") if ev else P("mustard"), outline=INK, width=5)
+    d.rectangle([0, 540, W, 640], fill=P("sky_dark"), outline=INK, width=4)
+    sand = P("mustard")
+    for base, amp, q, ph in ((620, 38, 0.86, 0.3), (720, 46, 1.0, 2.1), (840, 26, 1.1, 4.0)):
+        hp = [(0, H)] + [(i * 40, base + amp * math.sin(i * 0.17 + ph)) for i in range(W // 40 + 2)] + [(W, H)]
+        d.polygon(hp, fill=shade(sand, q))
+        d.line(hp[1:-1], fill=INK, width=5)
+        if base == 620:
+            for x, y, s_ in ((180, 720, 0.95), (330, 735, 0.75), (1750, 735, 0.95)):
+                _palm_tree(d, x, y, s_, P("brown"), P("grass_dark"))
+        if base == 720:
+            for x, w in ((640, 190), (1300, 220)):  # black goat-hair tents
+                pts = [(x - w, 800), (x - w * 0.6, 706), (x, 672), (x + w * 0.6, 706), (x + w, 800)]
+                d.polygon(pts, fill=shade(P("brown"), 0.55))
+                d.line(pts + [pts[0]], fill=INK, width=6, joint="curve")
+                d.polygon([(x - 45, 800), (x, 715), (x + 45, 800)], fill=P("mustard_dark"), outline=INK)
+                for u in (-0.6, 0.6):
+                    d.line([(x + w * u, 706), (x + w * u * 0.95, 800)], fill=P("red"), width=9)
+    for k in range(50):
+        x, y = (k * 331) % W, 880 + (k * 97) % 190
+        d.arc([x, y, x + 56, y + 16], 200, 340, fill=shade(sand, 0.8), width=4)
+    return im
+
+
+def moscow(time="day") -> Image.Image:
+    """Moscow embankment 1920: the red Kremlin wall and towers, onion domes, the river."""
+    ev = time == "evening"
+    im = _vgrad(shade(P("sky_dark"), 0.6), shade(P("sky"), 0.85)) if ev else _vgrad(shade(P("sky"), 0.95), P("cream"))
+    d = ImageDraw.Draw(im)
+    wh = P("cream")
+    for cx, w, h, dome in ((780, 90, 250, "mustard"), (960, 120, 300, "mustard"), (1140, 90, 250, "mustard")):  # cathedrals behind the wall
+        d.rectangle([cx - w, 600 - h, cx + w, 640], fill=wh, outline=INK, width=6)
+        for wx in (-0.45, 0.45):
+            d.rounded_rectangle([cx + w * wx - 13, 640 - h, cx + w * wx + 13, 720 - h], radius=12, fill=INK)
+        r = w * 0.62
+        top = 600 - h
+        on = [(cx - r * 0.55, top), (cx - r, top - r * 0.75), (cx - r * 0.7, top - r * 1.35), (cx - r * 0.2, top - r * 1.75), (cx, top - r * 2.2), (cx + r * 0.2, top - r * 1.75), (cx + r * 0.7, top - r * 1.35), (cx + r, top - r * 0.75), (cx + r * 0.55, top)]
+        d.polygon(on, fill=P(dome))
+        d.line(on + [on[0]], fill=INK, width=6, joint="curve")
+    wall = P("red_dark")
+    d.rectangle([0, 560, W, 760], fill=wall, outline=INK, width=6)
+    for x in range(0, W, 56):  # swallow-tail merlons
+        d.polygon([(x + 6, 562), (x + 6, 516), (x + 24, 534), (x + 42, 516), (x + 42, 562)], fill=wall, outline=INK)
+    for k in range(60):
+        x, y = (k * 211) % W, 590 + (k * 53) % 150
+        d.line([(x, y), (x + 34, y)], fill=shade(wall, 0.75), width=4)
+    for cx, q in ((250, 1.05), (1650, 1.05), (560, 0.8), (1360, 0.8)):  # towers with green spires and a star-like finial
+        w = 78 * q
+        d.rectangle([cx - w, 760 - 400 * q, cx + w, 760], fill=shade(wall, 1.12), outline=INK, width=7)
+        d.rectangle([cx - w * 0.7, 760 - 490 * q, cx + w * 0.7, 760 - 400 * q], fill=shade(wall, 1.12), outline=INK, width=6)
+        d.polygon([(cx - w * 0.8, 760 - 490 * q), (cx, 760 - 680 * q), (cx + w * 0.8, 760 - 490 * q)], fill=shade(P("grass_dark"), 0.85), outline=INK)
+        d.ellipse([cx - 11, 760 - 700 * q, cx + 11, 760 - 700 * q + 22], fill=P("mustard"), outline=INK, width=3)
+        d.ellipse([cx - w * 0.45, 760 - 360 * q, cx + w * 0.45, 760 - 360 * q + w * 0.9], fill=wh, outline=INK, width=5)
+    d.rectangle([0, 756, W, 880], fill=P("sky_dark"), outline=INK, width=5)
+    for k in range(26):
+        x, y = (k * 173) % W, 772 + (k * 41) % 90
+        d.arc([x, y, x + 74, y + 18], 200, 340, fill=P("white"), width=5)
+    d.rectangle([0, 876, W, H], fill=P("cream_dark"), outline=INK, width=6)
+    for y in (940, 1010):
+        d.line([(0, y), (W, y)], fill=shade(P("cream_dark"), 0.8), width=4)
+    return im
+
+
+def airfield(time="day") -> Image.Image:
+    """Grass airfield 1919: hangar, windsock, clouds."""
+    ev = time == "evening"
+    im = _vgrad(P("mustard") if ev else P("sky"), P("cream"))
+    d = ImageDraw.Draw(im)
+    for x, y, q in ((330, 190, 1.1), (980, 130, 0.9), (1560, 230, 1.2)):  # clouds (one flat shape with an outline)
+        lobes = [(-110, 0, 62), (-40, -40, 78), (50, -30, 72), (120, 5, 58), (0, 15, 70)]
+        for grow, c in ((6, INK), (0, P("white"))):
+            for dx, dy, r in lobes:
+                d.ellipse([x + (dx - r) * q - grow, y + (dy - r) * q - grow, x + (dx + r) * q + grow, y + (dy + r) * q + grow], fill=c)
+    hp = [(0, H)] + [(i * 40, 640 + 22 * math.sin(i * 0.16 + 1)) for i in range(W // 40 + 2)] + [(W, H)]
+    d.polygon(hp, fill=shade(P("grass_dark"), 1.0))
+    d.line(hp[1:-1], fill=INK, width=5)
+    d.pieslice([90, 420, 650, 1000], 180, 360, fill=P("mustard_dark"), outline=INK, width=8)  # hangar
+    d.pieslice([170, 500, 570, 920], 180, 360, fill=shade(P("brown"), 0.5), outline=INK, width=6)
+    d.line([(1700, 740), (1700, 420)], fill=INK, width=12)
+    for k in range(4):  # windsock
+        x0, x1 = 1700 + k * 42, 1742 + k * 42
+        a, b = 36 - k * 6, 30 - k * 6
+        d.polygon([(x0, 450 - a + k * 5), (x1, 455 - b + k * 5), (x1, 455 + b + k * 5), (x0, 450 + a + k * 5)], fill=P("red") if k % 2 == 0 else P("white"), outline=INK)
+    d.rectangle([0, 716, W, H], fill=shade(P("grass"), 1.05), outline=INK, width=6)
+    d.polygon([(700, 719), (1220, 719), (1700, H), (220, H)], fill=shade(P("mustard_dark"), 1.12))
+    for y, w in ((760, 14), (850, 22), (970, 32)):
+        d.polygon([(960 - w, y), (960 + w, y), (960 + w * 1.3, y + 46), (960 - w * 1.3, y + 46)], fill=P("cream"))
+    return im
+
+
 def baku(time="day") -> Image.Image:
     """Medieval Baku: Caspian Sea, sandstone city walls and the Maiden Tower."""
     ev = time == "evening"
@@ -1093,7 +1241,7 @@ def _bg(kind: str, key: tuple) -> Image.Image:
     elif kind == "ottoman":
         im = ottoman(p.get("time", "day"))
     elif kind == "camp":
-        im = camp(p.get("time", "day"), p.get("snow", False))
+        im = camp(p.get("time", "day"), p.get("snow", False), p.get("tents", True))
     elif kind == "fortress":
         im = fortress(p.get("time", "day"), p.get("stone", "black"), p.get("gate", "open"))
     elif kind == "jerusalem":
@@ -1104,6 +1252,14 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = holyland(p.get("time", "day"))
     elif kind == "gilan":
         im = gilan(p.get("time", "day"))
+    elif kind == "istanbul":
+        im = istanbul(p.get("time", "day"))
+    elif kind == "desert":
+        im = desert(p.get("time", "day"))
+    elif kind == "moscow":
+        im = moscow(p.get("time", "day"))
+    elif kind == "airfield":
+        im = airfield(p.get("time", "day"))
     elif kind == "baku":
         im = baku(p.get("time", "day"))
     elif kind == "ship_cabin":
