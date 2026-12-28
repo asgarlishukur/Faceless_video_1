@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 
 from . import tesla
 from .draw import INK, SS, color, downsample, font, new_layer, shade
+from .plevna import PLEVNA, plevna_prop
 
 
 def _rot(pts, cx, cy, ang):
@@ -133,6 +134,8 @@ def _static(ref: str) -> Image.Image:
         return _crusade(ref)
     elif ref in tesla.PROPS:
         return tesla.prop(ref)
+    elif ref in PLEVNA:
+        return plevna_prop(ref)
     elif ref in ENVER:
         return _enver(ref)
     elif ref in SAFAVID:

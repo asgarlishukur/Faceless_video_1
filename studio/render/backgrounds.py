@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 from . import tesla
 from .draw import H, INK, W, color, font, paper_texture, shade
+from .plevna import plevna
 from .style import P, style
 
 
@@ -1259,6 +1260,8 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = desert(p.get("time", "day"))
     elif kind == "moscow":
         im = moscow(p.get("time", "day"))
+    elif kind == "plevna":
+        im = plevna(p.get("time", "day"), p.get("snow", False), p.get("river", False), p.get("flags", True))
     elif kind == "airfield":
         im = airfield(p.get("time", "day"))
     elif kind == "baku":

@@ -1,0 +1,355 @@
+{
+ "title": "Mən Qazi Osman Paşa: Plevnada 143 gün və çarın qaytardığı qılınc",
+ "question": "How did Osman Pasha hold the small town of Plevna for 143 days, why did newspapers think he was an American, and why did the Tsar give him back his sword?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Qazi Osman Paşa! Kiçik Plevna şəhərini yüz qırx üç gün saxladım! Qarşımda isə bütöv bir imperiya dayanmışdı! Qırmızı fəsimə, qara saqqalıma yaxşı baxın! Nyu-York qəzeti yazmışdı: kimdir bu Osman Paşa? Bəlkə amerikalıdır?! Axırda əsir düşdüm. Amma rus çarı məni nahara çağırdı, qılıncımı da özümə qaytardı! Haqqımda marş da yazdılar: Osman Paşa Plevnadan çıxmam deyir! Düzünü deyim, bir dəfə çıxmağa çalışdım. Onu da danışacam!",
+   "claims": [
+    {
+     "text": "Defence of Plevna lasted 143 days",
+     "sources": [
+      "wfn"
+     ]
+    },
+    {
+     "text": "Tsar Alexander II returned his sword",
+     "sources": [
+      "wfn"
+     ]
+    }
+   ],
+   "visual_idea": "143 days"
+  },
+  {
+   "id": "b02",
+   "purpose": "youth",
+   "narration": "Min səkkiz yüz otuz ikidə Tokatda doğulmuşam. Evin tək oğlu idim. Atam isə İstanbulda, taxta gömrüyündə katib işləyirdi. Yeddi yaşımda atamın yanına köçdük. Məni hərbi məktəbə yazdılar, doğma qohumum da orada dərslərə baxırdı! Dərsdən qaçmağa yer yox idi! Min səkkiz yüz əlli üçdə zabit oldum. Elə həmin il Krım müharibəsi başladı! Buraxılış hədiyyəm səngər oldu! Sonra mənə qəribə iş verdilər: ölkənin əhalisini say, xəritəsini çək! Bursadan başladıq, iki il insan saydım. Sayanda heç kim yerində durmurdu! Livan, Krit, Yəmən! Harada üsyan varsa, məni ora göndərirdilər. Yəməndə paşa oldum, üstəlik xəstələndim! Min səkkiz yüz yetmiş altıda Serbiya bizə müharibə elan elədi. Onları Vidin tərəfdə məğlub elədim. Marşal rütbəsini belə aldım!",
+   "claims": [
+    {
+     "text": "Born in Tokat (1832 or 1833), only son of a clerk at the Istanbul timber customs; moved at seven or eight; a relative directed studies at the military idadi; graduated 1853",
+     "sources": [
+      "tdv"
+     ]
+    },
+    {
+     "text": "Census and cadastral mapping 1859-1861 starting in Bursa; Lebanon, Crete, Yemen; marshal after the Serbian war of 1876",
+     "sources": [
+      "tdv"
+     ]
+    }
+   ],
+   "visual_idea": "Census"
+  },
+  {
+   "id": "b03",
+   "purpose": "march and first battle",
+   "narration": "Bir il sonra, min səkkiz yüz yetmiş yeddi. Rusiya müharibə elan elədi! Yayda ordusu Dunay çayını keçdi, hədəf İstanbul! Mən Vidində idim. Əmr gəldi: Nikopolu xilas elə! Amma şəhər artıq düşmüşdü. Onda istiqamət Plevna! Yeddi gün, yüz səksən kilometr, iyulun istisi! Əsgər yeriyə-yeriyə yatırdı! İyulun on doqquzunda şəhərə girdik. Ertəsi gün ruslar hücuma keçdi. Elə bildilər, asan olacaq! İyirmi dəqiqədə iki min səkkiz yüz itki verib geri çəkildilər.",
+   "claims": [
+    {
+     "text": "Forced march of about 115 miles in seven days",
+     "sources": [
+      "wfn"
+     ]
+    },
+    {
+     "text": "Arrived 19 July; first assault 20 July; 74 officers and 2,771 men lost in 15-20 minutes",
+     "sources": [
+      "rifles"
+     ]
+    }
+   ],
+   "visual_idea": "March"
+  },
+  {
+   "id": "b04",
+   "purpose": "trenches and rifles",
+   "narration": "Mən Osman Paşa! Plevnada qala divarı yox idi. Dedim: onda torpaqdan düzəldərik! Hamıya bir bel! Gündüz vuruşduq, gecə qazdıq. Təpələrdə torpaq istehkamlar qalxdı, divarının qalınlığı altı metr! Hər istehkamdan qərargahıma teleqraf çəkdirdim! Kim darda qalsa, dərhal xəbər verirdi. İndi əsas fənd! Əsgərin yanına iki tüfəng qoydum. Biri Martini, uzağa atır. O biri Vinçester, amerikan malı, dalbadal atır! Rus uzaqdadırsa, Martini danışır! Yaxına gəldisə, Vinçester işə düşür, on dörd güllə, doldurmadan! İyulun otuzunda ikinci hücum gəldi. Ruslar yeddi mindən çox adam itirdi! Sonra Avropa orduları da belə tüfəng axtarmağa başladı. Mənim ən yaxşı silahım isə bel idi!",
+   "claims": [
+    {
+     "text": "Redoubt walls 20 feet thick, telegraph from each redoubt to headquarters",
+     "sources": [
+      "wfn"
+     ]
+    },
+    {
+     "text": "Peabody-Martini at long range, Winchesters with 14 rounds at close range; second battle Russian losses 169 officers and 7,136 men",
+     "sources": [
+      "rifles"
+     ]
+    },
+    {
+     "text": "European militaries began re-arming with repeating rifles",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Two rifles"
+  },
+  {
+   "id": "b05",
+   "purpose": "third battle",
+   "narration": "Sultan Əbdülhəmid hədiyyə göndərdi: qızıl dəstəli qılınc, durbin, bir də tapançalar! Durbinlə baxdım, ruslar daha çox gəlir! Sentyabrın on biri, üçüncü hücum! Yüz mindən çox əsgər, dörd yüz otuz iki top! Rumınlar da onlara qoşulmuşdu. Çar özü də cəbhədə idi! General Skobelev ağ paltarda hücuma keçdi, bizim istehkamları aldı! Ertəsi gün vuruşa-vuruşa geri qaytardıq. Bir neçə gündə on beş mindən çox adam itirdilər, biz də minlərlə. O təpələrdən heç kim sevinclə düşmədi. Sultan mənə qazi adı verdi. Səngərə girəndə əsgərlər qışqırırdı: qazi babamız gəlir! Qırx beş yaşım vardı, nə baba?! Şəhərdə içkini də qadağan elədim. Nə vardısa, hamısını yerə tökdürdüm. O gün Plevnada tək keflənən torpaq oldu!",
+   "claims": [
+    {
+     "text": "Gold-hilted sword, binoculars and revolvers from the Sultan; over 100,000 troops and 432 guns; Russian losses 15,550, Ottoman 3,000-4,000; title Gazi",
+     "sources": [
+      "tdvp"
+     ]
+    },
+    {
+     "text": "Soldiers shouted that their Gazi father was coming; alcohol banned and poured out",
+     "sources": [
+      "hikmet"
+     ]
+    }
+   ],
+   "visual_idea": "Third battle"
+  },
+  {
+   "id": "b06",
+   "purpose": "press legend",
+   "narration": "Mən Osman Paşa! Dünya qəzetləri adımı yazır, amma kim olduğumu heç kim bilmir! Nyu-Yorkda başlıq atdılar: kimdir bu Osman Paşa?! Birinci versiya: guya mən fransız marşalı Bazenəm! O, həbsdən qaçmışdı, deməli, gəlib Plevnada gizlənib! İkinci versiya daha maraqlıdır! Bir amerikalı qəzetə yazdı: Osman Paşa bizim Tennessidəndir, əsl adı da Krouforddur! Guya Amerikada topçu olmuşam, Meksikada general, orada prezidentlə də dalaşmışam! Sonra Misir, oradan da birbaşa sultanın yanına! Mən isə Tokatdanam! Tennessini heç xəritədə də axtarmamışam! Başımdakı kovboy papağı deyil, fəsdir! Bir adama bu qədər tərcümeyi-hal çoxdur! Mənə biri bəsdir: Tokatlı Osman, gömrük katibi Mehmed əfəndinin oğlu! Qəzetçilər yazsın, mən işimə baxım, ruslar gəlir!",
+   "claims": [
+    {
+     "text": "New York newspaper headline of 4 October 1877: Who is Osman Pasha?; Bazaine rumour",
+     "sources": [
+      "siege"
+     ]
+    },
+    {
+     "text": "Letter claiming he was Crawford of Hawkins County, Tennessee: artillery, Mexico, quarrel with Juarez, Egypt",
+     "sources": [
+      "crawford"
+     ]
+    }
+   ],
+   "visual_idea": "Newspaper"
+  },
+  {
+   "id": "b07",
+   "purpose": "siege",
+   "narration": "Üç hücum alınmadı, ruslar üsulu dəyişdi. General Totleben gəldi, şəhəri mühasirəyə aldı. Plan sadə idi: acından çıxacaqlar! Mən bunu əvvəlcədən gördüm. İstanbula yazdım: icazə verin, yol bağlanmamış çıxaq! Cavab gəldi: qalın! İcazə veriləndə artıq gec idi. Oktyabrın iyirmi dördündə çəmbər bağlandı. Noyabrda ətrafımızda yüz iyirmi min əsgər, beş yüz iyirmi iki top vardı. Böyük knyaz Nikolay mənə məktub göndərdi: təslim olun, paşa! Nəzakətli təklif idi. Mən də nəzakətlə rədd elədim! On gün sonra un qurtardı. Bir əsgərin günlük payı: üç yüz qram qarğıdalı unu, bir dənə də qarğıdalı! Onu da üyütməyə dəyirman yox idi. Mən də onların yediyini yeyirdim: un şorbası, quru çörək. Marşal rütbəsi qarın doyurmur! Sonra qar düşdü. Odun yox, sarğı yox. On minə yaxın xəstə və yaralımız vardı. Son altı həftədə təxminən dörd min əsgər itirdik.",
+   "claims": [
+    {
+     "text": "Asked to withdraw in October and was refused; Grand Duke's letter of 12 November rejected; wheat flour ran out 22 November, 300 g corn flour and one cob; 10,000 sick and wounded, nearly 4,000 deaths in six weeks",
+     "sources": [
+      "siege"
+     ]
+    },
+    {
+     "text": "Encirclement complete 24 October; about 120,000 men and 522 guns",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Ate the same flour soup and hardtack",
+     "sources": [
+      "hikmet"
+     ]
+    }
+   ],
+   "visual_idea": "Corn cob"
+  },
+  {
+   "id": "b08",
+   "purpose": "breakout",
+   "narration": "Dekabrın əvvəlində komandirləri yığdım. Ya burada acından ölürük, ya da yarıb çıxırıq! Qərar bir oldu: çıxırıq! İki yüzə yaxın müsəlman ailəsi yalvardı: bizi də aparın! Bilirdim, arabalar yolu tutacaq. Amma yox deyə bilmədim. Dekabrın onu, səhər. Vid çayını keçdik, rusların birinci səngər xəttini yardıq! Azca qalmışdı, azca! Birdən atım güllə ilə yıxıldı, mən də sol ayağımdan yaralandım. Əsgərlər arasında söz yayıldı: paşa öldü! Mən sağ idim, amma şayiə məndən bərk qaçırdı! Sıralar dağıldı. Kömək də vaxtında çatmadı. Məni çay kənarında balaca bir evə apardılar. Qırx mindən çox insan bir əmrimə baxırdı. Ağ bayraq qaldırıldı. Yüz qırx üçüncü gün idi.",
+   "claims": [
+    {
+     "text": "Council 1 December; about 200 Muslim families joined",
+     "sources": [
+      "siege"
+     ]
+    },
+    {
+     "text": "Crossed the Vid, took the first line, horse killed, leg wound, rumour of death, panic; 43,340 surrendered",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Bridge"
+  },
+  {
+   "id": "b09",
+   "purpose": "surrender and Tsar",
+   "narration": "Mən Qazi Osman Paşa, yaralı əsirəm! Əynimdə rütbəsiz göy plaş, başımda qırmızı fəs. Faytonda oturmuşam. Böyük knyaz Nikolay yaxınlaşdı. Baxışdıq, danışmadıq. Sonra əlimi sıxdı: Plevna müdafiəsi tarixin ən parlaq döyüşlərindəndir! Rus zabitləri qışqırdı: bravo! Skobelev dedi: təslim olsa da, qalib Osman kimi qalacaq! Bunu düşmən generalı deyir ha! Ertəsi gün çar İkinci Aleksandr məni nahara çağırdı. Həftələrlə qarğıdalı yemişəm, qabağımda çar süfrəsi! Çar soruşdu: niyə əvvəl təslim olmadın? Dedim: dövlətim mənə demədi ki, düşmən çox olsa, silahı yerə qoy! Onda çar qılıncımı özümə qaytardı! Döyüşü uduzmuşdum, amma qılıncım yenə yanımda idi. Əsir çox gördüm, belə əsirlik görmədim!",
+   "claims": [
+    {
+     "text": "Blue cloak without rank, red fez, carriage; Grand Duke: one of the most splendid military feats in history; Skobeleff: Osman the Victorious he will remain",
+     "sources": [
+      "press1878"
+     ]
+    },
+    {
+     "text": "Lunch with the Tsar and the sword returned",
+     "sources": [
+      "wfn"
+     ]
+    },
+    {
+     "text": "Answer to the Tsar: my state did not tell me to surrender the weapon because the enemy was many",
+     "sources": [
+      "british"
+     ]
+    }
+   ],
+   "visual_idea": "Sword"
+  },
+  {
+   "id": "b10",
+   "purpose": "cost",
+   "narration": "Amma əsgərlərimə çar süfrəsi açılmadı. Qarın içində, ac və yalın qaldılar. Əsir yolunda minlərlə adam öldü. Qəzetlər bizi də günahlandırdı: Plevnada yaralı rusları öldürüblər. Müharibənin marşı gözəl olur, özü yox.",
+   "claims": [
+    {
+     "text": "Prisoners left in the snow, thousands died on the march",
+     "sources": [
+      "barber"
+     ]
+    },
+    {
+     "text": "Press accusations of killing wounded Russians",
+     "sources": [
+      "globe"
+     ]
+    }
+   ],
+   "visual_idea": "Sober"
+  },
+  {
+   "id": "b11",
+   "purpose": "captivity and return",
+   "narration": "Məni Xarkova göndərdilər. Əsir idim, amma teatra gedirdim, bala dəvət alırdım! Şəklimi çəkdilər, Tevfik Paşa isə şəkildən qaçdı! Çar mənə ikibaşlı qartal ordeni də verdi! Beş ay mənə top atan dövlət indi döşümə orden taxır! Min səkkiz yüz yetmiş səkkizin martında gəmi ilə İstanbula qayıtdım. On minlərlə adam küçədə idi! Elə bil müharibəni udmuşduq! Sarayda sultan məni pilləkənin başında qarşıladı, gözlərimdən öpdü! Mən də ağladım. Dörd yüz topa dözmüşdüm, buna dözmədim!",
+   "claims": [
+    {
+     "text": "Kharkov: ball, theatre, photograph refused by Tevfik; Sultan met him at the top of the stairs and kissed his eyes; crowds of 40,000-50,000",
+     "sources": [
+      "welcome"
+     ]
+    },
+    {
+     "text": "Order of the double eagle from the Tsar",
+     "sources": [
+      "tdv"
+     ]
+    }
+   ],
+   "visual_idea": "Return"
+  },
+  {
+   "id": "b12",
+   "purpose": "palace",
+   "narration": "Saray marşalı oldum, neçə dəfə də hərbi nazir. Mərasimə sultanla bir faytonda gedirdim! Sonra qohum da olduq! İki oğlum sultanın iki qızı ilə evləndi! Zəkiyə Sultan və Naimə Sultan! Naiməyə brilyant tac göndərdim. Toyda gəlin ayağa qalxmadı, oğlum yarım saat gözlədi! Mühasirəyə dözmək bizdə irsidir!",
+   "claims": [
+    {
+     "text": "Marshal of the Palace, several times war minister; two sons married two daughters of Abdulhamid II",
+     "sources": [
+      "en"
+     ]
+    },
+    {
+     "text": "Rode in the imperial carriage with the Sultan",
+     "sources": [
+      "trt"
+     ]
+    },
+    {
+     "text": "Tiara for Naime; she did not rise for the groom for about half an hour",
+     "sources": [
+      "naime"
+     ]
+    }
+   ],
+   "visual_idea": "Wedding"
+  },
+  {
+   "id": "b13",
+   "purpose": "legacy",
+   "narration": "Min doqquz yüzüncü ilin aprelində dünyadan köçdüm. Vəsiyyətim bir idi: məni Fatehin yanında basdırın! Basdırdılar. Adıma marş oxudular: Tuna nehri akmam diyor! Osman Paşa Plevnadan çıxmam deyir! Çay axırdı, mən də çıxmağa çalışmışdım. Mahnı bizdən inadkar çıxdı! İstanbulda rayon, Tokatda universitet mənim adımı daşıyır. Amerikada, Montanada isə Plevna adlı şəhərcik var! Görürsünüz? Axır ki, Amerikaya da çatdım! Mən Qazi Osman Paşa. Plevnanı itirdim, adımı yox! Məsləhətim budur: divarın yoxdursa, ağlama, beli götür, qazmağa başla!",
+   "claims": [
+    {
+     "text": "Died 4-5 April 1900, buried by the Fatih Mosque as he wished",
+     "sources": [
+      "en"
+     ]
+    },
+    {
+     "text": "Plevna March",
+     "sources": [
+      "march"
+     ]
+    },
+    {
+     "text": "Towns named Plevna, including Montana",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "March"
+  }
+ ],
+ "cast": [
+  {
+   "id": "osman",
+   "name": "Qazi Osman Paşa",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "tsar",
+   "name": "Çar İkinci Aleksandr",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "abdulhamid",
+   "name": "Sultan Əbdülhəmid",
+   "role": "sultan",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Plevna",
+   "lon": 24.62,
+   "lat": 43.42,
+   "source": "wiki"
+  }
+ ],
+ "thumbnail": {
+  "text": "143 GÜN MÜHASİRƏ",
+  "numeral": "1877"
+ },
+ "sources": {
+  "tdv": "https://islamansiklopedisi.org.tr/gazi-osman-pasa",
+  "tdvp": "https://islamansiklopedisi.org.tr/plevne-muharebeleri",
+  "en": "https://en.wikipedia.org/wiki/Osman_Nuri_Pasha",
+  "wiki": "https://en.wikipedia.org/wiki/Siege_of_Plevna",
+  "wfn": "https://warfarehistorynetwork.com/article/plevna-under-seige/",
+  "rifles": "https://www.militaryrifles.com/theplevnadelay",
+  "siege": "https://dergipark.org.tr/en/download/article-file/3412757",
+  "british": "https://dergipark.org.tr/en/download/article-file/202957",
+  "hikmet": "https://dergipark.org.tr/tr/download/article-file/5414940",
+  "welcome": "https://dergipark.org.tr/en/download/article-file/392189",
+  "crawford": "https://dynamic-rsnz.natlib.govt.nz/newspapers/MIC18771020.2.19.1",
+  "press1878": "https://paperspast.natlib.govt.nz/newspapers/OW18900501.2.91.9",
+  "globe": "https://slbrartest.natlib.govt.nz/newspapers/GLOBE18780201.2.22",
+  "barber": "https://faroutliers.com/2013/08/28/the-turkish-defeat-at-plevna-1877",
+  "trt": "https://www.trtworld.com/article/12790447",
+  "naime": "https://en.wikipedia.org/wiki/Naime_Sultan",
+  "march": "https://en.wikipedia.org/wiki/Plevna_March"
+ }
+}

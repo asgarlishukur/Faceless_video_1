@@ -1094,6 +1094,11 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.polygon(outer + inner, fill=hair)
             d.line(outer, fill=INK, width=ow // 2 + 1, joint="curve")
             d.polygon([(mx - hr * 0.2, my + hr * 0.24), (mx - hr * 0.05, my + hr * 0.16), (mx + hr * 0.05, my + hr * 0.16), (mx + hr * 0.2, my + hr * 0.24), (mx + hr * 0.26, hy1 + hr * 0.02), (mx - hr * 0.3, hy1 + hr * 0.02)], fill=hair)
+        elif bstyle == "whiskers":  # 19th-century side whiskers with a clean chin (Alexander II)
+            for s_ in (-1, 1):
+                q = [(cx + s_ * hr * 0.98, head_cy - hr * 0.2), (cx + s_ * hr * 1.06, head_cy + hr * 0.45), (cx + s_ * hr * 0.82, head_cy + hr * 0.95), (cx + s_ * hr * 0.42, head_cy + hr * 1.0), (cx + s_ * hr * 0.6, my), (cx + s_ * hr * 0.76, head_cy + hr * 0.15)]
+                d.polygon(q, fill=hair)
+                d.line(q + q[:2], fill=INK, width=ow // 2, joint="curve")
         elif bstyle == "goatee":
             d.ellipse([mx - hr * 0.2, my + hr * 0.08, mx + hr * 0.2, hy1 + hr * 0.12], fill=hair)
         elif bstyle == "stubble":
