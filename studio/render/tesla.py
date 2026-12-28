@@ -312,7 +312,7 @@ def background(kind: str, p: dict) -> Image.Image:
 
 
 PROPS = ("sparky_cat", "may_motor", "ac_motor", "copper_egg", "rc_boat", "death_box", "resistance_box", "white_dove", "napkins", "four_cents",
-         "contract", "glow_lamp", "water_wheel", "blue_butterfly", "shaker", "socket_phone", "gold_urn", "sand_drawing", "shovel", "umbrella_old", "taxi_1937")
+         "contract", "glow_lamp", "water_wheel", "blue_butterfly", "shaker", "socket_phone", "gold_urn", "sand_drawing", "ditch_shovel", "umbrella_old", "taxi_1937")
 
 
 def prop(ref: str) -> Image.Image:
@@ -564,7 +564,7 @@ def prop(ref: str) -> Image.Image:
         d.arc([330 * S, 425 * S, 570 * S, 545 * S], 200, 340, fill=red, width=11 * S)
         ln([(610, 420), (820, 60)], INK, 24)
         ln([(610, 420), (820, 60)], wood, 13)
-    elif ref == "shovel":
+    elif ref == "ditch_shovel":
         ln([(300, 80), (520, 430)], INK, 38)
         ln([(300, 80), (520, 430)], wood, 25)
         rr(230, 40, 370, 90, wood, 20)

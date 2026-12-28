@@ -199,7 +199,7 @@ PROPS = {
     "socket_phone": {"states": [], "desc": "Wall socket charging a phone."},
     "gold_urn": {"states": [], "desc": "Golden sphere urn on a stand."},
     "sand_drawing": {"states": [], "desc": "Motor drawn in the sand with a stick."},
-    "shovel": {"states": [], "desc": "Shovel and a heap of earth."},
+    "ditch_shovel": {"states": [], "desc": "Shovel and a heap of earth."},
     "umbrella_old": {"states": [], "desc": "Big open dark-blue umbrella."},
     "taxi_1937": {"states": [], "desc": "Yellow 1930s taxi."},
     "newspaper": {"states": [], "desc": "Folded newspaper."},

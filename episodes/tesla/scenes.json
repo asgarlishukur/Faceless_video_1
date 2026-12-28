@@ -3825,7 +3825,7 @@
     {
      "id": "k",
      "kind": "prop",
-     "ref": "shovel",
+     "ref": "ditch_shovel",
      "x": 1430,
      "y": 1005,
      "visible": false,
