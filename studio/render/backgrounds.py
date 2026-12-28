@@ -7,6 +7,7 @@ from functools import lru_cache
 
 from PIL import Image, ImageDraw
 
+from . import tesla
 from .draw import H, INK, W, color, font, paper_texture, shade
 from .style import P, style
 
@@ -1262,6 +1263,8 @@ def _bg(kind: str, key: tuple) -> Image.Image:
         im = airfield(p.get("time", "day"))
     elif kind == "baku":
         im = baku(p.get("time", "day"))
+    elif kind in tesla.BACKGROUNDS:
+        im = tesla.background(kind, p)
     elif kind == "ship_cabin":
         im = ship_cabin()
     elif kind == "pitch_topdown":

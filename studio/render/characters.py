@@ -70,7 +70,7 @@ FLARE = {"gown": 1.0, "robe": 1.0, "halter_dress": 0.8, "dress": 0.66, "coat_dre
 LENGTH = {"gown": "floor", "robe": "floor", "halter_dress": "midi", "dress": "knee", "coat_dress": "knee", "long_coat": "knee", "chokha": "knee", "deel": "midi", "armor": "knee", "surcoat": "knee", "toga": "floor", "tunic": "knee", "roman_armor": "knee", "uniform": "knee", "skirt_suit": "knee"}
 GOLD, GOLD_D = (240, 190, 60, 255), (190, 135, 30, 255)
 WHITE = (255, 255, 255, 255)
-FRAMING = ("shaggy", "wild", "cleo_bob", "big_curls", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
+FRAMING = ("center_part", "shaggy", "wild", "cleo_bob", "big_curls", "set_curls", "curly_bob", "waved_bob", "long_wavy", "pompadour", "updo", "slick_back")
 TALL_TOP = 0.55  # head diameters of headroom above the head for crowns / tall hats / buns (cropped away when unused)
 
 
@@ -969,6 +969,15 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
         for a0_ in (205, 235, 265, 300, 328):  # loose strand lines
             a = math.radians(a0_)
             d.line([(cx + hr * 0.62 * math.cos(a), head_cy + hr * 0.72 * math.sin(a)), (cx + hr * 0.98 * math.cos(a), head_cy + hr * 1.0 * math.sin(a))], fill=shade(hair, 1.9), width=3 * S)
+    elif style == "center_part":  # Tesla: dark glossy hair parted in the middle, two smooth wings swept to the temples, high forehead
+        for side in (-1, 1):
+            xo = cx + side * hr * 1.03
+            crown_ = [(cx + side * hr * 1.03 * math.sin(math.radians(a_)), head_cy - hr * 1.09 * math.cos(math.radians(a_))) for a_ in range(0, 73, 8)]
+            d.polygon(crown_ + [(xo, head_cy - hr * 0.02),
+                       (cx + side * hr * 0.9, head_cy + hr * 0.06), (cx + side * hr * 0.84, head_cy - hr * 0.3), (cx + side * hr * 0.6, head_cy - hr * 0.5), (cx + side * hr * 0.28, head_cy - hr * 0.62), (cx, hy0 + hr * 0.3)], fill=hair)
+            for k in range(3):  # combed strands
+                d.line([(cx + side * hr * (0.08 + 0.05 * k), hy0 + hr * (0.0 + 0.09 * k)), (cx + side * hr * (0.5 + 0.02 * k), hy0 + hr * (0.13 + 0.09 * k)), (cx + side * hr * (0.88 - 0.02 * k), head_cy - hr * (0.44 - 0.1 * k))], fill=shade(hair, 1.9), width=2 * S, joint="curve")
+        d.line([(cx, hy0 - hr * 0.02), (cx, hy0 + hr * 0.3)], fill=shade(skin, 0.86), width=5 * S)
     elif style == "side_part":
         d.chord([hx0 - 4, hy0 - hr * 0.1, hx1 + 4, head_cy + hr * 0.5], 180, 360, fill=hair)
         d.polygon([(cx - hr * 0.2, hy0 + hr * 0.05), (hx1, hy0 + hr * 0.3), (hx1, head_cy - hr * 0.05)], fill=hair)
@@ -1192,6 +1201,11 @@ def _draw_person(lk: dict, pose: str, expression: str, mouth: int, blink: bool, 
             d.line(pts_ + [pts_[0]], fill=INK, width=int(ow * 0.6), joint="curve")
             for k_ in (-0.24, -0.12, 0.0, 0.12, 0.24):
                 d.line([(mx + hr * k_ * 0.8, ny + hr * 0.15), (mx + hr * k_, ny + hr * 0.28)], fill=shade(hair, 0.75) if sum(hair[:3]) > 380 else shade(hair, 1.7), width=2 * S)
+        elif ms == "neat":  # full but trimmed moustache, parted in the middle, tapering to level tips (Tesla, 1890s)
+            for side in (-1, 1):
+                pts_ = [(mx, ny + hr * 0.13), (mx + side * hr * 0.12, ny + hr * 0.07), (mx + side * hr * 0.27, ny + hr * 0.12), (mx + side * hr * 0.42, ny + hr * 0.25), (mx + side * hr * 0.25, ny + hr * 0.28), (mx + side * hr * 0.1, ny + hr * 0.26), (mx, ny + hr * 0.21)]
+                d.polygon(pts_, fill=hair)
+                d.line([(mx + side * hr * 0.08, ny + hr * 0.14), (mx + side * hr * 0.3, ny + hr * 0.22)], fill=shade(hair, 1.9), width=2 * S)
         elif ms == "toothbrush":
             d.rectangle([mx - hr * 0.09, ny + hr * 0.08, mx + hr * 0.09, ny + hr * 0.22], fill=hair)
         else:

@@ -9,6 +9,8 @@ on:
       clear_ai_flag: {description: "comma-separated video ids: turn OFF the AI/synthetic label (empty = skip)", default: ""}
       retitle: {description: "ID=New title;;ID2=Title (empty = skip)", default: ""}
       refresh_metadata: {description: "episode id: rewrite its YouTube title/description/hashtags with the current template (empty = skip)", default: ""}
+      schedule_ids: {description: "comma-separated video ids to schedule (empty = skip)", default: ""}
+      schedule_at: {description: "UTC publish time for schedule_ids, e.g. 2026-12-29T08:00:00Z", default: ""}
 jobs:
   set:
     runs-on: ubuntu-latest
@@ -38,3 +40,6 @@ jobs:
       - if: inputs.retitle != ''
         run: python -u tools/retitle.py "$RETITLE"
         env: {RETITLE: "${{ inputs.retitle }}"}
+      - if: inputs.schedule_ids != ''
+        run: python -u tools/schedule_publish.py "$IDS" "$AT"
+        env: {IDS: "${{ inputs.schedule_ids }}", AT: "${{ inputs.schedule_at }}"}
