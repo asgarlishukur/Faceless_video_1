@@ -1,0 +1,5 @@
+export const TESLA = { skin: '#F6C49C', hair: 'center_part', hairColor: '#1C1719', gloss: .38, eye: '#4F7FA8', nose: 'long', mustache: 'neat', color: '#2F3450', pants: '#262A40', lapel: '#232741', vest: '#6A5A86', tie: '#C8322E', hanky: true, brow: '#1C1719' };
+export const TESLA_COAT = { ...TESLA, coat: true, color: '#7A5638', lapel: '#5E4029', vest: '#4A4A5E', pants: '#2B2B33' };
+export const TESLA_DIG = { ...TESLA, style: 'overalls', color: '#4672A0', dark: '#345980', shirt: '#EFE0C4', pants: '#4672A0', hat: 'flat', hatColor: '#7A6A52', stubble: '#B08D78', shoes: '#4A2E20' };
+export const EDISON = { skin: '#F0BE9A', hair: 'side_part', hairColor: '#C9C4BE', gloss: .6, eye: '#4F86B8', brow: '#8A827A', bushy: true, stout: 1.28, jaw: 1.1, color: '#55606E', lapel: '#414A57', vest: '#8A3A34', bow: '#24222E', chain: true, pants: '#3A414C' };
+export const BOSS = { skin: '#EDB48C', hair: 'slick', hairColor: '#6A3A20', eye: '#4A3020', mustache: 'walrus', stout: 1.12, color: '#7E6A34', lapel: '#62522A', vest: '#3E6A5A', tie: '#C8322E', chain: true, hat: 'bowler', hatColor: '#43352E', pants: '#5A4B28' };
