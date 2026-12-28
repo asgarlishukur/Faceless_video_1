@@ -1,5 +1,6 @@
 name: shorts-list
 # Free. Default: read-only, prints what every uploaded Short really says (for writing thumbnail prompts).
+# With phone_copy set: makes a light 720p copy of a finished episode and puts it in a private draft release (download it, then delete the draft).
 # With audio_source set: instead copies that episode's own audio + word timings for a run of scenes to samples/ on this branch.
 on:
   workflow_dispatch:
@@ -7,6 +8,7 @@ on:
       audio_source: {description: "Episode id substring (empty = just list Shorts)", default: ""}
       start_scene: {description: "First scene id", default: ""}
       end_scene: {description: "Last scene id", default: ""}
+      phone_copy: {description: "Episode id substring: make its light 720p phone copy", default: ""}
 permissions:
   contents: write
 jobs:
@@ -26,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q boto3
-      - if: ${{ !inputs.audio_source }}
+      - if: ${{ !inputs.audio_source && !inputs.phone_copy }}
         run: python -u tools/shorts_list.py
       - if: ${{ inputs.audio_source }}
         run: |
@@ -34,3 +36,11 @@ jobs:
           python -u tools/export_clip_audio.py
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           git add -f samples/clip.m4a samples/clip.json && git commit -m "Clip audio for a style sample" && git push origin "HEAD:$GITHUB_REF_NAME"
+      - if: ${{ inputs.phone_copy }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.phone_copy }}
+        run: |
+          timeout 300 sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python -u tools/phone_copy.py
+          gh release create "phone-$GITHUB_RUN_ID" --draft --title "phone copy (temporary)" --notes "temporary" phone/*.mp4
