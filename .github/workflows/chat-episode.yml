@@ -183,6 +183,30 @@ jobs:
           compression-level: 0
           retention-days: 3
 
+  progress:   # owner 2026-12-29: the 5-minute Telegram messages must not stop while the scenes are rendered in parallel
+    needs: voice
+    if: needs.voice.outputs.split == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    continue-on-error: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      EP_DIR: ${{ github.event.inputs.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          export EP_PERSON="$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")"
+          python tools/render_progress.py
+
   produce:   # renders only what the machines above did not finish
     needs: [voice, render]
     if: ${{ !cancelled() && needs.voice.result == 'success' }}
