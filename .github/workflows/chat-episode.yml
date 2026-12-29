@@ -15,7 +15,7 @@ permissions:
 concurrency:
   group: studio-production      # never two production runs at once (prevents double uploads)
   cancel-in-progress: false
-# A 3D video is far too slow for one machine (2026-12-29: more than 5 s per frame), so: voice -> scenes rendered on 12 machines
+# A 3D video is far too slow for one machine (2026-12-29: more than 5 s per frame), so: voice -> scenes rendered on 18 machines
 # (free, the repo is public) -> the rest (mix, QA, upload, Shorts). 2D episodes skip the middle job.
 jobs:
   voice:
@@ -110,7 +110,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}
     env:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -154,7 +154,7 @@ jobs:
             echo "3D install attempt $i failed, retrying"; sleep 10
           done
           test -d node_modules/three
-      - run: python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 12
+      - run: python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 18
       - uses: actions/upload-artifact@v4
         if: always()
         with:

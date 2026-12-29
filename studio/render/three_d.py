@@ -156,9 +156,11 @@ def _node(args: list[str], timeout: float) -> str:
                 return so
             error = (se or so)[-1500:]
         except subprocess.TimeoutExpired:
-            os.killpg(p.pid, signal.SIGKILL)  # with its browser: a left-over Chromium slows down everything after it
-            p.communicate()
             error = f"no answer after {timeout:.0f}s"
+        try:  # with its browser: a left-over Chromium slows down everything after it
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
     raise RuntimeError(f"3D render failed: {error}")
 
 
