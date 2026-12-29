@@ -104,14 +104,20 @@ class Run:
     def jobs(self) -> list[dict]:
         return self.api("GET", f"runs/{self.id}/jobs?per_page=100").json()["jobs"]
 
-    def replace(self):
-        """Queue the continuation FIRST (it waits in the concurrency group), then stop this run, which includes this job."""
+    def replace(self, tell):
+        """Queue the continuation FIRST (it waits in the concurrency group), tell the owner, then stop this run, which includes this job."""
         e = os.environ
         self.api("POST", "workflows/chat-episode.yml/dispatches", {"ref": e["GITHUB_REF_NAME"], "inputs": {
             "dir": e["EP_DIR"], "ignore_wait": e.get("IGNORE_WAIT") or "false", "shorts": e.get("SHORTS", ""),
             "attempt": str(int(e.get("ATTEMPT") or 1) + 1), "segments_from": f"{e.get('SEGMENTS_FROM', '')} {self.id}".strip(),
             **({"drill": "stall"} if e.get("DRILL") == "dead" else {})}})
-        self.api("POST", f"runs/{self.id}/cancel")
+        tell()
+        for _ in range(5):  # without the stop the continuation would wait for hours
+            try:
+                return self.api("POST", f"runs/{self.id}/cancel")
+            except requests.RequestException as e:
+                print(f"cancel: {e}", flush=True)
+                time.sleep(10)
 
 
 def refresh_status(status: dict | None, stage: str | None = None, stopped: str | None = None):
@@ -173,12 +179,13 @@ def main() -> None:
                         gave_up = True
                         notify.send(f"❌ {escape(person)}: {', '.join(sorted(sure))} cavab vermir, {MAX_ATTEMPTS} cəhd bitib. Claude-a yazın. {notify.run_url()}")
                     else:
-                        try:
-                            run.replace()
-                            notify.send(f"🔧 Düzəldildi — {escape(person)}: {', '.join(sorted(sure))} donmuşdu. İş yeni maşında, yarıda qaldığı yerdən davam edir "
-                                        f"(cəhd {attempt + 1}/{MAX_ATTEMPTS}).")
+                        def tell():
+                            print("replaced:", notify.send(f"🔧 Düzəldildi — {escape(person)}: {', '.join(sorted(sure))} donmuşdu. İş yeni maşında, yarıda qaldığı yerdən davam edir "
+                                        f"(cəhd {attempt + 1}/{MAX_ATTEMPTS})."), flush=True)
                             refresh_status(status, stopped="yeni maşında davam edir")
-                            return
+
+                        try:
+                            return run.replace(tell)
                         except requests.RequestException as e:
                             print(f"replace: {e}", flush=True)
                             notify.send(f"⚠️ {escape(person)}: donmuş maşını əvəz etmək alınmadı, növbəti yoxlamada təkrar cəhd ediləcək.")
