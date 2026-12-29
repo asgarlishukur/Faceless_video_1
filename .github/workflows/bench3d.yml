@@ -1,0 +1,28 @@
+name: bench3d
+# Temporary: why is a 3D frame many times slower on GitHub's machines than in the sandbox? Costs nothing, uploads nothing.
+on:
+  push:
+    paths: [".github/workflows/bench3d.yml"]
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: cd render3d && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium && sudo apt-get install -y -q mesa-vulkan-drivers libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 xvfb
+      - run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-900; free -g | head -2; df -h /dev/shm | tail -1
+          mkdir -p /tmp/w; python tools/bench3d/jobs.py
+          B() { timeout 100 node tools/bench3d/bench.cjs "$@" || echo "failed/timeout $*"; }
+          echo "== solo"; B /tmp/w/j/s24 base 5
+          echo "== noaa"; B /tmp/w/j/s24 noaa 5
+          echo "== noshadow"; B /tmp/w/j/s24 noshadow 5
+          echo "== 4 at once"; for j in s24 s42 s28 s13; do B /tmp/w/j/$j base 4 & done; wait
+          echo "== new headless"; CHANNEL=chromium B /tmp/w/j/s24 base 5
+          echo "== lavapipe"; export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1); echo $VK_ICD_FILENAMES
+          ARGS="--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-vulkan-surface" B /tmp/w/j/s24 base 5
+          echo "== llvmpipe egl"; ARGS="--use-angle=gl-egl --ignore-gpu-blocklist" B /tmp/w/j/s24 base 5
+          echo "== llvmpipe xvfb"; ARGS="--use-angle=gl --ignore-gpu-blocklist" CHANNEL=chromium xvfb-run -a timeout 100 node tools/bench3d/bench.cjs /tmp/w/j/s24 base 5
