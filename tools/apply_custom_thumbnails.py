@@ -126,6 +126,10 @@ if not lines:
 msg = "🖼 Öz thumbnail-ləriniz:\n" + "\n".join(lines)
 print(msg)
 Path("thumbs_result.txt").write_text(msg)
-notify.send(msg)
+# Telegram only gets news (set now / failed). "Not on the channel", "nothing new" and previews stay in the run log
+# (owner, 2026-12-29: the same waiting list arrived on every run).
+news = [x for x in lines if x.startswith(("✅", "❌"))]
+if news:
+    notify.send("🖼 Öz thumbnail-ləriniz:\n" + "\n".join(news))
 if any(x.startswith("❌") for x in lines):
     sys.exit(1)
