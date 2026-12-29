@@ -74,11 +74,11 @@ def pick(order: list[str], done: set[str], claims: dict[str, list[float]], mine:
 
 
 class Farm:
-    def __init__(self, bucket, run: str, render, workers: int, log=print):
-        """render(job) makes job["out"] (.mp4 + .json) and returns its report."""
+    def __init__(self, bucket, run: str, render, workers: int, log=print, drop=lambda j: None):
+        """render(job) makes job["out"] (.mp4 + .json) and returns its report; drop(job) stops it."""
         self.b, self.run, self.render, self.workers, self.log = bucket, run, render, workers, log
         self.lock, self.over, self.mine, self.bad = threading.Lock(), threading.Event(), set(), {}
-        self.rendered, self.threads = 0, []
+        self.rendered, self.threads, self.drop, self.active, self.dropped = 0, [], drop, set(), set()
 
     def state(self) -> tuple[set[str], dict[str, list[float]]]:
         done, claims = set(), {}
@@ -112,10 +112,13 @@ class Farm:
                 continue
             name, copy = p
             out = Path(jobs[name]["out"])
+            self.active.add(name)
             try:
                 r = self.render(jobs[name])
                 if self.over.is_set():
                     return
+                if name in self.dropped:
+                    continue
                 self.b.put(name + ".mp4", out)
                 self.b.put(name + ".json", out.with_suffix(".json"))
                 self.rendered += 1
@@ -123,6 +126,8 @@ class Farm:
             except Exception as e:  # noqa: BLE001
                 if self.over.is_set():
                     return
+                if name in self.dropped:
+                    continue
                 self.log(f"   ! {jobs[name]['id']}: {str(e)[:300]}")
                 with self.lock:
                     self.bad[name] = self.bad.get(name, 0) + 1
@@ -132,6 +137,8 @@ class Farm:
                             self.b.delete(f"claims/{self.run}/{name}/{copy}")
                         except Exception:  # noqa: BLE001
                             pass
+            finally:
+                self.active.discard(name)
 
     def work(self, jobs: list[dict], fetch: bool = False, limit_s: float = 7200) -> dict:
         """Returns when every scene is in the bucket (whoever rendered it). fetch: also bring all of them here."""
@@ -147,7 +154,11 @@ class Farm:
         said = -1
         while True:
             try:
-                done = len(self.state()[0] & set(order))
+                ready = self.state()[0] & set(order)
+                done = len(ready)
+                for name in ready & set(self.active) - self.dropped:  # somebody else was faster: this machine is free for the next scene
+                    self.dropped.add(name)
+                    self.drop(order[name])
             except Exception as e:  # noqa: BLE001
                 self.log(f"   farm: {type(e).__name__}: {str(e)[:150]}")
                 done = said
@@ -166,7 +177,7 @@ class Farm:
         if fetch:
             for name, j in order.items():
                 out = Path(j["out"])
-                if not (out.exists() and out.with_suffix(".json").exists() and name in self.mine and name not in self.bad):
+                if not (out.exists() and out.with_suffix(".json").exists() and name in self.mine and name not in self.bad and name not in self.dropped):
                     self.b.get(name + ".mp4", out)
                     self.b.get(name + ".json", out.with_suffix(".json"))
         return {"rendered": self.rendered, "failed": [], "minutes": round((time.time() - t0) / 60, 1)}
@@ -186,7 +197,7 @@ def run(episode: str, jobs: list[tuple], render_job, workers: int, fetch: bool, 
         except Exception as e:  # noqa: BLE001
             log(f"   farm: old scenes not removed: {str(e)[:100]}")
     three_d.STOP.clear()
-    farm = Farm(b, os.environ.get("GITHUB_RUN_ID", "local"), lambda j: render_job(j["args"]), workers, log)
+    farm = Farm(b, os.environ.get("GITHUB_RUN_ID", "local"), lambda j: render_job(j["args"]), workers, log, lambda j: three_d.drop(str(Path(j["out"]).resolve())))
     try:
         return farm.work([{"out": j[3], "id": j[1]["id"], "duration": j[2]["duration"], "args": j} for j in jobs], fetch)
     finally:  # copies that are no longer needed, with their browsers
@@ -195,3 +206,4 @@ def run(episode: str, jobs: list[tuple], render_job, workers: int, fetch: bool, 
         for t in farm.threads:
             t.join(20)
         three_d.STOP.clear()
+        three_d.DROPPED.clear()

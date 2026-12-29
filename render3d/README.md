@@ -23,7 +23,7 @@ Worked example: `episodes/style-3d-sample/scenes.json`.
 ## Free checks
 
 ```
-cd render3d && npm ci && npx playwright install --with-deps chromium && cd ..
+cd render3d && npm ci && npx playwright install --with-deps chromium && cd ..   # optional, 2-3 times faster frames: apt-get install mesa-vulkan-drivers
 python tools/chat_check.py episodes/<dir> --sheet cast.jpg               # everyone's looks
 python tools/chat_check.py episodes/<dir> --stills scenes.jpg [ids...]   # two frames of every scene (or of the named ones)
 ```

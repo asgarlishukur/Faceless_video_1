@@ -118,3 +118,24 @@ def test_daily_check_steps_aside_and_other_productions_are_waited_for(monkeypatc
 
     assert turn.clear(call) == 1 and ("POST", "runs/6/cancel") in calls and len([c for c in calls if c[0] == "POST"]) == 1
     assert turn.busy(call) == ["daily-maintenance 6", "extra-shorts 7"]
+
+
+def test_a_copy_nobody_needs_any_more_is_stopped(monkeypatch, tmp_path):
+    monkeypatch.setattr(farm, "POLL_S", 0.05)
+    b, stopped = FakeBucket(), threading.Event()
+
+    def render(j):
+        if j["id"] == "slow":
+            assert stopped.wait(10)
+            raise RuntimeError("killed")
+        time.sleep(0.3)
+        for s in (".mp4", ".json"):
+            Path(j["out"]).with_suffix(s).write_text(j["id"])
+        return {"scene": j["id"], "frames": 1, "render_seconds": 0}
+
+    other = tmp_path / "other"
+    other.write_text("made elsewhere")
+    threading.Timer(0.15, lambda: (b.put("slow_1.mp4", other), b.put("slow_1.json", other))).start()
+    f = farm.Farm(b, "7", render, 1, lambda *_: None, lambda j: stopped.set())
+    f.work([{"out": str(tmp_path / f"{n}_1.mp4"), "id": n, "duration": d} for n, d in (("slow", 9), ("next", 1))], fetch=True)
+    assert stopped.is_set() and not f.bad and (tmp_path / "slow_1.mp4").read_text() == "made elsewhere" and (tmp_path / "next_1.mp4").read_text() == "next"

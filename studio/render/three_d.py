@@ -24,6 +24,8 @@ CODE = ROOT / "render3d"
 VERSION = "3d-1"
 WORKERS = 2  # scenes at once on a machine: one frame already uses several cores, 4 at once were slower (measured 2026-12-29)
 STOP = threading.Event()  # set while studio/farm.py throws away renders that nobody needs any more: no retry
+DROPPED: set[str] = set()  # the same for single output files
+RUNNING: dict[str, subprocess.Popen] = {}
 DRAWING = threading.Lock()
 AMP_RATE, AMP_N = 12000, 400  # 30 loudness values per second
 
@@ -149,16 +151,30 @@ def _map(doc: dict, data: dict, folder: Path):
     data["map"] = True
 
 
+def drop(out: str):
+    """Another machine has finished this file: stop the render of it here."""
+    DROPPED.add(out)
+    p = RUNNING.get(out)
+    if p and p.poll() is None:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+
 def _node(args: list[str], timeout: float) -> str:
     if not (CODE / "node_modules" / "three").exists() and not os.environ.get("THREE_DIR"):
         raise RuntimeError("the 3D renderer is not installed: run `npm ci && npx playwright install --with-deps chromium` in render3d/")
     error = "stopped"
     for attempt in range(3):  # Chromium can hang or crash once in a long run: retry only this scene
-        if STOP.is_set():
+        if STOP.is_set() or args[2] in DROPPED:
             break
         try:
             p = subprocess.Popen(["node", "-r", str(CODE / "watch.cjs"), str(CODE / "render_scene.js"), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                  start_new_session=True)
+            RUNNING[args[2]] = p
+            if args[2] in DROPPED:
+                drop(args[2])
             so, se = p.communicate(timeout=timeout)
             if p.returncode == 0:
                 return so
