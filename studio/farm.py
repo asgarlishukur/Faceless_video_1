@@ -10,12 +10,13 @@ import datetime as dt
 import os
 import threading
 import time
+import uuid
 from pathlib import Path
 
 from . import watch
 from .render import three_d
 
-BACKUP_S, POLL_S, MAX_COPIES, KEEP_DAYS = 240, 15, 3, 3
+BACKUP_S, POLL_S, MAX_COPIES, MAX_ROW, KEEP_DAYS = 240, 15, 3, 4, 3
 
 
 class Bucket:
@@ -78,6 +79,7 @@ class Farm:
         """render(job) makes job["out"] (.mp4 + .json) and returns its report; drop(job) stops it."""
         self.b, self.run, self.render, self.workers, self.log = bucket, run, render, workers, log
         self.lock, self.over, self.mine, self.bad = threading.Lock(), threading.Event(), set(), {}
+        self.me, self.row, self.look = uuid.uuid4().hex[:8], 0, 0.0
         self.rendered, self.threads, self.drop, self.active, self.dropped = 0, [], drop, set(), set()
 
     def state(self) -> tuple[set[str], dict[str, list[float]]]:
@@ -94,9 +96,10 @@ class Farm:
             done, claims = self.state()
             tried = set()
             while (p := pick(order, done, claims, self.mine | tried, time.time())):
-                if self.b.create(f"claims/{self.run}/{p[0]}/{p[1]}"):
-                    self.mine.add(p[0])
-                    return p
+                for k in range(MAX_COPIES) if p[1] else (0,):  # (a failed copy gives its number back, so any of them may be free)
+                    if self.b.create(f"claims/{self.run}/{p[0]}/{k}"):
+                        self.mine.add(p[0])
+                        return p[0], k
                 tried.add(p[0])
             return None
 
@@ -117,6 +120,7 @@ class Farm:
                 r = self.render(jobs[name])
                 if self.over.is_set():
                     return
+                self.row = 0
                 if name in self.dropped:
                     continue
                 self.b.put(name + ".mp4", out)
@@ -131,18 +135,24 @@ class Farm:
                 self.log(f"   ! {jobs[name]['id']}: {str(e)[:300]}")
                 with self.lock:
                     self.bad[name] = self.bad.get(name, 0) + 1
-                    if self.bad[name] < 2:  # once more here; the other machines take it as a backup copy anyway
-                        self.mine.discard(name)
-                        try:
-                            self.b.delete(f"claims/{self.run}/{name}/{copy}")
-                        except Exception:  # noqa: BLE001
-                            pass
+                    self.row += 1
+                    if self.bad[name] < 2:
+                        self.mine.discard(name)  # once more here
+                try:
+                    if self.bad[name] >= 2:
+                        self.b.create(f"failed/{self.run}/{name}/{self.me}")
+                    self.b.delete(f"claims/{self.run}/{name}/{copy}")  # at once free for the others
+                except Exception:  # noqa: BLE001
+                    pass
+                if self.row >= MAX_ROW:  # not the scenes, this machine is broken (2026-12-29: one had no browser): leave them to the others
+                    self.log("   farm: this machine cannot render, it only waits for the others")
+                    return
             finally:
                 self.active.discard(name)
 
     def work(self, jobs: list[dict], fetch: bool = False, limit_s: float = 7200) -> dict:
         """Returns when every scene is in the bucket (whoever rendered it). fetch: also bring all of them here."""
-        t0, order = time.time(), {Path(j["out"]).stem: j for j in sorted(jobs, key=lambda j: (-j["duration"], j["id"]))}
+        ready, t0, order = set(), time.time(), {Path(j["out"]).stem: j for j in sorted(jobs, key=lambda j: (-j["duration"], j["id"]))}
         for name, j in order.items():  # a scene that is already here is a gift to the others
             f = Path(j["out"])
             if f.exists() and f.with_suffix(".json").exists() and name not in self.state()[0]:
@@ -162,6 +172,9 @@ class Farm:
             except Exception as e:  # noqa: BLE001
                 self.log(f"   farm: {type(e).__name__}: {str(e)[:150]}")
                 done = said
+                hopeless = False
+            else:
+                hopeless = done < len(order) and self._hopeless(order)
             if done != said:
                 said = done
                 self.log(f"   scenes ready: {done}/{len(order)}")
@@ -169,9 +182,9 @@ class Farm:
                     watch.put("scenes", {"done": done, "total": len(order)})
             if done == len(order):
                 break
-            if time.time() - t0 > limit_s or (len([n for n in self.bad.values() if n >= 2]) and self._hopeless(order)):
+            if time.time() - t0 > limit_s or hopeless:
                 self.over.set()
-                raise RuntimeError(f"{len(order) - done} scenes could not be rendered: {', '.join(order[n]['id'] for n in self.bad)[:200]}")
+                raise RuntimeError(f"{len(order) - done} scenes could not be rendered: {', '.join(order[n]['id'] for n in order if n not in ready)[:200]}")
             time.sleep(min(POLL_S, 10))
         self.over.set()
         if fetch:
@@ -183,9 +196,18 @@ class Farm:
         return {"rendered": self.rendered, "failed": [], "minutes": round((time.time() - t0) / 60, 1)}
 
     def _hopeless(self, order) -> bool:
-        """Failed twice here, and every allowed copy elsewhere is older than an hour."""
-        done, claims = self.state()
-        return any(n not in done and c >= 2 and claims.get(n) and len(claims[n]) >= MAX_COPIES and time.time() - max(claims[n]) > 3600 for n, c in self.bad.items())
+        """A scene that failed twice on each of three machines."""
+        if time.time() < self.look:
+            return False
+        self.look = time.time() + 60
+        n: dict[str, int] = {}
+        try:
+            for k in self.b.list(f"failed/{self.run}/"):
+                n[k.split("/")[2]] = n.get(k.split("/")[2], 0) + 1
+            done = self.state()[0]
+        except Exception:  # noqa: BLE001  (the bucket did not answer: look again later)
+            return False
+        return any(c >= 3 and k in order and k not in done for k, c in n.items())
 
 
 def run(episode: str, jobs: list[tuple], render_job, workers: int, fetch: bool, log=print) -> dict:

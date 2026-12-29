@@ -139,3 +139,47 @@ def test_a_copy_nobody_needs_any_more_is_stopped(monkeypatch, tmp_path):
     f = farm.Farm(b, "7", render, 1, lambda *_: None, lambda j: stopped.set())
     f.work([{"out": str(tmp_path / f"{n}_1.mp4"), "id": n, "duration": d} for n, d in (("slow", 9), ("next", 1))], fetch=True)
     assert stopped.is_set() and not f.bad and (tmp_path / "slow_1.mp4").read_text() == "made elsewhere" and (tmp_path / "next_1.mp4").read_text() == "next"
+
+
+def _write(j):
+    for s in (".mp4", ".json"):
+        Path(j["out"]).with_suffix(s).write_text(j["id"])
+    return {"scene": j["id"], "frames": 1, "render_seconds": 0}
+
+
+def _fleet(monkeypatch, tmp_path, renders, n):
+    monkeypatch.setattr(farm, "POLL_S", 0.02)
+    b, res = FakeBucket(), {}
+
+    def machine(k, render):
+        d = tmp_path / str(k)
+        d.mkdir()
+        try:
+            res[k] = farm.Farm(b, "7", render, 1, lambda *_: None).work([{"out": str(d / f"s{i}_x.mp4"), "id": f"s{i}", "duration": i} for i in range(n)], limit_s=8)
+        except RuntimeError as e:
+            res[k] = e
+    ts = [threading.Thread(target=machine, args=x) for x in enumerate(renders)]
+    for t in ts:
+        t.start()
+        time.sleep(0.05)
+    for t in ts:
+        t.join(15)
+    return res
+
+
+def broken(j):
+    raise RuntimeError("no browser")
+
+
+def test_a_machine_without_a_browser_does_not_block_the_scenes(monkeypatch, tmp_path):
+    t0 = time.time()
+    res = _fleet(monkeypatch, tmp_path, [broken, _write], 10)  # (a claim it kept would block a scene for BACKUP_S = 4 minutes)
+    assert time.time() - t0 < 7 and res[1]["rendered"] == 10 and res[0]["rendered"] == 0
+
+
+def test_a_scene_that_fails_everywhere_ends_the_run(monkeypatch, tmp_path):
+    def render(j):
+        return broken(j) if j["id"] == "s1" else _write(j)
+
+    res = _fleet(monkeypatch, tmp_path, [render] * 3, 4)
+    assert all(isinstance(r, RuntimeError) and "s1" in str(r) and "s0" not in str(r) for r in res.values())
