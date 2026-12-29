@@ -25,5 +25,6 @@ for vid in ids:
     bad += not ok
     print(vid, "now:", now)
     lines.append(("✅" if ok else "⚠️") + f" {v['snippet']['title'][:60]} — AI label {'off' if ok else 'still on'}")
-notify.send("\n".join(lines) or "no videos")
+if lines:
+    notify.send("\n".join(lines))
 sys.exit(1 if bad else 0)

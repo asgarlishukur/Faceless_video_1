@@ -174,7 +174,10 @@ def daily(n: int | None = None):
         if not ok:
             break
     left = sum(1 for r in rows if f"{r['episode']}/{r['which']}" not in posted)
-    notify.send(f"🎵 TikTok: bu gün {len(lines)} video göndərildi, növbədə qalıb: {left}")
+    print(f"TikTok: {len(lines)} tried today, {left} left in the queue")
+    failed = [x for x in lines if x.startswith("❌")]
+    if failed:  # each sent video already has its own guide message: no extra daily summary
+        notify.send("🎵 TikTok-a göndərilmədi:\n" + "\n".join(failed))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("\n## Posted today\n\n" + "\n".join(f"- {x}" for x in lines) + "\n")

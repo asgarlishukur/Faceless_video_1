@@ -16,4 +16,5 @@ for pair in [p for p in sys.argv[1].split(";;") if "=" in p]:
     yt.videos().update(part="snippet", body={"id": vid, "snippet": body}).execute()
     lines.append(f"✏️ {title}\nhttps://youtu.be/{vid}")
 print("\n".join(lines))
-notify.send("\n".join(lines) or "no titles")
+if lines:
+    notify.send("\n".join(lines))
