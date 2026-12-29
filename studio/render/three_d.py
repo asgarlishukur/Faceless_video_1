@@ -149,7 +149,7 @@ def _node(args: list[str], timeout: float) -> str:
         raise RuntimeError("the 3D renderer is not installed: run `npm ci && npx playwright install --with-deps chromium` in render3d/")
     for attempt in range(3):  # Chromium can hang or crash once in a long run: retry only this scene
         try:
-            p = subprocess.Popen(["node", str(CODE / "render_scene.js"), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            p = subprocess.Popen(["node", "-r", str(CODE / "watch.cjs"), str(CODE / "render_scene.js"), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                  start_new_session=True)
             so, se = p.communicate(timeout=timeout)
             if p.returncode == 0:
@@ -173,7 +173,7 @@ def render_segment(doc: dict, scene: dict, timing: SceneTiming, out: Path, burn_
         _map(doc, data, folder)
         data["amp"] = loudness(voice_wav)
         (folder / "job.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        res = json.loads(_node(["video", d, str(out.resolve()), "0.5" if preview else "1"], timeout=180 + n * 12).strip().splitlines()[-1])
+        res = json.loads(_node(["video", d, str(out.resolve()), "0.5" if preview else "1"], timeout=600 + n * 40).strip().splitlines()[-1])
     return {"scene": scene["id"], "frames": n, "duration": n / FPS, "layout_issues": [], "layout_notes": res["layout"],
             "actions": [{"do": a.do, "target": a.target, "t": round(a.t0, 3), "sfx": a.sfx} for a in resolve_actions(scene, timing)]}
 

@@ -9,6 +9,7 @@ on:
       ignore_wait: {description: "Owner asked for this video even though earlier videos are not public yet", type: boolean, default: false}
       shorts: {description: "How many Shorts (empty = channel default)", required: false, default: ""}
       attempt: {description: "Auto-resume attempt (set by the workflow itself)", required: false, default: "1"}
+      segments_from: {description: "Run id whose finished 3D scenes are reused (set by the auto-resume)", required: false, default: ""}
 permissions:
   contents: read
   actions: write   # the auto-resume step re-starts this workflow after a failure
@@ -154,12 +155,29 @@ jobs:
             echo "3D install attempt $i failed, retrying"; sleep 10
           done
           test -d node_modules/three
+      - name: scenes finished by an earlier run
+        if: github.event.inputs.segments_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segments-*
+          merge-multiple: true
+          run-id: ${{ github.event.inputs.segments_from }}
+          github-token: ${{ github.token }}
+          path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
+      - run: touch .started
       - run: python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 18
+      - name: only the scenes of this machine
+        if: always()
+        run: |
+          mkdir -p new; cd "data/episodes/${{ needs.voice.outputs.episode }}/build/segments"
+          for j in $(find . -name '*.json' -newer "$GITHUB_WORKSPACE/.started"); do cp "$j" "${j%.json}.mp4" "$GITHUB_WORKSPACE/new/"; done
+          ls "$GITHUB_WORKSPACE/new" | wc -l
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: segments-${{ matrix.shard }}
-          path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
+          path: new/
           if-no-files-found: ignore
           compression-level: 0
           retention-days: 3
@@ -218,6 +236,16 @@ jobs:
         run: |
           test -f "episodes/$EP_DIR/scenes.json" && test -f "episodes/$EP_DIR/episode.json"
           echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
+      - name: scenes finished by an earlier run
+        if: github.event.inputs.segments_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segments-*
+          merge-multiple: true
+          run-id: ${{ github.event.inputs.segments_from }}
+          github-token: ${{ github.token }}
+          path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
       - uses: actions/download-artifact@v4
         if: needs.voice.outputs.split == 'true'
         continue-on-error: true
@@ -283,7 +311,7 @@ jobs:
             python -m studio.notify "🔧 $EP_PERSON: xəta — $CAUSE. Avtomatik davam edir, yarıda qaldığı yerdən (cəhd $NEXT/3). $RUN" || true
             sleep 20
             gh workflow run chat-episode.yml --ref "${{ github.ref_name }}" -f dir="$EP_DIR" \
-              -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" -f shorts="${{ github.event.inputs.shorts }}"
+              -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" -f segments_from="${{ github.run_id }}" -f shorts="${{ github.event.inputs.shorts }}"
           else
             python -m studio.notify "❌ $EP_PERSON: 3 cəhddən sonra dayandı — $CAUSE. Claude-a yazın. $RUN" || true
           fi

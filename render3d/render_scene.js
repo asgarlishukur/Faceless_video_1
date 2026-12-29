@@ -21,9 +21,8 @@ const srv = http.createServer((q, r) => {
       const J = JSON.parse(fs.readFileSync(path.join(job, 'job.json'))), n = Math.max(1, Math.round(J.duration * J.fps)), tmp = out + '.part.mp4';
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', J.fps, '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-g', '60', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
       const done = new Promise((ok) => ff.on('close', ok)); ff.stdin.on('error', () => {});
-      let last = Date.now(); setInterval(() => { if (Date.now() - last > 300000) die('no new frame for 5 minutes'); }, 10000).unref(); // a hung browser: let the caller retry at once
-      const layout = await p.evaluate('window.layout()'); last = Date.now();
-      for (let i = 0; i < n; i++) { const f = await grab(i / J.fps); last = Date.now(); if (!ff.stdin.write(f)) await new Promise((ok) => ff.stdin.once('drain', ok)); }
+      const layout = await p.evaluate('window.layout()');
+      for (let i = 0; i < n; i++) if (!ff.stdin.write(await grab(i / J.fps))) await new Promise((ok) => ff.stdin.once('drain', ok));
       ff.stdin.end(); if (await done) die('ffmpeg failed'); fs.renameSync(tmp, out); console.log(JSON.stringify({ frames: n, layout }));
     }
     await br.close(); process.exit(0);
