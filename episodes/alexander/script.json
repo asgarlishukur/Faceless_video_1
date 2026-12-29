@@ -1,0 +1,297 @@
+{
+ "title": "Mən Makedoniyalı İsgəndər: kölgədən qorxan at, dənizə salınan yol və itən məzar",
+ "question": "How did a 20-year-old king go from taming a horse afraid of its shadow to ruling from Greece to India, and how did his own body get stolen and lost?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Makedoniyalı İsgəndər! Otuz iki yaşıma kimi Yunanıstandan Hindistana qədər hər yeri götürdüm! Bir döyüş də uduzmadım! Qarşıma dəniz çıxdı, dənizin içinə yol saldım! Qayaya əsgər dırmaşdırdım, düşmən elə bildi ki, uçuruq! Atımın adına şəhər saldım, itimin adına da! Öz adıma isə o qədər saldım ki, poçtalyon olsaydı, dəli olardı! Öləndən sonra isə cəsədimi yolda oğurladılar! Qəbrimi hələ də axtarırlar, tapan yoxdur! Gəlin nə qədər itməmişəm, hamısını danışım!",
+   "claims": [
+    {
+     "text": "Never lost a battle; ruled from Greece to India by 32",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Cities named after his horse and his dog",
+     "sources": [
+      "plut8"
+     ]
+    }
+   ],
+   "visual_idea": "Bucephalus"
+  },
+  {
+   "id": "b02",
+   "purpose": "childhood",
+   "narration": "Eramızdan əvvəl üç yüz əlli altıda Makedoniyada, Pella şəhərində doğuldum. Atam kral Filip idi. Sonra bir gözünü döyüşdə itirdi, o biri ilə bütün Yunanıstanı götürdü! Atama üç xəbər birdən gəldi: döyüş udulub, atı olimpiadada birinci olub, bir də oğlu olub! Mən siyahıda atdan sonra idim! Anam Olimpiada evdə ilan saxlayırdı! Atam kral idi, orduları qovurdu, amma yatmazdan əvvəl yorğanın altına baxırdı!",
+   "claims": [
+    {
+     "text": "Born in Pella in July 356 BC",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Philip received three messages: a victory over the Illyrians, his racehorse winning at Olympia, the birth of his son",
+     "sources": [
+      "plut"
+     ]
+    },
+    {
+     "text": "Olympias kept tame serpents",
+     "sources": [
+      "plut"
+     ]
+    }
+   ],
+   "visual_idea": "Scroll"
+  },
+  {
+   "id": "b03",
+   "purpose": "the horse",
+   "narration": "Mən İsgəndər! On iki yaşım olardı, atama bir at gətirdilər! Qiyməti on üç talant! Bu pula ordu saxlamaq olardı! At isə heç kimi yaxına buraxmırdı, şahə qalxırdı, təpik atırdı! Atam əsəbiləşdi: aparın bunu, vəhşidir! Mən dedim: heyif belə atdan, minməyi bacarmırsınız! Atam dedi: böyüklərə ağıl öyrədirsən! Dedim: minə bilməsəm, pulunu mən verəcəm! Hamı güldü! Mən isə bir şey görmüşdüm: at öz kölgəsindən qorxurdu! Başını günəşə çevirdim, kölgə arxada qaldı, qorxu da! Belinə mindim, külək kimi çapdım! Atam sevincdən ağladı: oğlum, özünə başqa krallıq axtar, Makedoniya sənə balacadır! Adını Busefal qoydum, yəni öküzbaş! İyirmi ildən çox bir yerdə vuruşduq! Məndən başqa heç kimi belinə buraxmadı!",
+   "claims": [
+    {
+     "text": "Bucephalus offered for thirteen talents, afraid of his own shadow; Philip: Macedonia is too little for thee",
+     "sources": [
+      "plut"
+     ]
+    }
+   ],
+   "visual_idea": "Black horse"
+  },
+  {
+   "id": "b04",
+   "purpose": "crown",
+   "narration": "On üç yaşımda mənə müəllim tutdular: Aristotelin özünü! O mənə ulduzlardan danışırdı, mən isə xəritəyə baxırdım: görəsən, ora neçə günlük yoldur! On səkkiz yaşımda Xeroneya döyüşündə süvariləri mən sürdüm! Atam qayıdanda əsgərlər deyirdi: Filip sərkərdədir, kral isə İsgəndərdir! Xoşuna da gəlirdi! Sonra atam təzədən evləndi. Toyda gəlinin əmisi Attal mənə söz atdı, mən də ona piyalə atdım! Söz sözü yox, piyalə başı tapdı! Atam qılıncla üstümə gəldi, ayağı ilişdi, yıxıldı! Dedim: baxın, Asiyaya keçmək istəyən adam stoldan stola keçə bilmir! Bir il sonra atamı bacımın toyunda öz mühafizəçisi vurdu. İyirmi yaşımda tac mənə qaldı. O gün zarafat eləmədim. Korinfdə filosof Diogenin yanına getdim, küpün içində yaşayırdı! Dedim: nə istəyirsən, verim! Dedi: çəkil, günəşimin qabağını kəsmə! Dostlarım güldü, mən isə dedim: İsgəndər olmasaydım, Diogen olardım! Kirayə yoxdur, iş yoxdur, günəş də pulsuzdur!",
+   "claims": [
+    {
+     "text": "Aristotle taught him from 13",
+     "sources": [
+      "history"
+     ]
+    },
+    {
+     "text": "Soldiers called Philip their general and Alexander their king; quarrel with Attalus; Philip fell while drawing his sword; Diogenes asked him to stand out of the sun",
+     "sources": [
+      "plut"
+     ]
+    },
+    {
+     "text": "Proclaimed king at 20 after Philip was assassinated",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Pithos"
+  },
+  {
+   "id": "b05",
+   "purpose": "Asia",
+   "narration": "Mən İsgəndər! İyirmi iki yaşımda Asiyaya keçdim! Əvvəl var-yoxumu dostlara payladım! Perdikka dedi: bəs sənə nə qaldı! Dedim: ümid! İlk döyüşdə bir pers dəbilqəmi yardı, o biri arxadan qılınc qaldırdı! Dostum Klit vaxtında çatdı! Bu adı yadda saxlayın! Qordionda köhnə bir araba var idi, düyününü heç kim aça bilmirdi! Deyirdilər, açan Asiyanın ağası olacaq! Baxdım, ucu görünmür! Qılıncı çıxartdım, bir dəfə vurdum, açıldı! Əllə açmaq lazımdır, bunu heç kim yazmamışdı! Buz kimi çayda çimdim, yatağa düşdüm. Məktub gəldi: həkim səni zəhərləyəcək! Məktubu həkimə verdim, dərmanı da içdim! Rəngi qaçan o oldu! İss döyüşündə şah Daranın nəhəng ordusu çıxdı! Mən düz üstünə çapdım! Şahlar şahı arabanı çevirib qaçdı! Ailəsi də çadırda qaldı! Daranın anası dostum Hefestionu mən bildi, ona baş əydi! O məndən hündür idi! Qadın qorxdu, dedim: narahat olma, ana, o da İsgəndərdir! Sonra Daranın çadırına baxdım: qızıl vanna, ətirlər, xalçalar! Dedim: deməli, şah olmaq belə olurmuş! Mən aylarla çayda yuyunurdum!",
+   "claims": [
+    {
+     "text": "Gave his estates away and kept his hopes; Cleitus saved him; the doctor Philip and the warning letter; Darius' tent and bath",
+     "sources": [
+      "plut"
+     ]
+    },
+    {
+     "text": "Cut the Gordian knot with his sword; Issus 333 BC",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Darius' mother mistook Hephaestion for him",
+     "sources": [
+      "diod"
+     ]
+    }
+   ],
+   "visual_idea": "Gordian knot"
+  },
+  {
+   "id": "b06",
+   "purpose": "Tyre",
+   "narration": "Mən İsgəndər! Tir şəhəri adada idi, qalın divar içində! Dedim: girim məbəddə qurban kəsim! Dedilər: get, sahildə kəs! Elçilərimi də divardan dənizə atdılar! Gəmim yox, körpüm yox, dəniz isə dərin! Əlimdə bircə daş var idi, bir də inad! Köhnə şəhəri sökdüm, daşını dənizə tökdüm! Bir kilometrlik yol saldım, düz divara tərəf! Balıqlar kənara çəkildi! Yolun başına iki taxta qala qoydum! Tirlilər içi qatranlı gəmi göndərdi, ikisi də şam kimi yandı! Mən yenə başladım, bu dəfə yolu daha enli saldım! İki yüzdən çox gəmi də yığdım! Yeddi ay çəkdi, amma şəhəri götürdüm! Qum illərlə o yola yığıldı! İndi Tir ada deyil, yarımadadır! Hamı xəritə çəkir, mən isə xəritəni daşla düzəltdim!",
+   "claims": [
+    {
+     "text": "Envoys thrown from the walls; one-kilometre causeway; two towers burned by a fire ship; 223 ships; seven months; the causeway is still there",
+     "sources": [
+      "tyre"
+     ]
+    }
+   ],
+   "visual_idea": "Causeway"
+  },
+  {
+   "id": "b07",
+   "purpose": "Persia",
+   "narration": "Misir məni döyüşsüz qarşıladı, firon elədi! Siva səhrasında kahin mənə Zevsin oğlu dedi! Atam Filip bunu eşitsəydi, yenə qılınc axtarardı! Yeni şəhərin planını yerə unla çəkdik! Quşlar gəlib planı yedi! Falçı dedi: yaxşıdır, bu şəhər hamını doyduracaq! İsgəndəriyyə belə yarandı! Dara sülh istədi: pul, torpaq, üstəlik qızını! Parmenion dedi: mən İsgəndər olsam, razılaşardım! Dedim: mən də, Parmenion olsam! Qavqamela döyüşünün səhəri məni güclə oyatdılar! Daranın bıçaqlı arabaları var idi, mənim isə yuxum! Onu ortadan yardım, yenə qaçdı! Suzada Daranın taxtına oturdum, ayağım yerə çatmadı! Nökər altıma stol qoydu! Dünyanın ağasıyam, ayağım isə stolun üstündədir! Persepolisdə o qədər qızıl tapdım ki, minlərlə qatır daşıdı! Bir gecə məclisdə Tais dedi: gəlin sarayı yandıraq! Məşəli birinci mən atdım, saray alışdı! Sonra peşman olub, söndürün dedim! Bu, tarixin ən bahalı peşmançılığıdır!",
+   "claims": [
+    {
+     "text": "Birds ate the flour plan of Alexandria; Parmenio and Darius' offer; slept late before Gaugamela",
+     "sources": [
+      "plut"
+     ]
+    },
+    {
+     "text": "Darius' throne was too large, a table was put under his feet; Thais and the burning of the palace",
+     "sources": [
+      "diod"
+     ]
+    }
+   ],
+   "visual_idea": "Burning palace"
+  },
+  {
+   "id": "b08",
+   "purpose": "the rock",
+   "narration": "Soqd qayasında üsyançılar mənə güldü: bizi götürmək üçün sənə qanadlı əsgər lazımdır! Hər tərəf buz, hər tərəf uçurum! Üç yüz dağçı seçdim! Gecə buza mıx vura-vura çıxdılar! Səhər dedim: yuxarı baxın, qanadlılar gəlib! Qala elə baxan kimi təslim oldu! Orda Roksananı gördüm, mən də təslim oldum! Bir çörəyi qılıncla böldük, evləndik! Toyun bütün xərci bir çörək! Əsgərlərə saqqal qırxmağı da mən əmr elədim! Döyüşdə düşmən saqqaldan yapışırdı! Bərbərlər mənə bir heykəl borcludur! Bir məclisdə Klit üzümə dedi: səni mən xilas eləmişəm! Sərxoş idim, əlimə nizə keçdi. Dostumu özüm öldürdüm. Üç gün nə yedim, nə içdim. Bütün döyüşləri udmuşdum, özümə uduzdum.",
+   "claims": [
+    {
+     "text": "300 climbers with iron pegs at the Sogdian Rock, men with wings",
+     "sources": [
+      "climb"
+     ]
+    },
+    {
+     "text": "Married Roxana by sharing a loaf cut with his sword",
+     "sources": [
+      "history"
+     ]
+    },
+    {
+     "text": "Killed Cleitus with a spear at a banquet",
+     "sources": [
+      "plut8"
+     ]
+    },
+    {
+     "text": "Ordered beards shaved because they are a handle in battle",
+     "sources": [
+      "beard"
+     ]
+    }
+   ],
+   "visual_idea": "Sogdian Rock"
+  },
+  {
+   "id": "b09",
+   "purpose": "India",
+   "narration": "Mən İsgəndər! Hindistanda qabağıma çar Por çıxdı: boyu iki metrdən çox, arxasında yüz otuz fil! Atlarım filləri görüb geri qaçırdı! Tufanlı gecə çayı keçdik, onu yendik! Dedim: səninlə necə davranım, özün de! Dedi: şah kimi! Xoşuma gəldi, torpağını qaytardım, üstünə də qoydum! Busefal orda öldü, otuz yaşında. Ona şəhər saldım. İtim Peritas öldü, ona da şəhər saldım. Dosta daş qoymurlar, şəhər qoyurlar. Daha da qabağa getmək istədim, ordu dayandı! Səkkiz il yol gəlmişdilər! Üç gün çadırda küsülü oturdum! Heç kim könlümü almağa gəlmədi! Qayıtdıq, amma orda nəhəng çarpayılar, nəhəng silahlar qoydum! Sonra gələn elə bilsin ki, burdan divlər keçib! Bir qalada divardan içəri tək tullandım! Dönüb baxdım, arxamda ordu yoxdur, nərdivan sınıb! Sinəmə ox dəydi, güclə sağ qaldım! Qayıdanda səhra bizi yandırdı. Bir dəbilqə su tapıb mənə gətirdilər. Hamının gözü qabağında yerə tökdüm: hamıya çatmırsa, mənə də lazım deyil!",
+   "claims": [
+    {
+     "text": "Porus five cubits tall with 130 elephants; oversized couches and arms left behind; army refused to go on; arrow wound in the Mallian town",
+     "sources": [
+      "diod2"
+     ]
+    },
+    {
+     "text": "Porus: like a king; Bucephalus died at thirty; cities for the horse and for the dog Peritas",
+     "sources": [
+      "plut8"
+     ]
+    }
+   ],
+   "visual_idea": "Elephants"
+  },
+  {
+   "id": "b10",
+   "purpose": "Babylon",
+   "narration": "Sonra içki yarışı elədik! Promax bir vedrə şərab içdi, birinci oldu, üç gündən sonra öldü! Qırx bir nəfər də dalınca! Heç belə yarış olar! Dostum Hefestion xəstələnib getdi, məni yarımçıq qoydu. Bir il keçməmiş Babildə qızdırma məni də tutdu. Əsgərlər bir-bir yanımdan keçdi, mən gözümlə sağollaşdım. Soruşdular ki, taxt kimə qalır. Deyirlər, dedim: ən güclüyə! Bir ad deyə bilərdim! Sərkərdələrim bu sözə görə qırx il vuruşdu!",
+   "claims": [
+    {
+     "text": "Promachus won the drinking contest and died, 41 others too; Hephaestion's death; fever in Babylon",
+     "sources": [
+      "plut10"
+     ]
+    },
+    {
+     "text": "Died in Babylon in June 323 BC aged 32",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Ishtar gate"
+  },
+  {
+   "id": "b11",
+   "purpose": "the body",
+   "narration": "Mən İsgəndər! Öldüm, macəram isə təzə başladı! Deyirlər, cəsədim xarab olmasın deyə məni bala qoydular! Tarixin ən şirin kralı mən oldum! İki il mənə qızıl araba düzəltdilər! Sütunlu, heykəlli, altmış dörd qatır çəkirdi! Sağlığımda belə arabam olmamışdı! Karvan yolda idi, sərkərdəm Ptolemey qabağını kəsdi, cəsədimi götürüb Misirə qaçırtdı! Dünyanı mən oğurladım, məni isə dostum! İsgəndəriyyədə məni şüşə tabuta qoydular. İmperator Avqust baxmağa gəldi, deyirlər, əl vurdu, burnum qopdu! Əllə toxunmaq olmaz, kişi! Sonra qəbrim itdi! Yüz qırxdan çox qazıntı apardılar, tapmadılar! Bəlkə də kimsə elə üstümdə oturub çay içir! Mən Makedoniyalı İsgəndər! Şəhərlər qaldı, adım qaldı, bircə özüm itmişəm! Siz itməyin: bəyənin, abunə olun, növbəti qəhrəmanı da yazın!",
+   "claims": [
+    {
+     "text": "Body perhaps kept in honey; Ptolemy intercepted it",
+     "sources": [
+      "history"
+     ]
+    },
+    {
+     "text": "Cart built for two years and drawn by 64 mules; glass coffin; Augustus and the nose; more than 140 searches",
+     "sources": [
+      "tomb"
+     ]
+    }
+   ],
+   "visual_idea": "Funeral cart"
+  }
+ ],
+ "cast": [
+  {
+   "id": "a",
+   "name": "Makedoniyalı İsgəndər",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "filip",
+   "name": "Filip",
+   "role": "father",
+   "age_variants": [
+    "adult"
+   ]
+  },
+  {
+   "id": "dara",
+   "name": "Dara",
+   "role": "rival",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Pella",
+   "lon": 22.52,
+   "lat": 40.76,
+   "source": "wiki"
+  }
+ ],
+ "thumbnail": {
+  "text": "BİR DƏFƏ DƏ UDUZMADIM",
+  "numeral": "323"
+ },
+ "sources": {
+  "wiki": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+  "plut": "https://knarf.english.upenn.edu/Plutarch/alexandr.html",
+  "plut8": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alexander*/8.html",
+  "plut10": "https://penelope.uchicago.edu/Thayer/e/roman/texts/plutarch/lives/alexander*/10.html",
+  "diod": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/17D*.html",
+  "diod2": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/17E*.html",
+  "tyre": "https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)",
+  "climb": "https://www.history.com/articles/alexander-the-great-speed-climbing-origins",
+  "history": "https://www.history.com/articles/eight-surprising-facts-about-alexander-the-great",
+  "tomb": "https://www.history.com/articles/alexander-the-great-body-tomb",
+  "beard": "https://www.nationalgeographic.com/history/article/beards-mustaches-weird-history"
+ }
+}

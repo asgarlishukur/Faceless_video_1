@@ -53,7 +53,14 @@
   "guimet": "Guimet museum dressed as an Indian temple: golden Shiva, candles, columns",
   "java": "Java: volcano, palms, stone temple, colonial house. time",
   "circus": "Circus ring under a striped tent with a crowd and a horse",
-  "court": "Court room: judges' bench, French flags, scales"
+  "court": "Court room: judges' bench, French flags, scales",
+  "greek_city": "Greek or Macedonian city: marble temple, houses, olive trees. time",
+  "greek_hall": "Macedonian king's hall: painted walls with the star, columns, mosaic floor, fire bowls. time",
+  "tyre": "Coast facing the walled island city of Tyre. time; road: 0..1 = stone causeway built so far; fire: true = burning siege towers",
+  "persepolis": "Persian palace terrace with giant bull columns. time; fire: true = burning at night",
+  "babylon": "Babylon: blue Ishtar gate, hanging garden, palms. time",
+  "war_plain": "Ancient battle plain: phalanx left, enemy right. time; foe: persia | india (elephants); dust: false",
+  "sogdian_rock": "Icy cliff with a fortress on top. time; climbers: true = climbers with linen flags"
  },
  "times": [
   "day",
@@ -235,7 +242,16 @@
   "fur_trunk",
   "glass_dome",
   "shiva",
-  "eiffel"
+  "eiffel",
+  "gordian_knot",
+  "pithos",
+  "siege_tower",
+  "fire_ship",
+  "phalanx",
+  "funeral_cart",
+  "honey_jar",
+  "glass_coffin",
+  "gold_mule"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -279,7 +295,9 @@
   "tie": "color",
   "socks": "one: true",
   "fur_trunk": "empty: true",
-  "eiffel": "waves: true = radio waves"
+  "eiffel": "waves: true = radio waves",
+  "gordian_knot": "cut: true = cut by a sword",
+  "siege_tower": "fire: true"
  },
  "prop_text": [
   "letter",
@@ -397,6 +415,7 @@
    "waved_bob",
    "cleo_bob",
    "shaved",
+   "lion",
    "sidelock"
   ],
   "mustache": [
@@ -458,7 +477,9 @@
    "roman_armor",
    "overalls",
    "kilt",
-   "wraps"
+   "wraps",
+   "greek_armor",
+   "chiton"
   ],
   "hat": [
    "top_hat",
@@ -498,7 +519,12 @@
    "vulture_crown",
    "cobra_band",
    "horned_helmet",
-   "hittite_hat"
+   "hittite_hat",
+   "macedon_helmet",
+   "lion_helmet",
+   "persian_crown",
+   "persian_cap",
+   "greek_band"
   ],
   "accessories": [
    "bow_tie",

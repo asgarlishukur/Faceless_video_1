@@ -38,6 +38,7 @@ A render needs no GPU; `tests/test_3d.py` renders one small scene.
 - `egypt.js` everything for ancient Egypt: temples, Abu Simbel, Kadesh, tomb hall, statues, cartouche, chariot (`ride: "chariot"`), mummies
 - `tesla.js` Colorado, Wardenclyffe, hotel lobby; `zadeh.js` Baku, Berkeley, New York flat, Sendai subway, appliance shop, washer, fuzzy scale
 - `mata.js` Paris, Guimet museum, Java, circus, court; goat carriage, fur trunk, empty glass dome, Shiva, Eiffel Tower
+- `greek.js` Alexander's world: Greek city and hall, Tyre with its causeway, Persepolis (also burning), Babylon, battle plain, Sogdian Rock; Gordian knot, jar of Diogenes, siege tower, fire ship, phalanx, funeral cart, honey jar, glass coffin, gold mule
 - To add a prop, place or pose: write it in its file **and** list it in `catalog.json` (a test compares the two)
 - `film.js`, `look.js`, `render.js`, `index.html`: the hand-made sample the owner approved (v3), kept as the reference.
   `THREE_DIR=render3d/node_modules/three node render3d/render.js stills /tmp/out 0.8,5.7 0.5`

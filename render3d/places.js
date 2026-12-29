@@ -10,6 +10,7 @@ import { EGYPT_PLACES } from './egypt.js';
 import { TESLA_PLACES } from './tesla.js';
 import { ZADEH_PLACES } from './zadeh.js';
 import { MATA_PLACES } from './mata.js';
+import { GREEK_PLACES } from './greek.js';
 
 const P2 = Math.PI / 2, scene = () => new THREE.Scene();
 export const plane = (p, w, h, m, pos, rot) => { const q = mesh(new THREE.PlaneGeometry(w, h), m, p, pos, rot); q.castShadow = false; return q; };
@@ -103,4 +104,5 @@ Object.assign(PLACES, EGYPT_PLACES);
 Object.assign(PLACES, TESLA_PLACES);
 Object.assign(PLACES, ZADEH_PLACES);
 Object.assign(PLACES, MATA_PLACES);
+Object.assign(PLACES, GREEK_PLACES);
 export function makePlace(type, params = {}, map) { if (!PLACES[type]) throw new Error(`3D place ${type} does not exist`); const s = PLACES[type](params, map); s.tick ||= () => {}; return s; }
