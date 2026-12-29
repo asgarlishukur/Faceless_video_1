@@ -18,13 +18,17 @@ jobs:
           mkdir -p /tmp/w; python tools/bench3d/jobs.py
           B() { timeout 100 node tools/bench3d/bench.cjs "$@" || echo "failed/timeout $*"; }
           L="--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-vulkan-surface"
-          export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ARGS="$L"
-          P() { s=$(date +%s%N); for j in $2; do B /tmp/w/j/$j $3 6 & done; wait; echo "$1 total $(( ($(date +%s%N)-s)/1000000 )) ms"; }
-          echo "== 1"; P one "s24" base
-          echo "== 2"; P two "s24 s42" base
-          echo "== 4"; P four "s24 s42 s28 s13" base
-          echo "== 4, one thread each"; LP_NUM_THREADS=1 P four1 "s24 s42 s28 s13" base
-          echo "== 2, two threads each"; LP_NUM_THREADS=2 P two2 "s24 s42" base
-          echo "== 1 noaa"; P one "s24" noaa
-          echo "== 1 noshadow"; P one "s24" noshadow
-          echo "== swiftshader 1"; ARGS="--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist" P one "s24" base
+          export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
+          for j in s24 s42 s28 s13 s56 s01; do B /tmp/w/j/$j base 6 /tmp/w/sw_$j.jpg; ARGS="$L" B /tmp/w/j/$j base 6 /tmp/w/lv_$j.jpg; done
+          python - <<'PY'
+          from PIL import Image, ImageChops, ImageStat
+          import base64
+          s = Image.new('RGB', (1280, 6 * 360))
+          for k, j in enumerate(['s24', 's42', 's28', 's13', 's56', 's01']):
+              a, b = [Image.open(f'/tmp/w/{p}_{j}.jpg').convert('RGB') for p in ('sw', 'lv')]
+              d = ImageChops.difference(a, b); print('DIFF', j, [round(x, 2) for x in ImageStat.Stat(d).mean], d.getextrema())
+              for c, i in enumerate((a, b)): s.paste(i.resize((640, 360)), (c * 640, k * 360))
+          s.save('/tmp/w/cmp.jpg', quality=80)
+          t = base64.b64encode(open('/tmp/w/cmp.jpg', 'rb').read()).decode()
+          for i in range(0, len(t), 3000): print('IMG:' + t[i:i + 3000])
+          PY
