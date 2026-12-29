@@ -8,6 +8,7 @@ import { makeProp } from './props.js';
 import { walk } from './people.js';
 import { EGYPT_PLACES } from './egypt.js';
 import { TESLA_PLACES } from './tesla.js';
+import { ZADEH_PLACES } from './zadeh.js';
 
 const P2 = Math.PI / 2, scene = () => new THREE.Scene();
 export const plane = (p, w, h, m, pos, rot) => { const q = mesh(new THREE.PlaneGeometry(w, h), m, p, pos, rot); q.castShadow = false; return q; };
@@ -99,4 +100,5 @@ export const PLACES = {
 };
 Object.assign(PLACES, EGYPT_PLACES);
 Object.assign(PLACES, TESLA_PLACES);
+Object.assign(PLACES, ZADEH_PLACES);
 export function makePlace(type, params = {}, map) { if (!PLACES[type]) throw new Error(`3D place ${type} does not exist`); const s = PLACES[type](params, map); s.tick ||= () => {}; return s; }

@@ -40,10 +40,15 @@
   "kadesh": "Ancient battle plain with a walled town. time; dust: true = attacking chariots",
   "tomb_hall": "Painted Egyptian tomb with the golden coffin. empty: true = robbed",
   "museum": "Bright museum hall with a king's statue and visitors. statue: false",
-  "airport": "1970s airport, jet, guard of honour. time",
+  "airport": "1970s airport, jet, guard of honour. time; plain: true = no guard and flags",
   "colorado": "Tesla's wooden lab with a tall mast under snowy mountains. time; arcs: true = lightning from the mast; town: lit | dark",
   "wardenclyffe": "Brick laboratory and Tesla's mushroom tower. time; tower: false = blown up; arcs: true",
-  "hotel_lobby": "Reception of a grand hotel: desk, key rack, columns. time"
+  "hotel_lobby": "Reception of a grand hotel: desk, key rack, columns. time",
+  "baku": "Baku by the Caspian: Maiden Tower, boulevard, oil derricks. time; modern: true = Flame Towers",
+  "campus": "UC Berkeley: white bell tower, lawn, red roofs. time",
+  "ny_flat": "New York flat with a big window on the skyline. time",
+  "subway": "Sendai subway platform 1987, the train rolls in. stay: true = standing; go: true = leaves",
+  "appliance_shop": "Japanese appliance shop around 1990"
  },
  "times": [
   "day",
@@ -211,7 +216,16 @@
   "gold_sphere",
   "resistance_box",
   "ray_gun",
-  "hotel_door"
+  "hotel_door",
+  "washer",
+  "rice_cooker",
+  "computer",
+  "vinyl",
+  "fuzzy_dial",
+  "water_glass",
+  "tie",
+  "socks",
+  "bus_stop"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -247,7 +261,13 @@
   "mummy": "lying: true",
   "chariot": "color",
   "copper_egg": "lying: true",
-  "hotel_door": "number, color"
+  "hotel_door": "number, color",
+  "washer": "color",
+  "computer": "color, ink",
+  "vinyl": "broken: true",
+  "fuzzy_dial": "value: 0..1; text: \"left|right\"",
+  "tie": "color",
+  "socks": "one: true"
  },
  "prop_text": [
   "letter",
@@ -265,7 +285,10 @@
   "tomb",
   "cartouche",
   "silver_tablet",
-  "hotel_door"
+  "hotel_door",
+  "washer",
+  "computer",
+  "fuzzy_dial"
  ],
  "poses": [
   "stand",
