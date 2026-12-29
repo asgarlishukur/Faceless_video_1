@@ -48,7 +48,12 @@
   "campus": "UC Berkeley: white bell tower, lawn, red roofs. time",
   "ny_flat": "New York flat with a big window on the skyline. time",
   "subway": "Sendai subway platform 1987, the train rolls in. stay: true = standing; go: true = leaves",
-  "appliance_shop": "Japanese appliance shop around 1990"
+  "appliance_shop": "Japanese appliance shop around 1990",
+  "paris": "Paris around 1905: Eiffel Tower, houses, lamps. time",
+  "guimet": "Guimet museum dressed as an Indian temple: golden Shiva, candles, columns",
+  "java": "Java: volcano, palms, stone temple, colonial house. time",
+  "circus": "Circus ring under a striped tent with a crowd and a horse",
+  "court": "Court room: judges' bench, French flags, scales"
  },
  "times": [
   "day",
@@ -225,7 +230,12 @@
   "water_glass",
   "tie",
   "socks",
-  "bus_stop"
+  "bus_stop",
+  "goat_cart",
+  "fur_trunk",
+  "glass_dome",
+  "shiva",
+  "eiffel"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -267,7 +277,9 @@
   "vinyl": "broken: true",
   "fuzzy_dial": "value: 0..1; text: \"left|right\"",
   "tie": "color",
-  "socks": "one: true"
+  "socks": "one: true",
+  "fur_trunk": "empty: true",
+  "eiffel": "waves: true = radio waves"
  },
  "prop_text": [
   "letter",
@@ -288,7 +300,8 @@
   "hotel_door",
   "washer",
   "computer",
-  "fuzzy_dial"
+  "fuzzy_dial",
+  "glass_dome"
  ],
  "poses": [
   "stand",
