@@ -165,16 +165,16 @@ def drop(out: str):
 def _node(args: list[str], timeout: float) -> str:
     if not (CODE / "node_modules" / "three").exists() and not os.environ.get("THREE_DIR"):
         raise RuntimeError("the 3D renderer is not installed: run `npm ci && npx playwright install --with-deps chromium` in render3d/")
-    error = "stopped"
+    error, out = "stopped", args[2] if len(args) > 2 else ""  # "names" writes no file
     for attempt in range(3):  # Chromium can hang or crash once in a long run: retry only this scene
-        if STOP.is_set() or args[2] in DROPPED:
+        if STOP.is_set() or out in DROPPED:
             break
         try:
             p = subprocess.Popen(["node", "-r", str(CODE / "watch.cjs"), str(CODE / "render_scene.js"), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                  start_new_session=True)
-            RUNNING[args[2]] = p
-            if args[2] in DROPPED:
-                drop(args[2])
+            RUNNING[out] = p
+            if out in DROPPED:
+                drop(out)
             so, se = p.communicate(timeout=timeout)
             if p.returncode == 0:
                 return so
