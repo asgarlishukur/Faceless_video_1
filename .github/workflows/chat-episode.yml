@@ -10,6 +10,7 @@ on:
       shorts: {description: "How many Shorts (empty = channel default)", required: false, default: ""}
       attempt: {description: "Auto-resume attempt (set by the workflow itself)", required: false, default: "1"}
       segments_from: {description: "Run ids (space between) whose finished 3D scenes are reused (set by the auto-resume)", required: false, default: ""}
+      drill: {description: "Rehearsal of the watchdog: stall = the first try of the voice step hangs, dead = its machine goes silent (the replacement run then rehearses stall)", required: false, default: ""}
 permissions:
   contents: read
   actions: write   # the auto-resume step re-starts this workflow after a failure
@@ -18,6 +19,8 @@ concurrency:
   cancel-in-progress: false
 # A 3D video is far too slow for one machine (2026-12-29: more than 5 s per frame), so: voice -> scenes rendered on 18 machines
 # (free, the repo is public) -> the rest (mix, QA, upload, Shorts). 2D episodes skip the middle job.
+# Owner 2026-12-29: "every 5 minutes check, fix what hangs and go on, tell Telegram every result": the long steps run under
+# tools/guard.py (restarts a hung command in place; "[guard]" in the step name tells the watchdog so) and the job "watchdog" checks the run.
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -39,6 +42,7 @@ jobs:
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_HEARTBEAT_S: "0"          # the job "watchdog" sends the 5-minute messages
       PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
       STUDIO_MODE: ${{ vars.STUDIO_MODE }}
       STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
@@ -75,7 +79,7 @@ jobs:
           echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
       - name: tell Telegram the run started
         run: |
-          python -m studio.notify --pin "▶️ Başladı — $EP_PERSON (run ${{ github.run_id }})" || true
+          python -m studio.notify ${{ github.event.inputs.drill && '"🧪 SINAQ (video hazırlanmır)"' || '--pin' }} "▶️ Başladı — $EP_PERSON (run ${{ github.run_id }})" || true
       - run: python -m pytest -q tests
       - name: check scenes.json (style, names, anchors) before anything is paid
         run: python tools/chat_check.py "episodes/$EP_DIR"
@@ -83,9 +87,15 @@ jobs:
         run: python -m studio.preflight
       - name: reuse the voice of an earlier version of this episode (episode.json voice_from)
         run: python tools/reuse_voice.py "episodes/$EP_DIR"
-      - name: voice-over only (cached scenes are free)
-        env: {STUDIO_STOP_AFTER: voice}
-        run: python -m studio episode --from-dir "episodes/$EP_DIR" 2>&1 | tee run.log; exit ${PIPESTATUS[0]}
+      - name: voice-over only (cached scenes are free) [guard]
+        timeout-minutes: 75
+        env:
+          STUDIO_STOP_AFTER: voice
+          GUARD_DRILL: ${{ github.event.inputs.drill }}
+          GUARD_IDLE_S: ${{ github.event.inputs.drill && '90' || '' }}
+        run: |
+          EP=$(python -c "import json,sys;print(json.load(open(sys.argv[1])).get('id') or 'chat-'+sys.argv[2])" "episodes/$EP_DIR/episode.json" "$EP_DIR")
+          python -u tools/guard.py --name voice --log run.log --save-voice "$EP" -- python -m studio episode --from-dir "episodes/$EP_DIR"
       - name: what is left to render
         id: info
         run: |
@@ -100,7 +110,7 @@ jobs:
           PY
       - name: remember why it failed
         id: why
-        if: failure()
+        if: failure() || cancelled()
         run: |
           CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
           [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
@@ -127,6 +137,7 @@ jobs:
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_HEARTBEAT_S: "0"          # the job "watchdog" sends the 5-minute messages
       PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
       STUDIO_MODE: ${{ vars.STUDIO_MODE }}
       STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
@@ -167,7 +178,9 @@ jobs:
           done
           ls "$S"/*.mp4 | wc -l
       - run: touch .started
-      - run: python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 18
+      - name: render the scenes of this machine [guard]
+        timeout-minutes: 130   # below the job's limit, so that the finished scenes are still saved
+        run: python -u tools/guard.py --name "render (${{ matrix.shard }})" -- python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 18
       - name: only the scenes of this machine
         if: always()
         run: |
@@ -183,11 +196,9 @@ jobs:
           compression-level: 0
           retention-days: 3
 
-  progress:   # owner 2026-12-29: the 5-minute Telegram messages must not stop while the scenes are rendered in parallel
-    needs: voice
-    if: needs.voice.outputs.split == 'true'
+  watchdog:   # starts with the run, ends right after its last step; one check + one Telegram message every 5 minutes
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 355
     continue-on-error: true
     env:
       GH_TOKEN: ${{ github.token }}
@@ -198,6 +209,12 @@ jobs:
       S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       EP_DIR: ${{ github.event.inputs.dir }}
+      ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+      IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
+      SHORTS: ${{ github.event.inputs.shorts }}
+      SEGMENTS_FROM: ${{ github.event.inputs.segments_from }}
+      DRILL: ${{ github.event.inputs.drill }}
+      WATCH_DEAD_S: ${{ github.event.inputs.drill == 'dead' && '120' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -205,7 +222,7 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: |
           export EP_PERSON="$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")"
-          python tools/render_progress.py
+          python -u tools/watchdog.py
 
   produce:   # renders only what the machines above did not finish
     needs: [voice, render]
@@ -227,6 +244,7 @@ jobs:
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_HEARTBEAT_S: "0"          # the job "watchdog" sends the 5-minute messages
       PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
       STUDIO_MODE: ${{ vars.STUDIO_MODE }}
       STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
@@ -277,9 +295,25 @@ jobs:
           pattern: segments-*
           merge-multiple: true
           path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
-      - name: produce the episode (Telegram heartbeat every 5 min)
+      - run: touch .started
+      - name: produce the episode [guard]
         timeout-minutes: 240
-        run: python -m studio episode --from-dir "episodes/$EP_DIR" 2>&1 | tee run.log; exit ${PIPESTATUS[0]}
+        run: python -u tools/guard.py --name produce --log run.log -- python -m studio episode --from-dir "episodes/$EP_DIR"
+      - name: scenes rendered here, kept for the next try
+        if: failure() || cancelled()
+        run: |
+          S="data/episodes/${{ needs.voice.outputs.episode }}/build/segments"; mkdir -p new "$S"
+          for j in $(find "$S" -name '*.json' -newer .started); do cp "$j" "${j%.json}.mp4" new/; done
+          ls new | wc -l
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        continue-on-error: true
+        with:
+          name: segments-produce
+          path: new/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 3
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()
         continue-on-error: true   # artifact storage quota must never fail a production run
@@ -294,7 +328,7 @@ jobs:
           retention-days: 14
       - name: remember why it failed
         id: why
-        if: failure()
+        if: failure() || cancelled()
         run: |
           CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
           [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
@@ -302,7 +336,7 @@ jobs:
 
   resume:
     needs: [voice, render, produce]
-    if: ${{ !cancelled() && (needs.voice.result == 'failure' || needs.produce.result == 'failure') }}
+    if: ${{ !cancelled() && (contains(fromJSON('["failure", "cancelled"]'), needs.voice.result) || contains(fromJSON('["failure", "cancelled"]'), needs.produce.result)) }}   # "cancelled" = a job over its time limit
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -334,8 +368,12 @@ jobs:
             NEXT=$((ATTEMPT+1))
             python -m studio.notify "🔧 $EP_PERSON: xəta — $CAUSE. Avtomatik davam edir, yarıda qaldığı yerdən (cəhd $NEXT/3). $RUN" || true
             sleep 20
-            gh workflow run chat-episode.yml --ref "${{ github.ref_name }}" -f dir="$EP_DIR" \
-              -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" -f segments_from="${{ github.event.inputs.segments_from }} ${{ github.run_id }}" -f shorts="${{ github.event.inputs.shorts }}"
+            for i in 1 2 3 4; do   # if all four fail, this job fails and the watchdog tells the owner
+              gh workflow run chat-episode.yml --ref "${{ github.ref_name }}" -f dir="$EP_DIR" \
+                -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" -f segments_from="${{ github.event.inputs.segments_from }} ${{ github.run_id }}" -f shorts="${{ github.event.inputs.shorts }}" && exit 0
+              sleep 20
+            done
+            exit 1
           else
             python -m studio.notify "❌ $EP_PERSON: 3 cəhddən sonra dayandı — $CAUSE. Claude-a yazın. $RUN" || true
           fi
