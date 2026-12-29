@@ -27,6 +27,13 @@ def beat(name, silent=10, idle=10, **k):
     return {name: {"name": name, "ts": NOW - silent, "active": NOW - idle, "frames": 100, **k}}
 
 
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    """The run executes these tests on its real machine: they must not write life signs into that run (rehearsal 2026-12-29)."""
+    for k in ("S3_BUCKET", "TELEGRAM_BOT_TOKEN", "GUARD_DRILL", "GUARD_IDLE_S"):
+        monkeypatch.delenv(k, raising=False)
+
+
 @pytest.fixture
 def sent(monkeypatch, tmp_path):
     out = []
@@ -83,6 +90,7 @@ def test_dead_machine_is_seen_but_a_silent_bucket_is_not_a_dead_machine():
     jobs = [job("render (1)")]
     assert watchdog.look(jobs, beat("render (1)", silent=900), NOW)["dead"] == ["render (1)"]
     assert watchdog.look(jobs, {}, NOW)["dead"] == ["render (1)"]
+    assert watchdog.look(jobs, beat("render (1)", silent=1300, done=True), NOW)["dead"] == ["render (1)"]  # a sign from before this step
     r = watchdog.look(jobs, None, NOW)
     assert r["dead"] == [] and "siqnalı" in r["notes"][0]
     assert watchdog.look([job("voice", step="pytest", age=200)], {}, NOW)["dead"] == []

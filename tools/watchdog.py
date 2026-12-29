@@ -44,8 +44,10 @@ def look(jobs: list[dict], beats: dict | None, now: float, status: dict | None =
         age = _age(step.get("started_at"), now) if step else 0.0
         if step and GUARDED in step["name"]:
             b = (beats or {}).get(j["name"])
+            if b and now - b["ts"] > age:  # written before this step began: says nothing about it
+                b = None
             silent = now - b["ts"] if b else age
-            bad = beats is not None and age > DEAD_S and silent > DEAD_S and not (b or {}).get("done")
+            bad = beats is not None and age > DEAD_S and silent > DEAD_S
             if b and not bad and not b.get("done") and now - b["active"] > 300:
                 idle.append(f"{j['name']} {int((now - b['active']) / 60)} dəqiqədir hərəkətsizdir (15-ə çatsa, özü yenidən başladılacaq)")
         else:
