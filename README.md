@@ -71,12 +71,13 @@ expressions, blinking and lip-flap while the narrator speaks.
 
 GitHub runners are ephemeral. `data/` (channel state, episodes, voice files, costs, YouTube ids, analytics) is mirrored
 to an S3-compatible bucket (Cloudflare R2 recommended) when `S3_BUCKET` is set. Every stage is idempotent and saved
-before the next starts, so a crashed run continues from the last finished stage. Render segments are not stored
-(they are re-created from scenes.json + voice).
+before the next starts, so a crashed run continues from the last finished stage. 2D render segments are not stored
+(they are re-created from scenes.json + voice). The scenes of a 3D episode are shared by all machines of a run through the bucket
+(`farm/<episode>/`, kept 3 days, `studio/farm.py`), so a dead or slow machine never holds up a video and a new try reuses them.
 
 Double-upload protection: video id in state -> never upload again; an upload token is saved before uploading; if a
 run died mid-upload, the channel's recent uploads are searched for the `ep-<id>` tag and the existing video is adopted.
-Both workflows share one concurrency group, so two runs never overlap.
+`chat-episode` has its own concurrency group; `tools/turn.py` stops `daily-maintenance` and waits for any other production run before it starts.
 
 ## Budget
 

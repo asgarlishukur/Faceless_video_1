@@ -80,10 +80,10 @@ def test_kill_reaches_children_in_their_own_session(sent, monkeypatch, tmp_path)
 
 def test_check_of_a_healthy_render():
     jobs = [job("voice", "completed", "success"), job("render (0)", "completed", "success"), job("render (1)"), job("watchdog"), job("produce", "completed", "skipped")]
-    r = watchdog.look(jobs, beat("render (1)"), NOW)
-    assert (r["stage"], r["dead"], r["healthy"], r["notes"]) == ("Animasiya 1/2 hissə", [], ["render (1)"], [])
+    r = watchdog.look(jobs, beat("render (1)"), NOW, scenes={"done": 40, "total": 64})
+    assert (r["stage"], r["dead"], r["healthy"], r["notes"]) == ("Animasiya 40/64 səhnə hazırdır", [], ["render (1)"], [])
     m = watchdog.message("15:40", "A & B", r, 35, 412)
-    assert m == "🔎 15:40 yoxlandı — A &amp; B: Animasiya 1/2 hissə, son 5 dəqiqədə 412 kadr, 35 dəq. ✅ işləyir"
+    assert m == "🔎 15:40 yoxlandı — A &amp; B: Animasiya 40/64 səhnə hazırdır, son 5 dəqiqədə 412 kadr, 35 dəq. ✅ işləyir"
 
 
 def test_dead_machine_is_seen_but_a_silent_bucket_is_not_a_dead_machine():
@@ -100,7 +100,7 @@ def test_dead_machine_is_seen_but_a_silent_bucket_is_not_a_dead_machine():
 def test_idle_and_waiting_machines_are_told():
     jobs = [job("render (1)"), job("render (2)", "queued"), job("render (3)", "completed", "failure")]
     notes = " ".join(watchdog.look(jobs, beat("render (1)", idle=500), NOW)["notes"])
-    assert "8 dəqiqədir hərəkətsizdir" in notes and "növbəsində" in notes and "yarımçıq" in notes
+    assert "8 dəqiqədir hərəkətsizdir" in notes and "növbəsində" in notes and "maşın söndü" in notes
 
 
 def test_when_the_run_is_over():
@@ -117,18 +117,19 @@ def test_when_the_run_is_over():
 def test_dead_machine_is_replaced_once_and_never_past_the_limit(sent, monkeypatch, attempt, replaced):
     calls, clock = [], [NOW]
     for k, val in {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "42", "GITHUB_REF_NAME": "b", "EP_DIR": "d", "EP_PERSON": "P", "ATTEMPT": attempt,
-                   "SEGMENTS_FROM": "41", "IGNORE_WAIT": "true", "SHORTS": "3"}.items():
+                   "IGNORE_WAIT": "true", "SHORTS": "3"}.items():
         monkeypatch.setenv(k, val)
     monkeypatch.setattr(watchdog.time, "time", lambda: clock[0])
     monkeypatch.setattr(watchdog.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s))
     monkeypatch.setattr(watchdog.watch, "beats", lambda: {})
     monkeypatch.setattr(watchdog, "MAX_S", 1900)
     monkeypatch.setattr(watchdog.Run, "jobs", lambda self: [job("voice", "completed", "success"), job("produce")])
+    monkeypatch.setattr(watchdog.turn, "clear", lambda call: 0)
     monkeypatch.setattr(watchdog.Run, "api", lambda self, m, path, body=None: calls.append((path, body)))
     watchdog.main()
     if replaced:
         assert [c[0] for c in calls] == ["workflows/chat-episode.yml/dispatches", "runs/42/cancel"]  # the continuation is queued before the stop
-        assert calls[0][1] == {"ref": "b", "inputs": {"dir": "d", "ignore_wait": "true", "shorts": "3", "attempt": "2", "segments_from": "41 42"}}
+        assert calls[0][1] == {"ref": "b", "inputs": {"dir": "d", "ignore_wait": "true", "shorts": "3", "attempt": "2"}}
         assert "Düzəldildi" in sent[-1] and len([s for s in sent if "yoxlandı" in s]) == 2
     else:
         assert not calls and len([s for s in sent if "cəhd bitib" in s]) == 1
@@ -169,6 +170,7 @@ def test_workflow_uses_the_guard_where_the_watchdog_expects_it():
     import yaml
 
     jobs = yaml.safe_load((ROOT / ".github/workflows/chat-episode.yml").read_text())["jobs"]
+    assert jobs["produce"]["needs"] == "voice"  # a dead render machine must not hold up the video
     for name in ("voice", "render", "produce"):
         g = [s for s in jobs[name]["steps"] if watchdog.GUARDED in s.get("name", "")]
         assert len(g) == 1 and "tools/guard.py" in g[0]["run"] and g[0]["timeout-minutes"] < jobs[name]["timeout-minutes"], name

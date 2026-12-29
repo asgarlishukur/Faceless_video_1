@@ -26,25 +26,6 @@ from studio import notify, watch  # noqa: E402
 IDLE_S, MAX_RESTARTS, BEAT_S = float(os.environ.get("GUARD_IDLE_S") or 900), 2, 30
 
 
-def kill_tree(pid: int):
-    """The command with all descendants (the 3D renderer's browsers live in process groups of their own)."""
-    kids: dict[int, list[int]] = {}
-    for p in Path("/proc").iterdir():
-        if p.name.isdigit():
-            try:
-                kids.setdefault(int((p / "stat").read_text().rsplit(")", 1)[1].split()[1]), []).append(int(p.name))
-            except (OSError, IndexError, ValueError):
-                pass
-    todo = [pid]
-    for x in todo:
-        todo += kids.get(x, [])
-    for x in todo:
-        try:
-            os.kill(x, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError):
-            pass
-
-
 class Voices:
     """Copies finished voice files (wav + json) and costs.json of one episode to the bucket while the voice-over is still running."""
 
@@ -157,7 +138,7 @@ class Guard:
             return p.returncode
         finally:
             if p.poll() is None:
-                kill_tree(p.pid)
+                watch.kill_tree(p.pid)
                 p.wait()
 
     def run(self) -> int:

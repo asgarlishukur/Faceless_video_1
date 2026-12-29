@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import json
 import os
+import signal
+from pathlib import Path
 
 _client: list = []
 
@@ -64,3 +66,22 @@ def beats() -> dict[str, dict] | None:
     except Exception as e:  # noqa: BLE001
         print(f"   watch: {type(e).__name__}: {str(e)[:120]}", flush=True)
         return None
+
+
+def kill_tree(pid: int, itself: bool = True):
+    """The command with all descendants (the 3D renderer's browsers live in process groups of their own)."""
+    kids: dict[int, list[int]] = {}
+    for p in Path("/proc").iterdir():
+        if p.name.isdigit():
+            try:
+                kids.setdefault(int((p / "stat").read_text().rsplit(")", 1)[1].split()[1]), []).append(int(p.name))
+            except (OSError, IndexError, ValueError):
+                pass
+    todo = [pid]
+    for x in todo:
+        todo += kids.get(x, [])
+    for x in todo if itself else todo[1:]:
+        try:
+            os.kill(x, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass

@@ -9,16 +9,15 @@ on:
       ignore_wait: {description: "Owner asked for this video even though earlier videos are not public yet", type: boolean, default: false}
       shorts: {description: "How many Shorts (empty = channel default)", required: false, default: ""}
       attempt: {description: "Auto-resume attempt (set by the workflow itself)", required: false, default: "1"}
-      segments_from: {description: "Run ids (space between) whose finished 3D scenes are reused (set by the auto-resume)", required: false, default: ""}
       drill: {description: "Rehearsal of the watchdog: stall = the first try of the voice step hangs, dead = its machine goes silent (the replacement run then rehearses stall)", required: false, default: ""}
 permissions:
   contents: read
   actions: write   # the auto-resume step re-starts this workflow after a failure
 concurrency:
-  group: studio-production      # never two production runs at once (prevents double uploads)
+  group: studio-episode         # never two episodes at once (prevents double uploads); tools/turn.py keeps the other production workflows away
   cancel-in-progress: false
 # A 3D video is far too slow for one machine (2026-12-29: more than 5 s per frame), so: voice -> scenes rendered on 18 machines
-# (free, the repo is public) -> the rest (mix, QA, upload, Shorts). 2D episodes skip the middle job.
+# and on the machine that then makes the video (free, the repo is public; studio/farm.py shares the scenes out) -> mix, QA, upload, Shorts.
 # Owner 2026-12-29: "every 5 minutes check, fix what hangs and go on, tell Telegram every result": the long steps run under
 # tools/guard.py (restarts a hung command in place; "[guard]" in the step name tells the watchdog so) and the job "watchdog" checks the run.
 jobs:
@@ -62,6 +61,9 @@ jobs:
           done
           command -v ffmpeg && dpkg -s espeak-ng >/dev/null
       - run: pip install -r requirements.txt
+      - name: my turn (stops daily-maintenance, waits for any other production run)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python tools/turn.py
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - name: install the 3D renderer (three.js + headless Chromium), needed by episodes with "style" 3d
@@ -73,6 +75,7 @@ jobs:
             echo "3D install attempt $i failed, retrying"; sleep 10
           done
           test -d node_modules/three
+          timeout 200 sudo apt-get install -y -q --no-install-recommends mesa-vulkan-drivers || true   # draws the frames 2-3 times faster; without it Chromium's own way is used
       - name: read the person's name from episodes/<dir>/episode.json
         run: |
           test -f "episodes/$EP_DIR/scenes.json" && test -f "episodes/$EP_DIR/episode.json"
@@ -80,7 +83,9 @@ jobs:
       - name: tell Telegram the run started
         run: |
           python -m studio.notify ${{ github.event.inputs.drill && '"🧪 SINAQ (video hazırlanmır)"' || '--pin' }} "▶️ Başladı — $EP_PERSON (run ${{ github.run_id }})" || true
-      - run: python -m pytest -q tests
+      - name: tests (skipped when ci already passed on exactly this commit)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python tools/turn.py --tested || python -m pytest -q tests
       - name: check scenes.json (style, names, anchors) before anything is paid
         run: python tools/chat_check.py "episodes/$EP_DIR"
       - name: preflight (one tiny call to every service)
@@ -168,33 +173,10 @@ jobs:
             echo "3D install attempt $i failed, retrying"; sleep 10
           done
           test -d node_modules/three
-      - name: scenes finished by earlier runs
-        if: github.event.inputs.segments_from != ''
-        env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ github.event.inputs.segments_from }}"}
-        run: |
-          S="data/episodes/${{ needs.voice.outputs.episode }}/build/segments"; mkdir -p "$S"
-          for r in $RUNS; do
-            gh run download "$r" -p 'segments-*' -D "dl-$r" && find "dl-$r" -type f -exec cp {} "$S/" \; || echo "nothing from $r"
-          done
-          ls "$S"/*.mp4 | wc -l
-      - run: touch .started
-      - name: render the scenes of this machine [guard]
-        timeout-minutes: 130   # below the job's limit, so that the finished scenes are still saved
-        run: python -u tools/guard.py --name "render (${{ matrix.shard }})" -- python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 18
-      - name: only the scenes of this machine
-        if: always()
-        run: |
-          mkdir -p new; cd "data/episodes/${{ needs.voice.outputs.episode }}/build/segments"
-          for j in $(find . -name '*.json' -newer "$GITHUB_WORKSPACE/.started"); do cp "$j" "${j%.json}.mp4" "$GITHUB_WORKSPACE/new/"; done
-          ls "$GITHUB_WORKSPACE/new" | wc -l
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: segments-${{ matrix.shard }}
-          path: new/
-          if-no-files-found: ignore
-          compression-level: 0
-          retention-days: 3
+          timeout 200 sudo apt-get install -y -q --no-install-recommends mesa-vulkan-drivers || true   # draws the frames 2-3 times faster; without it Chromium's own way is used
+      - name: render scenes until all are ready [guard]
+        timeout-minutes: 130
+        run: python -u tools/guard.py --name "render (${{ matrix.shard }})" -- python -u tools/render_farm.py "${{ needs.voice.outputs.episode }}"
 
   watchdog:   # starts with the run, ends right after its last step; one check + one Telegram message every 5 minutes
     runs-on: ubuntu-latest
@@ -212,7 +194,6 @@ jobs:
       ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
       IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
       SHORTS: ${{ github.event.inputs.shorts }}
-      SEGMENTS_FROM: ${{ github.event.inputs.segments_from }}
       DRILL: ${{ github.event.inputs.drill }}
       WATCH_DEAD_S: ${{ github.event.inputs.drill == 'dead' && '120' || '' }}
     steps:
@@ -224,8 +205,8 @@ jobs:
           export EP_PERSON="$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")"
           python -u tools/watchdog.py
 
-  produce:   # renders only what the machines above did not finish
-    needs: [voice, render]
+  produce:   # helps with the scenes, then makes the video. Never waits for the machines above: one of them may be dead
+    needs: voice
     if: ${{ !cancelled() && needs.voice.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
@@ -275,45 +256,19 @@ jobs:
             echo "3D install attempt $i failed, retrying"; sleep 10
           done
           test -d node_modules/three
+          timeout 200 sudo apt-get install -y -q --no-install-recommends mesa-vulkan-drivers || true   # draws the frames 2-3 times faster; without it Chromium's own way is used
       - name: read the person's name from episodes/<dir>/episode.json
         run: |
           test -f "episodes/$EP_DIR/scenes.json" && test -f "episodes/$EP_DIR/episode.json"
           echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
-      - name: scenes finished by earlier runs
-        if: github.event.inputs.segments_from != ''
-        env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ github.event.inputs.segments_from }}"}
-        run: |
-          S="data/episodes/${{ needs.voice.outputs.episode }}/build/segments"; mkdir -p "$S"
-          for r in $RUNS; do
-            gh run download "$r" -p 'segments-*' -D "dl-$r" && find "dl-$r" -type f -exec cp {} "$S/" \; || echo "nothing from $r"
-          done
-          ls "$S"/*.mp4 | wc -l
-      - uses: actions/download-artifact@v4
-        if: needs.voice.outputs.split == 'true'
-        continue-on-error: true
-        with:
-          pattern: segments-*
-          merge-multiple: true
-          path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
-      - run: touch .started
       - name: produce the episode [guard]
         timeout-minutes: 240
+        env: {STUDIO_FARM: "${{ needs.voice.outputs.split == 'true' && 'produce' || '' }}"}
         run: python -u tools/guard.py --name produce --log run.log -- python -m studio episode --from-dir "episodes/$EP_DIR"
-      - name: scenes rendered here, kept for the next try
-        if: failure() || cancelled()
-        run: |
-          S="data/episodes/${{ needs.voice.outputs.episode }}/build/segments"; mkdir -p new "$S"
-          for j in $(find "$S" -name '*.json' -newer .started); do cp "$j" "${j%.json}.mp4" new/; done
-          ls new | wc -l
-      - uses: actions/upload-artifact@v4
-        if: failure() || cancelled()
+      - name: daily-maintenance, if this episode had to stop it
         continue-on-error: true
-        with:
-          name: segments-produce
-          path: new/
-          if-no-files-found: ignore
-          compression-level: 0
-          retention-days: 3
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python tools/turn.py --restart-daily
       - name: keep the week's outputs as a build artifact (14 days)
         if: always()
         continue-on-error: true   # artifact storage quota must never fail a production run
@@ -335,7 +290,7 @@ jobs:
           echo "cause=$(echo "$CAUSE" | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
 
   resume:
-    needs: [voice, render, produce]
+    needs: [voice, produce]
     if: ${{ !cancelled() && (contains(fromJSON('["failure", "cancelled"]'), needs.voice.result) || contains(fromJSON('["failure", "cancelled"]'), needs.produce.result)) }}   # "cancelled" = a job over its time limit
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -370,7 +325,7 @@ jobs:
             sleep 20
             for i in 1 2 3 4; do   # if all four fail, this job fails and the watchdog tells the owner
               gh workflow run chat-episode.yml --ref "${{ github.ref_name }}" -f dir="$EP_DIR" \
-                -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" -f segments_from="${{ github.event.inputs.segments_from }} ${{ github.run_id }}" -f shorts="${{ github.event.inputs.shorts }}" && exit 0
+                -f ignore_wait="${IGNORE_WAIT:-false}" -f attempt="$NEXT" -f shorts="${{ github.event.inputs.shorts }}" && exit 0
               sleep 20
             done
             exit 1
