@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -68,8 +69,8 @@ def finished_report(ep_dir: Path, doc: dict, sha: str) -> dict | None:
 
 def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bool = False, revoice: list[str] | None = None,
                   only_scenes: list[str] | None = None, workers: int | None = None, log=print,
-                  voice_only: bool = False, shard: tuple[int, int] | None = None) -> dict:
-    """voice_only: stop after the voice-over. shard (i, n): voice from the cache, then render only every n-th scene (parallel 3D render)."""
+                  voice_only: bool = False, farm: str | None = None) -> dict:
+    """voice_only: stop after the voice-over. farm: "worker" = help to render the scenes of a 3D episode and return, "produce" = help, then finish the video (studio/farm.py)."""
     cfg = config.channel()
     doc = json.loads(Path(scenes_path).read_text(encoding="utf-8"))
     rep = validate(doc)
@@ -123,19 +124,18 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
             continue
         jobs.append((doc, sc, tl["timing"], str(seg), burn, preview, tl["voice_wav"]))
     t0 = time.time()
-    if shard:  # one of n machines: longest scenes are dealt out first, one bad scene does not stop the others
-        mine, bad = sorted(jobs, key=lambda j: (-j[2]["duration"], j[1]["id"]))[shard[0]::shard[1]], []
-        with ProcessPoolExecutor(max_workers=workers or cfg["render"].get("workers", 4)) as ex:
-            for fut, j in [(ex.submit(_render_job, j), j) for j in mine]:
-                try:
-                    r = fut.result()
-                    log(f"   rendered {r['scene']} ({r['frames']} frames, {r['render_seconds']}s)")
-                except Exception as e:
-                    bad.append(j[1]["id"])
-                    log(f"   ! {j[1]['id']}: {e}")
-        return {"rendered": len(mine) - len(bad), "failed": bad, "minutes": round((time.time() - t0) / 60, 1)}
+    n_workers = workers or (three_d.WORKERS if three_d.is_3d(doc) else cfg["render"].get("workers", 4))
+    farm = (farm or os.environ.get("STUDIO_FARM")) if three_d.is_3d(doc) and not preview else None
+    if farm:  # several machines share the scenes; this one leaves when all are ready (worker) or goes on with all of them (produce)
+        from . import farm as scene_farm
+
+        r = scene_farm.run(doc["episode_id"], [(doc, sc, tl["timing"], str(seg), burn, preview, tl["voice_wav"])
+                                               for sc, tl, seg in zip(doc["scenes"], timeline, seg_paths)], _render_job, n_workers, farm != "worker", log)
+        if farm != "produce":
+            return r
+        jobs = []
     if jobs:
-        with ProcessPoolExecutor(max_workers=workers or cfg["render"].get("workers", 4)) as ex:
+        with ProcessPoolExecutor(max_workers=n_workers) as ex:
             for r in ex.map(_render_job, jobs):
                 log(f"   rendered {r['scene']} ({r['frames']} frames, {r['render_seconds']}s)")
     render_minutes = (time.time() - t0) / 60

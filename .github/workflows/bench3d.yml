@@ -1,18 +1,19 @@
 name: bench3d
-# Temporary: why is a 3D frame many times slower on GitHub's machines than in the sandbox? Costs nothing, uploads nothing.
+# Temporary rehearsal of the fast render: the 64 Mata Hari scenes on 17 machines + one that dies after 100 s. No voice, no upload, costs nothing.
 on:
   push:
     paths: [".github/workflows/bench3d.yml"]
 jobs:
-  bench:
+  picture:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get install -y -q --no-install-recommends ffmpeg mesa-vulkan-drivers || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg mesa-vulkan-drivers)
       - run: pip install -q -r requirements.txt
-      - run: cd render3d && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium && sudo apt-get install -y -q mesa-vulkan-drivers libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 xvfb
+      - run: cd render3d && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
       - run: |
           lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-900; free -g | head -2; df -h /dev/shm | tail -1
           mkdir -p /tmp/w; python tools/bench3d/jobs.py
@@ -32,3 +33,48 @@ jobs:
           t = base64.b64encode(open('/tmp/w/cmp.jpg', 'rb').read()).decode()
           for i in range(0, len(t), 3000): print('IMG:' + t[i:i + 3000])
           PY
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}
+    env:
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get install -y -q --no-install-recommends ffmpeg mesa-vulkan-drivers || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg mesa-vulkan-drivers)
+      - run: pip install -q -r requirements.txt
+      - run: cd render3d && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: ${{ matrix.shard == 3 && 'timeout -s KILL 100' || '' }} python -u tools/render_farm.py chat-mata-hari || test ${{ matrix.shard }} = 3
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get install -y -q --no-install-recommends ffmpeg mesa-vulkan-drivers || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg mesa-vulkan-drivers)
+      - run: pip install -q -r requirements.txt
+      - run: cd render3d && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: |
+          python -u tools/render_farm.py chat-mata-hari --fetch
+          cd data/episodes/chat-mata-hari/build/segments; ls *.mp4 | wc -l
+          for f in *.mp4; do ffmpeg -v error -y -ss 1.5 -i $f -frames:v 1 -vf scale=240:-1 /tmp/f_${f%.mp4}.png; ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 $f; done | sort | uniq -c | awk '{n+=$1*$2} END {print "FRAMES", n}'
+          ffmpeg -v error -y -pattern_type glob -i '/tmp/f_*.png' -vf tile=8x8 -frames:v 1 -q:v 5 /tmp/all.jpg
+          python -c "
+          import base64
+          t = base64.b64encode(open('/tmp/all.jpg', 'rb').read()).decode()
+          for i in range(0, len(t), 3000): print('IMG:' + t[i:i + 3000])"

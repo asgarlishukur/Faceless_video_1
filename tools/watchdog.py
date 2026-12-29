@@ -4,10 +4,10 @@ Why a job inside the run and not a cron workflow: GitHub starts scheduled workfl
 
 Hung commands are healed on their own machine by tools/guard.py. This file handles what a machine cannot do for itself:
 - a machine without life signs, or a setup step that never ends -> a new run is queued that reuses every finished step (voice in the bucket,
-  scenes of this run via segments_from), then this run is cancelled. Same limit as the auto-resume: 3 attempts per episode. Nothing new is paid for.
+  finished scenes too, see studio/farm.py), then this run is cancelled. Same limit as the auto-resume: 3 attempts per episode. Nothing new is paid for.
 - the pinned Telegram status is kept up to date while no producing process is alive to do it.
 A step that FAILS is not touched here: the job "resume" does that; the watchdog only checks that it worked.
-env: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_REF_NAME, EP_PERSON, EP_DIR, ATTEMPT, IGNORE_WAIT, SHORTS, SEGMENTS_FROM"""
+env: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_REF_NAME, EP_PERSON, EP_DIR, ATTEMPT, IGNORE_WAIT, SHORTS"""
 import datetime as dt
 import os
 import sys
@@ -19,6 +19,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from studio import notify, watch  # noqa: E402
+from tools import turn  # noqa: E402
 
 EVERY_S = float(os.environ.get("WATCH_EVERY_S") or 300)
 DEAD_S = float(os.environ.get("WATCH_DEAD_S") or 600)     # guard.py writes every 30 s
@@ -33,7 +34,7 @@ def _age(iso: str | None, now: float) -> float:
     return now - dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() if iso else 0.0
 
 
-def look(jobs: list[dict], beats: dict | None, now: float, status: dict | None = None) -> dict:
+def look(jobs: list[dict], beats: dict | None, now: float, status: dict | None = None, scenes: dict | None = None) -> dict:
     """One check. stage: what is happening now; dead: machines that must be replaced; notes: worth telling."""
     work = [j for j in jobs if j["name"] not in MINE and j.get("conclusion") != "skipped"]
     active = [j for j in work if j["status"] == "in_progress"]
@@ -61,9 +62,11 @@ def look(jobs: list[dict], beats: dict | None, now: float, status: dict | None =
         notes.append(f"{len(waiting)} maşın GitHub növbəsində gözləyir")
     lost = [j for j in render if j["status"] == "completed" and j["conclusion"] not in ("success", None)]
     if lost:
-        notes.append(f"{len(lost)} hissə yarımçıq qaldı, çatmayan səhnələr sonda çəkiləcək")
-    if render and any(j["status"] != "completed" for j in render):
-        stage = f"Animasiya {sum(j['status'] == 'completed' for j in render)}/{len(render)} hissə"
+        notes.append(f"{len(lost)} maşın söndü, onun səhnələrini digər maşınlar çəkir")
+    if render and scenes and scenes["done"] < scenes["total"]:
+        stage = f"Animasiya {scenes['done']}/{scenes['total']} səhnə hazırdır"
+    elif render and not scenes and any(j["status"] != "completed" for j in render):
+        stage = "Animasiya başlayır"
     else:
         cur = next((k for k, _ in notify.STEPS if ((status or {}).get("state") or {}).get(k) == "run"), None)
         producing = any(j["name"] == "produce" for j in active)
@@ -109,7 +112,7 @@ class Run:
         e = os.environ
         self.api("POST", "workflows/chat-episode.yml/dispatches", {"ref": e["GITHUB_REF_NAME"], "inputs": {
             "dir": e["EP_DIR"], "ignore_wait": e.get("IGNORE_WAIT") or "false", "shorts": e.get("SHORTS", ""),
-            "attempt": str(int(e.get("ATTEMPT") or 1) + 1), "segments_from": f"{e.get('SEGMENTS_FROM', '')} {self.id}".strip(),
+            "attempt": str(int(e.get("ATTEMPT") or 1) + 1),
             **({"drill": "stall"} if e.get("DRILL") == "dead" else {})}})
         tell()
         for _ in range(5):  # without the stop the continuation would wait for hours
@@ -144,6 +147,10 @@ def main() -> None:
         now = time.time()
         watch.put("watchdog", {"ts": now})
         try:
+            turn.clear(run.api)  # daily-maintenance may start by its clock in the middle of an episode
+        except (requests.RequestException, KeyError, ValueError) as e:
+            print(f"turn: {type(e).__name__}: {e}", flush=True)
+        try:
             jobs = run.jobs()
         except (requests.RequestException, KeyError, ValueError) as e:  # one bad answer must not silence the rest
             print(f"jobs: {type(e).__name__}: {e}", flush=True)
@@ -165,7 +172,7 @@ def main() -> None:
                 notify.send(f"🔎 {clock} — {escape(person)}: GitHub cavab vermədi, növbəti yoxlama 5 dəqiqəyə.")
             else:
                 status = watch.get("status")
-                r = look(jobs, watch.beats(), now, status)
+                r = look(jobs, watch.beats(), now, status, watch.get("scenes"))
                 new = None if frames is None else max(0, r["frames"] - frames)
                 frames = r["frames"]
                 msg = message(clock, person, r, int((now - start) / 60), new)

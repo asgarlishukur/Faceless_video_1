@@ -5,12 +5,17 @@ const root = path.join(__dirname, '..'), three = process.env.THREE_DIR || path.j
 const [mode, job, out, a, b] = process.argv.slice(2), types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png' };
 const die = (m) => { console.error(m); process.exit(1); };
 if (!fs.existsSync(path.join(three, 'build', 'three.module.js'))) die(`three.js not found in ${three}: run "npm ci" in render3d/`);
+// The picture is drawn by the processor. Chromium's own way (SwiftShader) is the default; Mesa's lavapipe draws the same picture 2-3 times faster on
+// GitHub's machines (measured 2026-12-29), so it is used wherever `mesa-vulkan-drivers` is installed. If it does not start, Chromium falls back by itself.
+const icd = '/usr/share/vulkan/icd.d', lvp = process.env.RENDER3D_GL === 'swiftshader' || !fs.existsSync(icd) ? null : fs.readdirSync(icd).find((f) => f.startsWith('lvp_icd'));
+const GL = lvp ? { args: ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface', '--ignore-gpu-blocklist'], env: { ...process.env, VK_ICD_FILENAMES: path.join(icd, lvp) } }
+  : { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : u.startsWith('/job/') ? path.join(job, u.slice(5)) : path.join(root, u);
   fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
 }).listen(0, '127.0.0.1', async () => {
   try {
-    const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage(), scale = +((mode === 'stills' ? b : a) || 1);
+    const br = await chromium.launch(GL), p = await br.newPage(), scale = +((mode === 'stills' ? b : a) || 1);
     p.on('pageerror', (e) => die('PAGE ' + e.message + '\n' + e.stack)); p.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text() + m.location().url) && console.error(m.text(), m.location().url));
     await p.goto(`http://127.0.0.1:${srv.address().port}/render3d/play.html?scale=${scale}`); await p.waitForFunction('window.ready', null, { timeout: 180000 });
     const buf = (s) => Buffer.from(s.split(',')[1], 'base64'), grab = async (t) => buf(await p.evaluate((x) => window.frame(x), t));
