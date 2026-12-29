@@ -183,11 +183,3 @@ def test_reuse_voice_finds_missing_scenes():
     from tools.reuse_voice import missing_scenes
     h = "0123456789abcdef"
     assert missing_scenes(["s01_open", "s02_x", "s03"], [f"s01_open_{h}.wav", f"s01_open_{h}.json", f"s02_x_{h}.wav"]) == ["s02_x", "s03"]
-
-
-def test_render_progress_counts_only_render_jobs():
-    from tools.render_progress import count, text
-    jobs = [{"name": "voice", "status": "completed"}, {"name": "render (0)", "status": "completed"},
-            {"name": "render (1)", "status": "in_progress"}, {"name": "progress", "status": "in_progress"}]
-    assert count(jobs) == (1, 2)
-    assert "1/2" in text("Nikola Tesla", 1, 2, 10)

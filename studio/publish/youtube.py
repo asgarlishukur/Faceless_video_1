@@ -103,7 +103,8 @@ def custom_thumbnail(text: str) -> Path | None:
     return None
 
 
-def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg: dict, publish_at_utc: str | None, log=print) -> str:
+def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg: dict, publish_at_utc: str | None, log=print, saved=lambda: None) -> str:
+    """saved(): called after every change of the state that must survive a killed process or machine (no second upload)."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
@@ -119,7 +120,8 @@ def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg:
             state.put(ep)
             return found
     ep.upload_token = uuid.uuid4().hex
-    state.put(ep)  # persisted (and synced by the caller) before the upload starts
+    state.put(ep)  # persisted before the upload starts
+    saved()
 
     production = cfg["mode"] == "production"
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(cfg["youtube"].get("made_for_kids", False)),
@@ -149,6 +151,7 @@ def upload(ep, state, mp4: Path, thumb: Path, srt: Path | None, meta: dict, cfg:
     vid = resp["id"]
     ep.youtube_video_id = vid
     state.put(ep)
+    saved()
     log(f"   uploaded {vid} ({'scheduled ' + publish_at_utc if status.get('publishAt') else 'private'})")
     custom = custom_thumbnail(ep.person)
     if custom:

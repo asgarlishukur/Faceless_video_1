@@ -379,7 +379,8 @@ class Studio:
         publish_at = ep.slot if production else None
         if production and ep.slot and dt.datetime.fromisoformat(ep.slot.replace("Z", "+00:00")) < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=30):
             publish_at = None  # slot already passed: upload private, the daily job will flag it
-        youtube.upload(ep, self.state, Path(report["mp4"]), Path(report["thumbnail"]), Path(report["srt"]), meta, self.cfg, publish_at, self.log)
+        youtube.upload(ep, self.state, Path(report["mp4"]), Path(report["thumbnail"]), Path(report["srt"]), meta, self.cfg, publish_at, self.log,
+                       saved=lambda: self.storage.push(self.root, [self.state.path]))
         ep.advance("scheduled" if publish_at else "uploaded")
         self.state.mark_used(ep)
 

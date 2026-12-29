@@ -137,6 +137,7 @@ class Progress:
         self.state = {k: "todo" for k, _ in STEPS}
         self.notes: dict[str, str] = {}
         self.msg_id: int | None = None
+        self.adopted = False
         self.last = 0.0
         self.render_total = 0
         self.render_done = 0
@@ -181,6 +182,13 @@ class Progress:
             cid = chat_id()
             if not cid:
                 return
+            if self.msg_id is None and not self.adopted:  # a restarted step of the same run goes on with the same pinned message
+                from . import watch
+
+                self.adopted = True
+                old = watch.get("status") or {}
+                if old.get("title") == self.title:
+                    self.msg_id = old.get("msg_id")
             data = {"chat_id": cid, "text": self._text(), "parse_mode": "HTML", "disable_web_page_preview": "true"}
             if self.msg_id is None:
                 # first message rings (owner wants to see that a build started); later edits are silent
@@ -199,6 +207,10 @@ class Progress:
                 r = requests.post(_api("editMessageText"), data={**data, "message_id": self.msg_id}, timeout=20)
             if not r.ok and "not modified" not in r.text:
                 self.log(f"   telegram progress: {r.status_code} {r.text[:120]}")
+            if force:  # the watchdog job shows this step and keeps the message fresh while no producing process is alive
+                from . import watch
+
+                watch.put("status", {"msg_id": self.msg_id, "title": self.title, "state": self.state, "notes": self.notes}, log=self.log)
         except Exception as e:
             self.log(f"   telegram progress: {type(e).__name__}: {e}")
 
