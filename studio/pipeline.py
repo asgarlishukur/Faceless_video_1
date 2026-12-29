@@ -227,6 +227,7 @@ class Studio:
 
                 build_episode(d / "scenes.json", log=plog, voice_only=True)
                 self._save(ep, led, before)
+                prog.set("render", "run", "paralel maşınlarda")  # else the pinned message says "voice" during the whole 3D render (2026-12-29)
                 return ep
             if ep.stage in ("scripted", "built"):
                 from .qa.autofix import qa_loop
