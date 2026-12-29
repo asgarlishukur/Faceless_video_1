@@ -17,12 +17,14 @@ jobs:
           lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-900; free -g | head -2; df -h /dev/shm | tail -1
           mkdir -p /tmp/w; python tools/bench3d/jobs.py
           B() { timeout 100 node tools/bench3d/bench.cjs "$@" || echo "failed/timeout $*"; }
-          echo "== solo"; B /tmp/w/j/s24 base 5
-          echo "== noaa"; B /tmp/w/j/s24 noaa 5
-          echo "== noshadow"; B /tmp/w/j/s24 noshadow 5
-          echo "== 4 at once"; for j in s24 s42 s28 s13; do B /tmp/w/j/$j base 4 & done; wait
-          echo "== new headless"; CHANNEL=chromium B /tmp/w/j/s24 base 5
-          echo "== lavapipe"; export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1); echo $VK_ICD_FILENAMES
-          ARGS="--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-vulkan-surface" B /tmp/w/j/s24 base 5
-          echo "== llvmpipe egl"; ARGS="--use-angle=gl-egl --ignore-gpu-blocklist" B /tmp/w/j/s24 base 5
-          echo "== llvmpipe xvfb"; ARGS="--use-angle=gl --ignore-gpu-blocklist" CHANNEL=chromium xvfb-run -a timeout 100 node tools/bench3d/bench.cjs /tmp/w/j/s24 base 5
+          L="--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-vulkan-surface"
+          export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ARGS="$L"
+          P() { s=$(date +%s%N); for j in $2; do B /tmp/w/j/$j $3 6 & done; wait; echo "$1 total $(( ($(date +%s%N)-s)/1000000 )) ms"; }
+          echo "== 1"; P one "s24" base
+          echo "== 2"; P two "s24 s42" base
+          echo "== 4"; P four "s24 s42 s28 s13" base
+          echo "== 4, one thread each"; LP_NUM_THREADS=1 P four1 "s24 s42 s28 s13" base
+          echo "== 2, two threads each"; LP_NUM_THREADS=2 P two2 "s24 s42" base
+          echo "== 1 noaa"; P one "s24" noaa
+          echo "== 1 noshadow"; P one "s24" noshadow
+          echo "== swiftshader 1"; ARGS="--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist" P one "s24" base
