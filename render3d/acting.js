@@ -32,7 +32,7 @@ export const POSES = {
 };
 export const FACES = {
   neutral: { smile: .25, brow: [.05, 0] }, happy: { smile: 1, brow: [.5, 0] }, sad: { smile: -.85, brow: [.15, .95], lidMin: .22 }, surprised: { smile: 0, brow: [1, .15], openMin: .42 }, determined: { smile: .15, brow: [-.35, -.85], lidMin: .14 }, tongue: { smile: 1, brow: [.7, -.3], openMin: .5 },
-  angry: { smile: -.75, brow: [-.55, -1], lidMin: .1 }, laugh: { smile: 1, happy: true, openMin: .5, brow: [.6, 0] }, tired: { smile: -.4, brow: [.2, .6], lidMin: .5, tired: 1 }, scared: { smile: -.6, brow: [.9, 1], openMin: .25 }, proud: { smile: .7, brow: [.25, -.4], lidMin: .3 }, sly: { smile: .6, brow: [-.1, -.6], lidMin: .35, hz: .06 }, asleep: { smile: .1, lidMin: 1 },
+  angry: { smile: -.75, brow: [-.55, -1], lidMin: .1 }, laugh: { smile: 1, happy: true, openMin: .5, brow: [.6, 0] }, tired: { smile: -.4, brow: [.2, .6], lidMin: .5, tired: 1 }, scared: { smile: -.6, brow: [.9, 1], openMin: .25 }, proud: { smile: .7, brow: [.25, -.4], lidMin: .3 }, sly: { smile: .6, brow: [-.1, -.6], lidMin: .35, hz: .06 }, asleep: { smile: .1, brow: [0, 0], lidMin: 1 },
 };
 const mixP = (a, b, k) => { const o = { ...b }; for (const n of ['L', 'R', 'FL', 'FR', 'look', 'brow']) { const d = { L: RL, R: RR, FL: [.09, .05, 0], FR: [-.09, .05, 0], look: [0, 0], brow: null }[n], x = a[n] || d, y = b[n] || d; if (x && y) o[n] = x.map((v, i) => lerp(v, y[i], k)); } for (const n of ['lean', 'tilt', 'twist', 'bob', 'hx', 'hy', 'hz', 'smile', 'openMin', 'lidMin', 'tired']) o[n] = lerp(a[n] || 0, b[n] || 0, k); return o; };
 const ease = (k) => { const c = 1.2; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };

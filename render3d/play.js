@@ -19,6 +19,8 @@ const job = await (await fetch('/job/job.json')).json();
 window.names = { props: Object.keys(PROPS), places: Object.keys(PLACES), poses: Object.keys(POSES), expressions: Object.keys(FACES), times: Object.keys(TIMES) };
 
 const vignette = () => { const v = g.createRadialGradient(W / 2, H / 2, H * .5, W / 2, H / 2, W * .62); v.addColorStop(0, 'rgba(30,14,6,0)'); v.addColorStop(1, 'rgba(30,14,6,.16)'); g.fillStyle = v; g.fillRect(0, 0, W, H); };
+// size of a prop; an empty or broken part (NaN) must never reach the camera, it made whole shots blank (Ramesses II)
+const boxOf = (G) => { const all = new THREE.Box3(), b = new THREE.Box3(); G.updateMatrixWorld(true); G.traverseVisible((o) => { if (!o.isMesh) return; o.geometry.computeBoundingBox(); b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (!b.isEmpty() && [...b.min, ...b.max].every(Number.isFinite)) all.union(b); }); return all.isEmpty() ? new THREE.Box3(V(-.5, 0, -.5), V(.5, 1, .5)) : all; };
 const draw = (s) => { s.environment = env; s.updateMatrixWorld(true); gl.render(s, cam); g.setTransform(PR, 0, 0, PR, 0, 0); g.drawImage(gl.domElement, 0, 0, W, H); vignette(); };
 const look = (az, d, x, y, z, up = .12) => { const a = az * Math.PI / 180; cam.position.set(x + Math.sin(a) * d, y + up, z + Math.cos(a) * d); cam.fov = FOV; cam.updateProjectionMatrix(); cam.lookAt(x, y, z); };
 
@@ -51,7 +53,7 @@ function player() {
       if (o.poses.some((q) => q.name === 'dig')) { o.tool = shovel(s); } if (o.poses.some((q) => q.name === 'sit')) { o.seat = new THREE.Group(); s.add(o.seat); box(o.seat, .46, .07, .42, '#8A5430', [0, .43, 0]); for (const x of [-.17, .17]) for (const z of [-.15, .15]) box(o.seat, .05, .42, .05, '#5E3622', [x, .21, z]); }
       if (o.poses.some((q) => q.name === 'lie')) { o.bed = makeProp('bed', {}); s.add(o.bed); box(o.bed, 1.15, .26, .98, '#3E5A7A', [.38, .74, 0], null, .12); } chars.push(o);
     } else if (e.kind === 'prop') {
-      const G = makeProp(e.ref, e.params || {}, e.text), bb = new THREE.Box3().setFromObject(G), w = new THREE.Group(); w.add(G); s.add(w); things.push({ e, G, w, h: bb.max.y, hw: Math.max(-bb.min.x, bb.max.x), z: e.params?.z ?? .35, shadow: contact(s, 0, 0, Math.min(1.1, Math.max(.3, bb.max.x - bb.min.x) * .6), .5) });
+      const G = makeProp(e.ref, e.params || {}, e.text), bb = boxOf(G), w = new THREE.Group(); w.add(G); s.add(w); things.push({ e, G, w, h: bb.max.y, hw: Math.max(-bb.min.x, bb.max.x), z: e.params?.z ?? .35, shadow: contact(s, 0, 0, Math.min(1.1, Math.max(.3, bb.max.x - bb.min.x) * .6), .5) });
     }
   }
   const all = [...chars, ...things], X = (q) => (q.x + q.dx - 960) * PX, lead = chars.find((c) => c.e.speaker), floor = s.floor || 0;
