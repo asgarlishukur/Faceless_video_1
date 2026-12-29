@@ -6450,13 +6450,14 @@
     {
      "id": "k",
      "kind": "prop",
-     "ref": "colossus",
+     "ref": "stone_head",
      "x": 1040,
      "y": 1000,
      "visible": true,
      "scale": 1.0,
      "params": {
-      "seated": false
+      "color": "#C9A070",
+      "hat": "khepresh"
      }
     },
     {
@@ -6979,7 +6980,7 @@
     {
      "id": "p",
      "kind": "prop",
-     "ref": "colossus",
+     "ref": "stone_head",
      "x": 1320,
      "y": 1000,
      "visible": true,
