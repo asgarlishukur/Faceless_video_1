@@ -67,7 +67,9 @@ def finished_report(ep_dir: Path, doc: dict, sha: str) -> dict | None:
 
 
 def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bool = False, revoice: list[str] | None = None,
-                  only_scenes: list[str] | None = None, workers: int | None = None, log=print) -> dict:
+                  only_scenes: list[str] | None = None, workers: int | None = None, log=print,
+                  voice_only: bool = False, shard: tuple[int, int] | None = None) -> dict:
+    """voice_only: stop after the voice-over. shard (i, n): voice from the cache, then render only every n-th scene (parallel 3D render)."""
     cfg = config.channel()
     doc = json.loads(Path(scenes_path).read_text(encoding="utf-8"))
     rep = validate(doc)
@@ -103,6 +105,9 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
         log(f"   {sc['id']}: {timing.duration:.2f}s ({vqa['engine']})")
         start += timing.duration
 
+    if voice_only:
+        return {"timeline": timeline}
+
     # 2. render segments (parallel, cached by content hash)
     log(f"2/5 render scenes ({doc.get('style', '2d')})")
     hash_of = three_d.segment_hash if three_d.is_3d(doc) else segment_hash
@@ -118,6 +123,17 @@ def build_episode(scenes_path: Path, out_dir: Path | None = None, *, preview: bo
             continue
         jobs.append((doc, sc, tl["timing"], str(seg), burn, preview, tl["voice_wav"]))
     t0 = time.time()
+    if shard:  # one of n machines: longest scenes are dealt out first, one bad scene does not stop the others
+        mine, bad = sorted(jobs, key=lambda j: (-j[2]["duration"], j[1]["id"]))[shard[0]::shard[1]], []
+        with ProcessPoolExecutor(max_workers=workers or cfg["render"].get("workers", 4)) as ex:
+            for fut, j in [(ex.submit(_render_job, j), j) for j in mine]:
+                try:
+                    r = fut.result()
+                    log(f"   rendered {r['scene']} ({r['frames']} frames, {r['render_seconds']}s)")
+                except Exception as e:
+                    bad.append(j[1]["id"])
+                    log(f"   ! {j[1]['id']}: {e}")
+        return {"rendered": len(mine) - len(bad), "failed": bad, "minutes": round((time.time() - t0) / 60, 1)}
     if jobs:
         with ProcessPoolExecutor(max_workers=workers or cfg["render"].get("workers", 4)) as ex:
             for r in ex.map(_render_job, jobs):

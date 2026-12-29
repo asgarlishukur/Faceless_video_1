@@ -15,10 +15,16 @@ permissions:
 concurrency:
   group: studio-production      # never two production runs at once (prevents double uploads)
   cancel-in-progress: false
+# A 3D video is far too slow for one machine (2026-12-29: more than 5 s per frame), so: voice -> scenes rendered on 12 machines
+# (free, the repo is public) -> the rest (mix, QA, upload, Shorts). 2D episodes skip the middle job.
 jobs:
-  produce:
+  voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 90
+    outputs:
+      episode: ${{ steps.info.outputs.episode }}
+      split: ${{ steps.info.outputs.split }}
+      cause: ${{ steps.why.outputs.cause }}
     env:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -74,6 +80,151 @@ jobs:
         run: python tools/chat_check.py "episodes/$EP_DIR"
       - name: preflight (one tiny call to every service)
         run: python -m studio.preflight
+      - name: voice-over only (cached scenes are free)
+        env: {STUDIO_STOP_AFTER: voice}
+        run: python -m studio episode --from-dir "episodes/$EP_DIR" 2>&1 | tee run.log; exit ${PIPESTATUS[0]}
+      - name: what is left to render
+        id: info
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = "episodes/" + os.environ["EP_DIR"]
+          ep = json.load(open(d + "/episode.json")).get("id") or "chat-" + os.environ["EP_DIR"]
+          stage = json.load(open("data/channel_state.json"))["episodes"].get(ep, {}).get("stage")
+          is3d = json.load(open(d + "/scenes.json")).get("style") == "3d"
+          paused = not os.path.isdir(f"data/episodes/{ep}/build/voice")
+          print(f"episode={ep}\nsplit={'true' if is3d and stage == 'scripted' and not paused else 'false'}")
+          PY
+      - name: remember why it failed
+        id: why
+        if: failure()
+        run: |
+          CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
+          [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
+          echo "cause=$(echo "$CAUSE" | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: voice
+    if: needs.voice.outputs.split == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
+      STUDIO_MODE: ${{ vars.STUDIO_MODE }}
+      STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
+      STUDIO_SHORTS_N: ${{ github.event.inputs.shorts }}
+      EP_DIR: ${{ github.event.inputs.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: install ffmpeg + espeak-ng (retries; a stuck mirror once hung this step for 15 min)
+        timeout-minutes: 12
+        run: |
+          for i in 1 2 3; do
+            timeout 180 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -q &&
+            timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y -q --no-install-recommends ffmpeg espeak-ng && break
+            echo "apt attempt $i failed, retrying"; sleep 10
+          done
+          command -v ffmpeg && dpkg -s espeak-ng >/dev/null
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install the 3D renderer (three.js + headless Chromium), needed by episodes with "style" 3d
+        timeout-minutes: 12
+        run: |
+          cd render3d
+          for i in 1 2 3; do
+            timeout 120 npm ci --no-audit --no-fund && timeout 300 npx playwright install --with-deps chromium && break
+            echo "3D install attempt $i failed, retrying"; sleep 10
+          done
+          test -d node_modules/three
+      - run: python -u tools/render_shard.py "${{ needs.voice.outputs.episode }}" ${{ matrix.shard }} 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segments-${{ matrix.shard }}
+          path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 3
+
+  produce:   # renders only what the machines above did not finish
+    needs: [voice, render]
+    if: ${{ !cancelled() && needs.voice.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      cause: ${{ steps.why.outputs.cause }}
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"            # print log lines immediately (a cancelled run once showed no output)
+      STUDIO_MODE: ${{ vars.STUDIO_MODE }}
+      STUDIO_IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
+      STUDIO_SHORTS_N: ${{ github.event.inputs.shorts }}
+      EP_DIR: ${{ github.event.inputs.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: install ffmpeg + espeak-ng (retries; a stuck mirror once hung this step for 15 min)
+        timeout-minutes: 12
+        run: |
+          for i in 1 2 3; do
+            timeout 180 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -q &&
+            timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y -q --no-install-recommends ffmpeg espeak-ng && break
+            echo "apt attempt $i failed, retrying"; sleep 10
+          done
+          command -v ffmpeg && dpkg -s espeak-ng >/dev/null
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install the 3D renderer (three.js + headless Chromium), needed by episodes with "style" 3d
+        timeout-minutes: 12
+        run: |
+          cd render3d
+          for i in 1 2 3; do
+            timeout 120 npm ci --no-audit --no-fund && timeout 300 npx playwright install --with-deps chromium && break
+            echo "3D install attempt $i failed, retrying"; sleep 10
+          done
+          test -d node_modules/three
+      - name: read the person's name from episodes/<dir>/episode.json
+        run: |
+          test -f "episodes/$EP_DIR/scenes.json" && test -f "episodes/$EP_DIR/episode.json"
+          echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        if: needs.voice.outputs.split == 'true'
+        continue-on-error: true
+        with:
+          pattern: segments-*
+          merge-multiple: true
+          path: data/episodes/${{ needs.voice.outputs.episode }}/build/segments/
       - name: produce the episode (Telegram heartbeat every 5 min)
         timeout-minutes: 240
         run: python -m studio episode --from-dir "episodes/$EP_DIR" 2>&1 | tee run.log; exit ${PIPESTATUS[0]}
@@ -89,17 +240,43 @@ jobs:
             data/episodes/*/thumbnail.jpg
             data/episodes/*/build_report.json
           retention-days: 14
-      - name: auto-resume after a failure (from the last finished step, max 3 attempts)
+      - name: remember why it failed
+        id: why
         if: failure()
+        run: |
+          CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
+          [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
+          echo "cause=$(echo "$CAUSE" | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+  resume:
+    needs: [voice, render, produce]
+    if: ${{ !cancelled() && (needs.voice.result == 'failure' || needs.produce.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      EP_DIR: ${{ github.event.inputs.dir }}
+      CAUSE: ${{ needs.voice.outputs.cause || needs.produce.outputs.cause }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - name: read the person's name from episodes/<dir>/episode.json
+        run: echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
+      - name: auto-resume after a failure (from the last finished step, max 3 attempts)
         env:
           GH_TOKEN: ${{ github.token }}
           ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
           IGNORE_WAIT: ${{ github.event.inputs.ignore_wait }}
         run: |
-          CAUSE=$(tr -d '<>&' < last_error.txt 2>/dev/null || grep -E "^\s*! |Error|error:" run.log 2>/dev/null | tail -2 | tr '\n' ' ' | cut -c1-300 | tr -d '<>&')
-          [ -z "$CAUSE" ] && CAUSE="addım xətası (testlər/preflight/quraşdırma)"
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          if grep -qiE "budget|credit|quota" last_error.txt 2>/dev/null; then
+          if echo "$CAUSE" | grep -qiE "budget|credit|quota"; then
             python -m studio.notify "💰 $EP_PERSON: büdcə və ya səs krediti bitdi — $CAUSE. Avtomatik davam etmir (pul məsələsi), Claude-a yazın. $RUN" || true
           elif [ "$ATTEMPT" -lt 3 ]; then
             NEXT=$((ATTEMPT+1))

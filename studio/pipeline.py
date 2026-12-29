@@ -163,6 +163,8 @@ class Studio:
     def run_episode(self, ep: Episode) -> Episode:
         if ep.stage == "failed":  # nothing to do here (resume is explicit); also avoids a ghost Telegram heartbeat (2026-12-16)
             return ep
+        if ep.at_least("built") and os.environ.get("STUDIO_STOP_AFTER") == "voice":
+            return ep  # nothing to voice or render any more
         if not ep.at_least("built"):
             blocker = self.awaiting_post(exclude=ep.id)
             if blocker:  # checked before any paid step (script, voice, render)
@@ -220,6 +222,12 @@ class Studio:
                 if os.environ.get("STUDIO_STOP_AFTER") == "scripted":
                     self.log(f"   STUDIO_STOP_AFTER=scripted: stopping ({len(json.loads(scenes.read_text())['scenes'])} scenes)")
                     return ep
+            if ep.stage == "scripted" and os.environ.get("STUDIO_STOP_AFTER") == "voice":  # the 3D render then runs on several machines
+                from .build import build_episode
+
+                build_episode(d / "scenes.json", log=plog, voice_only=True)
+                self._save(ep, led, before)
+                return ep
             if ep.stage in ("scripted", "built"):
                 from .qa.autofix import qa_loop
 
