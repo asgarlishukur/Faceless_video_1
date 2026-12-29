@@ -40,7 +40,10 @@
   "kadesh": "Ancient battle plain with a walled town. time; dust: true = attacking chariots",
   "tomb_hall": "Painted Egyptian tomb with the golden coffin. empty: true = robbed",
   "museum": "Bright museum hall with a king's statue and visitors. statue: false",
-  "airport": "1970s airport, jet, guard of honour. time"
+  "airport": "1970s airport, jet, guard of honour. time",
+  "colorado": "Tesla's wooden lab with a tall mast under snowy mountains. time; arcs: true = lightning from the mast; town: lit | dark",
+  "wardenclyffe": "Brick laboratory and Tesla's mushroom tower. time; tower: false = blown up; arcs: true",
+  "hotel_lobby": "Reception of a grand hotel: desk, key rack, columns. time"
  },
  "times": [
   "day",
@@ -197,7 +200,18 @@
   "goat_shaft",
   "chariot",
   "nile_boat",
-  "jet"
+  "jet",
+  "bug_motor",
+  "copper_egg",
+  "sand_drawing",
+  "napkins",
+  "rc_boat",
+  "shaker",
+  "butterflies",
+  "gold_sphere",
+  "resistance_box",
+  "ray_gun",
+  "hotel_door"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -231,7 +245,9 @@
   "cartouche": "deep: true",
   "well": "water: true",
   "mummy": "lying: true",
-  "chariot": "color"
+  "chariot": "color",
+  "copper_egg": "lying: true",
+  "hotel_door": "number, color"
  },
  "prop_text": [
   "letter",
@@ -248,7 +264,8 @@
   "bag",
   "tomb",
   "cartouche",
-  "silver_tablet"
+  "silver_tablet",
+  "hotel_door"
  ],
  "poses": [
   "stand",

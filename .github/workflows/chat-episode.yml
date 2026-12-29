@@ -81,6 +81,8 @@ jobs:
         run: python tools/chat_check.py "episodes/$EP_DIR"
       - name: preflight (one tiny call to every service)
         run: python -m studio.preflight
+      - name: reuse the voice of an earlier version of this episode (episode.json voice_from)
+        run: python tools/reuse_voice.py "episodes/$EP_DIR"
       - name: voice-over only (cached scenes are free)
         env: {STUDIO_STOP_AFTER: voice}
         run: python -m studio episode --from-dir "episodes/$EP_DIR" 2>&1 | tee run.log; exit ${PIPESTATUS[0]}

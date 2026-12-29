@@ -177,3 +177,9 @@ def test_one_video_at_a_time(tmp_path, monkeypatch):
     assert s.run_episode(new).stage == "planned"  # paused before any paid step
     a = s.state.episode("a"); a.stage = "published"; s.state.put(a)
     assert s.awaiting_post(exclude="b") is None
+
+
+def test_reuse_voice_finds_missing_scenes():
+    from tools.reuse_voice import missing_scenes
+    h = "0123456789abcdef"
+    assert missing_scenes(["s01_open", "s02_x", "s03"], [f"s01_open_{h}.wav", f"s01_open_{h}.json", f"s02_x_{h}.wav"]) == ["s02_x", "s03"]

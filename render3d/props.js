@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { V, mat, mesh, box, cyl, ball, tube, lathe, canvasTex, rnd, dynamo, acMotor, bulb, clock, bolt } from './kit.js';
 import { GOLD, STEEL } from './wardrobe.js';
 import { EGYPT_PROPS } from './egypt.js';
+import { TESLA_PROPS } from './tesla.js';
 import { coins as goldPile, board, shovel } from './sets.js';
 
 const P2 = Math.PI / 2, WOOD = '#8A5430', DARK = '#4A2E1E', INK = '#2A1B12', PAPER = '#F1E4C6', IRON = () => mat('#3A444A', { roughness: .45, metalness: .4 });
@@ -91,5 +92,6 @@ export const PROPS = {
   cage(g) { cyl(g, .5, .5, .06, IRON(), [0, .03, 0]); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; cyl(g, .014, .014, 1.1, IRON(), [Math.cos(a) * .47, .58, Math.sin(a) * .47]); } mesh(new THREE.SphereGeometry(.48, 16, 6, 0, 6.283, 0, P2), new THREE.MeshStandardMaterial({ color: '#3A444A', wireframe: true }), g, [0, 1.12, 0]); }, heart(g) { const s = new THREE.Shape(); s.moveTo(0, -.32); s.bezierCurveTo(-.55, .05, -.32, .48, 0, .2); s.bezierCurveTo(.32, .48, .55, .05, 0, -.32); mesh(new THREE.ExtrudeGeometry(s, { depth: .12, bevelEnabled: true, bevelSize: .05, bevelThickness: .06, bevelSegments: 6, curveSegments: 24 }), mat('#D8443E', { roughness: .25 }), g, [0, .45, -.06]); g.tick = (t) => g.children[0].scale.setScalar(1 + .06 * Math.max(0, Math.sin(t * 7))); }, skull(g) { ball(g, .28, '#F3EBDC', [0, .42, 0], [1, .95, 1]); box(g, .28, .16, .3, '#F3EBDC', [0, .16, .06], null, .05); for (const s of [-1, 1]) ball(g, .075, '#24181A', [s * .1, .4, .24], [1, 1.1, .5]); for (let i = -2; i <= 2; i++) box(g, .008, .1, .01, '#24181A', [i * .05, .13, .215]); }, brain(g) { cyl(g, .3, .3, .05, WOOD, [0, .03, 0]); const R = rnd(3); for (let i = 0; i < 46; i++) ball(g, .07, '#E8A0A0', [(R() - .5) * .34, .32 + (R() - .5) * .22, (R() - .5) * .3]); const j = cyl(g, .28, .28, .6, new THREE.MeshStandardMaterial({ color: '#CFE6EE', transparent: true, opacity: .28, roughness: .05 }), [0, .36, 0]); j.castShadow = false; cyl(g, .29, .29, .06, GOLD(), [0, .68, 0]); },
 };
 Object.assign(PROPS, EGYPT_PROPS);
+Object.assign(PROPS, TESLA_PROPS);
 /** Build a prop by name; children cast shadows, `tick(t)` animates it. */
 export function makeProp(name, params = {}, text) { const g = new THREE.Group(); if (!PROPS[name]) throw new Error(`3D prop ${name} does not exist`); PROPS[name](g, params, text); return g; }
