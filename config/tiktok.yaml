@@ -7,6 +7,7 @@ name_fix:
   "Lilibet": "Kraliça Elizabet"
   "Ernesto": "Çe Gevara"
   "Rövşən": "Koroğlu"
+  "Balaca Lutik": "Lütfi Zadə"
 text_fix:
   "Qardaşım ıçkı polısı oldu": "Qardaşım içki polisi oldu"
   "Vəkıl sübutu poçtla göndərdı": "Vəkil sübutu poçtla göndərdi"
@@ -14,3 +15,4 @@ text_fix:
   "Sıyanıd ışləmədı?": "Siyanid işləmədi?"
   "Tüpürcək terapıyası": "Tüpürcək terapiyası"
   "Ölmək bılməyən kəndlı": "Ölmək bilməyən kəndli"
+replaced_episodes: [chat-tesla]  # 2D Tesla was deleted from YouTube; chat-tesla-3d is the real one
