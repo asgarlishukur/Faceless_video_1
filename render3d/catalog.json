@@ -60,7 +60,13 @@
   "persepolis": "Persian palace terrace with giant bull columns. time; fire: true = burning at night",
   "babylon": "Babylon: blue Ishtar gate, hanging garden, palms. time",
   "war_plain": "Ancient battle plain: phalanx left, enemy right. time; foe: persia | india (elephants); dust: false",
-  "sogdian_rock": "Icy cliff with a fortress on top. time; climbers: true = climbers with linen flags"
+  "sogdian_rock": "Icy cliff with a fortress on top. time; climbers: true = climbers with linen flags",
+  "harbor": "Mediterranean harbour: coloured houses, fort, ship (Corsica, Elba). time; flag: [colours]",
+  "old_paris": "Paris around 1800, no Eiffel Tower: Notre-Dame, grey roofs. time; flags: false = white royal flags",
+  "moscow": "Moscow 1812: onion domes, red wall. time; fire: true = burning city",
+  "empire_field": "Battle field of Napoleon's time: French infantry left, enemy right. foe: austria | russia | britain | none; mud: true; time",
+  "longwood": "Napoleon's house on Saint Helena: green rock in the ocean, British guards. time",
+  "invalides": "Marble hall with Napoleon's huge red tomb and flags"
  },
  "times": [
   "day",
@@ -251,7 +257,17 @@
   "funeral_cart",
   "honey_jar",
   "glass_coffin",
-  "gold_mule"
+  "gold_mule",
+  "rabbit",
+  "rabbits",
+  "pug",
+  "snow_fort",
+  "rosetta",
+  "painting",
+  "grenadiers",
+  "food_jars",
+  "submarine",
+  "rats"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -297,7 +313,10 @@
   "fur_trunk": "empty: true",
   "eiffel": "waves: true = radio waves",
   "gordian_knot": "cut: true = cut by a sword",
-  "siege_tower": "fire: true"
+  "siege_tower": "fire: true",
+  "rabbit": "color",
+  "painting": "kind: alps (David's white horse) | boney (English cartoon)",
+  "grenadiers": "color (coats), hat: shako | bearskin"
  },
  "prop_text": [
   "letter",
@@ -416,7 +435,8 @@
    "cleo_bob",
    "shaved",
    "lion",
-   "sidelock"
+   "sidelock",
+   "forelock"
   ],
   "mustache": [
    "neat",
@@ -479,7 +499,9 @@
    "kilt",
    "wraps",
    "greek_armor",
-   "chiton"
+   "chiton",
+   "empire_coat",
+   "greatcoat"
   ],
   "hat": [
    "top_hat",
@@ -524,7 +546,11 @@
    "lion_helmet",
    "persian_crown",
    "persian_cap",
-   "greek_band"
+   "greek_band",
+   "bicorne",
+   "shako",
+   "bearskin",
+   "gold_laurel"
   ],
   "accessories": [
    "bow_tie",
@@ -545,7 +571,8 @@
    "pipe",
    "glasses",
    "false_beard",
-   "crook"
+   "crook",
+   "ermine"
   ]
  }
 }

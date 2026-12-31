@@ -8,6 +8,7 @@ import { TESLA_PROPS } from './tesla.js';
 import { ZADEH_PROPS } from './zadeh.js';
 import { MATA_PROPS } from './mata.js';
 import { GREEK_PROPS } from './greek.js';
+import { NAPOLEON_PROPS } from './napoleon.js';
 import { coins as goldPile, board, shovel } from './sets.js';
 
 const P2 = Math.PI / 2, WOOD = '#8A5430', DARK = '#4A2E1E', INK = '#2A1B12', PAPER = '#F1E4C6', IRON = () => mat('#3A444A', { roughness: .45, metalness: .4 });
@@ -99,5 +100,6 @@ Object.assign(PROPS, TESLA_PROPS);
 Object.assign(PROPS, ZADEH_PROPS);
 Object.assign(PROPS, MATA_PROPS);
 Object.assign(PROPS, GREEK_PROPS);
+Object.assign(PROPS, NAPOLEON_PROPS);
 /** Build a prop by name; children cast shadows, `tick(t)` animates it. */
 export function makeProp(name, params = {}, text) { const g = new THREE.Group(); if (!PROPS[name]) throw new Error(`3D prop ${name} does not exist`); PROPS[name](g, params, text); return g; }

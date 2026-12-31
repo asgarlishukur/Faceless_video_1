@@ -85,7 +85,7 @@ export class Character {
     });
     this.legs = [-1, 1].map((s) => {
       const limb = new Limb(this.root, .068, .345, L.woman && L.skirt && L.skirt < .6 ? sk : pants, .05), shoe = new THREE.Group(); this.root.add(shoe);
-      if (L.shorts) { limb.b.material = limb.j2.material = sk; } const m = mat(L.shoes || '#1E1614', { roughness: .22 }); ball(shoe, .1, m, [0, .015, .02], [.62, .58, .9]); ball(shoe, .1, m, [0, .0, .09], [.6, .42, 1.15]); box(shoe, .115, .022, .26, '#120C0A', [0, -.036, .05], null, .01); box(shoe, .1, .05, .075, '#120C0A', [0, -.025, -.045], null, .01);
+      if (L.shorts) { limb.b.material = limb.j2.material = sk; } if (L.boots) limb.b.material = limb.j2.material = mat(L.boots, { roughness: .3 }); const m = mat(L.shoes || '#1E1614', { roughness: .22 }); ball(shoe, .1, m, [0, .015, .02], [.62, .58, .9]); ball(shoe, .1, m, [0, .0, .09], [.6, .42, 1.15]); box(shoe, .115, .022, .26, '#120C0A', [0, -.036, .05], null, .01); box(shoe, .1, .05, .075, '#120C0A', [0, -.025, -.045], null, .01);
       return { s, limb, shoe };
     });
     this.buildHead(L, sk, hm); if (L.kid < 1) this.neck.scale.setScalar(1 + (1 - L.kid) * .75); this.size = (L.kid || 1) * (L.tall || 1); this.set({});
@@ -119,7 +119,7 @@ export class Character {
     this.mouthTex = canvasTex(512, 512, () => {}); this.mouthY = L.mustache ? -.46 : -.42;
     const mg = new THREE.SphereGeometry(1, 60, 48, 0, Math.PI), p0 = mg.attributes.position.clone(); wrap(mg, () => 1.006); const mu = mg.attributes.uv; for (let i = 0; i < mu.count; i++) mu.setXY(i, p0.getX(i) * .75 + .5, (p0.getY(i) - this.mouthY) * .75 + .5);
     const mm = mesh(mg, new THREE.MeshStandardMaterial({ map: this.mouthTex, transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), H); mm.castShadow = false;
-    mesh(wrap(new THREE.SphereGeometry(1, 220, 160), (x, y, z) => .955 + HAIR[L.hair](x, y, z, Math.atan2(Math.abs(x), z)) * (L.hat && !['tiara', 'laurel', 'crown', 'cobra', 'band'].includes(L.hat) ? 1 - .85 * (['headscarf', 'nemes'].includes(L.hat) ? 1 : (L.kind ? smooth(.30, .46, y) : smooth(.50, .62, y))) : 1)), hm, H);
+    mesh(wrap(new THREE.SphereGeometry(1, 220, 160), (x, y, z) => .955 + HAIR[L.hair](x, y, z, Math.atan2(Math.abs(x), z)) * (L.hat && !['tiara', 'laurel', 'crown', 'cobra', 'band', 'gold_laurel'].includes(L.hat) ? 1 - .85 * (['headscarf', 'nemes'].includes(L.hat) ? 1 : (L.kind ? smooth(.30, .46, y) : smooth(.50, .62, y))) : 1)), hm, H);
     if (L.stubble) mesh(wrap(new THREE.SphereGeometry(1, 120, 90), (x, y, z) => .955 + .055 * smooth(-.30, -.42, y) * smooth(-.35, 0, z)), mat(L.stubble, { roughness: 1 }), H);
     if (['full', 'walrus', 'small'].includes(L.mustache)) { // thick brush over the lip
       const wd = { full: .27, walrus: .34, small: .09 }[L.mustache], dr = L.mustache === 'walrus' ? .15 : .05, rr = L.mustache === 'walrus' ? .036 : .029;

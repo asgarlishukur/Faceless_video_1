@@ -80,9 +80,6 @@ jobs:
         run: |
           test -f "episodes/$EP_DIR/scenes.json" && test -f "episodes/$EP_DIR/episode.json"
           echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
-      - name: tell Telegram the run started
-        run: |
-          python -m studio.notify ${{ github.event.inputs.drill && '"🧪 SINAQ (video hazırlanmır)"' || '--pin' }} "▶️ Başladı — $EP_PERSON (run ${{ github.run_id }})" || true
       - name: tests (skipped when ci already passed on exactly this commit)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: python tools/turn.py --tested || python -m pytest -q tests
@@ -178,7 +175,7 @@ jobs:
         timeout-minutes: 130
         run: python -u tools/guard.py --name "render (${{ matrix.shard }})" -- python -u tools/render_farm.py "${{ needs.voice.outputs.episode }}"
 
-  watchdog:   # starts with the run, ends right after its last step; one check + one Telegram message every 5 minutes
+  watchdog:   # starts with the run: first the "▶️ Başladı" message, then its live progress (every 20 s) and one check + message every 5 minutes; ends right after the last step
     runs-on: ubuntu-latest
     timeout-minutes: 355
     continue-on-error: true
@@ -199,10 +196,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
-      - run: pip install -q -r requirements.txt
+        with: {python-version: "3.12"}
+      - name: tell Telegram the run started (owner 2026-12-31 - at once, before anything is installed; the same message then shows live progress)
+        run: |
+          pip install -q requests boto3
+          echo "EP_PERSON=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")" >> "$GITHUB_ENV"
+          python -m studio.notify --start "$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")"
       - run: |
-          export EP_PERSON="$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['person'])" "episodes/$EP_DIR/episode.json")"
           python -u tools/watchdog.py
 
   produce:   # helps with the scenes, then makes the video. Never waits for the machines above: one of them may be dead

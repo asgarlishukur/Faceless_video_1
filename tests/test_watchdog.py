@@ -175,3 +175,61 @@ def test_workflow_uses_the_guard_where_the_watchdog_expects_it():
         g = [s for s in jobs[name]["steps"] if watchdog.GUARDED in s.get("name", "")]
         assert len(g) == 1 and "tools/guard.py" in g[0]["run"] and g[0]["timeout-minutes"] < jobs[name]["timeout-minutes"], name
     assert "needs" not in jobs["watchdog"]
+
+
+@pytest.fixture
+def telegram(monkeypatch):
+    """A fake Telegram and a fake bucket: what the owner sees in the one pinned message."""
+    from studio import notify
+
+    calls, box = [], {}
+
+    class Answer:
+        ok, text = True, ""
+
+        def json(self):
+            return {"result": {"message_id": 7}}
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setenv("STUDIO_HEARTBEAT_S", "0")
+    for k in ("ATTEMPT", "DRILL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(notify.requests, "post", lambda url, data=None, **k: calls.append((url.rsplit("/", 1)[1], data)) or Answer())
+    monkeypatch.setattr(watchdog.watch, "put", lambda name, data, **k: box.__setitem__(name, json.loads(json.dumps(data))))
+    monkeypatch.setattr(watchdog.watch, "get", box.get)
+    return notify, calls, box
+
+
+def test_the_run_tells_telegram_at_once_and_one_message_shows_everything(telegram):
+    notify, calls, box = telegram
+    assert notify.start("Mən Napoleon")
+    assert [c[0] for c in calls] == ["sendMessage", "pinChatMessage"]
+    assert calls[0][1]["text"].startswith("▶️ Başladı") and "⏳ Hazırlıq" in calls[0][1]["text"]
+    voice = dict(job("voice"), steps=[{"name": "install the 3D renderer", "status": "in_progress"}])
+    note = watchdog.live_note([voice], box["status"]["state"], None)
+    watchdog.refresh_status(box["status"], stage=note)
+    assert calls[-1][0] == "editMessageText" and "Hazırlıq — 3D proqram quraşdırılır" in calls[-1][1]["text"]
+
+    p = notify.Progress("Mən Napoleon", log=lambda *a: None, min_interval=0)  # the voice step, another process
+    p.render_total = 4
+    p.done_until("voice")
+    log = p.wrap_log(lambda *a: None)
+    log("1/5 voice-over")
+    log("   s01: 4.20s (elevenlabs)")
+    shown = [c[1]["text"] for c in calls if c[0] == "editMessageText"]
+    assert "⏳ Səsləndirmə — 1/4 səhnə" in shown[-1] and "✅ Hazırlıq" in shown[-1] and shown[-1].startswith("▶️ Başladı")
+    p.set("render", "run", "paralel maşınlarda")
+    assert len([c for c in calls if c[0] == "pinChatMessage"]) == 1  # still the same message
+
+    before = json.dumps(box["status"])
+    jobs = [job("voice", "completed", "success"), job("render (0)")]
+    watchdog.refresh_status(box["status"], stage=watchdog.live_note(jobs, box["status"]["state"], {"done": 2, "total": 4}))
+    assert "⏳ Animasiya — 2/4 səhnə ▓▓▓▓▓░░░░░" in calls[-1][1]["text"]
+    assert json.dumps(box["status"]) == before  # the watchdog shows, it does not overwrite the state of the producing process
+
+
+def test_start_of_a_continuation_says_so(telegram, monkeypatch):
+    notify, calls, _ = telegram
+    monkeypatch.setenv("ATTEMPT", "2")
+    assert notify.start("P") and calls[0][1]["text"].startswith("🔁 Davam edir")

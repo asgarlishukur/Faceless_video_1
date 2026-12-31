@@ -1,0 +1,9660 @@
+{
+ "schema_version": "1.0",
+ "episode_id": "napoleon",
+ "style": "3d",
+ "language": "az",
+ "title": "Mən Napoleon: dovşanların hücumu, məni dişləyən it və adadan qaçış",
+ "question": "How did a teased boy from Corsica become Emperor of the French, lose a fight to rabbits, take back a country without a shot and end up guarded by 2,800 soldiers on an island?",
+ "palette": {
+  "red": "#B8443A",
+  "mustard": "#E9B949",
+  "sky": "#86C1DA"
+ },
+ "thumbnail": {
+  "text": "DOVŞANLAR MƏNİ YENDİ",
+  "numeral": "1807",
+  "hero": "m",
+  "color": "red"
+ },
+ "description": "Avropanı götürdüm, amma dovşanlardan qaçdım.\nNapoleon Bonapart öz dilindən: qardan qala, toy gecəsi dişləyən it, qatırda keçilən Alp dağları, özünə qoyduğu tac, dovşanların hücumu, yanan Moskva, Elbadan qaçış və Müqəddəs Yelena adası.",
+ "lexicon": {},
+ "shorts": [
+  {
+   "start_scene": "s12_love",
+   "end_scene": "s17_letters",
+   "title": "Toy gecəsi məni it dişlədi"
+  },
+  {
+   "start_scene": "s32_peace",
+   "end_scene": "s37_reason",
+   "title": "Dovşanlar mənə hücum çəkdi"
+  },
+  {
+   "start_scene": "s49_brig",
+   "end_scene": "s53_king",
+   "title": "Məni tutmağa gələn ordu mənə qoşuldu"
+  }
+ ],
+ "cast": {
+  "n": {
+   "name": "Napoleon Bonapart",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#2E5A3E",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24"
+    },
+    "accessories": [
+     "epaulettes",
+     "medals"
+    ]
+   }
+  },
+  "n_kid": {
+   "name": "Balaca Napoleon",
+   "look": {
+    "age": "kid",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "round",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    }
+   }
+  },
+  "n_teen": {
+   "name": "Gənc zabit",
+   "look": {
+    "age": "teen",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "long",
+     "color": "#3A241A"
+    },
+    "face": "long",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    }
+   }
+  },
+  "n_gen": {
+   "name": "General Bonapart, 1796",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "long",
+     "color": "#3A241A"
+    },
+    "face": "long",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#22386E",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24"
+    },
+    "accessories": [
+     "sash",
+     "epaulettes"
+    ]
+   }
+  },
+  "n_love": {
+   "name": "Aşiq general",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "long",
+     "color": "#3A241A"
+    },
+    "face": "long",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#22386E",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "accessories": [
+     "sash"
+    ]
+   }
+  },
+  "n_consul": {
+   "name": "Birinci konsul",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#9A2438",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "accessories": [
+     "sword"
+    ]
+   }
+  },
+  "n_crown": {
+   "name": "İmperator, 1804",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "robe",
+     "color": "#FBF6EA",
+     "trim": "#E9B949",
+     "belt": "#E9B949",
+     "cape": "#8A1E2E"
+    },
+    "hat": "gold_laurel",
+    "accessories": [
+     "ermine"
+    ]
+   }
+  },
+  "n_grey": {
+   "name": "Boz palto",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "greatcoat",
+     "color": "#8E9298",
+     "trim": "#2E5A3E"
+    },
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24"
+    }
+   }
+  },
+  "n_bare": {
+   "name": "İmperator evdə",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#2E5A3E",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "accessories": [
+     "medals"
+    ]
+   }
+  },
+  "n_old": {
+   "name": "Sürgündə",
+   "look": {
+    "age": "adult",
+    "skin": "#E8C4A4",
+    "hair": {
+     "style": "forelock",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#F1E8D6",
+     "trim": "#2E5A3E",
+     "vest": "#F6EFE0",
+     "pants": "#EFE6D2"
+    },
+    "build": "stout",
+    "hat": {
+     "style": "fedora",
+     "color": "#E2C27A"
+    }
+   }
+  },
+  "n_last": {
+   "name": "Son illər",
+   "look": {
+    "age": "adult",
+    "skin": "#E8C8AC",
+    "hair": {
+     "style": "receding",
+     "color": "#3A241A"
+    },
+    "face": "square",
+    "eye_color": "#5A7A9A",
+    "outfit": {
+     "style": "robe",
+     "color": "#E8E2D4",
+     "trim": "#8AA6B0",
+     "belt": "#B8A890"
+    },
+    "build": "stout"
+   }
+  },
+  "ana": {
+   "name": "Anam Letisiya",
+   "look": {
+    "age": "adult",
+    "skin": "#F3CDAE",
+    "hair": {
+     "style": "updo",
+     "color": "#2A1C18"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "gown",
+     "color": "#7E2F4A",
+     "trim": "#E8D9B0",
+     "length": "floor",
+     "sleeves": "long"
+    },
+    "hat": {
+     "style": "headscarf",
+     "color": "#2F6A5A"
+    },
+    "accessories": [
+     "earrings"
+    ]
+   }
+  },
+  "usaq": {
+   "name": "Məktəbli",
+   "look": {
+    "age": "kid",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "bowl",
+     "color": "#C98A4A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "face": "pear"
+   }
+  },
+  "usaq2": {
+   "name": "Məktəbli",
+   "look": {
+    "age": "kid",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "short_curly",
+     "color": "#8A3E1E"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "face": "long"
+   }
+  },
+  "muellim": {
+   "name": "Müəllim",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "set_curls",
+     "color": "#E9E4DA"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#3A3440",
+     "trim": "#F4EFE6",
+     "vest": "#E8DCC0"
+    },
+    "glasses": "round",
+    "face": "long"
+   }
+  },
+  "jozefina": {
+   "name": "Jozefina",
+   "look": {
+    "age": "adult",
+    "skin": "#F3CDAE",
+    "hair": {
+     "style": "updo",
+     "color": "#4A2A1C"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "gown",
+     "color": "#F6EFE0",
+     "trim": "#E9B949",
+     "length": "floor",
+     "sleeves": "long"
+    },
+    "hat": "tiara",
+    "accessories": [
+     "earrings",
+     "necklace"
+    ]
+   }
+  },
+  "memur": {
+   "name": "Məmur",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#4A3E5A",
+     "trim": "#2F4F9A",
+     "vest": "#E8DCC0"
+    },
+    "build": "stout",
+    "face": "pear",
+    "glasses": "round"
+   }
+  },
+  "esger": {
+   "name": "Fransız əsgəri",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#4A2E20"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "hat": "shako",
+    "face": "long",
+    "mustache": "neat"
+   }
+  },
+  "qvard": {
+   "name": "Qoca qvardiya",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#6A5A50"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "hat": "bearskin",
+    "mustache": "handlebar",
+    "build": "tall",
+    "face": "square",
+    "accessories": [
+     "epaulettes"
+    ]
+   }
+  },
+  "alim": {
+   "name": "Alim",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "wild",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#8A6A3A",
+     "trim": "#F4EFE6",
+     "vest": "#3E7A6A"
+    },
+    "glasses": "round",
+    "face": "long"
+   }
+  },
+  "misirli": {
+   "name": "Məmlük",
+   "look": {
+    "age": "adult",
+    "skin": "#B87A4E",
+    "hair": {
+     "style": "short_curly",
+     "color": "#1E1614"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "robe",
+     "color": "#2F8A7A",
+     "trim": "#E9B949",
+     "belt": "#C8322E"
+    },
+    "hat": {
+     "style": "turban",
+     "color": "#F1E6CC"
+    },
+    "beard": "full",
+    "mustache": "handlebar",
+    "face": "square"
+   }
+  },
+  "deputat": {
+   "name": "Deputat",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "toga",
+     "color": "#C8322E",
+     "trim": "#F4EFE6",
+     "belt": "#24407A"
+    },
+    "face": "pear",
+    "build": "stout"
+   }
+  },
+  "deputat2": {
+   "name": "Deputat",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "shaggy",
+     "color": "#5A3420"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "toga",
+     "color": "#C8322E",
+     "trim": "#F4EFE6",
+     "belt": "#24407A"
+    },
+    "face": "long"
+   }
+  },
+  "lusyen": {
+   "name": "Qardaşım Lüsyen",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "forelock",
+     "color": "#4A2E20"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "toga",
+     "color": "#B8443A",
+     "trim": "#E9B949",
+     "belt": "#2F4F9A"
+    },
+    "glasses": "round",
+    "face": "long"
+   }
+  },
+  "david": {
+   "name": "Rəssam David",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "wild",
+     "color": "#6A4A34"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#6A4A7A",
+     "trim": "#E9B949",
+     "vest": "#E8DCC0"
+    },
+    "face": "pear",
+    "hat": {
+     "style": "beret",
+     "color": "#7E2F2A"
+    }
+   }
+  },
+  "beledci": {
+   "name": "Bələdçi",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A47A",
+    "hair": {
+     "style": "shaggy",
+     "color": "#5A3A24"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#7A5A3A",
+     "trim": "#C8322E",
+     "vest": "#E8DCC0"
+    },
+    "hat": {
+     "style": "fur_hat",
+     "color": "#6A4A32"
+    },
+    "beard": "full",
+    "mustache": true,
+    "build": "stout",
+    "face": "square"
+   }
+  },
+  "amerika": {
+   "name": "Amerikalı elçi",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#C9C5C0"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#3E5A7A",
+     "trim": "#C8322E",
+     "vest": "#E8DCC0"
+    },
+    "hat": "top_hat",
+    "face": "long",
+    "build": "tall"
+   }
+  },
+  "papa": {
+   "name": "Roma papası",
+   "look": {
+    "age": "elder",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "short_curly",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "robe",
+     "color": "#FBF6EA",
+     "trim": "#E9B949",
+     "belt": "#C8322E",
+     "cape": "#B8443A"
+    },
+    "hat": {
+     "style": "pillbox",
+     "color": "#FBF6EA"
+    },
+    "face": "long"
+   }
+  },
+  "betxoven": {
+   "name": "Bethoven",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "wild",
+     "color": "#5A4638"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#3E4A3A",
+     "trim": "#C8322E",
+     "vest": "#E8DCC0"
+    },
+    "face": "square",
+    "brows": "bushy"
+   }
+  },
+  "qoca_imp": {
+   "name": "Avstriya imperatoru",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#D9CDB8"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#F1EBDD",
+     "trim": "#C8322E",
+     "vest": "#F6EFE0"
+    },
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24",
+     "plume": "#FBF8F2"
+    },
+    "face": "long",
+    "accessories": [
+     "sash",
+     "medals"
+    ]
+   }
+  },
+  "car": {
+   "name": "Çar Aleksandr",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#D9A85A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#2F6A4A",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "face": "round",
+    "build": "tall",
+    "accessories": [
+     "epaulettes",
+     "sash"
+    ],
+    "beard": "whiskers"
+   }
+  },
+  "asbaz": {
+   "name": "Aşbaz Apper",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#5A3A24"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#F6F0E4",
+     "trim": "#C8322E",
+     "vest": "#C9862E"
+    },
+    "hat": {
+     "style": "pillbox",
+     "color": "#FFFFFF"
+    },
+    "mustache": "neat",
+    "build": "stout",
+    "face": "pear"
+   }
+  },
+  "bertye": {
+   "name": "Marşal Bertye",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "big_curls",
+     "color": "#6A4A34"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "face": "round",
+    "build": "stout",
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24",
+     "plume": "#FBF8F2"
+    },
+    "accessories": [
+     "epaulettes",
+     "sash"
+    ]
+   }
+  },
+  "kucer": {
+   "name": "Kuçer",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "shaggy",
+     "color": "#8A3E1E"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#8A4A2A",
+     "trim": "#E9B949",
+     "vest": "#E8DCC0"
+    },
+    "hat": "top_hat",
+    "beard": "whiskers",
+    "face": "pear"
+   }
+  },
+  "gilrey": {
+   "name": "Karikaturaçı Gilrey",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "shaggy",
+     "color": "#A8622A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#5A4A6A",
+     "trim": "#E9B949",
+     "vest": "#C8322E"
+    },
+    "glasses": "round",
+    "face": "long"
+   }
+  },
+  "luiza": {
+   "name": "Mariya Luiza",
+   "look": {
+    "age": "adult",
+    "skin": "#F3CDAE",
+    "hair": {
+     "style": "set_curls",
+     "color": "#D9A45A"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "gown",
+     "color": "#8FB8D9",
+     "trim": "#F4EFE6",
+     "length": "floor",
+     "sleeves": "long"
+    },
+    "hat": "diadem",
+    "accessories": [
+     "pearls"
+    ],
+    "face": "long"
+   }
+  },
+  "kazak": {
+   "name": "Rus əsgəri",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#8A5A34"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "chokha",
+     "color": "#4A5A7A",
+     "trim": "#C8322E"
+    },
+    "hat": {
+     "style": "papaq",
+     "color": "#3A2A20"
+    },
+    "beard": "full",
+    "mustache": true,
+    "face": "square",
+    "build": "stout"
+   }
+  },
+  "marsal": {
+   "name": "Marşal",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24",
+     "plume": "#FBF8F2"
+    },
+    "face": "long",
+    "accessories": [
+     "epaulettes",
+     "medals"
+    ]
+   }
+  },
+  "kapitan": {
+   "name": "Gəmi kapitanı",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#8A3E1E"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#22386E",
+     "trim": "#F4EFE6",
+     "vest": "#F6EFE0"
+    },
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24"
+    },
+    "beard": "whiskers",
+    "face": "pear",
+    "build": "stout"
+   }
+  },
+  "ney": {
+   "name": "Marşal Ney",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "short_curly",
+     "color": "#B8502A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#24407A",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "beard": "whiskers",
+    "face": "square",
+    "build": "strong",
+    "accessories": [
+     "epaulettes",
+     "sash"
+    ]
+   }
+  },
+  "lui": {
+   "name": "Kral On səkkizinci Lüdovik",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "set_curls",
+     "color": "#F1EDE4"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#3E5A8A",
+     "trim": "#E9B949",
+     "vest": "#F6EFE0"
+    },
+    "build": "stout",
+    "face": "pear",
+    "accessories": [
+     "sash",
+     "medals"
+    ]
+   }
+  },
+  "vellinqton": {
+   "name": "Vellinqton",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#5A4030"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#24304A",
+     "trim": "#F4EFE6",
+     "vest": "#F4EFE6"
+    },
+    "nose": "long",
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24"
+    },
+    "face": "long",
+    "build": "tall"
+   }
+  },
+  "ingilis": {
+   "name": "İngilis əsgəri",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#A8622A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#C8322E",
+     "trim": "#F1E6CC",
+     "vest": "#F6EFE0"
+    },
+    "hat": "shako",
+    "face": "pear",
+    "beard": "whiskers"
+   }
+  },
+  "lou": {
+   "name": "Qubernator Lou",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#B8763A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "empire_coat",
+     "color": "#C8322E",
+     "trim": "#24407A",
+     "vest": "#F6EFE0"
+    },
+    "brows": "bushy",
+    "face": "long",
+    "nose": "long",
+    "hat": {
+     "style": "bicorne",
+     "color": "#1E1A24",
+     "plume": "#FBF8F2"
+    }
+   }
+  },
+  "betsi": {
+   "name": "Betsi",
+   "look": {
+    "age": "teen",
+    "skin": "#F3CDAE",
+    "hair": {
+     "style": "curly_bob",
+     "color": "#D9A04A"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "dress",
+     "color": "#F6E3EC",
+     "trim": "#D9648A"
+    }
+   }
+  },
+  "conson": {
+   "name": "Qaçaqmalçı Conson",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "shaggy",
+     "color": "#2A1C18"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#2F4A4A",
+     "trim": "#C8322E",
+     "vest": "#C9862E"
+    },
+    "hat": {
+     "style": "flat_cap",
+     "color": "#4A3A2A"
+    },
+    "beard": "stubble",
+    "face": "square",
+    "build": "strong"
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Napoleon (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Napoleon"
+  },
+  {
+   "id": "cent",
+   "title": "Hundred Days (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Hundred_Days"
+  },
+  {
+   "id": "rab",
+   "title": "The Time Napoleon Was Attacked by Rabbits (Mental Floss)",
+   "url": "https://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits"
+  },
+  {
+   "id": "mf",
+   "title": "15 Epic Facts About Napoleon Bonaparte (Mental Floss)",
+   "url": "https://www.mentalfloss.com/article/67270/15-epic-facts-about-napoleon-bonaparte"
+  },
+  {
+   "id": "hh",
+   "title": "10 Facts About Napoleon Bonaparte (History Hit)",
+   "url": "https://www.historyhit.com/facts-about-napoleon/"
+  },
+  {
+   "id": "jos",
+   "title": "11 Facts About Josephine de Beauharnais (Mental Floss)",
+   "url": "https://www.mentalfloss.com/posts/josephine-de-beauharnais-napoleon-facts"
+  },
+  {
+   "id": "dog",
+   "title": "Happy Anniversary to Napoleon Bonaparte (M. Rodenberg)",
+   "url": "https://mrodenberg.com/2013/03/09/happy-anniversary-to-napoleon-bonaparte"
+  },
+  {
+   "id": "bour",
+   "title": "Bourrienne, Memoirs of Napoleon Bonaparte",
+   "url": "https://www.gutenberg.org/ebooks/3567"
+  },
+  {
+   "id": "alps",
+   "title": "Napoleon Crossing the Alps (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Napoleon_Crossing_the_Alps"
+  },
+  {
+   "id": "brum",
+   "title": "Coup of 18 Brumaire (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Coup_of_18_Brumaire"
+  },
+  {
+   "id": "coro",
+   "title": "The Coronation of Napoleon (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/The_Coronation_of_Napoleon"
+  },
+  {
+   "id": "app",
+   "title": "Nicolas Appert (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Nicolas_Appert"
+  },
+  {
+   "id": "elba",
+   "title": "French Life: Napoleon, C. Morris (Main Lesson)",
+   "url": "https://www.mainlesson.com/books/morris/french/napoleon.html"
+  },
+  {
+   "id": "ex",
+   "title": "Napoleon's Life and Mysterious Death in Exile (History.com)",
+   "url": "https://www.history.com/articles/napoleon-exile-death"
+  },
+  {
+   "id": "bet",
+   "title": "Napoleon's Young Neighbor, H. L. Reed (Project Gutenberg)",
+   "url": "https://gutenberg.org/cache/epub/35037/pg35037-images.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Attacked by hundreds of tame rabbits at a hunt in July 1807",
+   "sources": [
+    "rab"
+   ],
+   "scenes": [
+    "s01_open",
+    "s02_teaser",
+    "s03_height",
+    "s04_army"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "5 ft 2 in French units is about 5 ft 6-7 in, average for the time",
+   "sources": [
+    "hh"
+   ],
+   "scenes": [
+    "s01_open",
+    "s02_teaser",
+    "s03_height",
+    "s04_army"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Born in Ajaccio on 15 August 1769, a year after Genoa ceded Corsica to France; teased for his accent; finished the military school in one year; Toulon and brigadier general in 1793",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_mother",
+    "s07_school",
+    "s08_snow",
+    "s09_rank",
+    "s10_toulon",
+    "s11_novel"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Ranked 42nd of 58",
+   "sources": [
+    "mf"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_mother",
+    "s07_school",
+    "s08_snow",
+    "s09_rank",
+    "s10_toulon",
+    "s11_novel"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Led a snow fort battle at Brienne",
+   "sources": [
+    "bour"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_mother",
+    "s07_school",
+    "s08_snow",
+    "s09_rank",
+    "s10_toulon",
+    "s11_novel"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Wrote the romance Clisson et Eugenie in 1795",
+   "sources": [
+    "hh"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_mother",
+    "s07_school",
+    "s08_snow",
+    "s09_rank",
+    "s10_toulon",
+    "s11_novel"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Two hours late to the wedding on 9 March 1796; she took four years off, he added 18 months",
+   "sources": [
+    "jos"
+   ],
+   "scenes": [
+    "s12_love",
+    "s13_late",
+    "s14_ages",
+    "s15_dog",
+    "s16_bite",
+    "s17_letters"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Her dog Fortune would not leave the bed and bit him",
+   "sources": [
+    "dog"
+   ],
+   "scenes": [
+    "s12_love",
+    "s13_late",
+    "s14_ages",
+    "s15_dog",
+    "s16_bite",
+    "s17_letters"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "About 150 savants in Egypt, Rosetta Stone found in 1799",
+   "sources": [
+    "mf"
+   ],
+   "scenes": [
+    "s18_arcole",
+    "s19_egypt",
+    "s20_rosetta",
+    "s21_council",
+    "s22_brother",
+    "s23_painting",
+    "s24_mule",
+    "s25_bomb"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Crossed the Alps on a mule led by a guide; asked to be painted calm on a fiery steed",
+   "sources": [
+    "alps"
+   ],
+   "scenes": [
+    "s18_arcole",
+    "s19_egypt",
+    "s20_rosetta",
+    "s21_council",
+    "s22_brother",
+    "s23_painting",
+    "s24_mule",
+    "s25_bomb"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Lucien pointed a sword at his brother and swore to kill him if he betrayed liberty",
+   "sources": [
+    "brum"
+   ],
+   "scenes": [
+    "s18_arcole",
+    "s19_egypt",
+    "s20_rosetta",
+    "s21_council",
+    "s22_brother",
+    "s23_painting",
+    "s24_mule",
+    "s25_bomb"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Bomb of the rue Saint-Nicaise in 1800",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s18_arcole",
+    "s19_egypt",
+    "s20_rosetta",
+    "s21_council",
+    "s22_brother",
+    "s23_painting",
+    "s24_mule",
+    "s25_bomb"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "Louisiana sold for 15 million dollars in 1803; crowned himself on 2 December 1804; Austerlitz",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s26_america",
+    "s27_crown",
+    "s28_mother",
+    "s29_beethoven",
+    "s30_austerlitz",
+    "s31_jars"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "Beethoven tore up the title page",
+   "sources": [
+    "mf"
+   ],
+   "scenes": [
+    "s26_america",
+    "s27_crown",
+    "s28_mother",
+    "s29_beethoven",
+    "s30_austerlitz",
+    "s31_jars"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "His mother was absent but David painted her in",
+   "sources": [
+    "coro"
+   ],
+   "scenes": [
+    "s26_america",
+    "s27_crown",
+    "s28_mother",
+    "s29_beethoven",
+    "s30_austerlitz",
+    "s31_jars"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "12,000 francs for Nicolas Appert's preserved food",
+   "sources": [
+    "app"
+   ],
+   "scenes": [
+    "s26_america",
+    "s27_crown",
+    "s28_mother",
+    "s29_beethoven",
+    "s30_austerlitz",
+    "s31_jars"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "Berthier bought tame rabbits from farmers; they took Napoleon for the man who feeds them and some leapt into his carriage",
+   "sources": [
+    "rab"
+   ],
+   "scenes": [
+    "s32_peace",
+    "s33_release",
+    "s34_climb",
+    "s35_flanks",
+    "s36_coach",
+    "s37_reason"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "Shortness came from French units and English propaganda",
+   "sources": [
+    "mf"
+   ],
+   "scenes": [
+    "s38_feet",
+    "s39_cartoon",
+    "s40_divorce",
+    "s41_son",
+    "s42_russia",
+    "s43_moscow",
+    "s44_tsar",
+    "s45_retreat"
+   ]
+  },
+  {
+   "id": "c19",
+   "text": "Moscow entered on 14 September 1812 and burned; no answer about peace",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s38_feet",
+    "s39_cartoon",
+    "s40_divorce",
+    "s41_son",
+    "s42_russia",
+    "s43_moscow",
+    "s44_tsar",
+    "s45_retreat"
+   ]
+  },
+  {
+   "id": "c20",
+   "text": "Left Elba with about 1,000 men; opened his coat before the soldiers at Laffrey; Ney had promised an iron cage; Paris on 20 March 1815",
+   "sources": [
+    "cent"
+   ],
+   "scenes": [
+    "s46_farewell",
+    "s47_elba",
+    "s48_bored",
+    "s49_brig",
+    "s50_chest",
+    "s51_join",
+    "s52_ney",
+    "s53_king"
+   ]
+  },
+  {
+   "id": "c21",
+   "text": "The brig Zephyr asked how the Emperor was",
+   "sources": [
+    "elba"
+   ],
+   "scenes": [
+    "s46_farewell",
+    "s47_elba",
+    "s48_bored",
+    "s49_brig",
+    "s50_chest",
+    "s51_join",
+    "s52_ney",
+    "s53_king"
+   ]
+  },
+  {
+   "id": "c22",
+   "text": "About 2,800 men, 500 cannons and 11 ships guarded him; Johnson's submarine plan",
+   "sources": [
+    "mf"
+   ],
+   "scenes": [
+    "s54_rain",
+    "s55_waterloo",
+    "s56_island",
+    "s57_guards",
+    "s58_rats",
+    "s59_garden",
+    "s60_betsy",
+    "s61_submarine"
+   ]
+  },
+  {
+   "id": "c23",
+   "text": "Peepholes in the shutters, sunken garden paths, rats",
+   "sources": [
+    "ex"
+   ],
+   "scenes": [
+    "s54_rain",
+    "s55_waterloo",
+    "s56_island",
+    "s57_guards",
+    "s58_rats",
+    "s59_garden",
+    "s60_betsy",
+    "s61_submarine"
+   ]
+  },
+  {
+   "id": "c24",
+   "text": "Betsy Balcombe held him at sword point",
+   "sources": [
+    "bet"
+   ],
+   "scenes": [
+    "s54_rain",
+    "s55_waterloo",
+    "s56_island",
+    "s57_guards",
+    "s58_rats",
+    "s59_garden",
+    "s60_betsy",
+    "s61_submarine"
+   ]
+  },
+  {
+   "id": "c25",
+   "text": "Died on 5 May 1821 aged 51; remains returned in 1840",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s62_death",
+    "s63_tomb",
+    "s64_end"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01_open",
+   "background": {
+    "type": "empire_field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Napoleon Bonapart! Altmışa yaxın döyüşə girdim, çoxunu uddum! Məni bütün Avropa tanıyırdı, bircə dovşanlar tanımırdı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "ride": "horse",
+      "mount": {
+       "color": "#F4EFE6",
+       "mane": "#D9D2C4",
+       "saddle": "#8A1E2E"
+      },
+      "tag": "NAPOLEON BONAPART"
+     }
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbit",
+     "x": 1480,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DOVŞANLAR TANIMIRDI!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Napoleon"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "döyüşə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Avropa"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "dovşanlar"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dovşanlar"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "tanımırdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Dovşanlara uduzan imperator"
+  },
+  {
+   "id": "s02_teaser",
+   "background": {
+    "type": "field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Yüzlərlə dovşan üstümə hücum çəkdi, karetaya qaçdım! Arvadımın iti isə məni toy gecəsi dişlədi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbits",
+     "x": 1020,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "pug",
+     "x": 1600,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DOVŞANLARIN HÜCUMU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "dovşan"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "hücum"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "hücum"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "hücum"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "iti"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "toy"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dişlədi"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_height",
+   "background": {
+    "type": "mansion"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Deyirlər, balacaboy idim! Yalandır! Boyum bir metr yetmişə yaxın idi! Məni ingilislər karandaşla qısaltdılar!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "painting",
+     "x": 1300,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "params": {
+      "kind": "boney"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BOYUM 1,70-Ə YAXIN İDİ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "balacaboy"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Yalandır"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Yalandır"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "metr"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yaxın"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "karandaşla"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "karandaşla"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qısaltdılar"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04_army",
+   "background": {
+    "type": "field",
+    "params": {
+     "kind": "mountains"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Adadan qaçdım, məni tutmağa ordu göndərdilər, ordu mənə qoşuldu! Gəlin hamısını danışım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "prop",
+     "ref": "grenadiers",
+     "x": 1290,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05,
+     "params": {
+      "hat": "shako"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ORDU MƏNƏ QOŞULDU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Adadan"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "g",
+     "at": {
+      "word": "ordu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ordu"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qoşuldu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qoşuldu"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "hamısını"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "danışım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_born",
+   "background": {
+    "type": "harbor",
+    "params": {
+     "time": "morning",
+     "flag": [
+      "#FBF8F2",
+      "#FBF8F2"
+     ]
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min yeddi yüz altmış doqquzda Korsika adasında doğuldum. Ada fransızlara cəmi bir il əvvəl keçmişdi! Bir az tez doğulsaydım, Fransanı xaricdən götürməli olacaqdım!"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ana",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANAM LETİSİYA"
+     }
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_kid",
+     "x": 1180,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "KORSİKA, 1769",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Korsika"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "doğuldum"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "fransızlara"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "tez"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Fransanı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "götürməli"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "olacaqdım"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Qardan qala"
+  },
+  {
+   "id": "s06_mother",
+   "background": {
+    "type": "harbor"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Evdə səkkiz uşaq idik, ən dalaşqanı mən! Letisiya həm anam idi, həm hakimim, həm də polisim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_kid",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ana",
+     "x": 1080,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "u",
+     "kind": "character",
+     "ref": "usaq2",
+     "x": 1540,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ANA, HAKİM, POLİS",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dalaşqanı"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dalaşqanı"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "u",
+     "at": {
+      "word": "dalaşqanı"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "anam"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "hakimim"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "hakimim"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "polisim"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "polisim"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "polisim"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07_school",
+   "background": {
+    "type": "classroom",
+    "params": {
+     "formula": "BONJOUR!"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Doqquz yaşımda məni Fransaya, hərbi məktəbə göndərdilər. Fransızca pis danışırdım, ləhcəmə gülürdülər! Mən də küncdə oturub kitab oxuyurdum."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_kid",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "u",
+     "kind": "character",
+     "ref": "usaq",
+     "x": 1090,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "v",
+     "kind": "character",
+     "ref": "usaq2",
+     "x": 1470,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "books",
+     "x": 780,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.7
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "LƏHCƏMƏ GÜLÜRDÜLƏR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "məktəbə"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "ləhcəmə"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "v",
+     "at": {
+      "word": "ləhcəmə"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "ləhcəmə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gülürdülər"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "kitab"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "kitab"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "oxuyurdum"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_snow",
+   "background": {
+    "type": "village",
+    "params": {
+     "time": "snow"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir qış çox qar yağdı! Həyətdə qardan qala tikdirdim, uşaqları iki orduya böldüm, günlərlə vuruşduq! Gülənlər indi mənim əmrimi gözləyirdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_kid",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "snow_fort",
+     "x": 1010,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.15
+    },
+    {
+     "id": "u",
+     "kind": "character",
+     "ref": "usaq",
+     "x": 1530,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İLK QALAM QARDAN İDİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qar"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "qala"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qala"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "böldüm"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "vuruşduq"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Gülənlər"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "indi"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "əmrimi"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09_rank",
+   "background": {
+    "type": "classroom",
+    "params": {
+     "formula": "58 / 42"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Parisdə hərbi məktəbi iki il əvəzinə bir ilə bitirdim! Əlli səkkiz nəfərin içində qırx ikinci oldum! Birincinin adını bilən varsa, yazsın!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_teen",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "character",
+     "ref": "muellim",
+     "x": 1220,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "contract",
+     "x": 1590,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "text": "42-Cİ YER",
+     "params": {
+      "head": "DİPLOM"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "58 NƏFƏRDƏN 42-Cİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bitirdim"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "t",
+     "at": {
+      "word": "Əlli"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "qırx"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "ikinci"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "t",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Birincinin"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yazsın"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10_toulon",
+   "background": {
+    "type": "empire_field",
+    "params": {
+     "foe": "britain",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İyirmi dörd yaşımda Tulon şəhərini ingilislərdən toplarımla geri aldıq! Oraya kapitan getdim, general qayıtdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_love",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "cannon",
+     "x": 1130,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1560,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "24 YAŞINDA GENERAL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "toplarımla"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "toplarımla"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "aldıq"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "aldıq"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "general"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "general"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11_novel",
+   "background": {
+    "type": "bedroom",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Sonra işsiz qaldım, oturub sevgi romanı yazdım! Qəhrəman döyüşə gedir, axırda da ölür! Yaxşı ki, yazıçı olmadım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_love",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "book",
+     "x": 1230,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2,
+     "text": "SEVGİ|ROMANI"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ROMAN DA YAZMIŞAM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "işsiz"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "işsiz"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "romanı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "romanı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "döyüşə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ölür"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Yaxşı"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "olmadım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12_love",
+   "background": {
+    "type": "mansion"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Napoleon! Jozefinanı görən kimi ağlımı itirdim! Mən general idim, amma onun yanında əsgər kimi dururdum!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_love",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "NAPOLEON"
+     }
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jozefina",
+     "x": 1240,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "JOZEFİNA"
+     }
+    },
+    {
+     "id": "h",
+     "kind": "prop",
+     "ref": "heart",
+     "x": 930,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.8
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "GENERAL AŞİQ OLDU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Napoleon"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "Jozefinanı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "ağlımı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "itirdim"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "general"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "yanında"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "əsgər"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    }
+   ],
+   "chapter": "Toy gecəsi və it"
+  },
+  {
+   "id": "s13_late",
+   "background": {
+    "type": "office",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Öz toyuma iki saat gecikdim! Xəritələrə baxırdım, vaxt yadımdan çıxmışdı! Gəlin oturub gözləyirdi, şamlar əriyirdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "clock",
+     "x": 900,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9,
+     "params": {
+      "hour": 22
+     }
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jozefina",
+     "x": 1300,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "memur",
+     "x": 1650,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "TOYA 2 SAAT GECİKDİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "saat"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "gecikdim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gecikdim"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Xəritələrə"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "Gəlin"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "j",
+     "at": {
+      "word": "gözləyirdi"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "q",
+     "at": {
+      "word": "şamlar"
+     },
+     "params": {
+      "expression": "asleep"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "əriyirdi"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14_ages",
+   "background": {
+    "type": "office",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Kağızda Jozefina yaşından dörd il kəsdi, mən isə il yarım əlavə elədim! İkimiz də iyirmi səkkiz olduq! Riyaziyyat sevgiyə uduzdu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_love",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "contract",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05,
+     "text": "28 = 28",
+     "params": {
+      "head": "NİKAH"
+     }
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jozefina",
+     "x": 1440,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "32 = 26 ?!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "k",
+     "at": {
+      "word": "Kağızda"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "yaşından"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "j",
+     "at": {
+      "word": "kəsdi"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "əlavə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "səkkiz"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "olduq"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "olduq"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Riyaziyyat"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uduzdu"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15_dog",
+   "background": {
+    "type": "bedroom",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Axşam otağa girdim, çarpayıda it yatıb! Adı Fortüne! Jozefina dedi: o həmişə burda yatır! Xoşuna gəlmirsə, get başqa yerdə yat!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_love",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "pug",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jozefina",
+     "x": 1440,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "YER TUTULUB!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "it"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yatıb"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "dedi"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "burda"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "başqa"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yerdə"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yerdə"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16_bite",
+   "background": {
+    "type": "bedroom",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İti çəkmək istədim, ayağımı dişlədi! Sonra bütün Avropa mənə baş əydi, o it isə heç vaxt!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_love",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "pug",
+     "x": 1130,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.15
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İT MƏNİ DİŞLƏDİ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çəkmək"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "p",
+     "at": {
+      "word": "dişlədi"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "dişlədi"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "dişlədi"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ayağımı"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "ayağımı"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dişlədi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Avropa"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Avropa"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "heç"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17_letters",
+   "background": {
+    "type": "tent"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İki gündən sonra müharibəyə getdim! Ona hər gün məktub yazırdım, cavab isə gəlmirdi! İtaliyanı götürdüm, arvadımdan cavab ala bilmədim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "l",
+     "kind": "prop",
+     "ref": "letter",
+     "x": 1090,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "text": "JOZEFİNA,|CAVAB YAZ!"
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1500,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "CAVAB YOXDUR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "müharibəyə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "məktub"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yazırdım"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "cavab"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "gəlmirdi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "İtaliyanı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "arvadımdan"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "bilmədim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18_arcole",
+   "background": {
+    "type": "empire_field",
+    "params": {
+     "mud": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Arkole körpüsündə bayrağı götürüb qabağa cumdum! Şəkillərdə qəhrəmanam! Əslində isə bataqlığa yıxıldım, məni palçıqdan güclə çıxartdılar!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 860,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "prop",
+     "ref": "flag",
+     "x": 420,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05,
+     "params": {
+      "colors": [
+       "#2F4F9A",
+       "#FBF8F2",
+       "#C8322E"
+      ],
+      "vertical": true
+     }
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1430,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QƏHRƏMAN BATAQLIQDA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "bayrağı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bayrağı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "cumdum"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qəhrəmanam"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qəhrəmanam"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "yıxıldım"
+     },
+     "params": {
+      "height": 80
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "yıxıldım"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "bataqlığa"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "palçıqdan"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "palçıqdan"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ],
+   "chapter": "Qatırda qəhrəman"
+  },
+  {
+   "id": "s19_egypt",
+   "background": {
+    "type": "nile"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Sonra Misirə getdim, özümlə yüz əlli alim apardım! Döyüş başlayanda zabitlər bağırırdı: eşşəklər və alimlər ortaya!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 440,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "prop",
+     "ref": "donkey",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "alim",
+     "x": 1360,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "misirli",
+     "x": 1680,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "EŞŞƏKLƏR VƏ ALİMLƏR ORTAYA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Misirə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "alim"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "q",
+     "at": {
+      "word": "Döyüş"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "q",
+     "at": {
+      "word": "Döyüş"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "eşşəklər"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "eşşəklər"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "alimlər"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "ortaya"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "ortaya"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s20_rosetta",
+   "background": {
+    "type": "temple"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Əsgərlərim köhnə bir daş tapdı, Rozetta daşı! Misir yazısının açarı bu daş oldu! İngilislər bizi yendi, daşı da götürüb Londona apardı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rosetta",
+     "x": 1030,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "alim",
+     "x": 1500,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ROZETTA DAŞI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "daş"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Rozetta"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "yazısının"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "açarı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yendi"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "r",
+     "at": {
+      "word": "götürüb"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Londona"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "apardı"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21_council",
+   "background": {
+    "type": "theatre",
+    "params": {
+     "color": "#2F6A6A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Parisə qayıtdım, hakimiyyəti götürmək istədim! Deputatlar üstümə cumdu, sözümü çaşdım, rəngim qaçdı! Mən general idim, natiq yox!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "deputat",
+     "x": 1190,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "deputat2",
+     "x": 1560,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "GENERAL İDİM, NATİQ YOX!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "hakimiyyəti"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "üstümə"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "d",
+     "at": {
+      "word": "üstümə"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "üstümə"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çaşdım"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaçdı"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "general"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "natiq"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22_brother",
+   "background": {
+    "type": "old_paris",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Qardaşım Lüsyen qılıncı sinəmə dirədi, dedi: azadlığa xəyanət eləsə, özüm vuraram! Əsgərlər inandı, zal boşaldı! Axşam ölkəni mən idarə edirdim!"
+   },
+   "elements": [
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "lusyen",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "hold": "sword",
+      "hold_scale": 0.8,
+      "tag": "QARDAŞIM LÜSYEN"
+     }
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_gen",
+     "x": 980,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1500,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ÖZÜM VURARAM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "qılıncı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sinəmə"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dirədi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "vuraram"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "vuraram"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "inandı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Axşam"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "edirdim"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23_painting",
+   "background": {
+    "type": "museum",
+    "params": {
+     "statue": false
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Alp dağlarını ordu ilə qarda keçdim! Rəssam David məni ağ atda çəkdi, at şahə qalxıb, plaşım yellənir! Baxan deyir, əfsanədir!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_consul",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "painting",
+     "x": 1010,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1,
+     "params": {
+      "kind": "alps"
+     }
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "david",
+     "x": 1530,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "RƏSSAM DAVİD"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "AĞ ATDA QƏHRƏMAN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dağlarını"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "David"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "çəkdi"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "şahə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yellənir"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "əfsanədir"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "əfsanədir"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24_mule",
+   "background": {
+    "type": "field",
+    "params": {
+     "kind": "mountains",
+     "time": "snow"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Əslində isə qatırda gedirdim, bələdçi də yüyənindən tutmuşdu! Rəssama dedim: məni sakit çək, odlu atın üstündə! Qatırdan danışmadım!"
+   },
+   "elements": [
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "beledci",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "BƏLƏDÇİ"
+     }
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 1130,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "ride": "donkey"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏSLİNDƏ QATIR İDİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qatırda"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "bələdçi"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sakit"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "atın"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "üstündə"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "danışmadım"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "danışmadım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25_bomb",
+   "background": {
+    "type": "old_paris",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir axşam operaya gedirdim, yolda bomba partladı! Kareta sürətlə keçmişdi, sağ qaldım! Operaya da getdim, bilet yanmasın!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_consul",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "bomb",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "carriage",
+     "x": 1420,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BİLET YANMASIN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "operaya"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "bomba"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "b",
+     "at": {
+      "word": "partladı"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "partladı"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "partladı"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "partladı"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "k",
+     "at": {
+      "word": "Kareta"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sağ"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "bilet"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bilet"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yanmasın"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26_america",
+   "background": {
+    "type": "office"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Amerikaya nəhəng Luiziana torpağını satdım, on beş milyon dollara! Ölkələri bir imza ilə iki dəfə böyüdü! Endirim belə olar!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_consul",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "contract",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05,
+     "text": "15 MİLYON $",
+     "params": {
+      "head": "LUİZİANA"
+     }
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "amerika",
+     "x": 1450,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "AMERİKALI ELÇİ"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "YARIM AMERİKA SATILIR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "Amerikaya"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "k",
+     "at": {
+      "word": "Luiziana"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "satdım"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "milyon"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "milyon"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "böyüdü"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Endirim"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "olar"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ],
+   "chapter": "Tacı özüm qoydum"
+  },
+  {
+   "id": "s27_crown",
+   "background": {
+    "type": "church"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min səkkiz yüz dörddə Notr-Dam kilsəsində imperator oldum! Tacı qoymağa Roma papası gəlmişdi! Tacı əlimə götürüb başıma özüm qoydum!"
+   },
+   "elements": [
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "papa",
+     "x": 500,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ROMA PAPASI"
+     }
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_crown",
+     "x": 1010,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "crown",
+     "x": 1490,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "TACI ÖZÜM QOYDUM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "imperator"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "imperator"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "papası"
+     },
+     "params": {
+      "pose": "pray"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "götürüb"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "özüm"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "özüm"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "qoydum"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "qoydum"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s28_mother",
+   "background": {
+    "type": "church"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Anam mərasimə gəlmədi, küsmüşdü! Rəssam David onu yenə də çəkdi, lap ortada oturtdu! Dünyanın ilk fotoşopu budur!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_crown",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "character",
+     "ref": "david",
+     "x": 1130,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ana",
+     "x": 1560,
+     "y": 985,
+     "visible": false
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İLK FOTOŞOP",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gəlmədi"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "küsmüşdü"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "David"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "a",
+     "at": {
+      "word": "çəkdi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "d",
+     "at": {
+      "word": "çəkdi"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "oturtdu"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "fotoşopu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Dünyanın"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "budur"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s29_beethoven",
+   "background": {
+    "type": "library"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bethoven simfoniyasını mənim adıma yazmışdı! İmperator olduğumu eşidib vərəqi cırdı! Yaxşı ki, notlar qaldı!"
+   },
+   "elements": [
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "betxoven",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "BETHOVEN"
+     }
+    },
+    {
+     "id": "v",
+     "kind": "prop",
+     "ref": "scroll",
+     "x": 1000,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "text": "SİMFONİYA|BONAPART"
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_crown",
+     "x": 1450,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ADIMI CIRDI!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "simfoniyasını"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "v",
+     "at": {
+      "word": "adıma"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yazmışdı"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "eşidib"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "b",
+     "at": {
+      "word": "eşidib"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "v",
+     "at": {
+      "word": "cırdı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "cırdı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "cırdı"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "cırdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "notlar"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30_austerlitz",
+   "background": {
+    "type": "empire_field",
+    "params": {
+     "foe": "russia",
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir il sonra Austerlitsdə iki imperatorun ordusunu bir gündə yendim! Özümü zəif göstərdim, onlar təpədən düşdü, təpəyə mən çıxdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "qoca_imp",
+     "x": 1160,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "car",
+     "x": 1530,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "1 GÜN, 2 İMPERATOR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "imperatorun"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "imperatorun"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yendim"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "zəif"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "göstərdim"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "düşdü"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "təpəyə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çıxdım"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "çıxdım"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "çıxdım"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s31_jars",
+   "background": {
+    "type": "tent"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Ordu qarnı ilə yeriyir! Yeməyi aylarla xarab olmadan saxlayan aşbaza on iki min frank verdik! Konserv belə yarandı! Dolabdakı noxuda görə mənə borclusunuz!"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "asbaz",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "AŞBAZ APPER"
+     }
+    },
+    {
+     "id": "j",
+     "kind": "prop",
+     "ref": "food_jars",
+     "x": 980,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 1430,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "KONSERV BELƏ YARANDI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Ordu"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "aşbaza"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "j",
+     "at": {
+      "word": "saxlayan"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "frank"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "frank"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Konserv"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "noxuda"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "borclusunuz"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s32_peace",
+   "background": {
+    "type": "camp",
+    "params": {
+     "flag": [
+      "#2F4F9A",
+      "#FBF8F2",
+      "#C8322E"
+     ],
+     "kind": "meadow"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Napoleon! Min səkkiz yüz yeddidə Rusiya ilə sülh bağladıq! Dedim: bayram eləyək, dovşan ovuna çıxaq! İşi marşal Bertyeyə tapşırdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "NAPOLEON"
+     }
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "bertye",
+     "x": 1250,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "MARŞAL BERTYE"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DOVŞAN OVU, 1807",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Napoleon"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sülh"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dovşan"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dovşan"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "marşal"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "tapşırdım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "chapter": "Dovşanların hücumu"
+  },
+  {
+   "id": "s33_release",
+   "background": {
+    "type": "field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bertye yüzlərlə dovşan yığdı! Qəfəslər açıldı, tüfəngi götürdüm! Dovşanlar qaçmadı! Düz üstümə gəldi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "hold": "musket",
+      "hold_scale": 1.0
+     }
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "cage",
+     "x": 960,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.9
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbits",
+     "x": 1080,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "bertye",
+     "x": 1640,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DÜZ ÜSTÜMƏ GƏLDİ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "yığdı"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "b",
+     "at": {
+      "word": "yığdı"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "c",
+     "at": {
+      "word": "açıldı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "açıldı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "tüfəngi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaçmadı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "üstümə"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "r",
+     "at": {
+      "word": "üstümə"
+     },
+     "params": {
+      "x": 900,
+      "duration": 0.8
+     }
+    },
+    {
+     "do": "expression",
+     "target": "b",
+     "at": {
+      "word": "gəldi"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s34_climb",
+   "background": {
+    "type": "field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Əvvəl güldük! Sonra gördük, dayanmırlar! Ayağıma dırmaşdılar, paltoma girdilər! Qamçı ilə qovuram, onlar elə bilir, oynayıram!"
+   },
+   "elements": [
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbits",
+     "x": 960,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.05
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 860,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "z": -0.2
+     }
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "bertye",
+     "x": 1480,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DAYANMIRLAR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "güldük"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "güldük"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dayanmırlar"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dayanmırlar"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "Ayağıma"
+     },
+     "params": {
+      "height": 70
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dırmaşdılar"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "girdilər"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Qamçı"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "r",
+     "at": {
+      "word": "oynayıram"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "oynayıram"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s35_flanks",
+   "background": {
+    "type": "field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Kuçerlər qırmancla gəldi, marşallar ağacla! Dovşanlar iki qanada bölündü, məni mühasirəyə aldı! Taktikaları məndən yaxşı idi!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "kucer",
+     "x": 340,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbits",
+     "x": 660,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.8
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 990,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "z": -0.1
+     }
+    },
+    {
+     "id": "q",
+     "kind": "prop",
+     "ref": "rabbits",
+     "x": 1330,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.8
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "bertye",
+     "x": 1650,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "MÜHASİRƏDƏYƏM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "qırmancla"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "ağacla"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "r",
+     "at": {
+      "word": "bölündü"
+     },
+     "params": {
+      "x": 760,
+      "duration": 0.8
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "q",
+     "at": {
+      "word": "bölündü"
+     },
+     "params": {
+      "x": 1220,
+      "duration": 0.8
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "mühasirəyə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "mühasirəyə"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Taktikaları"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yaxşı"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s36_coach",
+   "background": {
+    "type": "field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Karetaya qaçdım! Bir neçə dovşan da dalımca içəri tullandı! Kareta gedirdi, mən pəncərədən dovşan atırdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "carriage",
+     "x": 1080,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.15
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbit",
+     "x": 1560,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "q",
+     "kind": "prop",
+     "ref": "rabbit",
+     "x": 1720,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9,
+     "params": {
+      "color": "#A8805A"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "KARETAYA QAÇDIM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qaçdım"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "dovşan"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "r",
+     "at": {
+      "word": "tullandı"
+     },
+     "params": {
+      "height": 140
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "q",
+     "at": {
+      "word": "tullandı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "pəncərədən"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "q",
+     "at": {
+      "word": "atırdım"
+     },
+     "params": {
+      "height": 150
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "atırdım"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s37_reason",
+   "background": {
+    "type": "tent",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Sonra bildik: Bertye çöl dovşanı tutmayıb, kənddən ev dovşanı alıb! Məni görüb elə biliblər, yemək gətirmişəm! Mən ordu gözləyirdim, onlar kök gözləyirdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_bare",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "bertye",
+     "x": 1150,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbit",
+     "x": 1570,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.2
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "EV DOVŞANI İMİŞ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Bertye"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Bertye"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "tutmayıb"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "ev"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "b",
+     "at": {
+      "word": "alıb"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "r",
+     "at": {
+      "word": "yemək"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gətirmişəm"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ordu"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "kök"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s38_feet",
+   "background": {
+    "type": "mansion",
+    "params": {
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İndi boyumdan danışaq! Fransız ölçüsü ilə beş fut iki düym idim! İngilislər bunu öz ölçüsü ilə oxudu, bir dəqiqədə qısaldım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_bare",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "gilrey",
+     "x": 1290,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "5 FUT 2 DÜYM, FRANSIZ ÖLÇÜSÜ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "boyumdan"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Fransız"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "düym"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "oxudu"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "qısaldım"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qısaldım"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ],
+   "chapter": "Mən balaca deyildim"
+  },
+  {
+   "id": "s39_cartoon",
+   "background": {
+    "type": "museum",
+    "params": {
+     "statue": false
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Karikaturaçı Gilrey məni cırtdan çəkdi, papağım özümdən böyük! Yanımda da hündür qvardiya dururdu! Top atmadılar, karandaş atdılar!"
+   },
+   "elements": [
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "gilrey",
+     "x": 420,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "KARİKATURAÇI GİLREY"
+     }
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "painting",
+     "x": 860,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05,
+     "params": {
+      "kind": "boney"
+     }
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 1270,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "qvard",
+     "x": 1620,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "CIRTDAN MƏN DEYİLƏM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "Gilrey"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "çəkdi"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "cırtdan"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "böyük"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "q",
+     "at": {
+      "word": "qvardiya"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dururdu"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Top"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "karandaş"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s40_divorce",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "europe",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Jozefinadan uşağım olmadı, taxta varis lazım idi. Ayrıldıq, ikimiz də ağladıq. Bir ölkəni götürmək olar, bir ürəyi yox."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_bare",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jozefina",
+     "x": 1270,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "JOZEFİNADAN AYRILDIM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uşağım"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "j",
+     "at": {
+      "word": "varis"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Ayrıldıq"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "ağladıq"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ağladıq"
+     },
+     "params": {
+      "pose": "pray"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ölkəni"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s41_son",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "europe"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Avstriya şahzadəsi Mariya Luiza ilə evləndim, oğlum oldu! Beşikdə ikən onu Roma kralı elədim! Hələ yeriyə bilmirdi, şəhəri var idi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "baby",
+     "x": 980,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.3
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "luiza",
+     "x": 1440,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "MARİYA LUİZA"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BEŞİKDƏ KRAL",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "Mariya"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "oğlum"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "oldu"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Roma"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "kralı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "kralı"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "yeriyə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "şəhəri"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s42_russia",
+   "background": {
+    "type": "empire_field",
+    "params": {
+     "foe": "none",
+     "time": "day"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min səkkiz yüz on ikidə yarım milyon əsgərlə Rusiyaya girdim! Ruslar vuruşmurdu, geri çəkilirdi! Mən irəli gedirdim, çörək arxada qalırdı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "ride": "horse",
+      "mount": {
+       "color": "#F4EFE6",
+       "mane": "#D9D2C4",
+       "saddle": "#8A1E2E"
+      }
+     }
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "kazak",
+     "x": 1560,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "RUSİYA, 1812",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Rusiyaya"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "girdim"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Ruslar"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "k",
+     "at": {
+      "word": "çəkilirdi"
+     },
+     "params": {
+      "to": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "irəli"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çörək"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qalırdı"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s43_moscow",
+   "background": {
+    "type": "moscow",
+    "params": {
+     "fire": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Moskvaya girdim, şəhər boş idi! Açarı verən də yox idi! Axşam hər tərəf yandı! Qalib gəldim, qalmağa ev tapmadım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1260,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "MOSKVA YANIR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "boş"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "Açarı"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yandı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "yandı"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yandı"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Qalib"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "tapmadım"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s44_tsar",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "europe",
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Kremldə beş həftə sülh gözlədim! Çar Aleksandr məktubuma cavab yazmadı! Jozefinadan sonra məni cavabsız qoyan ikinci adam o oldu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_bare",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "l",
+     "kind": "prop",
+     "ref": "letter",
+     "x": 1000,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "text": "SÜLH EDƏK?"
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "car",
+     "x": 1450,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ÇAR ALEKSANDR"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "YENƏ CAVAB YOXDUR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sülh"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "məktubuma"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "cavab"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yazmadı"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "yazmadı"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Jozefinadan"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "ikinci"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s45_retreat",
+   "background": {
+    "type": "field",
+    "params": {
+     "time": "snow",
+     "kind": "steppe"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Qayıdanda qış bizi tutdu. Toplar qaldı, atlar qaldı, minlərlə əsgərim qarda qaldı. Rusiyanı xəritədə ölçmüşdüm, şaxtada yox."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1200,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "cannon",
+     "x": 1580,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QIŞ MƏNİ YENDİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qış"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "Toplar"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "minlərlə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "əsgərim"
+     },
+     "params": {
+      "pose": "pray"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "e",
+     "at": {
+      "word": "qarda"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "xəritədə"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yox"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s46_farewell",
+   "background": {
+    "type": "old_paris",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İki ildən sonra düşmən Parisə girdi, marşallarım dedi: bəsdir! Taxtdan düşdüm. Qvardiyamla vidalaşdım, bayrağı öpdüm. Qoca əsgərlər uşaq kimi ağlayırdı."
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "marsal",
+     "x": 400,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 900,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "prop",
+     "ref": "flag",
+     "x": 1260,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9,
+     "params": {
+      "colors": [
+       "#2F4F9A",
+       "#FBF8F2",
+       "#C8322E"
+      ],
+      "vertical": true
+     }
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "qvard",
+     "x": 1600,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏLVİDA, QVARDİYAM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "bəsdir"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "bəsdir"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "düşdüm"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "bayrağı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "vidalaşdım"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "öpdüm"
+     },
+     "params": {
+      "pose": "bow"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "q",
+     "at": {
+      "word": "ağlayırdı"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    }
+   ],
+   "chapter": "Güllə atmadan"
+  },
+  {
+   "id": "s47_elba",
+   "background": {
+    "type": "harbor",
+    "params": {
+     "flag": [
+      "#FBF8F2",
+      "#C8322E",
+      "#FBF8F2"
+     ]
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Avropanı əlimdən aldılar, əvəzinə Elba adasını verdilər! İmperator adım qaldı, ölkəmi isə bir günə gəzmək olurdu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ana",
+     "x": 1290,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ELBANIN İMPERATORU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "aldılar"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Elba"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Elba"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "İmperator"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaldı"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "gəzmək"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "olurdu"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s48_bored",
+   "background": {
+    "type": "harbor",
+    "params": {
+     "flag": [
+      "#FBF8F2",
+      "#C8322E",
+      "#FBF8F2"
+     ],
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Yollar çəkdim, bayraq düzəltdim, üstünə arı qoydum! On ay dözdüm, darıxdım! Nəzarətçim İtaliyaya getdi, mən də gəmiyə mindim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "ingilis",
+     "x": 1100,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "NƏZARƏTÇİ"
+     }
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "ship",
+     "x": 1520,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.95
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DARIXDIM, QAÇDIM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Yollar"
+     },
+     "params": {
+      "pose": "dig"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "arı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "darıxdım"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Nəzarətçim"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "k",
+     "at": {
+      "word": "getdi"
+     },
+     "params": {
+      "to": "right"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "gəmiyə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "mindim"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "mindim"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s49_brig",
+   "background": {
+    "type": "ship_deck",
+    "params": {
+     "time": "day"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Napoleon! Elba adasından min nəfərlə qaçdım! Yolda fransız gəmisi yanaşdı, kapitan soruşdu: imperator necədir! Cavab verdik: əla! O da dedi: lap yaxşı, yolunuz açıq olsun!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "NAPOLEON"
+     }
+    },
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "kapitan",
+     "x": 1290,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "GƏMİ KAPİTANI"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İMPERATOR ƏLADIR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Napoleon"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaçdım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "yanaşdı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "soruşdu"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "necədir"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "əla"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "əla"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "yaxşı"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s50_chest",
+   "background": {
+    "type": "field",
+    "params": {
+     "kind": "mountains"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Fransada qarşıma kralın ordusu çıxdı, tüfənglər mənə tuşlandı! Paltomun yaxasını açdım: imperatorunu vurmaq istəyən varsa, buyursun, burdayam!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "prop",
+     "ref": "grenadiers",
+     "x": 1330,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.05,
+     "params": {
+      "hat": "shako"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BUYURUN, BURDAYAM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "ordusu"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "tüfənglər"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "tuşlandı"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "açdım"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "açdım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "buyursun"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "burdayam"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s51_join",
+   "background": {
+    "type": "field",
+    "params": {
+     "kind": "mountains"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Heç kim atmadı! Bağırdılar: yaşasın imperator! Məni tutmağa gələnlər mənimlə getdi! Tarixin ən uğursuz həbsi budur!"
+   },
+   "elements": [
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 480,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 980,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "qvard",
+     "x": 1480,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "YAŞASIN İMPERATOR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "atmadı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "yaşasın"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "yaşasın"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yaşasın"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "mənimlə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uğursuz"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "budur"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s52_ney",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "europe"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Marşal Ney krala söz vermişdi: Napoleonu dəmir qəfəsdə gətirəcəm! Məni gördü, o da mənə qoşuldu! Qəfəs boş qaldı!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "lui",
+     "x": 420,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "KRAL LÜDOVİK"
+     }
+    },
+    {
+     "id": "y",
+     "kind": "character",
+     "ref": "ney",
+     "x": 860,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "MARŞAL NEY"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "cage",
+     "x": 1230,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 1610,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QƏFƏS BOŞ QALDI!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "y",
+     "at": {
+      "word": "söz"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "qəfəsdə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "gətirəcəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gördü"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "y",
+     "at": {
+      "word": "qoşuldu"
+     },
+     "params": {
+      "pose": "bow"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "k",
+     "at": {
+      "word": "qoşuldu"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "boş"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "boş"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaldı"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s53_king",
+   "background": {
+    "type": "old_paris",
+    "params": {
+     "time": "evening",
+     "flags": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Kral gecə qaçdı, ertəsi axşam saraya mən girdim! Bir güllə atmadan ölkəni geri götürdüm! Bunu bacaran varsa, əlini qaldırsın!"
+   },
+   "elements": [
+    {
+     "id": "k",
+     "kind": "character",
+     "ref": "lui",
+     "x": 640,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 1130,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "GÜLLƏ ATMADAN GÖTÜRDÜM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "k",
+     "at": {
+      "word": "Kral"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "k",
+     "at": {
+      "word": "qaçdı"
+     },
+     "params": {
+      "to": "left"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "saraya"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "güllə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "geri"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "götürdüm"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qaldırsın"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaldırsın"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s54_rain",
+   "background": {
+    "type": "empire_field",
+    "params": {
+     "foe": "britain",
+     "mud": true,
+     "time": "storm"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Yüz gündən sonra Vaterlo gəldi. Gecə yağış yağdı, torpaq palçıq oldu. Toplar batmasın deyə günortaya qədər gözlədim. O saatlar mənə baha başa gəldi."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "cannon",
+     "x": 1130,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.95
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "esger",
+     "x": 1560,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "VATERLO, 1815",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Vaterlo"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yağış"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "palçıq"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gözlədim"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "saatlar"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "baha"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ],
+   "chapter": "Vaterlo və ada"
+  },
+  {
+   "id": "s55_waterloo",
+   "background": {
+    "type": "empire_field",
+    "params": {
+     "foe": "britain",
+     "mud": true,
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Vellinqton yerindən tərpənmədi, axşama prussiyalılar da çatdı! Qvardiyam geri çəkildi. Ömrüm boyu hamını tələsdirdim, bir səhər özüm gecikdim."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "v",
+     "kind": "character",
+     "ref": "vellinqton",
+     "x": 1150,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "VELLİNQTON"
+     }
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "qvard",
+     "x": 1640,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BİR SƏHƏR GECİKDİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "v",
+     "at": {
+      "word": "tərpənmədi"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "v",
+     "at": {
+      "word": "tərpənmədi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çatdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "q",
+     "at": {
+      "word": "çəkildi"
+     },
+     "params": {
+      "to": "right"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çəkildi"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "tələsdirdim"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "səhər"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gecikdim"
+     },
+     "params": {
+      "pose": "pray"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gecikdim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s56_island",
+   "background": {
+    "type": "longwood"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İngilislərə təslim oldum, dedim, İngiltərədə bağ salıb yaşayaram! Məni Müqəddəs Yelena adasına apardılar! Ən yaxın sahil min doqquz yüz kilometr!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_grey",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "ingilis",
+     "x": 1290,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏN YAXIN SAHİL 1900 KM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "təslim"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bağ"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yaşayaram"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "Məni"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "apardılar"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "sahil"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "kilometr"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s57_guards",
+   "background": {
+    "type": "longwood"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir nəfərə görə iki min səkkiz yüz əsgər, beş yüz top, on bir gəmi qoydular! Bundan böyük kompliment eşitməmişəm!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_old",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "prop",
+     "ref": "grenadiers",
+     "x": 1150,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "params": {
+      "color": "#C8322E",
+      "hat": "shako"
+     }
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "cannon",
+     "x": 1640,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.8
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "1 NƏFƏRƏ 2800 ƏSGƏR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "g",
+     "at": {
+      "word": "əsgər"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "əsgər"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "top"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gəmi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "kompliment"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "eşitməmişəm"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s58_rats",
+   "background": {
+    "type": "room",
+    "params": {
+     "poor": true,
+     "wall": "#C9B48A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Evdə siçovullar qaçışırdı! Qubernator Lou məni hər gün güdürdü! Pəncərə qapağına deşik açdım, mən də onu güddüm!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_old",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "rats",
+     "x": 1010,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "lou",
+     "x": 1480,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "QUBERNATOR LOU"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "MƏN DƏ ONU GÜDDÜM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "siçovullar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "siçovullar"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "güdürdü"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "güdürdü"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "deşik"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "güddüm"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "güddüm"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "güddüm"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s59_garden",
+   "background": {
+    "type": "longwood",
+    "params": {
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bağda çuxur cığırlar düzəltdim ki, keşikçilər başımı görməsin! İmperator idim, köstəbək oldum! Boyum haqda zarafatlar orda işimə yaradı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_old",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "ingilis",
+     "x": 1360,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İMPERATOR KÖSTƏBƏK",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çuxur"
+     },
+     "params": {
+      "pose": "dig"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "keşikçilər"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "köstəbək"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "köstəbək"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "i",
+     "at": {
+      "word": "köstəbək"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Boyum"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yaradı"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s60_betsy",
+   "background": {
+    "type": "sea"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Balaca ingilis qızı Betsi məndən qorxmurdu! Bir dəfə qılıncımı götürüb üstümə çəkdi! Avropanın qorxduğu adam qıza təslim oldu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_old",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "betsi",
+     "x": 1240,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "hold": "sword",
+      "hold_scale": 0.75,
+      "tag": "BETSİ"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QIZA TƏSLİM OLDUM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "Betsi"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "qılıncımı"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "b",
+     "at": {
+      "word": "çəkdi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çəkdi"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çəkdi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "təslim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "oldu"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s61_submarine",
+   "background": {
+    "type": "sea",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Deyirlər, qaçaqmalçı Conson məni sualtı qayıqla qaçırmaq istəyirdi! Plan var, qayıq var, gələn yoxdur! Kinoda olsaydı, gələrdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_old",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "submarine",
+     "x": 1010,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "conson",
+     "x": 1580,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "QAÇAQMALÇI CONSON"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "SUALTI QAYIQLA QAÇIŞ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "Conson"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "qayıqla"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qayıqla"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaçırmaq"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Plan"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "yoxdur"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "s",
+     "at": {
+      "word": "yoxdur"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Kinoda"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gələrdi"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s62_death",
+   "background": {
+    "type": "longwood",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min səkkiz yüz iyirmi birdə, əlli bir yaşımda orda öldüm. Fransa on doqquz il gözlədi, sonra gəlib məni apardı. Parisdə yüz minlərlə adam qarşıladı."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n_last",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "e",
+     "kind": "character",
+     "ref": "qvard",
+     "x": 1320,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "1821, SON SÜRGÜN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "öldüm"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "öldüm"
+     },
+     "params": {
+      "pose": "pray"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "öldüm"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "Fransa"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "e",
+     "at": {
+      "word": "apardı"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "adam"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qarşıladı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ],
+   "chapter": "Son"
+  },
+  {
+   "id": "s63_tomb",
+   "background": {
+    "type": "invalides"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İndi Parisdə, qırmızı daşın içində yatıram! Tabut tabutun içindədir, bir neçə qat! Elə bil qorxurlar ki, yenə qaçaram!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "qvard",
+     "x": 1480,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "YENƏ QAÇA BİLƏRƏM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "daşın"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "q",
+     "at": {
+      "word": "yatıram"
+     },
+     "params": {
+      "pose": "salute"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qat"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qorxurlar"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yenə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaçaram"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qaçaram"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s64_end",
+   "background": {
+    "type": "empire_field"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Napoleon Bonapart! Məni ordular yendi, qış yendi, dovşanlar isə lap biabır elədi! Bəyənin, abunə olun, növbəti qəhrəmanı da yazın!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "n",
+     "x": 840,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "ride": "horse",
+      "mount": {
+       "color": "#F4EFE6",
+       "mane": "#D9D2C4",
+       "saddle": "#8A1E2E"
+      },
+      "tag": "NAPOLEON BONAPART"
+     }
+    },
+    {
+     "id": "r",
+     "kind": "prop",
+     "ref": "rabbits",
+     "x": 1440,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.8
+    },
+    {
+     "id": "h",
+     "kind": "prop",
+     "ref": "heart",
+     "x": 400,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DOVŞANLAR QALİBDİR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Napoleon"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qış"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "r",
+     "at": {
+      "word": "dovşanlar"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dovşanlar"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "biabır"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Bəyənin"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "abunə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yazın"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "hold": 1.0
+  }
+ ]
+}

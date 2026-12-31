@@ -5,7 +5,7 @@ Why a job inside the run and not a cron workflow: GitHub starts scheduled workfl
 Hung commands are healed on their own machine by tools/guard.py. This file handles what a machine cannot do for itself:
 - a machine without life signs, or a setup step that never ends -> a new run is queued that reuses every finished step (voice in the bucket,
   finished scenes too, see studio/farm.py), then this run is cancelled. Same limit as the auto-resume: 3 attempts per episode. Nothing new is paid for.
-- the pinned Telegram status is kept up to date while no producing process is alive to do it.
+- the pinned Telegram status (sent by `studio.notify --start` right before this file starts) is edited at every look, every 20 seconds.
 A step that FAILS is not touched here: the job "resume" does that; the watchdog only checks that it worked.
 env: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_REF_NAME, EP_PERSON, EP_DIR, ATTEMPT, IGNORE_WAIT, SHORTS"""
 import datetime as dt
@@ -123,21 +123,40 @@ class Run:
                 time.sleep(10)
 
 
+SETUP = {"my turn": "növbə yoxlanılır", "install the 3D": "3D proqram quraşdırılır", "install ffmpeg": "proqramlar quraşdırılır", "Run pip": "proqramlar quraşdırılır",
+         "tests": "testlər", "check scenes": "ssenari yoxlanılır", "preflight": "xidmətlər yoxlanılır", "voice-over": "səs başlayır"}
+
+
+def live_note(jobs: list[dict], state: dict, scenes: dict | None) -> str | None:
+    """What the running step is doing right now, for the pinned message; None = its own process says it."""
+    if state.get("setup") == "run":
+        voice = next((j for j in jobs if j["name"] == "voice"), None)
+        step = next((s["name"] for s in (voice or {}).get("steps") or [] if s["status"] == "in_progress"), "")
+        return next((v for k, v in SETUP.items() if step.startswith(k)), "maşın hazırlanır")
+    if state.get("render") == "run" and any(j["name"].startswith("render") and j.get("conclusion") != "skipped" for j in jobs):
+        if scenes and scenes["total"]:
+            return f"{scenes['done']}/{scenes['total']} səhnə {notify.bar(scenes['done'] / scenes['total'])}"
+        return "18 maşın işə düşür"
+    return None
+
+
 def refresh_status(status: dict | None, stage: str | None = None, stopped: str | None = None):
-    """The pinned message: nobody else edits it during the parallel render, or after its process died."""
+    """The pinned message, edited at every look (20 s), also while no producing process is alive. Only a stop is saved:
+    the producing process owns the state, an older copy must never overwrite it."""
     if not status or not status.get("msg_id"):
         return
     os.environ["STUDIO_HEARTBEAT_S"] = "0"
     p = notify.Progress(status["title"])
     p.msg_id, p.state, p.notes = status["msg_id"], {**p.state, **status["state"]}, dict(status["notes"])
+    p.started, p.head = status.get("t0") or p.started, status.get("head") or ""
     cur = next((k for k, _ in notify.STEPS if p.state[k] == "run"), None)
     if not cur:
         return
     if stopped:
         p.state[cur], p.notes[cur] = "fail", stopped
-    else:
+    elif stage:
         p.notes[cur] = stage
-    p._push(True)
+    p._push(True, save=bool(stopped))
 
 
 def main() -> None:
@@ -166,6 +185,9 @@ def main() -> None:
                 if end == "not resumed":
                     notify.send(f"❌ {clock} — {escape(person)}: iş dayandı və avtomatik davam da başlamadı. Claude-a yazın. {notify.run_url()}")
             return print(f"run over: {end}", flush=True)
+        if jobs:
+            status = watch.get("status")
+            refresh_status(status, stage=live_note(jobs, (status or {}).get("state") or {}, watch.get("scenes")))
         if now >= due:
             due += EVERY_S * (1 + int((now - due) // EVERY_S))
             if jobs is None:
@@ -177,8 +199,6 @@ def main() -> None:
                 frames = r["frames"]
                 msg = message(clock, person, r, int((now - start) / 60), new)
                 print(msg, notify.send(msg), flush=True)
-                if r["stage"].startswith("Animasiya") and any(n.startswith("render") for n in [*r["healthy"], *r["dead"]]):
-                    refresh_status(status, stage=r["stage"].removeprefix("Animasiya "))
                 sure = suspects & set(r["dead"])  # silent in two checks in a row
                 suspects = set(r["dead"])
                 if sure and not r["healthy"] and not gave_up:  # healthy machines finish their scenes first

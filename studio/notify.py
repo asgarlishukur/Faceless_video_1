@@ -8,6 +8,7 @@ because Telegram keeps getUpdates history only ~24 h.
 from __future__ import annotations
 
 import os
+import re
 import time
 from pathlib import Path
 
@@ -99,15 +100,14 @@ def main():
     """python -m studio.notify "text"  (used by workflows for test / crash messages)"""
     import sys
 
+    if "--start" in sys.argv:  # first thing of a chat-episode run: python -m studio.notify --start "person"
+        print("sent" if start(sys.argv[-1]) else "not sent")
+        return
     args = [x for x in sys.argv[1:] if x not in ("--pin", "--strict")]
     ok = send(" ".join(args) or "✅ Telegram bildirişləri işləyir.", pin="--pin" in sys.argv)
     print("sent" if ok else "not sent")
     if not ok and "--strict" in sys.argv:
         raise SystemExit(1)
-
-
-if __name__ == "__main__":
-    main()
 
 
 # ---------------------------------------------------------------- live progress (one message per video, edited in place)
@@ -116,13 +116,24 @@ STEPS = [
     ("research", "Məlumat toplama (Wikipedia)"),
     ("script", "Ssenari"),
     ("scenes", "Səhnə planı"),
+    ("setup", "Hazırlıq"),
     ("voice", "Səsləndirmə"),
     ("render", "Animasiya"),
     ("mix", "Səs miksi"),
     ("mux", "Video montaj"),
     ("qa", "Keyfiyyət yoxlanışı"),
     ("upload", "YouTube-a yükləmə"),
+    ("shorts", "Shorts"),
 ]
+WRITING = ("topic", "research", "script", "scenes")
+WEIGHT = {"setup": 8, "voice": 14, "render": 42, "mix": 4, "mux": 6, "qa": 8, "upload": 6, "shorts": 12}  # share of a 45-minute chat episode
+
+
+def bar(share: float, width: int = 10) -> str:
+    n = max(0, min(width, round(share * width)))
+    return "▓" * n + "░" * (width - n)
+
+
 ICON = {"todo": "▫️", "run": "⏳", "done": "✅", "fail": "❌", "skip": "➖"}
 
 
@@ -140,9 +151,10 @@ class Progress:
         self.adopted = False
         self.last = 0.0
         self.render_total = 0
-        self.render_done = 0
+        self.render_done = self.voice_done = 0
         self.ok = enabled()
         self.started = time.time()
+        self.head = ""  # first line of a run's message, e.g. "▶️ Başladı 15:40"
         hb = float(os.environ.get("STUDIO_HEARTBEAT_S", "300"))
         if self.ok and hb > 0:  # owner 2026-12-08: "every 5 minutes tell me it is still working"
             import threading
@@ -160,18 +172,39 @@ class Progress:
             mins = int((self._time.time() - self.started) / 60)
             send(f"💓 İşləyir — {self.title[:50]}: {label}{note}, {mins} dəq", log=self.log)
 
+    def _share(self) -> float:
+        """How much of the whole work is behind us (0..1), by the usual length of each step."""
+        got = 0.0
+        for k, w in WEIGHT.items():
+            if self.state[k] in ("done", "skip"):
+                got += w
+            elif self.state[k] == "run":
+                m = re.match(r"(\d+)/(\d+)", self.notes.get(k) or "")
+                got += w * (int(m[1]) / max(1, int(m[2])) if m else 0.0)
+        return got / sum(WEIGHT.values())
+
     def _text(self) -> str:
         from html import escape
 
-        lines = [f"🎬 <b>{escape(self.title)}</b>"]
+        lines = [self.head] if self.head else []
+        lines.append(f"🎬 <b>{escape(self.title)}</b>")
+        share = self._share()
+        lines.append(f"{bar(share)} {share:.0%}")
+        written = all(self.state[k] == "done" for k in WRITING)
+        if written:
+            lines.append(f"{ICON['done']} Ssenari və səhnə planı")
         for k, label in STEPS:
+            if (written and k in WRITING) or (k == "setup" and self.state[k] == "todo"):
+                continue
             note = f" — {escape(self.notes[k])}" if self.notes.get(k) else ""
             lines.append(f"{ICON[self.state[k]]} {label}{note}")
+        clock = self._time.strftime("%H:%M", self._time.gmtime(self._time.time() + 4 * 3600))  # Baku
+        lines.append(f"⏱ {int((self._time.time() - self.started) / 60)} dəq · yeniləndi {clock}")
         if run_url():
             lines.append(f'<a href="{run_url()}">Run səhifəsi</a>')
         return "\n".join(lines)
 
-    def _push(self, force: bool = False):
+    def _push(self, force: bool = False, save: bool = True):
         if not self.ok:
             return
         now = self._time.time()
@@ -182,6 +215,7 @@ class Progress:
             cid = chat_id()
             if not cid:
                 return
+            data = {"chat_id": cid, "text": self._text(), "parse_mode": "HTML", "disable_web_page_preview": "true"}
             if self.msg_id is None and not self.adopted:  # a restarted step of the same run goes on with the same pinned message
                 from . import watch
 
@@ -189,7 +223,8 @@ class Progress:
                 old = watch.get("status") or {}
                 if old.get("title") == self.title:
                     self.msg_id = old.get("msg_id")
-            data = {"chat_id": cid, "text": self._text(), "parse_mode": "HTML", "disable_web_page_preview": "true"}
+                    self.started, self.head = old.get("t0") or self.started, old.get("head") or ""
+                    data["text"] = self._text()
             if self.msg_id is None:
                 # first message rings (owner wants to see that a build started); later edits are silent
                 r = requests.post(_api("sendMessage"), data=data, timeout=20)
@@ -207,10 +242,11 @@ class Progress:
                 r = requests.post(_api("editMessageText"), data={**data, "message_id": self.msg_id}, timeout=20)
             if not r.ok and "not modified" not in r.text:
                 self.log(f"   telegram progress: {r.status_code} {r.text[:120]}")
-            if force:  # the watchdog job shows this step and keeps the message fresh while no producing process is alive
+            if save:  # the watchdog job shows this step and keeps the message fresh while no producing process is alive
                 from . import watch
 
-                watch.put("status", {"msg_id": self.msg_id, "title": self.title, "state": self.state, "notes": self.notes}, log=self.log)
+                watch.put("status", {"msg_id": self.msg_id, "title": self.title, "state": self.state, "notes": self.notes,
+                                     "t0": self.started, "head": self.head}, log=self.log)
         except Exception as e:
             self.log(f"   telegram progress: {type(e).__name__}: {e}")
 
@@ -252,7 +288,11 @@ class Progress:
             log(msg, *a, **k)
             s = str(msg).strip()
             if s.startswith("1/5 voice-over"):
+                self.voice_done = 0
                 self.set("voice", "run", "")
+            elif self.state["voice"] == "run" and re.match(r"\S+: [\d.]+s \(", s):
+                self.voice_done += 1
+                self.set("voice", "run", f"{self.voice_done}{f'/{self.render_total}' if self.render_total else ''} səhnə", force=False)
             elif s.startswith("2/5 render"):
                 self.render_done = 0
                 self.set("render", "run", "")
@@ -270,7 +310,29 @@ class Progress:
                 self.set("qa", "run", s.replace("QA round", "düzəliş").replace("blocking issue(s)", "problem tapıldı"))
             elif s.startswith("re-rendering"):
                 self.set("render", "run", "düzəlişdən sonra yenidən")
+            elif s.startswith("shorts: cutting"):
+                self.set("shorts", "run")
             elif s.startswith("test mode: not uploading") or s.startswith("YouTube credentials missing"):
                 self.set("upload", "skip", "test rejimi")
 
         return _log
+
+
+def start(person: str, log=print) -> bool:
+    """Owner 2026-12-31: the message must arrive the moment a run starts and show live progress. This one message is pinned;
+    the producing process and tools/watchdog.py go on editing it (found through watch "status")."""
+    os.environ["STUDIO_HEARTBEAT_S"] = "0"
+    attempt = int(os.environ.get("ATTEMPT") or 1)
+    p = Progress(person, log)
+    clock = time.strftime("%H:%M", time.gmtime(time.time() + 4 * 3600))
+    p.head = f"🔁 Davam edir {clock} (cəhd {attempt}/3)" if attempt > 1 else f"▶️ Başladı {clock}"
+    if os.environ.get("DRILL"):
+        p.head = "🧪 SINAQ (video hazırlanmır) " + p.head
+    p.done_until("setup")
+    p.state["setup"], p.notes["setup"] = "run", "maşın hazırlanır"
+    p._push(True)
+    return p.msg_id is not None
+
+
+if __name__ == "__main__":
+    main()

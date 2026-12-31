@@ -191,6 +191,10 @@ class Studio:
         resume_at = {"planned": "research", "researched": "script", "scripted": "voice", "built": "voice", "qa_passed": "upload"}
         prog.done_until(resume_at.get(ep.stage, "research"))
         try:
+            prog.render_total = len(json.loads((d / "scenes.json").read_text())["scenes"])
+        except Exception:  # not written yet
+            pass
+        try:
             if ep.stage == "planned":
                 from .research import research
 
@@ -232,10 +236,6 @@ class Studio:
             if ep.stage in ("scripted", "built"):
                 from .qa.autofix import qa_loop
 
-                try:
-                    prog.render_total = len(json.loads((d / "scenes.json").read_text())["scenes"])
-                except Exception:
-                    pass
                 rep = qa_loop(d / "scenes.json", self.cfg, led, plog)
                 ep.advance("built")
                 if not rep["qa_passed"]:
@@ -251,6 +251,9 @@ class Studio:
                 self._notify_ready(ep)
             if ep.stage in ("uploaded", "scheduled") or (ep.stage == "qa_passed" and ep.meta.get("dry_run")):
                 self._shorts(ep, plog)
+                if prog.state["shorts"] == "run":
+                    made = len(ep.meta.get("shorts") or {})
+                    prog.set("shorts", "done", f"{made} ədəd yükləndi" if made else "alınmadı")
         except BudgetExceeded as e:
             prog.fail(f"büdcə limiti: {e}")
             ep.stage, ep.error = "failed", f"budget: {e}"
