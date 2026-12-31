@@ -233,3 +233,17 @@ def test_start_of_a_continuation_says_so(telegram, monkeypatch):
     notify, calls, _ = telegram
     monkeypatch.setenv("ATTEMPT", "2")
     assert notify.start("P") and calls[0][1]["text"].startswith("🔁 Davam edir")
+
+
+def test_a_dead_spare_voice_does_not_stop_the_video(monkeypatch, tmp_path):
+    from studio import preflight
+
+    cfg = {"voice": {"engine": "elevenlabs", "roles": {"reporter": {"engine": "azure"}}}}
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "episodes/x").mkdir(parents=True)
+    f = tmp_path / "episodes/x/scenes.json"
+    monkeypatch.setenv("EP_DIR", "x")
+    f.write_text('{"scenes": [{"narration": {"text": "a"}}]}')
+    assert not preflight.needs_azure(cfg)
+    f.write_text('{"scenes": [{"narration": {"text": "a", "voice": "reporter"}}]}')
+    assert preflight.needs_azure(cfg) and preflight.needs_azure({"voice": {"engine": "azure"}})

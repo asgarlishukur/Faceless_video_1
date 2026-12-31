@@ -41,7 +41,7 @@ class AzureEngine(TTSEngine):
         synth.synthesis_word_boundary.connect(lambda e: events.append(e))
         res = synth.speak_ssml_async(ssml).get()
         if res.reason != speechsdk.ResultReason.SynthesizingAudioCompleted:
-            raise RuntimeError(f"Azure TTS failed: {res.reason} {getattr(res, 'cancellation_details', '')}")
+            raise RuntimeError(f"Azure TTS failed: {res.reason} {getattr(getattr(res, 'cancellation_details', None), 'error_details', '')}")
         words = []
         # text_offset is relative to the SSML string; map back to the plain text via the escaped body
         unesc = _escaped_to_plain_map(text)

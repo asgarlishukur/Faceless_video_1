@@ -67,6 +67,20 @@ def check_azure(cfg):
     return ", ".join(voices)
 
 
+def needs_azure(cfg) -> bool:
+    """Azure is only the spare voice (and the extra role voices): when nothing in this episode speaks with it, its failure
+    must not stop the video (2026-12-31: Azure had been refusing calls since 12-30, Napoleon needed ElevenLabs only)."""
+    if cfg["voice"].get("engine") != "elevenlabs":
+        return True
+    f = Path("episodes") / os.environ.get("EP_DIR", "") / "scenes.json"
+    if not os.environ.get("EP_DIR") or not f.exists():
+        return False
+    import json
+
+    roles = {k for k, r in (cfg["voice"].get("roles") or {}).items() if r.get("engine") == "azure"}
+    return any((s.get("narration") or {}).get("voice") in roles for s in json.loads(f.read_text())["scenes"])
+
+
 def check_elevenlabs(cfg):
     v = cfg["voice"]
     if v.get("engine") != "elevenlabs":
@@ -120,6 +134,7 @@ def run(log=print) -> bool:
     cfg = config.channel()
     ok_all, lines = True, ["🩺 <b>Yoxlama (preflight)</b>"]
     for name, fn, required in CHECKS:
+        required = required and (fn is not check_azure or needs_azure(cfg))
         try:
             info = fn(cfg)
             lines.append(f"✅ {name}: {info}")
