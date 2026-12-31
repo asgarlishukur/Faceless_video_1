@@ -22,6 +22,17 @@ def _api(method: str) -> str:
     return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN'].strip()}/{method}"
 
 
+def _post(url: str, **k):
+    """Telegram drops a connection now and then (2026-12-31: 7 of 80 edits during one voice step): try again before giving up."""
+    for wait in (2, 5, None):
+        try:
+            return requests.post(url, **k)
+        except requests.ConnectionError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
 def _bucket():
     if not all(os.environ.get(k) for k in ("S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY")):
         return None
@@ -72,16 +83,16 @@ def send(text: str, photo: Path | None = None, log=print, pin: bool = False) -> 
             return False
         if photo and Path(photo).exists() and len(text) <= 1024:
             with open(photo, "rb") as f:
-                r = requests.post(_api("sendPhoto"), data={"chat_id": cid, "caption": text, "parse_mode": "HTML"},
+                r = _post(_api("sendPhoto"), data={"chat_id": cid, "caption": text, "parse_mode": "HTML"},
                                   files={"photo": f}, timeout=60)
         else:
-            r = requests.post(_api("sendMessage"), data={"chat_id": cid, "text": text, "parse_mode": "HTML",
+            r = _post(_api("sendMessage"), data={"chat_id": cid, "text": text, "parse_mode": "HTML",
                                                          "disable_web_page_preview": "true"}, timeout=30)
         if not r.ok:
             log(f"   telegram: {r.status_code} {r.text[:150]}")
         elif pin:  # owner 2026-12-16: the message that opens an episode run stays pinned
             mid = r.json()["result"]["message_id"]
-            pr = requests.post(_api("pinChatMessage"), data={"chat_id": cid, "message_id": mid, "disable_notification": "true"}, timeout=20)
+            pr = _post(_api("pinChatMessage"), data={"chat_id": cid, "message_id": mid, "disable_notification": "true"}, timeout=20)
             if not pr.ok:
                 log(f"   telegram pin: {pr.status_code} {pr.text[:150]}")
         return r.ok
@@ -227,19 +238,19 @@ class Progress:
                     data["text"] = self._text()
             if self.msg_id is None:
                 # first message rings (owner wants to see that a build started); later edits are silent
-                r = requests.post(_api("sendMessage"), data=data, timeout=20)
+                r = _post(_api("sendMessage"), data=data, timeout=20)
                 if r.ok:
                     self.msg_id = r.json()["result"]["message_id"]
                     # owner 2026-12-16: pin each episode's main message so the current person is always on top
                     try:
-                        pr = requests.post(_api("pinChatMessage"), data={"chat_id": cid, "message_id": self.msg_id,
+                        pr = _post(_api("pinChatMessage"), data={"chat_id": cid, "message_id": self.msg_id,
                                                                          "disable_notification": "true"}, timeout=20)
                         if not pr.ok:
                             self.log(f"   telegram pin: {pr.status_code} {pr.text[:120]}")
                     except Exception as e:
                         self.log(f"   telegram pin: {type(e).__name__}: {e}")
             else:
-                r = requests.post(_api("editMessageText"), data={**data, "message_id": self.msg_id}, timeout=20)
+                r = _post(_api("editMessageText"), data={**data, "message_id": self.msg_id}, timeout=20)
             if not r.ok and "not modified" not in r.text:
                 self.log(f"   telegram progress: {r.status_code} {r.text[:120]}")
             if save:  # the watchdog job shows this step and keeps the message fresh while no producing process is alive
