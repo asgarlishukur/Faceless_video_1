@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Part of the episode name, e.g. capone"
+        description: "Part of the episode name, e.g. capone; several with commas, oldest first"
         required: true
       which:
         description: "shorts (all cut Shorts), short1, short2,short3 or main"
@@ -28,7 +28,7 @@ concurrency: tiktok-post
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}

@@ -40,7 +40,7 @@ def tt_caption(doc: dict, info: dict, main_id: str | None) -> str:
         title = title.replace(a, b)
     base = build_metadata(doc, {"timeline": [{"id": x["id"], "start": 0.0} for x in doc["scenes"]]}, "az")
     names = []
-    for t in base["hashtags"][:3]:  # the famous name in the hashtags too
+    for t in base["hashtags"][:1]:  # only the hero's famous name, not the childhood ones ("Balaca Nikola", "İsgəndər, 12 yaş")
         for a, b in (cfg.get("name_fix") or {}).items():
             t = t.replace(a.replace(" ", ""), b.replace(" ", ""))
         names.append(t)
@@ -142,6 +142,8 @@ def resend_guides():
     work = Path("tiktok_work")
     work.mkdir(exist_ok=True)
     for idx, (tag, v) in enumerate(sorted(posted.items(), key=lambda kv: kv[1].get("ts", "")), 1):
+        if v.get("skipped"):
+            continue
         doc, info, key = _short_file(s3, bucket, pre, tag)
         cap = v.get("caption") or tt_caption(doc, info, (state["episodes"].get(tag.split("/")[0]) or {}).get("youtube_video_id"))
         mp4 = work / f"{tag.replace('/', '-')}.mp4"
@@ -215,7 +217,9 @@ def main():
         raise SystemExit(__doc__)
     want, which, mode = sys.argv[1].strip().lower(), sys.argv[2].strip().lower(), sys.argv[3].strip().lower()
     caption_in = (sys.argv[4] if len(sys.argv) > 4 else "").strip()
-    post_one_episode(want, which, mode, caption_in)
+    for w in want.split(","):  # several episodes in one run, oldest first; the first refusal stops the run
+        if w.strip():
+            post_one_episode(w.strip(), which, mode, caption_in)
 
 
 def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
@@ -241,6 +245,14 @@ def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
         posted = json.loads(s3.get_object(Bucket=bucket, Key=POSTED_KEY)["Body"].read())
     except Exception:
         posted = {}
+    # An episode that was remade (e.g. 2D -> 3D) must never go to TikTok again, not even from tiktok-daily
+    old = [f"{x}/short{n}" for x in tt_cfg().get("replaced_episodes") or [] for n in (1, 2, 3)]
+    new = {t: {"skipped": "replaced by a remake", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+           for t in old if t not in posted}
+    if new:
+        posted.update(new)
+        s3.put_object(Bucket=bucket, Key=POSTED_KEY, Body=json.dumps(posted, indent=1).encode())
+        print(f"marked as replaced: {sorted(new)}")
     if which == "shorts":
         items = [f"short{i['n']}" for i in infos]
     else:
@@ -264,8 +276,9 @@ def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
         mp4 = work / f"{e['id']}-{w}.mp4"
         s3.download_file(bucket, key, str(mp4))
         print(f"== {tag} ({mp4.stat().st_size / 1e6:.1f} MB)\n{cap}")
-        if lines:
+        if post_one_episode.sent:
             time.sleep(GAP_S)
+        post_one_episode.sent += 1
         pid = tiktok.post_video(mp4, cap, mode)
         st = tiktok.wait_status(pid)
         ok = st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX")
@@ -277,9 +290,14 @@ def post_one_episode(want: str, which: str, mode: str, caption_in: str = ""):
         if not ok:
             break
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n\n".join(lines) or "nothing sent")
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(f"## {e['id']}\n\n" + ("\n\n".join(lines) or "nothing sent") + "\n\n")
     if any(x.startswith("❌") for x in lines):
         raise SystemExit(1)
+
+
+post_one_episode.sent = 0  # uploads tried in this run
+
 
 if __name__ == "__main__":
     main()
