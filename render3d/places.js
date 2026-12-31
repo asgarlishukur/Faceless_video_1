@@ -12,6 +12,7 @@ import { ZADEH_PLACES } from './zadeh.js';
 import { MATA_PLACES } from './mata.js';
 import { GREEK_PLACES } from './greek.js';
 import { NAPOLEON_PLACES } from './napoleon.js';
+import { ALI_PLACES } from './ali.js';
 
 const P2 = Math.PI / 2, scene = () => new THREE.Scene();
 export const plane = (p, w, h, m, pos, rot) => { const q = mesh(new THREE.PlaneGeometry(w, h), m, p, pos, rot); q.castShadow = false; return q; };
@@ -53,7 +54,7 @@ export const column = (s, x, z, h = 4.1, c = '#EFE3CC', trim = GOLD()) => { cons
 const chandelier = (s, x = 0, y = 3.5, z = -.4) => { cyl(s, .012, .012, 1, '#2B2430', [x, y + .5, z]); mesh(new THREE.TorusGeometry(.5, .03, 10, 50), GOLD(), s, [x, y, z], [P2, 0, 0]); for (let i = 0; i < 8; i++) { const a = i * .785; cyl(s, .025, .025, .12, '#FBF1DC', [x + Math.cos(a) * .5, y + .08, z + Math.sin(a) * .5]); ball(s, .04, glow('#FFD98A'), [x + Math.cos(a) * .5, y + .18, z + Math.sin(a) * .5], [.8, 1.5, .8]); } s.children.forEach((q) => { if (q.position.y > y - .2 && Math.abs(q.position.x - x) < .6 && Math.abs(q.position.z - z) < .6) q.castShadow = false; }); };
 export const flat = (w, h, draw) => new THREE.MeshStandardMaterial({ map: canvasTex(w, h, draw), roughness: .9 });
 const fit = (g, s, x, y, max, size, c, f = 'Alfa') => { g.font = `${size}px ${f}`; const k = Math.min(1, max / g.measureText(s).width); g.font = `${size * k}px ${f}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(s, x, y); };
-export const crowdRow = (s, n, y, z, dx = .55, seed = 1) => { const R = rnd(seed), C = ['#7E2F2A', '#1F5C5A', '#C9A15A', '#3E5A7A', '#8A4526', '#4A2B4F'], S = ['#EDB992', '#F0C3A0', '#A86E48', '#C68A5C']; const a = []; for (let i = 0; i < n; i++) { const g = new THREE.Group(); g.position.set((i - (n - 1) / 2) * dx + (R() - .5) * .12, y, z); s.add(g); ball(g, .19, C[R() * 6 | 0], [0, 0, 0], [1, 1.1, .7]); ball(g, .13, S[R() * 4 | 0], [0, .30, .02]); ball(g, .135, ['#2A1C18', '#5A3420', '#8A8078'][R() * 3 | 0], [0, .35, -.02], [1, .8, 1]); g.ph = R() * 6; g.y0 = y; a.push(g); } return (t) => a.forEach((g) => { g.position.y = g.y0 + Math.max(0, Math.sin(t * 5 + g.ph)) * .07; }); };
+export const crowdRow = (s, n, y, z, dx = .55, seed = 1, skins) => { const R = rnd(seed), C = ['#7E2F2A', '#1F5C5A', '#C9A15A', '#3E5A7A', '#8A4526', '#4A2B4F'], S = skins || ['#EDB992', '#F0C3A0', '#A86E48', '#C68A5C']; const a = []; for (let i = 0; i < n; i++) { const g = new THREE.Group(); g.position.set((i - (n - 1) / 2) * dx + (R() - .5) * .12, y, z); s.add(g); ball(g, .19, C[R() * 6 | 0], [0, 0, 0], [1, 1.1, .7]); ball(g, .13, S[R() * 4 | 0], [0, .30, .02]); ball(g, .135, ['#2A1C18', '#5A3420', '#8A8078'][R() * 3 | 0], [0, .35, -.02], [1, .8, 1]); g.ph = R() * 6; g.y0 = y; a.push(g); } return (t) => a.forEach((g) => { g.position.y = g.y0 + Math.max(0, Math.sin(t * 5 + g.ph)) * .07; }); };
 
 export const PLACES = {
   workshop() { const s = workshop(); s.clock.setTime(10.5); s.tick = (t) => { s.dyn.wheel.rotation.z = -t * 5; }; s.side = 22; return s; },
@@ -107,4 +108,5 @@ Object.assign(PLACES, ZADEH_PLACES);
 Object.assign(PLACES, MATA_PLACES);
 Object.assign(PLACES, GREEK_PLACES);
 Object.assign(PLACES, NAPOLEON_PLACES);
+Object.assign(PLACES, ALI_PLACES);
 export function makePlace(type, params = {}, map) { if (!PLACES[type]) throw new Error(`3D place ${type} does not exist`); const s = PLACES[type](params, map); s.tick ||= () => {}; return s; }

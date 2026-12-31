@@ -53,7 +53,7 @@
   "guimet": "Guimet museum dressed as an Indian temple: golden Shiva, candles, columns",
   "java": "Java: volcano, palms, stone temple, colonial house. time",
   "circus": "Circus ring under a striped tent with a crowd and a horse",
-  "court": "Court room: judges' bench, French flags, scales",
+  "court": "Court room: judges' bench, French flags, scales. usa: true = American flags",
   "greek_city": "Greek or Macedonian city: marble temple, houses, olive trees. time",
   "greek_hall": "Macedonian king's hall: painted walls with the star, columns, mosaic floor, fire bowls. time",
   "tyre": "Coast facing the walled island city of Tyre. time; road: 0..1 = stone causeway built so far; fire: true = burning siege towers",
@@ -66,7 +66,14 @@
   "moscow": "Moscow 1812: onion domes, red wall. time; fire: true = burning city",
   "empire_field": "Battle field of Napoleon's time: French infantry left, enemy right. foe: austria | russia | britain | none; mud: true; time",
   "longwood": "Napoleon's house on Saint Helena: green rock in the ocean, British guards. time",
-  "invalides": "Marble hall with Napoleon's huge red tomb and flags"
+  "invalides": "Marble hall with Napoleon's huge red tomb and flags",
+  "gym": "Boxing gym: heavy bags, ropes, posters. time, wall",
+  "pool": "Bottom of a hotel pool, under water, with bubbles",
+  "cabin": "Airliner cabin of 1960, clouds behind the windows. time; shake: true = turbulence",
+  "arena": "Bright boxing arena with a big crowd. banner: text on the wall; color (seats)",
+  "kinshasa": "Open-air ring in Kinshasa 1974: crowd, palms, floodlights. time: night | storm",
+  "rome_games": "Rome 1960: winners' podium, Colosseum, crowd. time",
+  "atlanta": "Atlanta 1996: night stadium with camera flashes and the big cauldron. lit: true = burning"
  },
  "times": [
   "day",
@@ -267,7 +274,21 @@
   "grenadiers",
   "food_jars",
   "submarine",
-  "rats"
+  "rats",
+  "kid_bike",
+  "big_bus",
+  "flying_rocks",
+  "parachute",
+  "punch_bag",
+  "microphones",
+  "four_singers",
+  "mainframe",
+  "title_belt",
+  "bee",
+  "comic",
+  "wall_star",
+  "torch",
+  "tooth"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -316,7 +337,8 @@
   "siege_tower": "fire: true",
   "rabbit": "color",
   "painting": "kind: alps (David's white horse) | boney (English cartoon)",
-  "grenadiers": "color (coats), hat: shako | bearskin"
+  "grenadiers": "color (coats), hat: shako | bearskin",
+  "big_bus": "color, roof; text = writing on the side"
  },
  "prop_text": [
   "letter",
@@ -338,7 +360,11 @@
   "washer",
   "computer",
   "fuzzy_dial",
-  "glass_dome"
+  "glass_dome",
+  "big_bus",
+  "mainframe",
+  "comic",
+  "wall_star"
  ],
  "poses": [
   "stand",
@@ -370,7 +396,8 @@
   "hands_hips",
   "scared",
   "lie",
-  "pray"
+  "pray",
+  "floor_kick"
  ],
  "expressions": [
   "neutral",
@@ -572,7 +599,9 @@
    "glasses",
    "false_beard",
    "crook",
-   "ermine"
+   "ermine",
+   "gold_medal",
+   "parachute"
   ]
  }
 }

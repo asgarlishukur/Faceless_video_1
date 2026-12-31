@@ -40,6 +40,7 @@ A render needs no GPU; `tests/test_3d.py` renders one small scene.
 - `mata.js` Paris, Guimet museum, Java, circus, court; goat carriage, fur trunk, empty glass dome, Shiva, Eiffel Tower
 - `greek.js` Alexander's world: Greek city and hall, Tyre with its causeway, Persepolis (also burning), Babylon, battle plain, Sogdian Rock; Gordian knot, jar of Diogenes, siege tower, fire ship, phalanx, funeral cart, honey jar, glass coffin, gold mule
 - `napoleon.js` Napoleon's world: harbour with a flag, old Paris with flags, burning Moscow, battlefield (`foe`, `mud`), Longwood on Saint Helena, the Invalides tomb; rabbits, pug, snow fort, Rosetta Stone, painting (`kind` alps/boney), grenadiers, food jars, submarine, rats
+- `ali.js` Muhammad Ali's world: boxing gym, pool under water, airliner cabin, bright arena (`banner`), Kinshasa ring, Rome 1960, Atlanta 1996 (`lit`); child's bike, big bus, flying rocks, parachute, heavy bag, microphones, four singers, mainframe, title belt, bee, comic, wall star, torch, tooth; accessories `gold_medal`, `parachute`; pose `floor_kick`
 - To add a prop, place or pose: write it in its file **and** list it in `catalog.json` (a test compares the two)
 - `film.js`, `look.js`, `render.js`, `index.html`: the hand-made sample the owner approved (v3), kept as the reference.
   `THREE_DIR=render3d/node_modules/three node render3d/render.js stills /tmp/out 0.8,5.7 0.5`

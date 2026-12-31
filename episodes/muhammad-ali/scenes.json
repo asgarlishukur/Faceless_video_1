@@ -1,0 +1,10114 @@
+{
+ "schema_version": "1.0",
+ "episode_id": "muhammad-ali",
+ "style": "3d",
+ "language": "az",
+ "title": "Mən Məhəmməd Əli: paraşütlə uçuş, suyun altında boks və uzanan rəqib",
+ "question": "How did a boy whose bicycle was stolen become the greatest, wear a parachute on a plane, trick a magazine under water and spend 15 rounds being kicked by a man lying on the floor?",
+ "palette": {
+  "red": "#B8443A",
+  "mustard": "#E9B949",
+  "sky": "#86C1DA"
+ },
+ "thumbnail": {
+  "text": "PARAŞÜTLƏ UÇDUM",
+  "numeral": "1960",
+  "hero": "m",
+  "color": "red"
+ },
+ "description": "Dünyanın ən güclü boksçusu təyyarədən qorxurdu.\nMəhəmməd Əli öz dilindən: oğurlanan velosiped, belində paraşütlə Romaya uçuş, suyun altında yalançı məşq, Kinşasada gecə döyüşü, uzanıb təpik vuran güləşçi, Bağdaddan qayıdan on beş girov və Atlantada məşəl.",
+ "lexicon": {},
+ "shorts": [
+  {
+   "start_scene": "s13_rome",
+   "end_scene": "s18_river",
+   "title": "Təyyarəyə paraşütlə mindim"
+  },
+  {
+   "start_scene": "s40_zaire",
+   "end_scene": "s45_ko",
+   "title": "Gecə saat dörddə dağı yıxdım"
+  },
+  {
+   "start_scene": "s48_inoki",
+   "end_scene": "s53_legs",
+   "title": "Rəqibim uzanıb məni təpiklədi"
+  }
+ ],
+ "cast": {
+  "m": {
+   "name": "Məhəmməd Əli",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "shirt": {
+     "style": "bare",
+     "trim": "#1E1C22",
+     "band": "#1E1C22"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#FBF8F2"
+    },
+    "shoes": "#F4EFE6",
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "m_kid": {
+   "name": "Balaca Kassius",
+   "look": {
+    "age": "kid",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": null,
+    "shirt": {
+     "style": "tshirt",
+     "color": "#FBF8F2",
+     "trim": "#C8322E",
+     "stripes": "#C8322E"
+    },
+    "pants": {
+     "color": "#3E6A9A"
+    }
+   }
+  },
+  "m_teen": {
+   "name": "18 yaş",
+   "look": {
+    "age": "teen",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": null,
+    "outfit": {
+     "style": "suit",
+     "color": "#3E5A7A",
+     "trim": "#C8322E",
+     "vest": "#F1EBDD"
+    }
+   }
+  },
+  "m_para": {
+   "name": "Paraşütlə uçuş, 1960",
+   "look": {
+    "age": "teen",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": null,
+    "outfit": {
+     "style": "suit",
+     "color": "#3E5A7A",
+     "trim": "#C8322E",
+     "vest": "#F1EBDD"
+    },
+    "accessories": [
+     "parachute"
+    ]
+   }
+  },
+  "m_rome": {
+   "name": "Roma, 1960",
+   "look": {
+    "age": "teen",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": null,
+    "shirt": {
+     "style": "tshirt",
+     "color": "#FBF8F2",
+     "trim": "#24407A"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#C8322E"
+    },
+    "shoes": "#F4EFE6",
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "m_sleep": {
+   "name": "Medalla yuxu",
+   "look": {
+    "age": "teen",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": null,
+    "accessories": [
+     "gold_medal"
+    ],
+    "shirt": {
+     "style": "tshirt",
+     "color": "#8FC4D8",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#5A8AA8"
+    }
+   }
+  },
+  "m_swim": {
+   "name": "Hovuz, 1961",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "shirt": {
+     "style": "bare",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#C8322E"
+    },
+    "shoes": "#9A6240"
+   }
+  },
+  "m_60": {
+   "name": "Lovğa Kassius",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "outfit": {
+     "style": "suit",
+     "color": "#2A2630",
+     "trim": "#C8322E",
+     "vest": "#3A3440"
+    },
+    "accessories": [
+     "bow_tie"
+    ]
+   }
+  },
+  "m_robe": {
+   "name": "Çempion xalatda",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "outfit": {
+     "style": "robe",
+     "color": "#FBF8F2",
+     "trim": "#C8322E",
+     "belt": "#C8322E"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "m_67": {
+   "name": "1967",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "outfit": {
+     "style": "suit",
+     "color": "#3A4A6A",
+     "trim": "#24222A"
+    }
+   }
+  },
+  "m_buck": {
+   "name": "Brodvey, 1969",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "big_curls",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#8A5A2E",
+     "trim": "#E9B949",
+     "vest": "#E9B949"
+    },
+    "beard": "full",
+    "mustache": true
+   }
+  },
+  "m_frazier": {
+   "name": "1971",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "shirt": {
+     "style": "bare",
+     "trim": "#FBF8F2",
+     "band": "#FBF8F2"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#C8322E"
+    },
+    "shoes": "#F4EFE6",
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "m_run": {
+   "name": "Zairdə qaçış",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#8A9298",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#5A6268"
+    }
+   }
+  },
+  "m_70": {
+   "name": "1970-ci illər",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "outfit": {
+     "style": "suit",
+     "color": "#F1E8D6",
+     "trim": "#C8643A",
+     "vest": "#C9862E"
+    }
+   }
+  },
+  "m_magic": {
+   "name": "Fokusçu",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#24222A",
+     "trim": "#C8322E",
+     "vest": "#8A1E2E",
+     "cape": "#8A1E2E"
+    },
+    "hat": "top_hat",
+    "accessories": [
+     "bow_tie",
+     "gloves"
+    ]
+   }
+  },
+  "m_belt": {
+   "name": "Üçqat çempion",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "face": "round",
+    "build": "tall",
+    "shirt": {
+     "style": "bare",
+     "trim": "#1E1C22",
+     "band": "#1E1C22"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#FBF8F2"
+    },
+    "shoes": "#F4EFE6",
+    "accessories": [
+     "champ_belt",
+     "boxing_gloves"
+    ]
+   }
+  },
+  "m_90": {
+   "name": "1990",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#4A4440"
+    },
+    "face": "round",
+    "build": "strong",
+    "outfit": {
+     "style": "suit",
+     "color": "#4A5668",
+     "trim": "#7E2F2A"
+    }
+   }
+  },
+  "m_torch": {
+   "name": "Atlanta, 1996",
+   "look": {
+    "age": "adult",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#5A5450"
+    },
+    "face": "round",
+    "build": "strong",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#FBF8F2",
+     "trim": "#E8D9B0"
+    },
+    "pants": {
+     "color": "#FBF8F2"
+    }
+   }
+  },
+  "m_old": {
+   "name": "Son illər",
+   "look": {
+    "age": "elder",
+    "skin": "#9A6240",
+    "hair": {
+     "style": "short_curly",
+     "color": "#B8B2AA"
+    },
+    "face": "round",
+    "build": "strong",
+    "outfit": {
+     "style": "suit",
+     "color": "#5A4A3A",
+     "trim": "#E9B949",
+     "vest": "#C9A15A"
+    }
+   }
+  },
+  "ana": {
+   "name": "Anam Odessa",
+   "look": {
+    "age": "adult",
+    "skin": "#B87A54",
+    "hair": {
+     "style": "waved_bob",
+     "color": "#1E1410"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "dress",
+     "color": "#E8A23A",
+     "trim": "#FBF8F2"
+    },
+    "accessories": [
+     "pearls"
+    ]
+   }
+  },
+  "ata": {
+   "name": "Atam",
+   "look": {
+    "age": "adult",
+    "skin": "#8A5636",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "overalls",
+     "color": "#3E6A9A",
+     "shirt": "#E8D9B0"
+    },
+    "mustache": "pencil",
+    "hat": "flat_cap",
+    "face": "long"
+   }
+  },
+  "martin": {
+   "name": "Polis Co Martin",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "close_crop",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "uniform",
+     "color": "#2F4F7A",
+     "trim": "#24303E",
+     "belt": "#24181A"
+    },
+    "hat": {
+     "style": "military_cap",
+     "color": "#24407A"
+    },
+    "build": "stout",
+    "face": "square"
+   }
+  },
+  "rudi": {
+   "name": "Qardaşım Rudi",
+   "look": {
+    "age": "kid",
+    "skin": "#8A5636",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "face": "long",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#2E7A4E",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#8A5A34"
+    }
+   }
+  },
+  "usaq": {
+   "name": "Sinif yoldaşı",
+   "look": {
+    "age": "kid",
+    "skin": "#8A5636",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "face": "pear",
+    "glasses": "round",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#E9B949",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#5A3A24"
+    }
+   }
+  },
+  "qiz": {
+   "name": "Sinif yoldaşı",
+   "look": {
+    "age": "kid",
+    "skin": "#A86E48",
+    "hair": {
+     "style": "curly_bob",
+     "color": "#17110F"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "dress",
+     "color": "#D9648A",
+     "trim": "#FBF8F2"
+    }
+   }
+  },
+  "stuard": {
+   "name": "Stüardessa",
+   "look": {
+    "age": "adult",
+    "skin": "#F3CDAE",
+    "hair": {
+     "style": "updo",
+     "color": "#8A4A24"
+    },
+    "lips": "#B8484F",
+    "lashes": true,
+    "shoes": "#C9A15A",
+    "outfit": {
+     "style": "coat_dress",
+     "color": "#2F6FB5",
+     "trim": "#FBF8F2"
+    },
+    "hat": {
+     "style": "pillbox",
+     "color": "#2F6FB5"
+    }
+   }
+  },
+  "polyak": {
+   "name": "Polşalı rəqib",
+   "look": {
+    "age": "adult",
+    "skin": "#F3CDAE",
+    "hair": {
+     "style": "side_part",
+     "color": "#D9A85A"
+    },
+    "shoes": "#2A1C18",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#C8322E",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#FBF8F2"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ],
+    "face": "long"
+   }
+  },
+  "corc": {
+   "name": "Güləşçi Corc",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "set_curls",
+     "color": "#F2D88A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "robe",
+     "color": "#B86AC8",
+     "trim": "#E9B949",
+     "belt": "#E9B949",
+     "cape": "#8A3EA8"
+    },
+    "build": "stout",
+    "face": "square"
+   }
+  },
+  "foto": {
+   "name": "Fotoqraf",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C3A0",
+    "hair": {
+     "style": "shaggy",
+     "color": "#8A5A34"
+    },
+    "shoes": "#2A1C18",
+    "glasses": "square",
+    "beard": "stubble",
+    "hat": {
+     "style": "fedora",
+     "color": "#E2C27A"
+    },
+    "shirt": {
+     "style": "tshirt",
+     "color": "#2F8A7A",
+     "trim": "#E9B949",
+     "stripes": "#E8A23A"
+    },
+    "pants": {
+     "color": "#C9A878"
+    }
+   }
+  },
+  "liston": {
+   "name": "Sonni Liston",
+   "look": {
+    "age": "adult",
+    "skin": "#6A3E28",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#F4EFE6",
+    "build": "stout",
+    "face": "square",
+    "mustache": "pencil",
+    "brows": "bushy",
+    "shirt": {
+     "style": "bare",
+     "trim": "#C8322E",
+     "band": "#C8322E"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#F4EFE6"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "liston_ev": {
+   "name": "Liston gecə",
+   "look": {
+    "age": "adult",
+    "skin": "#6A3E28",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "robe",
+     "color": "#3E5A7A",
+     "trim": "#FBF8F2",
+     "belt": "#8A9298"
+    },
+    "build": "stout",
+    "face": "square",
+    "mustache": "pencil",
+    "brows": "bushy"
+   }
+  },
+  "hekim": {
+   "name": "Həkim",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "long_coat",
+     "color": "#F4F6F6",
+     "trim": "#3E7A8A",
+     "vest": "#8FB8C8"
+    },
+    "glasses": "round",
+    "face": "long"
+   }
+  },
+  "jurnalist": {
+   "name": "Jurnalist",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#5A3420"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "suit",
+     "color": "#8A6A3A",
+     "trim": "#C8322E"
+    },
+    "hat": {
+     "style": "fedora",
+     "color": "#5A4430"
+    },
+    "face": "long"
+   }
+  },
+  "zabit": {
+   "name": "Zabit",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#8A6A44"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "uniform",
+     "color": "#5E6A3E",
+     "trim": "#4A5430",
+     "belt": "#5A3A22"
+    },
+    "hat": {
+     "style": "military_cap",
+     "color": "#5E6A3E"
+    },
+    "face": "square",
+    "accessories": [
+     "medals"
+    ]
+   }
+  },
+  "hakim": {
+   "name": "Hakim",
+   "look": {
+    "age": "elder",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "receding",
+     "color": "#D9D4CC"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "robe",
+     "color": "#2A2630",
+     "trim": "#3A3440",
+     "belt": "#2A2630"
+    },
+    "glasses": "round",
+    "face": "long"
+   }
+  },
+  "produser": {
+   "name": "Prodüser",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "slick_back",
+     "color": "#3A241A"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "suit",
+     "color": "#C8643A",
+     "trim": "#2F6F69",
+     "vest": "#E9B949"
+    },
+    "face": "pear",
+    "build": "stout",
+    "accessories": [
+     "cigar"
+    ]
+   }
+  },
+  "marciano": {
+   "name": "Rokki Marçiano",
+   "look": {
+    "age": "adult",
+    "skin": "#EDB992",
+    "hair": {
+     "style": "side_part",
+     "color": "#2A1C18"
+    },
+    "shoes": "#F4EFE6",
+    "build": "strong",
+    "face": "square",
+    "nose": "wide",
+    "shirt": {
+     "style": "bare",
+     "trim": "#FBF8F2",
+     "band": "#FBF8F2"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#2A2630"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "marciano_k": {
+   "name": "Rokki, 45 yaş",
+   "look": {
+    "age": "adult",
+    "skin": "#EDB992",
+    "hair": {
+     "style": "bald",
+     "color": "#4A3A30"
+    },
+    "shoes": "#2A1C18",
+    "build": "stout",
+    "face": "square",
+    "nose": "wide",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#3E7A8A",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#5A4A3A"
+    }
+   }
+  },
+  "frejer": {
+   "name": "Co Frejer",
+   "look": {
+    "age": "adult",
+    "skin": "#7A4A2E",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#F4EFE6",
+    "build": "strong",
+    "face": "square",
+    "beard": "goatee",
+    "mustache": true,
+    "shirt": {
+     "style": "bare",
+     "trim": "#E9B949",
+     "band": "#E9B949"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#2E8A5A"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "sinatra": {
+   "name": "Frenk Sinatra",
+   "look": {
+    "age": "adult",
+    "skin": "#EFC19C",
+    "hair": {
+     "style": "side_part",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "suit",
+     "color": "#2F3E5A",
+     "trim": "#C8322E"
+    },
+    "hat": {
+     "style": "fedora",
+     "color": "#3A4A6A"
+    },
+    "face": "long"
+   }
+  },
+  "formen": {
+   "name": "Corc Formen",
+   "look": {
+    "age": "adult",
+    "skin": "#6A3E28",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "shoes": "#F4EFE6",
+    "build": "stout",
+    "face": "square",
+    "mustache": "neat",
+    "shirt": {
+     "style": "bare",
+     "trim": "#24407A",
+     "band": "#24407A"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#C8322E"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "formen_s": {
+   "name": "Corc Formen",
+   "look": {
+    "age": "adult",
+    "skin": "#6A3E28",
+    "hair": {
+     "style": "bald",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "suit",
+     "color": "#24222A",
+     "trim": "#24222A",
+     "vest": "#FBF8F2"
+    },
+    "build": "stout",
+    "face": "round",
+    "accessories": [
+     "bow_tie"
+    ]
+   }
+  },
+  "zair1": {
+   "name": "Kinşasalı uşaq",
+   "look": {
+    "age": "kid",
+    "skin": "#5A3420",
+    "hair": {
+     "style": "close_crop",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "face": "round",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#F2C230",
+     "trim": "#2E7A4E"
+    },
+    "pants": {
+     "color": "#2F6FB5"
+    }
+   }
+  },
+  "zair2": {
+   "name": "Kinşasalı uşaq",
+   "look": {
+    "age": "kid",
+    "skin": "#6A3E26",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "face": "long",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#2F8A4A",
+     "trim": "#E9B949"
+    },
+    "pants": {
+     "color": "#8A3E2E"
+    }
+   }
+  },
+  "inoki": {
+   "name": "Antonio İnoki",
+   "look": {
+    "age": "adult",
+    "skin": "#EBC198",
+    "hair": {
+     "style": "side_part",
+     "color": "#17110F"
+    },
+    "shoes": "#24222A",
+    "eyes": "almond",
+    "build": "tall",
+    "face": "long",
+    "nose": "long",
+    "brows": "bushy",
+    "shirt": {
+     "style": "bare",
+     "trim": "#FBF8F2",
+     "band": "#24222A"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#24222A"
+    },
+    "boots": "#24222A"
+   }
+  },
+  "hakem": {
+   "name": "Hakim",
+   "look": {
+    "age": "adult",
+    "skin": "#EDB992",
+    "hair": {
+     "style": "receding",
+     "color": "#8A3E1E"
+    },
+    "shoes": "#2A1C18",
+    "face": "pear",
+    "accessories": [
+     "bow_tie"
+    ],
+    "shirt": {
+     "style": "tshirt",
+     "color": "#8FC4D8",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#24222A"
+    }
+   }
+  },
+  "yapon": {
+   "name": "Azarkeş",
+   "look": {
+    "age": "adult",
+    "skin": "#EBC198",
+    "hair": {
+     "style": "side_part",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "suit",
+     "color": "#3E6A5A",
+     "trim": "#E9B949"
+    },
+    "eyes": "almond",
+    "glasses": "square",
+    "face": "round"
+   }
+  },
+  "super": {
+   "name": "Supermen",
+   "look": {
+    "age": "adult",
+    "skin": "#EDB992",
+    "hair": {
+     "style": "forelock",
+     "color": "#17110F"
+    },
+    "shoes": "#C8322E",
+    "outfit": {
+     "style": "siren_suit",
+     "color": "#2F6FB5",
+     "trim": "#C8322E",
+     "belt": "#E9B949",
+     "cape": "#C8322E",
+     "pants": "#2F6FB5"
+    },
+    "build": "strong",
+    "face": "square",
+    "boots": "#C8322E"
+   }
+  },
+  "spinks": {
+   "name": "Leon Spinks",
+   "look": {
+    "age": "adult",
+    "skin": "#7A4A2E",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "shoes": "#F4EFE6",
+    "face": "long",
+    "mustache": "thin",
+    "shirt": {
+     "style": "bare",
+     "trim": "#FBF8F2",
+     "band": "#FBF8F2"
+    },
+    "pants": {
+     "style": "shorts",
+     "color": "#2F6FB5"
+    },
+    "accessories": [
+     "boxing_gloves"
+    ]
+   }
+  },
+  "genc": {
+   "name": "Gənc",
+   "look": {
+    "age": "adult",
+    "skin": "#8A5636",
+    "hair": {
+     "style": "short_curly",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "face": "long",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#5A7A9A",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#3A4A5A"
+    }
+   }
+  },
+  "seddam": {
+   "name": "Səddam Hüseyn",
+   "look": {
+    "age": "adult",
+    "skin": "#D9A47A",
+    "hair": {
+     "style": "side_part",
+     "color": "#17110F"
+    },
+    "shoes": "#2A1C18",
+    "outfit": {
+     "style": "uniform",
+     "color": "#5E6A3E",
+     "trim": "#4A5430",
+     "belt": "#3A2A1C"
+    },
+    "hat": {
+     "style": "beret",
+     "color": "#24222A"
+    },
+    "mustache": true,
+    "face": "square",
+    "accessories": [
+     "epaulettes"
+    ]
+   }
+  },
+  "girov": {
+   "name": "Girov",
+   "look": {
+    "age": "adult",
+    "skin": "#EDB992",
+    "hair": {
+     "style": "shaggy",
+     "color": "#8A5A34"
+    },
+    "shoes": "#2A1C18",
+    "beard": "patchy",
+    "face": "long",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#A8B8C4",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#5A6A7A"
+    }
+   }
+  },
+  "girov2": {
+   "name": "Girov",
+   "look": {
+    "age": "adult",
+    "skin": "#F0C3A0",
+    "hair": {
+     "style": "receding",
+     "color": "#8A827C"
+    },
+    "shoes": "#2A1C18",
+    "glasses": "square",
+    "face": "pear",
+    "build": "stout",
+    "shirt": {
+     "style": "tshirt",
+     "color": "#C98A5A",
+     "trim": "#FBF8F2"
+    },
+    "pants": {
+     "color": "#4A4A5A"
+    }
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Muhammad Ali (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+  },
+  {
+   "id": "hist",
+   "title": "10 Things You May Not Know About Muhammad Ali (History.com)",
+   "url": "https://www.history.com/articles/10-things-you-may-not-know-about-muhammad-ali"
+  },
+  {
+   "id": "mf",
+   "title": "Muhammad Ali facts (Mental Floss)",
+   "url": "https://www.mentalfloss.com/sports/muhammad-ali-facts"
+  },
+  {
+   "id": "lv",
+   "title": "10 Crazy Facts About Muhammad Ali (Listverse)",
+   "url": "https://listverse.com/2014/05/19/10-crazy-facts-about-muhammad-ali/"
+  },
+  {
+   "id": "ati",
+   "title": "Muhammad Ali facts (All That's Interesting)",
+   "url": "https://allthatsinteresting.com/muhammad-ali-facts"
+  },
+  {
+   "id": "rip",
+   "title": "Inside the Ring With Muhammad Ali (Ripley's)",
+   "url": "https://www.ripleys.com/stories/inside-the-ring-with-muhammad-ali"
+  },
+  {
+   "id": "inkl",
+   "title": "50 stunning Olympic moments: Cassius Clay 1960",
+   "url": "https://www.inkl.com/news/50-stunning-olympic-moments-no17-cassius-clay-wins-gold-in-1960"
+  },
+  {
+   "id": "si92",
+   "title": "Cassius Clay before Muhammad Ali (Sports Illustrated, 1992)",
+   "url": "https://vault.si.com/vault/1992/01/13/cassius-clay-before-muhammad-ali"
+  },
+  {
+   "id": "si99",
+   "title": "Clay beats Sonny Liston (Sports Illustrated, 1999)",
+   "url": "https://vault.si.com/vault/1999/11/29/a-lot-more-than-lip-service-february-25-1964-cassius-clay-beats-sonny-liston"
+  },
+  {
+   "id": "hoax",
+   "title": "The Muhammad Ali Underwater Training Hoax (Museum of Hoaxes)",
+   "url": "https://hoaxes.org/weblog/comments/ali_underwater/"
+  },
+  {
+   "id": "ah",
+   "title": "The total eclipse of Sonny Liston (American Heritage)",
+   "url": "https://americanheritage.com/node/61756"
+  },
+  {
+   "id": "kqed",
+   "title": "The Day Muhammad Ali Met the Beatles (KQED)",
+   "url": "https://www.kqed.org/arts/11647629/looking-back-the-day-muhammad-ali-met-the-beatles"
+  },
+  {
+   "id": "sf",
+   "title": "The Super Fight (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/The_Super_Fight"
+  },
+  {
+   "id": "fc",
+   "title": "Fight of the Century (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Fight_of_the_Century"
+  },
+  {
+   "id": "alic",
+   "title": "The Rumble in the Jungle (Muhammad Ali Center)",
+   "url": "https://alicenter.org/roadwork-to-the-rumble/"
+  },
+  {
+   "id": "rj",
+   "title": "Rumble in the Jungle (History.com)",
+   "url": "https://www.history.com/articles/rumble-in-the-jungle-muhammad-ali-george-foreman"
+  },
+  {
+   "id": "rjw",
+   "title": "The Rumble in the Jungle (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/The_Rumble_in_the_Jungle"
+  },
+  {
+   "id": "ino",
+   "title": "Muhammad Ali vs. Antonio Inoki (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_vs._Antonio_Inoki"
+  },
+  {
+   "id": "sup",
+   "title": "Superman vs. Muhammad Ali (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Superman_vs._Muhammad_Ali"
+  },
+  {
+   "id": "iraq",
+   "title": "Muhammad Ali's role as a hostage negotiator (History.com)",
+   "url": "https://www.history.com/articles/muhammad-ali-iraq-hostages"
+  },
+  {
+   "id": "sn",
+   "title": "Muhammad Ali's star on a wall (Snopes)",
+   "url": "https://www.snopes.com/fact-check/muhammad-alis-hollywood-walk-of-fame/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "61 professional fights, 56 wins, 37 by knockout",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s01_open",
+    "s02_teaser",
+    "s03_kicks",
+    "s04_list"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Reportedly wore a parachute on the flight to Rome",
+   "sources": [
+    "lv"
+   ],
+   "scenes": [
+    "s01_open",
+    "s02_teaser",
+    "s03_kicks",
+    "s04_list"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Born Cassius Clay in Louisville on 17 January 1942; father painted signs and billboards",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_tooth",
+    "s07_bike",
+    "s08_martin",
+    "s09_thanks",
+    "s10_bus",
+    "s11_rocks",
+    "s12_garlic"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "As an infant he loosened his mother's front tooth; raced the school bus for 20 blocks; carried garlic water",
+   "sources": [
+    "si92"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_tooth",
+    "s07_bike",
+    "s08_martin",
+    "s09_thanks",
+    "s10_bus",
+    "s11_rocks",
+    "s12_garlic"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Bicycle stolen in October 1954; officer Joe Martin; first bout won six weeks later",
+   "sources": [
+    "hist"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_tooth",
+    "s07_bike",
+    "s08_martin",
+    "s09_thanks",
+    "s10_bus",
+    "s11_rocks",
+    "s12_garlic"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Had his brother Rudy throw rocks at him",
+   "sources": [
+    "ati"
+   ],
+   "scenes": [
+    "s05_born",
+    "s06_tooth",
+    "s07_bike",
+    "s08_martin",
+    "s09_thanks",
+    "s10_bus",
+    "s11_rocks",
+    "s12_garlic"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "A rough flight to California made him try to withdraw",
+   "sources": [
+    "inkl"
+   ],
+   "scenes": [
+    "s13_rome",
+    "s14_shake",
+    "s15_para",
+    "s16_final",
+    "s17_medal",
+    "s18_river"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Asked to go by boat, Martin persuaded him, wore a parachute; later admitted he had lost the medal",
+   "sources": [
+    "lv"
+   ],
+   "scenes": [
+    "s13_rome",
+    "s14_shake",
+    "s15_para",
+    "s16_final",
+    "s17_medal",
+    "s18_river"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Beat Zbigniew Pietrzykowski in the final",
+   "sources": [
+    "rip"
+   ],
+   "scenes": [
+    "s13_rome",
+    "s14_shake",
+    "s15_para",
+    "s16_final",
+    "s17_medal",
+    "s18_river"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Slept with the medal",
+   "sources": [
+    "si92"
+   ],
+   "scenes": [
+    "s13_rome",
+    "s14_shake",
+    "s15_para",
+    "s16_final",
+    "s17_medal",
+    "s18_river"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Gorgeous George inspired his talk; they met in Las Vegas in 1961; predicted rounds",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s19_george",
+    "s20_predict",
+    "s21_photo",
+    "s22_pool",
+    "s23_secret",
+    "s24_album"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "The underwater training in Life in 1961 was invented; he could not swim; revealed around 1997",
+   "sources": [
+    "hoax"
+   ],
+   "scenes": [
+    "s19_george",
+    "s20_predict",
+    "s21_photo",
+    "s22_pool",
+    "s23_secret",
+    "s24_album"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "I Am the Greatest album in 1963",
+   "sources": [
+    "hist"
+   ],
+   "scenes": [
+    "s19_george",
+    "s20_predict",
+    "s21_photo",
+    "s22_pool",
+    "s23_secret",
+    "s24_album"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "Bus at Liston's home at 3 a.m.; pulse 120 at the weigh-in",
+   "sources": [
+    "ah"
+   ],
+   "scenes": [
+    "s25_bus",
+    "s26_beatles",
+    "s27_weigh",
+    "s28_bee",
+    "s29_shook",
+    "s30_name",
+    "s31_phantom"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "Knocked the Beatles down like dominoes and asked who they were",
+   "sources": [
+    "kqed"
+   ],
+   "scenes": [
+    "s25_bus",
+    "s26_beatles",
+    "s27_weigh",
+    "s28_bee",
+    "s29_shook",
+    "s30_name",
+    "s31_phantom"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "Liston stayed on his stool after the sixth round; rematch under two minutes, phantom punch",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s25_bus",
+    "s26_beatles",
+    "s27_weigh",
+    "s28_bee",
+    "s29_shook",
+    "s30_name",
+    "s31_phantom"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "Afraid of a nut",
+   "sources": [
+    "si99"
+   ],
+   "scenes": [
+    "s25_bus",
+    "s26_beatles",
+    "s27_weigh",
+    "s28_bee",
+    "s29_shook",
+    "s30_name",
+    "s31_phantom"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "Refused the draft in 1967; five years and 10,000 dollars, free on appeal; Supreme Court overturned it unanimously in 1971; Buck White closed after seven performances",
+   "sources": [
+    "hist"
+   ],
+   "scenes": [
+    "s32_draft",
+    "s33_ban",
+    "s34_broadway",
+    "s35_computer",
+    "s36_endings",
+    "s37_court",
+    "s38_frazier",
+    "s39_floor"
+   ]
+  },
+  {
+   "id": "c19",
+   "text": "The Super Fight: about 70 rounds filmed, Marciano wore a toupee, different endings in America and Europe",
+   "sources": [
+    "sf"
+   ],
+   "scenes": [
+    "s32_draft",
+    "s33_ban",
+    "s34_broadway",
+    "s35_computer",
+    "s36_endings",
+    "s37_court",
+    "s38_frazier",
+    "s39_floor"
+   ]
+  },
+  {
+   "id": "c20",
+   "text": "2.5 million dollars each, Sinatra took photographs, knocked down in round 15",
+   "sources": [
+    "fc"
+   ],
+   "scenes": [
+    "s32_draft",
+    "s33_ban",
+    "s34_broadway",
+    "s35_computer",
+    "s36_endings",
+    "s37_court",
+    "s38_frazier",
+    "s39_floor"
+   ]
+  },
+  {
+   "id": "c21",
+   "text": "Foreman's German shepherd reminded people of colonial police; 4 a.m. start",
+   "sources": [
+    "alic"
+   ],
+   "scenes": [
+    "s40_zaire",
+    "s41_dog",
+    "s42_run",
+    "s43_night",
+    "s44_rope",
+    "s45_ko",
+    "s46_oscar"
+   ]
+  },
+  {
+   "id": "c22",
+   "text": "About 60,000 fans, Ali bomaye, rope-a-dope, knockout in round 8",
+   "sources": [
+    "rj"
+   ],
+   "scenes": [
+    "s40_zaire",
+    "s41_dog",
+    "s42_run",
+    "s43_night",
+    "s44_rope",
+    "s45_ko",
+    "s46_oscar"
+   ]
+  },
+  {
+   "id": "c23",
+   "text": "Foreman helped him up the steps at the Oscars",
+   "sources": [
+    "rjw"
+   ],
+   "scenes": [
+    "s40_zaire",
+    "s41_dog",
+    "s42_run",
+    "s43_night",
+    "s44_rope",
+    "s45_ko",
+    "s46_oscar"
+   ]
+  },
+  {
+   "id": "c24",
+   "text": "Frazier's corner stopped the fight after 14 rounds",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s47_manila",
+    "s48_inoki",
+    "s49_rules",
+    "s50_kicks",
+    "s51_getup",
+    "s52_draw",
+    "s53_legs"
+   ]
+  },
+  {
+   "id": "c25",
+   "text": "Inoki kicked him 107 times from the floor, first punch in round seven, 15-round draw, crowd threw trash, blood clots",
+   "sources": [
+    "ino"
+   ],
+   "scenes": [
+    "s47_manila",
+    "s48_inoki",
+    "s49_rules",
+    "s50_kicks",
+    "s51_getup",
+    "s52_draw",
+    "s53_legs"
+   ]
+  },
+  {
+   "id": "c26",
+   "text": "Superman vs. Muhammad Ali, 1978",
+   "sources": [
+    "sup"
+   ],
+   "scenes": [
+    "s54_superman",
+    "s55_three",
+    "s56_magic",
+    "s57_tooth",
+    "s58_window",
+    "s59_parkinson",
+    "s60_baghdad"
+   ]
+  },
+  {
+   "id": "c27",
+   "text": "Lost to Spinks in February 1978, won in September",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s54_superman",
+    "s55_three",
+    "s56_magic",
+    "s57_tooth",
+    "s58_window",
+    "s59_parkinson",
+    "s60_baghdad"
+   ]
+  },
+  {
+   "id": "c28",
+   "text": "Explained his magic tricks because of his faith; talked a man down in 1981",
+   "sources": [
+    "lv"
+   ],
+   "scenes": [
+    "s54_superman",
+    "s55_three",
+    "s56_magic",
+    "s57_tooth",
+    "s58_window",
+    "s59_parkinson",
+    "s60_baghdad"
+   ]
+  },
+  {
+   "id": "c29",
+   "text": "Album against tooth decay",
+   "sources": [
+    "mf"
+   ],
+   "scenes": [
+    "s54_superman",
+    "s55_three",
+    "s56_magic",
+    "s57_tooth",
+    "s58_window",
+    "s59_parkinson",
+    "s60_baghdad"
+   ]
+  },
+  {
+   "id": "c30",
+   "text": "15 hostages came home from Iraq in 1990; he ran out of medication",
+   "sources": [
+    "iraq"
+   ],
+   "scenes": [
+    "s54_superman",
+    "s55_three",
+    "s56_magic",
+    "s57_tooth",
+    "s58_window",
+    "s59_parkinson",
+    "s60_baghdad"
+   ]
+  },
+  {
+   "id": "c31",
+   "text": "Lit the cauldron in Atlanta and received a replacement medal",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s61_torch",
+    "s62_newgold",
+    "s63_star",
+    "s64_home",
+    "s65_end"
+   ]
+  },
+  {
+   "id": "c32",
+   "text": "Star on a wall in Hollywood",
+   "sources": [
+    "sn"
+   ],
+   "scenes": [
+    "s61_torch",
+    "s62_newgold",
+    "s63_star",
+    "s64_home",
+    "s65_end"
+   ]
+  },
+  {
+   "id": "c33",
+   "text": "Died on 3 June 2016 aged 74",
+   "sources": [
+    "wiki"
+   ],
+   "scenes": [
+    "s61_torch",
+    "s62_newgold",
+    "s63_star",
+    "s64_home",
+    "s65_end"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01_open",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "ƏN BÖYÜK MƏNƏM"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Məhəmməd Əli! Altmış bir döyüşə çıxdım, əlli altısını uddum! Ən çox qorxduğum rəqib isə təyyarə idi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MƏHƏMMƏD ƏLİ"
+     }
+    },
+    {
+     "id": "j",
+     "kind": "prop",
+     "ref": "jet",
+     "x": 1400,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "RƏQİBİM TƏYYARƏDİR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Məhəmməd"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "döyüşə"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "j",
+     "at": {
+      "word": "təyyarə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "təyyarə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "təyyarə"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "təyyarə"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    }
+   ],
+   "chapter": "Paraşütlü çempion"
+  },
+  {
+   "id": "s02_teaser",
+   "background": {
+    "type": "airport",
+    "params": {
+     "plain": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Təyyarəyə paraşütlə mindim! Məşhur jurnalı aldatdım ki, suyun altında məşq edirəm! Heç üzə də bilmirdim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_para",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "parachute",
+     "x": 1330,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ÜZƏ DƏ BİLMİRDİM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "paraşütlə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "paraşütlə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "mindim"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "jurnalı"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "aldatdım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "üzə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "üzə"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "bilmirdim"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_kicks",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "TOKİO 1976",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Tokioda bir güləşçi arxası üstə uzandı və on beş raund ayağıma təpik vurdu! Buna da dünya döyüşü dedilər!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "inoki",
+     "x": 1240,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "UZANIB TƏPİK VURDU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "güləşçi"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "uzandı"
+     },
+     "params": {
+      "pose": "floor_kick"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uzandı"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uzandı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "təpik"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "təpik"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dünya"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04_list",
+   "background": {
+    "type": "street"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Supermenlə döyüşdüm, Bağdaddan on beş girov gətirdim! Hamısı isə oğurlanan bir velosipeddən başladı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_70",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "comic",
+     "x": 1180,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "text": "ƏLİ SUPERMENƏ|QARŞI"
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "kid_bike",
+     "x": 1300,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.15
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "HƏR ŞEY VELOSİPEDDƏN BAŞLADI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "Supermenlə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "döyüşdüm"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "girov"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gətirdim"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "c",
+     "at": {
+      "word": "Hamısı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "velosipeddən"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "velosipeddən"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "velosipeddən"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "başladı"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_born",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min doqquz yüz qırx ikidə Luisvildə doğuldum. Onda adım Kassius Kley idi. Atam reklam lövhələri çəkirdi, mən isə özümü reklam edirdim!"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ata",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ATAM"
+     }
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 1080,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "poster",
+     "x": 1520,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.95,
+     "text": "ƏN|YAXŞI|MƏNƏM",
+     "params": {
+      "head": "LUİSVİL"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "KASSİUS KLEY, 1942",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Kassius"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "doğuldum"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "Atam"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "lövhələri"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "özümü"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "edirdim"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "edirdim"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Oğurlanan velosiped"
+  },
+  {
+   "id": "s06_tooth",
+   "background": {
+    "type": "bedroom",
+    "params": {
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Hələ körpə idim, yataqda əlimi elə atdım ki, anamın qabaq dişi laxladı! Sonra o dişi çəkməli oldular! İlk qurbanım öz anam oldu!"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "ana",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANAM ODESSA"
+     }
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "baby",
+     "x": 1040,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.35
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 1480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İLK YUMRUĞUM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "körpə"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "b",
+     "at": {
+      "word": "atdım"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "atdım"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "dişi"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "a",
+     "at": {
+      "word": "laxladı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "laxladı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çəkməli"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qurbanım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "anam"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07_bike",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "On iki yaşımda təzə velosipedimi oğurladılar! Qırmızı-ağ, gözüm kimi qoruyurdum! Ağlaya-ağlaya polisə dedim: oğrunu tapıb döyəcəm!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "kid_bike",
+     "x": 960,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.1
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "martin",
+     "x": 1440,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "POLİS CO MARTİN"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "VELOSİPEDİMİ OĞURLADILAR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_out",
+     "target": "b",
+     "at": {
+      "word": "oğurladılar"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "oğurladılar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "oğurladılar"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "oğurladılar"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qoruyurdum"
+     },
+     "params": {
+      "pose": "cry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "polisə"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "döyəcəm"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "döyəcəm"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "döyəcəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_martin",
+   "background": {
+    "type": "gym"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Polis Co Martin boks məşqçisi imiş! Dedi: əvvəl döyüşməyi öyrən, sonra oğru axtar! Altı həftədən sonra ilk döyüşümü uddum!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "martin",
+     "x": 1080,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "punch_bag",
+     "x": 1530,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.95
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏVVƏL DÖYÜŞMƏYİ ÖYRƏN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "Martin"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "məşqçisi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "öyrən"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "öyrən"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "axtar"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Altı"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Altı"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09_thanks",
+   "background": {
+    "type": "gym"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Velosiped isə qayıtmadı! Oğru gəlib özü desəydi, əvvəl ona təşəkkür edərdim, sonra da döyərdim! Dünya çempionunu o düzəltdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "rudi",
+     "x": 1240,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "QARDAŞIM RUDİ"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "SAĞ OL, OĞRU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qayıtmadı"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "Oğru"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "təşəkkür"
+     },
+     "params": {
+      "pose": "bow"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "təşəkkür"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "döyərdim"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "döyərdim"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çempionunu"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "düzəltdi"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10_bus",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Məktəbə avtobusla getmirdim, avtobusla yarışırdım! İyirmi məhəllə qaçırdım, pəncərədəki uşaqlara da əl eləyirdim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "facing": "right"
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "big_bus",
+     "x": 1270,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.0,
+     "text": "MƏKTƏB"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "AVTOBUSLA YARIŞ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "avtobusla"
+     },
+     "params": {
+      "pose": "walk"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yarışırdım"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yarışırdım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "move_to",
+     "target": "b",
+     "at": {
+      "word": "qaçırdım"
+     },
+     "params": {
+      "x": 1400,
+      "duration": 1.0
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uşaqlara"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "eləyirdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11_rocks",
+   "background": {
+    "type": "village"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Qardaşım Rudiyə deyirdim: mənə daş at! O atırdı, mən yayınırdım! Reaksiya məşqim beləydi, qardaşa da pulsuz əyləncə!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "prop",
+     "ref": "flying_rocks",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "rudi",
+     "x": 1460,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "MƏNƏ DAŞ AT!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Rudiyə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "daş"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "atırdı"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "atırdı"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "yayınırdım"
+     },
+     "params": {
+      "height": 70
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yayınırdım"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yayınırdım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "məşqim"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "əyləncə"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "əyləncə"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12_garlic",
+   "background": {
+    "type": "classroom",
+    "params": {
+     "formula": "2 + 2"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Yanımda sarımsaqlı su gəzdirirdim, guya təzyiqə yaxşıdır! Elə qoxuyurdum ki, bütün sinif məndən yayınırdı! Rinqdə də kimsə yaxın gəlmədi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_kid",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "bottle",
+     "x": 900,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2,
+     "params": {
+      "color": "#8FB45A"
+     }
+    },
+    {
+     "id": "u",
+     "kind": "character",
+     "ref": "usaq",
+     "x": 1230,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "qiz",
+     "x": 1550,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "SARIMSAQLI MÜDAFİƏ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "sarımsaqlı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "təzyiqə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "qoxuyurdum"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "q",
+     "at": {
+      "word": "qoxuyurdum"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yayınırdı"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "q",
+     "at": {
+      "word": "yayınırdı"
+     },
+     "params": {
+      "to": "right"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Rinqdə"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gəlmədi"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13_rome",
+   "background": {
+    "type": "gym"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Məhəmməd Əli! On səkkiz yaşımda məni Roma Olimpiadasına çağırdılar, mən isə uçmaqdan qorxurdum! Dedim: Romaya gəmi ilə gedirəm!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_teen",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MƏHƏMMƏD ƏLİ"
+     }
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "martin",
+     "x": 1120,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "s",
+     "kind": "prop",
+     "ref": "steamer",
+     "x": 1570,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ROMAYA GƏMİ İLƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Məhəmməd"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "Olimpiadasına"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uçmaqdan"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qorxurdum"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "gəmi"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "gəmi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gəmi"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "gedirəm"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ],
+   "chapter": "Təyyarədə paraşüt"
+  },
+  {
+   "id": "s14_shake",
+   "background": {
+    "type": "cabin",
+    "params": {
+     "shake": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Əvvəlki uçuşda təyyarə bizi kisə kimi silkələmişdi, bir də minmək istəmirdim! Martin dedi: qızıl istəyirsənsə, uçacaqsan!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_teen",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "martin",
+     "x": 1240,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QIZIL İSTƏYİRSƏN, UÇ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "silkələmişdi"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "silkələmişdi"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "silkələmişdi"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "istəmirdim"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "Martin"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "qızıl"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qızıl"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uçacaqsan"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15_para",
+   "background": {
+    "type": "cabin"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Getdim, hərbi malların mağazasından paraşüt aldım! Bütün yolu belimdə paraşütlə getdim! Hamı yemək gözləyirdi, mən isə qapıya baxırdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_para",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "stuard",
+     "x": 1240,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BÜTÜN YOLU PARAŞÜTLƏ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "hərbi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "paraşüt"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "belimdə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "belimdə"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "s",
+     "at": {
+      "word": "paraşütlə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "yemək"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qapıya"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "baxırdım"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16_final",
+   "background": {
+    "type": "rome_games"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Təyyarə düşmədi, rəqiblər düşdü! Finalda polşalı boksçunu da uddum, Olimpiya qızılı mənim oldu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_rome",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "polyak",
+     "x": 1240,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "RƏQİBLƏR DÜŞDÜ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "düşmədi"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "rəqiblər"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "düşdü"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "Finalda"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "boksçunu"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "boksçunu"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qızılı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "oldu"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17_medal",
+   "background": {
+    "type": "bedroom"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Medalı iki gün boynumdan çıxartmadım! Onunla yeyirdim, onunla da yatırdım! Arxası üstə yatırdım ki, mənə batmasın!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_sleep",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "prop",
+     "ref": "medal",
+     "x": 1500,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "MEDALLA YATDIM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "Medalı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "boynumdan"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çıxartmadım"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yeyirdim"
+     },
+     "params": {
+      "pose": "hold"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yatırdım"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "d",
+     "at": {
+      "word": "Arxası"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Arxası"
+     },
+     "params": {
+      "pose": "lie"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Arxası"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18_river",
+   "background": {
+    "type": "village"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Sonra kitabımda yazdım ki, medalı çaya atmışam! Əslində isə, deyilənə görə, onu sadəcə itirmişəm! Çaylı variant daha gözəl səslənirdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_60",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "book",
+     "x": 1160,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2,
+     "text": "MEDAL|ÇAYDADIR"
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jurnalist",
+     "x": 1530,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ÇAYA ATDIM, YA İTİRDİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "kitabımda"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çaya"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "atmışam"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Əslində"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "itirmişəm"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "itirmişəm"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "j",
+     "at": {
+      "word": "itirmişəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "variant"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "səslənirdi"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s19_george",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "LAS-VEQAS",
+     "color": "#7A4A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Las-Veqasda güləşçi Corc özünü elə tərifləyirdi ki, zal ağzınacan dolurdu! Hamı onun uduzmağına baxmağa gəlirdi! Dedim: mənim yolum budur!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_60",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "corc",
+     "x": 1220,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "GÜLƏŞÇİ CORC"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "TƏRİFLƏ, ZAL DOLSUN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "Corc"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "c",
+     "at": {
+      "word": "tərifləyirdi"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dolurdu"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dolurdu"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "uduzmağına"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gəlirdi"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yolum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "budur"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ],
+   "chapter": "Suyun altında yalan"
+  },
+  {
+   "id": "s20_predict",
+   "background": {
+    "type": "office"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Rəqibin neçənci raundda yıxılacağını qabaqcadan deyirdim, özü də şeirlə! Sonra da gedib şeirin axırını rinqdə yazırdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_60",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "microphones",
+     "x": 1040,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.05
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jurnalist",
+     "x": 1470,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DÖRDÜNCÜDƏ YIXILACAQ!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "raundda"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "yıxılacağını"
+     },
+     "params": {
+      "pose": "work"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yıxılacağını"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "şeirlə"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "j",
+     "at": {
+      "word": "şeirlə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "rinqdə"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yazırdım"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21_photo",
+   "background": {
+    "type": "sea"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir fotoqraf sualtı şəkillər çəkirdi, mən də Layf jurnalına düşmək istəyirdim! Dedim: bilirsən, mən hər gün suyun altında məşq edirəm!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_60",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "foto",
+     "x": 1160,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "hold": "camera",
+      "tag": "FOTOQRAF"
+     }
+    },
+    {
+     "id": "n",
+     "kind": "prop",
+     "ref": "newspaper",
+     "x": 1560,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "text": "SUALTI|BOKS",
+     "params": {
+      "head": "LAYF"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "HƏR GÜN SUYUN ALTINDA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "fotoqraf"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "düşmək"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "n",
+     "at": {
+      "word": "jurnalına"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "istəyirdim"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bilirsən"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "suyun"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "məşq"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "edirəm"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22_pool",
+   "background": {
+    "type": "pool"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Otelin hovuzuna tullandım, dibdə durub yumruq atdım! Fotoqraf çəkdi, jurnal da çap elədi! Üzə bilmirdim, amma rolum əla idi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_swim",
+     "x": 820,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "prop",
+     "ref": "fish",
+     "x": 1420,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DİBDƏ BOKS, 1961",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "tullandım"
+     },
+     "params": {
+      "height": 130
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dibdə"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yumruq"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yumruq"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yumruq"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "f",
+     "at": {
+      "word": "Fotoqraf"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çap"
+     },
+     "params": {
+      "pose": "v_sign"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "elədi"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bilmirdim"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "bilmirdim"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "rolum"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23_secret",
+   "background": {
+    "type": "pool"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Hamı inandı ki, sürətim sudan gəlir! Bu yalan otuz ildən çox yaşadı! Kim bilir, neçə boksçu mənə görə hovuzda su udub!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_swim",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "polyak",
+     "x": 1260,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "YALAN 30 İL YAŞADI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sürətim"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "otuz"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yalan"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yaşadı"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "boksçu"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "p",
+     "at": {
+      "word": "udub"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "expression",
+     "target": "p",
+     "at": {
+      "word": "udub"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "hovuzda"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24_album",
+   "background": {
+    "type": "theatre",
+    "params": {
+     "color": "#8A2E3E"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Hələ çempion olmamış plastinka da buraxdım! Adı belə idi: Ən böyük mənəm! Səhnədə özümü tərifləyirdim, üstündə pul da alırdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_60",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "v",
+     "kind": "prop",
+     "ref": "vinyl",
+     "x": 1220,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.2
+    },
+    {
+     "id": "g",
+     "kind": "prop",
+     "ref": "gramophone",
+     "x": 1530,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏN BÖYÜK MƏNƏM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "v",
+     "at": {
+      "word": "plastinka"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "böyük"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "böyük"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "mənəm"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "g",
+     "at": {
+      "word": "Səhnədə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "tərifləyirdim"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "pul"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "alırdım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25_bus",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "night"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Dünya çempionu Sonni Liston dağ kimi adam idi! Gecə saat üçdə avtobusumla evinin qabağına getdim, onu küçədən döyüşə çağırdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_60",
+     "x": 330,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "big_bus",
+     "x": 1010,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.8,
+     "text": "MƏN GƏLDİM",
+     "params": {
+      "color": "#C8322E",
+      "roof": "#FBF8F2"
+     }
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "liston_ev",
+     "x": 1690,
+     "y": 985,
+     "visible": false,
+     "params": {
+      "tag": "SONNİ LİSTON"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "GECƏ SAAT 03:00",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dağ"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "üçdə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "avtobusumla"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "l",
+     "at": {
+      "word": "evinin"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "evinin"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "küçədən"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "döyüşə"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çağırdım"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ],
+   "chapter": "Dünyanı silkələdim"
+  },
+  {
+   "id": "s26_beatles",
+   "background": {
+    "type": "gym"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Döyüşdən bir həftə qabaq zala dörd saçlı oğlan gəldi! Şəkil üçün hamısını domino kimi yıxdım! Gedəndən sonra soruşdum: bunlar kim idi! Sən demə, Bitlz imiş!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 420,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "four_singers",
+     "x": 1260,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.95
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BİTLZ DOMİNOSU, 1964",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "dörd"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "saçlı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Şəkil"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "domino"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "domino"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yıxdım"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "soruşdum"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Bitlz"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s27_weigh",
+   "background": {
+    "type": "office"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Çəki ölçüləndə elə qışqırdım ki, nəbzim yüz iyirmiyə çatdı! Həkim dedi: bu uşaq ölümcül qorxub! Liston məndən qorxmurdu, dəlidən qorxurdu! Mən də dəli oldum!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_robe",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hekim",
+     "x": 1020,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "HƏKİM"
+     }
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "liston_ev",
+     "x": 1520,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "NƏBZ: 120!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qışqırdım"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qışqırdım"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "nəbzim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "Həkim"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "h",
+     "at": {
+      "word": "ölümcül"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "qorxmurdu"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "dəlidən"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "oldum"
+     },
+     "params": {
+      "expression": "tongue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s28_bee",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "MAYAMİ 1964"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Rinqdə Liston məni axtarırdı, tapa bilmirdi! Kəpənək kimi uçurdum, arı kimi sancırdım! Altıncı raunddan sonra kürsüdən qalxmadı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "butterflies",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "a",
+     "kind": "prop",
+     "ref": "bee",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "liston",
+     "x": 1480,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "SONNİ LİSTON"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ARI KİMİ SANC!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "axtarırdı"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "tapa"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "k",
+     "at": {
+      "word": "Kəpənək"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uçurdum"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pop_out",
+     "target": "k",
+     "at": {
+      "word": "arı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "a",
+     "at": {
+      "word": "arı"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "arı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sancırdım"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "sancırdım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "kürsüdən"
+     },
+     "params": {
+      "pose": "sit"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "qalxmadı"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qalxmadı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s29_shook",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "MAYAMİ 1964"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İyirmi iki yaşımda dünya çempionu oldum! Qışqırdım: dünyanı silkələdim! Mənə inanmayan jurnalistlər sözlərini yeməli oldu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "title_belt",
+     "x": 1120,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jurnalist",
+     "x": 1540,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DÜNYANI SİLKƏLƏDİM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "çempionu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çempionu"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dünyanı"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "silkələdim"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "inanmayan"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "sözlərini"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "j",
+     "at": {
+      "word": "sözlərini"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "oldu"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30_name",
+   "background": {
+    "type": "office"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Sonra İslamı qəbul etdim, adımı da dəyişdim. Kassius Kley getdi, Məhəmməd Əli gəldi! Köhnə adımla çağırana dönüb baxmırdım da!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_67",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "microphones",
+     "x": 1090,
+     "y": 1000,
+     "visible": true,
+     "scale": 1.0
+    },
+    {
+     "id": "j",
+     "kind": "character",
+     "ref": "jurnalist",
+     "x": 1500,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ADIM MƏHƏMMƏD ƏLİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "İslamı"
+     },
+     "params": {
+      "pose": "stand"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "İslamı"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Məhəmməd"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Məhəmməd"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gəldi"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "j",
+     "at": {
+      "word": "çağırana"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çağırana"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "baxmırdım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s31_phantom",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "LUİSTON 1965",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Listonla ikinci döyüş iki dəqiqə çəkmədi! Zərbəmi o qədər az adam gördü ki, adını xəyal yumruğu qoydular! Yerini axtaranlar nokautu buraxdı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "l",
+     "kind": "character",
+     "ref": "liston",
+     "x": 1260,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "XƏYAL YUMRUĞU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ikinci"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Zərbəmi"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "l",
+     "at": {
+      "word": "gördü"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "l",
+     "at": {
+      "word": "gördü"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "xəyal"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "xəyal"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "l",
+     "at": {
+      "word": "axtaranlar"
+     },
+     "params": {
+      "to": "bottom"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "nokautu"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "buraxdı"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s32_draft",
+   "background": {
+    "type": "office",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min doqquz yüz altmış yeddidə məni Vyetnam müharibəsinə çağırdılar. Getmədim. Dedim: dinim və vicdanım buna yol vermir."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_67",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "z",
+     "kind": "character",
+     "ref": "zabit",
+     "x": 1260,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ZABİT"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "GETMƏDİM, 1967",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "z",
+     "at": {
+      "word": "Vyetnam"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çağırdılar"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Getmədim"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Getmədim"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Getmədim"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "vicdanım"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "z",
+     "at": {
+      "word": "vermir"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    }
+   ],
+   "chapter": "Rinqsiz illər"
+  },
+  {
+   "id": "s33_ban",
+   "background": {
+    "type": "court",
+    "params": {
+     "usa": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Kəmərimi aldılar, boksu qadağan elədilər. Məhkəmə beş il həbs, on min dollar cərimə yazdı. Şikayət verdim, həbsə düşmədim, amma ən yaxşı illərim rinqsiz keçdi."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_67",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hakim",
+     "x": 1120,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "HAKİM"
+     }
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "title_belt",
+     "x": 1560,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.95
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "KƏMƏRİMİ ALDILAR",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_out",
+     "target": "b",
+     "at": {
+      "word": "aldılar"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "aldılar"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "aldılar"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "Məhkəmə"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "həbs"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Şikayət"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "illərim"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "keçdi"
+     },
+     "params": {
+      "pose": "think"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s34_broadway",
+   "background": {
+    "type": "theatre",
+    "params": {
+     "title": "BRODVEY 1969",
+     "color": "#2F6A6A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İşsiz qaldım, getdim Brodveyə, müzikldə oynadım! Saqqal taxdım, mahnı da oxudum! Yeddi tamaşadan sonra bağlandı! Rəqiblərim bundan çox davam gətirirdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_buck",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "k",
+     "kind": "prop",
+     "ref": "microphones",
+     "x": 1330,
+     "y": 1000,
+     "visible": true,
+     "scale": 0.95
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "CƏMİ 7 TAMAŞA",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Brodveyə"
+     },
+     "params": {
+      "pose": "bow"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Saqqal"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Saqqal"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "mahnı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Yeddi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bağlandı"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "bağlandı"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gətirirdi"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s35_computer",
+   "background": {
+    "type": "office"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir prodüser kompüterə tapşırdı ki, məni əfsanə Rokki Marçiano ilə döyüşdürsün! Rokki qırx beş yaşında idi, başı da keçəl! Kinoya çəkmək üçün ona parik taxdılar!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_67",
+     "x": 300,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "mainframe",
+     "x": 730,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9,
+     "text": "ƏLİ, YA|ROKKİ"
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "marciano_k",
+     "x": 1210,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ROKKİ MARÇİANO"
+     }
+    },
+    {
+     "id": "p",
+     "kind": "character",
+     "ref": "produser",
+     "x": 1690,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "KOMPÜTER HAKİM OLDU",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "prodüser"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "kompüterə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "kompüterə"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "kompüterə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "Marçiano"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "r",
+     "at": {
+      "word": "keçəl"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "parik"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "p",
+     "at": {
+      "word": "taxdılar"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s36_endings",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "KİNO 1970",
+     "color": "#6A5A3E"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Yetmişdən çox raund yalandan vuruşduq! Amerikada kinoya baxanlar məni nokautda gördü, Avropada isə mən uddum! Kompüter hamını razı saldı, məndən başqa!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "r",
+     "kind": "character",
+     "ref": "marciano",
+     "x": 1260,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İKİ FİNAL, BİR KİNO",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yalandan"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "yalandan"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "nokautda"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "nokautda"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "nokautda"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Avropada"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "r",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Kompüter"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "başqa"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "başqa"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s37_court",
+   "background": {
+    "type": "court",
+    "params": {
+     "usa": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Dörd ilə yaxın vuruşdum, amma məhkəmədə! Min doqquz yüz yetmiş birdə Ali Məhkəmə bir səslə hökmü ləğv elədi! Ən uzun döyüşümü yumruqsuz uddum!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_67",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hakim",
+     "x": 1260,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ALİ MƏHKƏMƏ"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "HÖKM LƏĞV OLUNDU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "vuruşdum"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "məhkəmədə"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "Ali"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "ləğv"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "ləğv"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ləğv"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s38_frazier",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "NYU-YORK 1971"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Rinqə qayıtdım, qarşımda Co Frejer! Əsrin döyüşü! Hərəmizə iki milyon yarım dollar! Frenk Sinatra yaxın yerə bilet tapmadı, fotoqraf kimi içəri girdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_frazier",
+     "x": 340,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "frejer",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "CO FREJER"
+     }
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "sinatra",
+     "x": 1580,
+     "y": 985,
+     "visible": false,
+     "params": {
+      "hold": "camera",
+      "tag": "FRENK SİNATRA"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏSRİN DÖYÜŞÜ, 1971",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "Frejer"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Əsrin"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Hərəmizə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "milyon"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "s",
+     "at": {
+      "word": "Sinatra"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "tapmadı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "fotoqraf"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "s",
+     "at": {
+      "word": "girdi"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s39_floor",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "NYU-YORK 1971"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "On beşinci raundda Frejer məni yerə sərdi! Dördə qədər saydılar, qalxdım, amma xalla uduzdum. Peşəkar karyeramda ilk məğlubiyyətim oldu, çənəm də şar kimi şişdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_frazier",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "frejer",
+     "x": 1260,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İLK MƏĞLUBİYYƏTİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "sərdi"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "sərdi"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "sərdi"
+     },
+     "params": {
+      "height": 90
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sərdi"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "saydılar"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qalxdım"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "uduzdum"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "uduzdum"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uduzdum"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çənəm"
+     },
+     "params": {
+      "pose": "think"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s40_zaire",
+   "background": {
+    "type": "kinshasa"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Məhəmməd Əli! Min doqquz yüz yetmiş dörddə Afrikaya, Zairə getdim! Rəqibim Corc Formen idi, iyirmi beş yaşında, hələ heç kimə uduzmamışdı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_robe",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MƏHƏMMƏD ƏLİ"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "formen",
+     "x": 1280,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "CORC FORMEN"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ZAİR, 1974",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Məhəmməd"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Zairə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "Formen"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "Formen"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "yaşında"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uduzmamışdı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ],
+   "chapter": "Cəngəllikdə döyüş"
+  },
+  {
+   "id": "s41_dog",
+   "background": {
+    "type": "airport",
+    "params": {
+     "plain": true,
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Formen özü ilə alman ovçarkası gətirdi! Camaat bu itləri müstəmləkə polisindən tanıyırdı! Bircə it bütün şəhəri mənim tərəfimə keçirtdi!"
+   },
+   "elements": [
+    {
+     "id": "z",
+     "kind": "character",
+     "ref": "zair1",
+     "x": 300,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_70",
+     "x": 660,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "prop",
+     "ref": "dog",
+     "x": 1150,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1,
+     "params": {
+      "color": "#A8743E"
+     }
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "formen_s",
+     "x": 1690,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "İT HƏR ŞEYİ DƏYİŞDİ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "Formen"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "ovçarkası"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "z",
+     "at": {
+      "word": "müstəmləkə"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "z",
+     "at": {
+      "word": "polisindən"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "it"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "şəhəri"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "keçirtdi"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "keçirtdi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s42_run",
+   "background": {
+    "type": "jungle",
+    "params": {
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Səhərlər qaçışa çıxırdım, uşaqlar da dalımca! Qışqırırdılar: Əli, bomaye! Yəni, Əli, məhv elə onu! Bütün ölkə mənim azarkeşim idi!"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "zair1",
+     "x": 460,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_run",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "character",
+     "ref": "zair2",
+     "x": 1460,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏLİ, BOMAYE!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qaçışa"
+     },
+     "params": {
+      "pose": "walk"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "uşaqlar"
+     },
+     "params": {
+      "pose": "walk"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "uşaqlar"
+     },
+     "params": {
+      "pose": "walk"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "bomaye"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "bomaye"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "b",
+     "at": {
+      "word": "bomaye"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "məhv"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ölkə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "azarkeşim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s43_night",
+   "background": {
+    "type": "kinshasa"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Döyüş gecə saat dörddə başladı ki, Amerika axşam televizora baxsın! Altmış min adam yatmayıb bizi gözləyirdi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 520,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "clock",
+     "x": 980,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.0,
+     "params": {
+      "hour": 4
+     }
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "formen",
+     "x": 1440,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "GECƏ SAAT 04:00",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "dörddə"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dörddə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Amerika"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "televizora"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Altmış"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "gözləyirdi"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gözləyirdi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s44_rope",
+   "background": {
+    "type": "kinshasa"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən kəndirə söykəndim, qoy vursun! O vurur, mən dözürəm! Qulağına da pıçıldayıram: bacardığın elə budur, Corc! Hirsindən daha bərk vururdu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "formen",
+     "x": 1220,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BACARDIĞIN BUDUR?",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "kəndirə"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "vursun"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "vurur"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dözürəm"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "pıçıldayıram"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "bacardığın"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "Corc"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "Hirsindən"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "bərk"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s45_ko",
+   "background": {
+    "type": "kinshasa"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Səkkizinci raundda Formen yoruldu! Sol, sağ, dağ uçdu! Yeddi ildən sonra tacım geri qayıtdı! Onu mən yormadım, öz yumruqları yordu!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "formen",
+     "x": 1260,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DAĞ UÇDU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "yoruldu"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Sol"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "sağ"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "sağ"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "uçdu"
+     }
+    },
+    {
+     "do": "exit",
+     "target": "f",
+     "at": {
+      "word": "uçdu"
+     },
+     "params": {
+      "to": "bottom"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "tacım"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "tacım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yormadım"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yordu"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s46_oscar",
+   "background": {
+    "type": "theatre",
+    "params": {
+     "color": "#8A6A2E"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Sonra Formenlə dost olduq! Oskar gecəsində pilləkəndə qoluma girdi, səhnəyə qaldırdı! Rinqdə məni yıxa bilməyən adam orda yıxılmağa qoymadı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_old",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "formen_s",
+     "x": 1200,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "CORC FORMEN"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "RƏQİB DOST OLDU, 1997",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "Formenlə"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dost"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "dost"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "dost"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "səhnəyə"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "yıxa"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "qoymadı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qoymadı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s47_manila",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "MANİLA 1975",
+     "color": "#8A5A2E"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Frejerlə üçüncü dəfə Manilada görüşdük. İstidən nəfəs almaq olmurdu. On dörd raunddan sonra onun məşqçisi döyüşü dayandırdı. Udmuşdum, amma dedim: ölümə ən yaxın yer burdur."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "f",
+     "kind": "character",
+     "ref": "frejer",
+     "x": 1260,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "CO FREJER"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "MANİLA, 1975",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Manilada"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Manilada"
+     },
+     "params": {
+      "pose": "guard"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "nəfəs"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "f",
+     "at": {
+      "word": "nəfəs"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "f",
+     "at": {
+      "word": "raunddan"
+     },
+     "params": {
+      "pose": "sit"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Udmuşdum"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "ölümə"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    }
+   ],
+   "chapter": "Uzanan rəqib"
+  },
+  {
+   "id": "s48_inoki",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "TOKİO 1976",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Məhəmməd Əli! Min doqquz yüz yetmiş altıda Tokioda yapon güləşçisi İnoki ilə rinqə çıxdım! Altı milyon dollar vəd elədilər, mən də hə dedim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_robe",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MƏHƏMMƏD ƏLİ"
+     }
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "inoki",
+     "x": 1180,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "ANTONİO İNOKİ"
+     }
+    },
+    {
+     "id": "p",
+     "kind": "prop",
+     "ref": "money",
+     "x": 1580,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "BOKSÇU GÜLƏŞÇİYƏ QARŞI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Məhəmməd"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "İnoki"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "güləşçisi"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "i",
+     "at": {
+      "word": "çıxdım"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "p",
+     "at": {
+      "word": "dollar"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dollar"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "hə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s49_rules",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "TOKİO 1976",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Ona dedilər: tutmaq olmaz, atmaq olmaz, ayaq üstə təpik vurmaq olmaz! İnoki fikirləşdi, fikirləşdi və gedib arxası üstə uzandı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 480,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hakem",
+     "x": 960,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "HAKİM"
+     }
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "inoki",
+     "x": 1440,
+     "y": 985,
+     "visible": true,
+     "facing": "left"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QAYDALARA UYĞUNDUR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "tutmaq"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "atmaq"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "təpik"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "fikirləşdi"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "uzandı"
+     },
+     "params": {
+      "pose": "floor_kick"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uzandı"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "uzandı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uzandı"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s50_kicks",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "TOKİO 1976",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Uzandığı yerdən ayaqlarıma təpik vururdu! Düz yüz yeddi təpik! Mən yuxarıdan baxıram, yumruğum ona çatmır! Elə bil divan mənə hücum çəkib!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "inoki",
+     "x": 1200,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "pose": "floor_kick"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "107 TƏPİK!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "təpik"
+     },
+     "params": {
+      "height": 60
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "yeddi"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "m",
+     "at": {
+      "word": "yeddi"
+     },
+     "params": {
+      "height": 70
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "yeddi"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yuxarıdan"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yumruğum"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "divan"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çəkib"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s51_getup",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "TOKİO 1976",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bağırıram: dur ayağa, döyüş! O isə yerdən gülür! Yeddinci raunda qədər bir dənə də yumruq ata bilmədim! Ömrümün ən bahalı gəzintisi idi!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "inoki",
+     "x": 1240,
+     "y": 985,
+     "visible": true,
+     "facing": "left",
+     "pose": "floor_kick"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DUR AYAĞA!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Bağırıram"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Bağırıram"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "dur"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "i",
+     "at": {
+      "word": "gülür"
+     },
+     "params": {
+      "expression": "laugh"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "raunda"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bilmədim"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gəzintisi"
+     },
+     "params": {
+      "pose": "walk"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "idi"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s52_draw",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "TOKİO 1976",
+     "color": "#3E6A8A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "On beş raund belə keçdi, nəticə heç-heçə! Camaat rinqə zibil atdı, bağırdı: pulu qaytarın! Haqlı idilər, mən də pulumu qaytarmadım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 500,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hakem",
+     "x": 980,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "y",
+     "kind": "character",
+     "ref": "yapon",
+     "x": 1520,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "PULU QAYTARIN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "nəticə"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "nəticə"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "y",
+     "at": {
+      "word": "zibil"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "y",
+     "at": {
+      "word": "zibil"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    },
+    {
+     "do": "shake",
+     "target": "camera",
+     "at": {
+      "word": "atdı"
+     },
+     "params": {
+      "duration": 0.4,
+      "amplitude": 14
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "pulu"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "qaytarın"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Haqlı"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qaytarmadım"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s53_legs",
+   "background": {
+    "type": "hospital"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Ayağım balqabaq kimi şişdi, damarlarımda qan laxtalandı! Dünyanın ən güclü yumruqları məni xəstəxanaya sala bilməmişdi, uzanan adam saldı!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_70",
+     "x": 460,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hekim",
+     "x": 1020,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "i",
+     "kind": "character",
+     "ref": "inoki",
+     "x": 1620,
+     "y": 985,
+     "visible": false
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "UZANAN ADAM UDDU!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "şişdi"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "laxtalandı"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "yumruqları"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "bilməmişdi"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "i",
+     "at": {
+      "word": "uzanan"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "uzanan"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "i",
+     "at": {
+      "word": "saldı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "saldı"
+     },
+     "params": {
+      "expression": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s54_superman",
+   "background": {
+    "type": "expo"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min doqquz yüz yetmiş səkkizdə komiksdə Supermeni də uddum! Sonra birlikdə yadplanetliləri qovduq! Əsl kimliyini də tapdım, amma sirrini heç kimə demədim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m",
+     "x": 380,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "c",
+     "kind": "prop",
+     "ref": "comic",
+     "x": 960,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.95,
+     "text": "ƏLİ SUPERMENƏ|QARŞI"
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "super",
+     "x": 1560,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "SUPERMEN"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "SUPERMENİ DƏ UDDUM!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "c",
+     "at": {
+      "word": "komiksdə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "Supermeni"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "uddum"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "uddum"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "birlikdə"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "birlikdə"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "sirrini"
+     },
+     "params": {
+      "pose": "think"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "demədim"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ],
+   "chapter": "Supermen və Bağdad"
+  },
+  {
+   "id": "s55_three",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "YENİ ORLEAN 1978",
+     "color": "#4A7A5A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Elə həmin il Leon Spinksə uduzdum, yeddi aydan sonra kəməri geri aldım! Ağır çəkidə üç dəfə çempion olan ilk adam mən oldum!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_belt",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "spinks",
+     "x": 1260,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "LEON SPİNKS"
+     }
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "3 DƏFƏ ÇEMPİON",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "Spinksə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "uduzdum"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "geri"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "aldım"
+     },
+     "params": {
+      "pose": "scared"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "üç"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çempion"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "çempion"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s56_magic",
+   "background": {
+    "type": "theatre",
+    "params": {
+     "color": "#5A3E7A"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Fokusları çox sevirdim! Dəsmalı yox eləyirdim, havaya qalxırdım, sonra da sirrini açırdım! Dinim aldatmağa icazə vermir! Sehrbazlar məndən küsmüşdü!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_magic",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "prop",
+     "ref": "dove",
+     "x": 1200,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9
+    },
+    {
+     "id": "u",
+     "kind": "character",
+     "ref": "usaq",
+     "x": 1500,
+     "y": 985,
+     "visible": false
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "FOKUSUN SİRRİ BUDUR!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Fokusları"
+     },
+     "params": {
+      "pose": "bow"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "Dəsmalı"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "havaya"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qalxırdım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "sirrini"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "açırdım"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "vermir"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "u",
+     "at": {
+      "word": "Sehrbazlar"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "məndən"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "küsmüşdü"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s57_tooth",
+   "background": {
+    "type": "classroom",
+    "params": {
+     "formula": "ŞİRNİ = ÇÜRÜK"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Uşaqlar üçün diş çürüyünə qarşı plastinka da yazdırdım! Rəqibim Cənab Çürük Diş idi! Bir dəfə anamın dişini laxlatmışdım, borcumu belə qaytardım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_70",
+     "x": 560,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "t",
+     "kind": "prop",
+     "ref": "tooth",
+     "x": 1100,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "u",
+     "kind": "character",
+     "ref": "qiz",
+     "x": 1530,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "CƏNAB ÇÜRÜK DİŞ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "Uşaqlar"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "t",
+     "at": {
+      "word": "Çürük"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Çürük"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Çürük"
+     },
+     "params": {
+      "pose": "punch"
+     }
+    },
+    {
+     "do": "jump",
+     "target": "t",
+     "at": {
+      "word": "idi"
+     },
+     "params": {
+      "height": 50
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "anamın"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "borcumu"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "u",
+     "at": {
+      "word": "qaytardım"
+     },
+     "params": {
+      "pose": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s58_window",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Bir dəfə Los-Ancelesdə bir gənc doqquzuncu mərtəbədən düşmək istəyirdi. Qalxıb onunla danışdım, dedim, sən mənim qardaşımsan. Əlindən tutub içəri gətirdim. Ən gözəl qələbəm budur."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_70",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "genc",
+     "x": 1240,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "SƏN MƏNİM QARDAŞIMSAN",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gənc"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "gənc"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "danışdım"
+     },
+     "params": {
+      "pose": "talk_b"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qardaşımsan"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Əlindən"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "Əlindən"
+     },
+     "params": {
+      "pose": "handshake"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "gətirdim"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qələbəm"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s59_parkinson",
+   "background": {
+    "type": "hospital"
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Qırx iki yaşımda həkimlər Parkinson xəstəliyi dedi. Əllərim titrəyirdi, səsim zəifləyirdi. Dayanmağı isə mənə heç kim öyrətməmişdi."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_90",
+     "x": 620,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "h",
+     "kind": "character",
+     "ref": "hekim",
+     "x": 1240,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ƏN ÇƏTİN RƏQİBİM",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "h",
+     "at": {
+      "word": "həkimlər"
+     },
+     "params": {
+      "pose": "read"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Parkinson"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "titrəyirdi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "titrəyirdi"
+     },
+     "params": {
+      "pose": "hold"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "zəifləyirdi"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Dayanmağı"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "öyrətməmişdi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s60_baghdad",
+   "background": {
+    "type": "palace",
+    "params": {
+     "style": "ottoman"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min doqquz yüz doxsanda Bağdada uçdum. Səddam amerikalıları girov saxlayırdı. Orda dərmanım qurtardı, danışa bilmirdim, yenə də gözlədim. On beş adamla evə qayıtdım!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_90",
+     "x": 280,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "s",
+     "kind": "character",
+     "ref": "seddam",
+     "x": 760,
+     "y": 985,
+     "visible": true,
+     "params": {
+      "tag": "SƏDDAM HÜSEYN"
+     }
+    },
+    {
+     "id": "g",
+     "kind": "character",
+     "ref": "girov",
+     "x": 1240,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "q",
+     "kind": "character",
+     "ref": "girov2",
+     "x": 1690,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "15 GİROV EVƏ QAYITDI",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "s",
+     "at": {
+      "word": "Səddam"
+     },
+     "params": {
+      "pose": "crossed"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "g",
+     "at": {
+      "word": "girov"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "q",
+     "at": {
+      "word": "girov"
+     },
+     "params": {
+      "expression": "scared"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "dərmanım"
+     },
+     "params": {
+      "expression": "tired"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "gözlədim"
+     },
+     "params": {
+      "pose": "sit"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "beş"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "g",
+     "at": {
+      "word": "beş"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "q",
+     "at": {
+      "word": "beş"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "pose": "stand"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qayıtdım"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s61_torch",
+   "background": {
+    "type": "atlanta",
+    "params": {
+     "lit": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Min doqquz yüz doxsan altıda Atlanta Olimpiadasının məşəlini kimin yandıracağını gizli saxladılar. Qaranlıqdan mən çıxdım. Əlim titrəyirdi, amma od sönmədi."
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_torch",
+     "x": 700,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "hold": "torch",
+      "hold_scale": 0.7
+     },
+     "pose": "wave"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "ATLANTA, 1996",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Atlanta"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "gizli"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Qaranlıqdan"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "titrəyirdi"
+     },
+     "params": {
+      "expression": "sad"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "sönmədi"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    }
+   ],
+   "chapter": "Son raund"
+  },
+  {
+   "id": "s62_newgold",
+   "background": {
+    "type": "atlanta",
+    "params": {
+     "lit": true
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Orda mənə itən medalın əvəzinə təzəsini verdilər! Otuz altı ildən sonra qızılım qayıtdı! Bunu nə çaya atdım, nə də itirdim!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_torch",
+     "x": 640,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "d",
+     "kind": "prop",
+     "ref": "medal",
+     "x": 1240,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.4
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "QIZILIM QAYITDI!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pop_in",
+     "target": "d",
+     "at": {
+      "word": "medalın"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "təzəsini"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "verdilər"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "qızılım"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qızılım"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "çaya"
+     },
+     "params": {
+      "pose": "shrug"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "itirdim"
+     },
+     "params": {
+      "expression": "sly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s63_star",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "evening"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Hollivudda ulduzların hamısı yerdədir, mənimki divarda! Dedim: mən Peyğəmbərin adını daşıyıram, bu adı ayaqlamaq olmaz! Divara vurdular!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_old",
+     "x": 600,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "w",
+     "kind": "prop",
+     "ref": "wall_star",
+     "x": 1270,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.05
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "DİVARDAKI ULDUZ",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "ulduzların"
+     },
+     "params": {
+      "pose": "talk_c"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "w",
+     "at": {
+      "word": "divarda"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "divarda"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "divarda"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "adını"
+     },
+     "params": {
+      "pose": "hands_hips"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "daşıyıram"
+     },
+     "params": {
+      "expression": "determined"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "vurdular"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s64_home",
+   "background": {
+    "type": "street",
+    "params": {
+     "time": "morning"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "İki min on altıda, yetmiş dörd yaşımda öldüm. Luisvildə minlərlə adam küçəyə çıxıb adımı çağırdı. Velosipedi oğurlanan uşaq evinə belə qayıtdı."
+   },
+   "elements": [
+    {
+     "id": "a",
+     "kind": "character",
+     "ref": "zair2",
+     "x": 380,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_old",
+     "x": 820,
+     "y": 985,
+     "visible": true,
+     "speaker": true
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "kid_bike",
+     "x": 1240,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "c",
+     "kind": "character",
+     "ref": "qiz",
+     "x": 1640,
+     "y": 985,
+     "visible": true
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "EVƏ QAYIDIŞ, 2016",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "öldüm"
+     },
+     "params": {
+      "expression": "neutral"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Luisvildə"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "a",
+     "at": {
+      "word": "adımı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "c",
+     "at": {
+      "word": "adımı"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "Velosipedi"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "Velosipedi"
+     },
+     "params": {
+      "expression": "surprised"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "qayıtdı"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "qayıtdı"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s65_end",
+   "background": {
+    "type": "arena",
+    "params": {
+     "banner": "ƏN BÖYÜK MƏNƏM"
+    }
+   },
+   "transition_in": "cut",
+   "narration": {
+    "text": "Mən Məhəmməd Əli! Ən böyük mənəm, özüm demişəm, siz də inandınız! Velosipedimi görən varsa, yazsın! Bəyənin, abunə olun, növbəti qəhrəmanı da yazın!"
+   },
+   "elements": [
+    {
+     "id": "m",
+     "kind": "character",
+     "ref": "m_belt",
+     "x": 780,
+     "y": 985,
+     "visible": true,
+     "speaker": true,
+     "params": {
+      "tag": "MƏHƏMMƏD ƏLİ"
+     }
+    },
+    {
+     "id": "b",
+     "kind": "prop",
+     "ref": "kid_bike",
+     "x": 1360,
+     "y": 1000,
+     "visible": false,
+     "scale": 1.1
+    },
+    {
+     "id": "h",
+     "kind": "prop",
+     "ref": "heart",
+     "x": 360,
+     "y": 1000,
+     "visible": false,
+     "scale": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "text": "VELOSİPEDİMİ TAPIN!",
+     "style": "headline",
+     "x": 960,
+     "y": 115,
+     "visible": false
+    }
+   ],
+   "actions": [
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Məhəmməd"
+     },
+     "params": {
+      "pose": "wave"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "böyük"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "böyük"
+     },
+     "params": {
+      "expression": "proud"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "b",
+     "at": {
+      "word": "Velosipedimi"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h1",
+     "at": {
+      "word": "Velosipedimi"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "Velosipedimi"
+     },
+     "params": {
+      "pose": "point"
+     }
+    },
+    {
+     "do": "pop_in",
+     "target": "h",
+     "at": {
+      "word": "Bəyənin"
+     }
+    },
+    {
+     "do": "pose",
+     "target": "m",
+     "at": {
+      "word": "abunə"
+     },
+     "params": {
+      "pose": "cheer"
+     }
+    },
+    {
+     "do": "expression",
+     "target": "m",
+     "at": {
+      "word": "abunə"
+     },
+     "params": {
+      "expression": "happy"
+     }
+    }
+   ],
+   "hold": 1.0
+  }
+ ]
+}
