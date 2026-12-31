@@ -20,6 +20,10 @@ on:
         description: "Optional caption (empty = automatic)"
         required: false
         default: ""
+      resend:
+        description: "true = send again even if it was already sent to TikTok"
+        required: false
+        default: "false"
 concurrency: tiktok-post
 jobs:
   post:
@@ -38,6 +42,7 @@ jobs:
       WHICH: ${{ inputs.which }}
       MODE: ${{ inputs.mode }}
       CAPTION: ${{ inputs.caption }}
+      RESEND: ${{ inputs.resend }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
