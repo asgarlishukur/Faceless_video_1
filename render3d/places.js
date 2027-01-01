@@ -14,6 +14,7 @@ import { GREEK_PLACES } from './greek.js';
 import { NAPOLEON_PLACES } from './napoleon.js';
 import { ALI_PLACES } from './ali.js';
 import { SPACE_PLACES } from './space.js';
+import { HUN_PLACES } from './hun.js';
 
 const P2 = Math.PI / 2, scene = () => new THREE.Scene();
 export const plane = (p, w, h, m, pos, rot) => { const q = mesh(new THREE.PlaneGeometry(w, h), m, p, pos, rot); q.castShadow = false; return q; };
@@ -111,4 +112,5 @@ Object.assign(PLACES, GREEK_PLACES);
 Object.assign(PLACES, NAPOLEON_PLACES);
 Object.assign(PLACES, ALI_PLACES);
 Object.assign(PLACES, SPACE_PLACES);
+Object.assign(PLACES, HUN_PLACES);
 export function makePlace(type, params = {}, map) { if (!PLACES[type]) throw new Error(`3D place ${type} does not exist`); const s = PLACES[type](params, map); s.tick ||= () => {}; return s; }

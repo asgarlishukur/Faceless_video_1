@@ -67,10 +67,11 @@ export class Character {
       const e = mesh(new THREE.TorusGeometry(.21 * st + flare, .014, 8, 64), L.trim, this.torso, [0, -n + .02, 0], [Math.PI / 2, 0, 0]); e.scale.y = .84;
     }
     cyl(this.torso, .052, .062, .13, sk, [0, .58, 0]);
-    if (L.scarf) { // channel signature
-      for (const [y, r, k] of [[.545, .098, 0], [.578, .088, .5]]) { const q = mesh(new THREE.TorusGeometry(r, .034, 14, 40), SILK(), this.torso, [0, y, .004], [Math.PI / 2 + .12, 0, k]); q.scale.y = .95; }
-      ball(this.torso, .042, SILK(), [.035, .53, .115], [1.1, .95, .8]);
-      this.tails = [[.02, .20, .2], [.075, .15, -.25]].map(([x, len, r]) => { const g = new THREE.Group(); g.position.set(x, .52, .125); this.torso.add(g); const q = box(g, .062, len, .018, SILK(), [0, -len / 2, .012], [-.06, 0, r], .009); q.scale.x = 1.05; return g; });
+    if (L.scarf) { // channel signature (wider and lower on a broad, short-necked body)
+      const wide = L.stout === 1.24;
+      for (const [y, r, k] of wide ? [[.485, .158, 0], [.525, .135, .5]] : [[.545, .098, 0], [.578, .088, .5]]) { const q = mesh(new THREE.TorusGeometry(r, wide ? .044 : .034, 14, 40), SILK(), this.torso, [0, y, .004], [Math.PI / 2 + .12, 0, k]); q.scale.y = .95; }
+      ball(this.torso, wide ? .056 : .042, SILK(), wide ? [.04, .455, .185] : [.035, .53, .115], [1.1, .95, .8]);
+      this.tails = [[.02, .20, .2], [.075, .15, -.25]].map(([x, len, r]) => { const g = new THREE.Group(); g.position.set(x, wide ? .45 : .52, wide ? .2 : .125); this.torso.add(g); const q = box(g, .062, len, .018, SILK(), [0, -len / 2, .012], [-.06, 0, r], .009); q.scale.x = 1.05; return g; });
     } else if (L.kind === 'dress' || L.bare || L.kind === 'shirt') { /* open neck */ } else { const c = mesh(new THREE.TorusGeometry(.072, .02, 14, 40), '#EFE3CC', this.torso, [0, .553, .004], [Math.PI / 2 + .1, 0, 0]); if (L.bow || !L.kind) for (const s of [-1, 1]) { const b = mesh(new THREE.ConeGeometry(.036, .08, 18), L.bow, this.torso, [s * .042, .53, .1], [0, 0, s * Math.PI / 2]); b.scale.z = .5; } c.scale.y = .95; }
     const slv = L.bare || L.bareArms ? sk : L.style === 'work' ? mat(L.shirt, { roughness: .95 }) : L.sleeve ? cloth(L.sleeve) : suit, cuff = L.bare || L.bareArms || L.short ? sk : L.style === 'work' ? slv : L.kind && L.kind !== 'suit' ? mat(L.trim) : '#EFE3CC', glove = L.acc?.boxing_gloves ? mat('#C8322E', { roughness: .3 }) : L.acc?.gloves ? mat(L.acc.gloves.color || '#EFE7D8') : sk;
     this.arms = [-1, 1].map((s) => {

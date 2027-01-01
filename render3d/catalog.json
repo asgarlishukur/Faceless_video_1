@@ -82,7 +82,14 @@
   "airbase": "Desert air base: runway, hangar, tower. time; wet: true = muddy lake bed without buildings",
   "bakery": "Small-town bakery: oven and loaves. time",
   "quarantine": "Inside the quarantine trailer, people behind the window",
-  "barbershop": "American barber shop. time"
+  "barbershop": "American barber shop. time",
+  "hun_palace": "Attila's capital: carved wooden palace, palisade with towers, yurts. time",
+  "hun_hall": "Banquet hall of Attila's wooden palace: log walls, high seat, tables, torches. time",
+  "constantinople": "Triple land walls of Constantinople. time; broken: true = after the earthquake; build: true = racing fans rebuild them",
+  "aquileia": "Walled Roman city with a stork's nest on a tower. time; breach: true = the tower is down",
+  "catalaun": "Catalaunian plain: Hun riders left, Romans right, ridge behind. time; quiet: true = after the battle",
+  "milan_hall": "Imperial palace in Milan with the big painting. time; flip: true = repainted, Attila on the throne; paint: false = window instead",
+  "silk_tent": "Silk funeral tent on the steppe, riders circle it. time"
  },
  "times": [
   "day",
@@ -321,7 +328,23 @@
   "barber_pole",
   "hair_jar",
   "grain_truck",
-  "moon_bag", "warship"
+  "moon_bag",
+  "warship",
+  "wooden_cup",
+  "feast_table",
+  "wooden_plate",
+  "war_sword",
+  "saddle_pyre",
+  "stork_nest",
+  "gold_purse",
+  "three_coffins",
+  "hun_bow",
+  "milan_painting",
+  "ram",
+  "bath_house",
+  "hun_riders",
+  "saddle",
+  "roman_guard"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -379,7 +402,13 @@
   "starfighter": "chain: true = drags a chain; flat: true = burst tyre; color",
   "flying_bed": "fire: true = burning wreck",
   "breaker": "pen: false = only broken",
-  "capsule": "flip: true = upside down"
+  "capsule": "flip: true = upside down",
+  "feast_table": "wood: true = Attila's wooden plate and cup",
+  "war_sword": "grass: true = half buried in the steppe",
+  "saddle_pyre": "fire: true",
+  "gold_purse": "empty: true = flat purse",
+  "hun_bow": "broken: true = snapped",
+  "milan_painting": "flip: true = repainted"
  },
  "prop_text": [
   "letter",
@@ -536,7 +565,8 @@
   "build": [
    "stout",
    "tall",
-   "strong"
+   "strong",
+   "broad"
   ],
   "age": [
    "kid",
@@ -625,7 +655,11 @@
    "gold_laurel",
    "space_helmet",
    "comm_cap",
-   "flight_helmet"
+   "flight_helmet",
+   "hun_cap",
+   "hun_crown",
+   "roman_helmet",
+   "mitre"
   ],
   "accessories": [
    "bow_tie",
@@ -650,7 +684,8 @@
    "ermine",
    "gold_medal",
    "parachute",
-   "backpack"
+   "backpack",
+   "fur_collar"
   ]
  }
 }
