@@ -53,7 +53,7 @@
   "guimet": "Guimet museum dressed as an Indian temple: golden Shiva, candles, columns",
   "java": "Java: volcano, palms, stone temple, colonial house. time",
   "circus": "Circus ring under a striped tent with a crowd and a horse",
-  "court": "Court room: judges' bench, French flags, scales. usa: true = American flags",
+  "court": "Court room: judges' bench, French flags, scales. usa: true = American flags, spain: true = Spanish flags",
   "greek_city": "Greek or Macedonian city: marble temple, houses, olive trees. time",
   "greek_hall": "Macedonian king's hall: painted walls with the star, columns, mosaic floor, fire bowls. time",
   "tyre": "Coast facing the walled island city of Tyre. time; road: 0..1 = stone causeway built so far; fire: true = burning siege towers",
@@ -89,7 +89,16 @@
   "aquileia": "Walled Roman city with a stork's nest on a tower. time; breach: true = the tower is down",
   "catalaun": "Catalaunian plain: Hun riders left, Romans right, ridge behind. time; quiet: true = after the battle",
   "milan_hall": "Imperial palace in Milan with the big painting. time; flip: true = repainted, Attila on the throne; paint: false = window instead",
-  "silk_tent": "Silk funeral tent on the steppe, riders circle it. time"
+  "silk_tent": "Silk funeral tent on the steppe, riders circle it. time",
+  "dream": "Dali's dream: golden plain, rocks, melting watches, eggs, spider-legged elephants. time; plain: true = no watches",
+  "port_lligat": "White fishing village on a blue bay (Cadaques, Port Lligat). time; eggs: true = eggs on the roofs",
+  "dali_studio": "Painter's studio with a big window on the bay, easel, paints. time; empty: true = no easel",
+  "lecture_hall": "Lecture hall full of applauding people. title: banner text; color; quiet: true",
+  "shop_window": "Fifth Avenue 1939 with the bathtub shop window. time; changed: true = mannequins instead; broken: true = smashed glass",
+  "tv_studio": "American TV quiz of the 1950s with four blindfolded players. text: sign",
+  "restaurant": "Elegant restaurant with white tables. time",
+  "dali_museum": "Dali's Theatre-Museum: red walls with loaves, eggs on the roof, glass dome. time",
+  "dali_crypt": "Stage under the glass dome with his gravestone. open: true = stone lifted; night: true"
  },
  "times": [
   "day",
@@ -344,7 +353,40 @@
   "bath_house",
   "hun_riders",
   "saddle",
-  "roman_guard"
+  "roman_guard",
+  "soft_watch",
+  "melt_painting",
+  "melt_framed",
+  "freud_sketch",
+  "camembert",
+  "key_plate",
+  "diving_helmet",
+  "wolfhounds",
+  "hammer",
+  "long_bread",
+  "sweater_pile",
+  "lobster_phone",
+  "fur_bath",
+  "bath_out",
+  "flying_cats",
+  "cauliflower",
+  "cauliflower_car",
+  "rhino",
+  "ocelot",
+  "swan_ashtray",
+  "baby_elephant",
+  "spider_elephant",
+  "lollipop",
+  "doodle_cheque",
+  "grass_box",
+  "egg",
+  "moustache_clock",
+  "tarot",
+  "dna_rack",
+  "grasshopper",
+  "film_camera",
+  "hair_grave",
+  "stone_slab"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -408,7 +450,10 @@
   "saddle_pyre": "fire: true",
   "gold_purse": "empty: true = flat purse",
   "hun_bow": "broken: true = snapped",
-  "milan_painting": "flip: true = repainted"
+  "milan_painting": "flip: true = repainted",
+  "soft_watch": "bare: true = over a branch; color",
+  "long_bread": "broken: true = two halves",
+  "swan_ashtray": "flip: true = it turns over and the swans become elephants"
  },
  "prop_text": [
   "letter",
@@ -437,7 +482,8 @@
   "wall_star",
   "alarm",
   "fuel_gauge",
-  "hair_jar"
+  "hair_jar",
+  "melt_framed"
  ],
  "poses": [
   "stand",
@@ -546,7 +592,8 @@
    "kaiser",
    "walrus",
    "drooping",
-   "toothbrush"
+   "toothbrush",
+   "dali"
   ],
   "beard": [
    "stubble",
@@ -659,7 +706,10 @@
    "hun_cap",
    "hun_crown",
    "roman_helmet",
-   "mitre"
+   "mitre",
+   "barretina",
+   "diving_helmet",
+   "velvet_bow"
   ],
   "accessories": [
    "bow_tie",
