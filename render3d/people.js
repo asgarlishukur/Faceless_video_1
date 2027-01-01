@@ -74,9 +74,9 @@ export class Character {
     } else if (L.kind === 'dress' || L.bare || L.kind === 'shirt') { /* open neck */ } else { const c = mesh(new THREE.TorusGeometry(.072, .02, 14, 40), '#EFE3CC', this.torso, [0, .553, .004], [Math.PI / 2 + .1, 0, 0]); if (L.bow || !L.kind) for (const s of [-1, 1]) { const b = mesh(new THREE.ConeGeometry(.036, .08, 18), L.bow, this.torso, [s * .042, .53, .1], [0, 0, s * Math.PI / 2]); b.scale.z = .5; } c.scale.y = .95; }
     const slv = L.bare || L.bareArms ? sk : L.style === 'work' ? mat(L.shirt, { roughness: .95 }) : L.sleeve ? cloth(L.sleeve) : suit, cuff = L.bare || L.bareArms || L.short ? sk : L.style === 'work' ? slv : L.kind && L.kind !== 'suit' ? mat(L.trim) : '#EFE3CC', glove = L.acc?.boxing_gloves ? mat('#C8322E', { roughness: .3 }) : L.acc?.gloves ? mat(L.acc.gloves.color || '#EFE7D8') : sk;
     this.arms = [-1, 1].map((s) => {
-      const limb = new Limb(this.torso, .056, .275, slv, .05), hand = new THREE.Group(); this.torso.add(hand);
+      const limb = new Limb(this.torso, L.kind === 'space' ? .078 : .056, .275, slv, L.kind === 'space' ? .066 : .05), hand = new THREE.Group(); this.torso.add(hand);
       if (L.short) { limb.b.material = limb.j2.material = sk; }
-      cyl(hand, .056, .052, .045, cuff, [0, .006, 0]);
+      cyl(hand, L.kind === 'space' ? .074 : .056, L.kind === 'space' ? .07 : .052, .045, cuff, [0, .006, 0]);
       if (L.acc?.boxing_gloves) { ball(hand, .1, glove, [0, .09, .01], [1, 1.1, .95]); return { s, limb, hand }; }
       ball(hand, .048, glove, [0, .058, 0], [1, 1.05, .62]);
       for (let i = 0; i < 4; i++) mesh(new THREE.CapsuleGeometry(.0135, .042, 5, 12), glove, hand, [(i - 1.5) * .024, .112 - .006 * Math.abs(i - 1.4), .008], [.35, 0, -(i - 1.5) * .1]);
@@ -84,7 +84,7 @@ export class Character {
       return { s, limb, hand };
     });
     this.legs = [-1, 1].map((s) => {
-      const limb = new Limb(this.root, .068, .345, L.woman && L.skirt && L.skirt < .6 ? sk : pants, .05), shoe = new THREE.Group(); this.root.add(shoe);
+      const limb = new Limb(this.root, L.kind === 'space' ? .095 : .068, .345, L.woman && L.skirt && L.skirt < .6 ? sk : pants, .05), shoe = new THREE.Group(); this.root.add(shoe);
       if (L.shorts) { limb.b.material = limb.j2.material = sk; } if (L.boots) limb.b.material = limb.j2.material = mat(L.boots, { roughness: .3 }); const m = mat(L.shoes || '#1E1614', { roughness: .22 }); ball(shoe, .1, m, [0, .015, .02], [.62, .58, .9]); ball(shoe, .1, m, [0, .0, .09], [.6, .42, 1.15]); box(shoe, .115, .022, .26, '#120C0A', [0, -.036, .05], null, .01); box(shoe, .1, .05, .075, '#120C0A', [0, -.025, -.045], null, .01);
       return { s, limb, shoe };
     });
@@ -119,7 +119,7 @@ export class Character {
     this.mouthTex = canvasTex(512, 512, () => {}); this.mouthY = L.mustache ? -.46 : -.42;
     const mg = new THREE.SphereGeometry(1, 60, 48, 0, Math.PI), p0 = mg.attributes.position.clone(); wrap(mg, () => 1.006); const mu = mg.attributes.uv; for (let i = 0; i < mu.count; i++) mu.setXY(i, p0.getX(i) * .75 + .5, (p0.getY(i) - this.mouthY) * .75 + .5);
     const mm = mesh(mg, new THREE.MeshStandardMaterial({ map: this.mouthTex, transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), H); mm.castShadow = false;
-    mesh(wrap(new THREE.SphereGeometry(1, 220, 160), (x, y, z) => .955 + HAIR[L.hair](x, y, z, Math.atan2(Math.abs(x), z)) * (L.hat && !['tiara', 'laurel', 'crown', 'cobra', 'band', 'gold_laurel'].includes(L.hat) ? 1 - .85 * (['headscarf', 'nemes'].includes(L.hat) ? 1 : (L.kind ? smooth(.30, .46, y) : smooth(.50, .62, y))) : 1)), hm, H);
+    mesh(wrap(new THREE.SphereGeometry(1, 220, 160), (x, y, z) => .955 + HAIR[L.hair](x, y, z, Math.atan2(Math.abs(x), z)) * (L.hat && !['tiara', 'laurel', 'crown', 'cobra', 'band', 'gold_laurel', 'space_helmet'].includes(L.hat) ? 1 - .85 * (['headscarf', 'nemes'].includes(L.hat) ? 1 : (L.kind ? smooth(.30, .46, y) : smooth(.50, .62, y))) : 1)), hm, H);
     if (L.stubble) mesh(wrap(new THREE.SphereGeometry(1, 120, 90), (x, y, z) => .955 + .055 * smooth(-.30, -.42, y) * smooth(-.35, 0, z)), mat(L.stubble, { roughness: 1 }), H);
     if (['full', 'walrus', 'small'].includes(L.mustache)) { // thick brush over the lip
       const wd = { full: .27, walrus: .34, small: .09 }[L.mustache], dr = L.mustache === 'walrus' ? .15 : .05, rr = L.mustache === 'walrus' ? .036 : .029;

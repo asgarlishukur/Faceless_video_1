@@ -20,7 +20,7 @@
   "battlefield": "Cannons, sandbags, smoke. time, side (flag colour)",
   "fortress": "Castle wall and gate. time, color",
   "waterfall": "Big waterfall. time",
-  "sea": "Beach and sea with a sailing ship. time, island: true = steamer instead",
+  "sea": "Beach and sea with a sailing ship. time, island: true = steamer instead; navy: true = grey warship instead",
   "ship_deck": "Deck of a sailing ship, it sways. time",
   "jungle": "Palm jungle. time",
   "stadium": "Football pitch, goal, crowd (crowd sound). teams: [colour, colour]",
@@ -73,7 +73,16 @@
   "arena": "Bright boxing arena with a big crowd. banner: text on the wall; color (seats)",
   "kinshasa": "Open-air ring in Kinshasa 1974: crowd, palms, floodlights. time: night | storm",
   "rome_games": "Rome 1960: winners' podium, Colosseum, crowd. time",
-  "atlanta": "Atlanta 1996: night stadium with camera flashes and the big cauldron. lit: true = burning"
+  "atlanta": "Atlanta 1996: night stadium with camera flashes and the big cauldron. lit: true = burning",
+  "moon": "The Moon: bright grey dust, craters, navy sky, big Earth. lm: false = no lander; flag: true; fallen: true = the flag lies; rocks: true = boulders; fire: true = engine on",
+  "spacecraft": "Inside a spacecraft. kind: eagle | gemini; view: moon | stars | earth; spin: true = tumbling; alarm: true = red lamps blink",
+  "launch_pad": "Florida launch pad with the Saturn V. fire: true = lift-off (a number = lift-off after that many seconds); time",
+  "mission_control": "Houston 1969: big screens, consoles, people. cheer: true = they celebrate; text: on the big screen",
+  "carrier": "Deck of an aircraft carrier at sea. time; jets: false",
+  "airbase": "Desert air base: runway, hangar, tower. time; wet: true = muddy lake bed without buildings",
+  "bakery": "Small-town bakery: oven and loaves. time",
+  "quarantine": "Inside the quarantine trailer, people behind the window",
+  "barbershop": "American barber shop. time"
  },
  "times": [
   "day",
@@ -288,7 +297,31 @@
   "comic",
   "wall_star",
   "torch",
-  "tooth"
+  "tooth",
+  "saturn",
+  "lunar_lander",
+  "x15",
+  "gemini",
+  "navy_jet",
+  "starfighter",
+  "mud_jet",
+  "trimotor",
+  "dough_vat",
+  "jeep",
+  "flying_bed",
+  "moon_key",
+  "footprint",
+  "alarm",
+  "fuel_gauge",
+  "breaker",
+  "moon_rocks",
+  "capsule",
+  "trailer",
+  "lab_mice",
+  "barber_pole",
+  "hair_jar",
+  "grain_truck",
+  "moon_bag", "warship"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -338,7 +371,15 @@
   "rabbit": "color",
   "painting": "kind: alps (David's white horse) | boney (English cartoon)",
   "grenadiers": "color (coats), hat: shako | bearskin",
-  "big_bus": "color, roof; text = writing on the side"
+  "big_bus": "color, roof; text = writing on the side",
+  "saturn": "fire: true = flying",
+  "lunar_lander": "up: true = only the top half; fire: true = flame",
+  "gemini": "docked: true = with the Agena; spin: true",
+  "navy_jet": "cut: true = wing tip gone; color",
+  "starfighter": "chain: true = drags a chain; flat: true = burst tyre; color",
+  "flying_bed": "fire: true = burning wreck",
+  "breaker": "pen: false = only broken",
+  "capsule": "flip: true = upside down"
  },
  "prop_text": [
   "letter",
@@ -364,7 +405,10 @@
   "big_bus",
   "mainframe",
   "comic",
-  "wall_star"
+  "wall_star",
+  "alarm",
+  "fuel_gauge",
+  "hair_jar"
  ],
  "poses": [
   "stand",
@@ -528,7 +572,8 @@
    "greek_armor",
    "chiton",
    "empire_coat",
-   "greatcoat"
+   "greatcoat",
+   "spacesuit"
   ],
   "hat": [
    "top_hat",
@@ -577,7 +622,10 @@
    "bicorne",
    "shako",
    "bearskin",
-   "gold_laurel"
+   "gold_laurel",
+   "space_helmet",
+   "comm_cap",
+   "flight_helmet"
   ],
   "accessories": [
    "bow_tie",
@@ -601,7 +649,8 @@
    "crook",
    "ermine",
    "gold_medal",
-   "parachute"
+   "parachute",
+   "backpack"
   ]
  }
 }
