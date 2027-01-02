@@ -98,7 +98,22 @@
   "tv_studio": "American TV quiz of the 1950s with four blindfolded players. text: sign",
   "restaurant": "Elegant restaurant with white tables. time",
   "dali_museum": "Dali's Theatre-Museum: red walls with loaves, eggs on the roof, glass dome. time",
-  "dali_crypt": "Stage under the glass dome with his gravestone. open: true = stone lifted; night: true"
+  "dali_crypt": "Stage under the glass dome with his gravestone. open: true = stone lifted; night: true",
+  "aubazine": "Aubazine convent orphanage: white stone, arched geometric windows, iron beds. time",
+  "rotonde": "Cabaret La Rotonde in Moulins: small stage, officers at tables who clap. quiet: true",
+  "royallieu": "French country house (chateau) with a lawn, horses, white fence. time",
+  "hat_shop": "Her first hat shop, 21 rue Cambon: boaters on shelves, mirror. time",
+  "deauville": "Deauville beach: boardwalk, striped tents, sea, sails. time",
+  "perfume_lab": "Perfume laboratory: shelves of bottles, copper still, jasmine",
+  "rue_cambon": "Paris street with the CHANEL shop front. time; shut: true = shutters closed; flags: true = liberation flags; text = sign",
+  "mirror_stairs": "Chanel's salon with the mirrored staircase. crowd: true = guests of a fashion show; cold: true = they do not clap; time",
+  "atelier": "Sewing workshop: machines, dress forms, cloth. time",
+  "yacht": "Deck of a white yacht at sea, it sways. time",
+  "highlands": "Scottish Highlands: river, heather, mountains, lodge. time",
+  "white_train": "All-white luxury railway car, landscape runs past",
+  "hollywood": "Hollywood film lot: stages, palms, hill sign, lamps. time",
+  "ritz": "Suite at the Ritz: windows on the Vendome column, lacquer screen, sofa. time; grey: true = war years",
+  "lake_geneva": "Lake Geneva promenade, Alps, white steamer. time; grave: true = cemetery garden above the lake"
  },
  "times": [
   "day",
@@ -386,7 +401,31 @@
   "grasshopper",
   "film_camera",
   "hair_grave",
-  "stone_slab"
+  "stone_slab",
+  "perfume",
+  "vials",
+  "atomizer",
+  "mannequin",
+  "corset",
+  "sewing_machine",
+  "scissors",
+  "quilted_bag",
+  "big_bouquet",
+  "bird_hat",
+  "boater_hat",
+  "jersey_rolls",
+  "cut_sweater",
+  "necklace_splash",
+  "salmon",
+  "gas_heater",
+  "gi_queue",
+  "hem_chain",
+  "lion_stone",
+  "camellias",
+  "airing_suit",
+  "playbill",
+  "needle",
+  "cadillac"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -453,7 +492,9 @@
   "milan_painting": "flip: true = repainted",
   "soft_watch": "bare: true = over a branch; color",
   "long_bread": "broken: true = two halves",
-  "swan_ashtray": "flip: true = it turns over and the swans become elephants"
+  "swan_ashtray": "flip: true = it turns over and the swans become elephants",
+  "mannequin": "kind: black | jersey | tweed | white | navy | red | corset | none",
+  "quilted_bag": "open: true = burgundy lining and a letter"
  },
  "prop_text": [
   "letter",
@@ -483,7 +524,9 @@
   "alarm",
   "fuel_gauge",
   "hair_jar",
-  "melt_framed"
+  "melt_framed",
+  "perfume",
+  "playbill"
  ],
  "poses": [
   "stand",
@@ -650,7 +693,8 @@
    "chiton",
    "empire_coat",
    "greatcoat",
-   "spacesuit"
+   "spacesuit",
+   "tweed"
   ],
   "hat": [
    "top_hat",
@@ -709,7 +753,10 @@
    "mitre",
    "barretina",
    "diving_helmet",
-   "velvet_bow"
+   "velvet_bow",
+   "boater",
+   "bird_hat",
+   "nun_veil"
   ],
   "accessories": [
    "bow_tie",
@@ -735,7 +782,10 @@
    "gold_medal",
    "parachute",
    "backpack",
-   "fur_collar"
+   "fur_collar",
+   "pearl_rope",
+   "scissors",
+   "two_tone"
   ]
  }
 }
