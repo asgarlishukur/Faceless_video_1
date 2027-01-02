@@ -1,0 +1,412 @@
+{
+ "title": "Mən Frida Kalo: qəzadan doğulan rəssam, fil ilə toy və sərgiyə çarpayıda gəlmək",
+ "question": "How did a girl broken by a tram accident turn a mirror above her bed into a career, marry the same elephant twice, ask Henry Ford an impossible question and come to her own exhibition in bed?",
+ "beats": [
+  {
+   "id": "b01",
+   "purpose": "hook",
+   "narration": "Mən Frida Kalo! Qəzadan sonra yatağa düşdüm, üstümə ayna asdılar, mən də aynadakı qızı çəkib bütün dünyaya göndərdim! Ərim fil kimi nəhəng idi, mən isə göyərçin! Evləndik, boşandıq, darıxdıq, yenə evləndik! Nigahı abunə kimi təzələyirdik! Həkim dedi: yataqdan durma, sərgiyə gedə bilməzsən! Qulaq asdım, durmadım! Sərgiyə çarpayı ilə birlikdə getdim! Bir rəsmim əlli dörd milyon dollardan baha getdi! Sağlığımda dörd rəsmə səkkiz yüz dollar alıb sevincdən tullanırdım! Gəlin, əvvəldən danışım!",
+   "claims": [
+    {
+     "text": "She painted in bed with a mirror above it and came to her 1953 show in her bed",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Sold for 54.7 million dollars in 2025",
+     "sources": [
+      "cbs"
+     ]
+    }
+   ],
+   "visual_idea": "Blue House"
+  },
+  {
+   "id": "b02",
+   "purpose": "childhood",
+   "narration": "Min doqquz yüz yeddinci ildə Mexikoda, Koyoakanda doğuldum! Hamıya isə deyirdim: onuncu ildə! İnqilabla yaşıd olmaq istəyirdim, pasport kimə lazımdır! Atam Gilyermo Almaniyadan gəlmişdi, fotoqraf idi! Mənə şəkil çəkməyi, rəngləməyi öyrətdi! Dörd qızın içində özünə ən çox məni oxşadırdı! Altı yaşımda poliomielit keçirdim, doqquz ay yataqdan durmadım. Sağ ayağım nazik qaldı. Uşaqlar dalımca qışqırırdı: taxta ayaq! Atam dedi: ağlama, idman elə! Futbol oynadım, güləşdim, üzdüm, boksa getdim! Sonra taxta ayaq deyənləri axtarırdım, tapılmırdılar! On beş yaşımda ölkənin ən yaxşı məktəbinə girdim! İki min şagird, cəmi otuz beş qız! Həkim olmaq istəyirdim, sonra əksi alındı! Dəstəmizin adı Kaçuças idi, papaqlarımıza görə! Velosiped kirayə götürüb qaytarmırdım! Dostum Renato məni polisdən neçə dəfə çıxartdı, axırda orada ona da çay verirdilər! Məktəbin divarını məşhur Dieqo Rivera çəkirdi! Deyirlər, naharını oğurlamışam, pilləkənini də sabunlamışam! Yıxılmadı! Elə kişi bir sabunla yıxılmır!",
+   "claims": [
+    {
+     "text": "Born 6 July 1907 in Coyoacan, claimed 1910",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Polio at six, nine months in bed, called peg leg; football, boxing, swimming",
+     "sources": [
+      "ng"
+     ]
+    },
+    {
+     "text": "35 girls among 2,000 pupils; hired bicycles she did not return, Renato Leduc bailed her out",
+     "sources": [
+      "museo"
+     ]
+    },
+    {
+     "text": "Reportedly stole Rivera's lunch and soaped the steps",
+     "sources": [
+      "smith"
+     ]
+    }
+   ],
+   "visual_idea": "Peg leg"
+  },
+  {
+   "id": "b03",
+   "purpose": "the accident",
+   "narration": "Mən Frida Kalo! On səkkiz yaşım var idi. Sentyabrın on yeddisi, min doqquz yüz iyirmi beş. Aleksandro ilə avtobusa mindik. Tramvay avtobusumuza çırpıldı. Onurğam üç yerdən, sağ ayağım on bir yerdən sındı. Aləm bir anda susdu. Kimsə qızıl tozu aparırmış. Bağlama açıldı, hamısı üstümə səpildi. Adamlar qışqırırdı: balerina! Ömrümün ən parlaq, ən ağrılı günü idi. Bir ay xəstəxanada gips içində yatdım. Həkim olmaq arzum orada bitdi. Əvəzində həkimlərin ömürlük müştərisi oldum. Evdə aylarla yatdım, darıxmaqdan partlayırdım! Atamın boya qutusunu gördüm, dedim: ver mənə! Anam da yatağım üçün xüsusi molbert düzəltdirdi! Üstümə ayna asdılar! Yuxarı baxıram: Frida! Gözümü yumub açıram: yenə Frida! Pulsuz model idi, heç vaxt gecikmirdi, mən də oturub onu çəkdim! Sonralar soruşurdular: niyə həmişə özünü çəkirsən? Deyirdim: çox vaxt təkəm, ən yaxşı tanıdığım adam da özüməm! Yüz qırx üç rəsmin əlli beşi mənəm!",
+   "claims": [
+    {
+     "text": "17 September 1925, tram, spine in three places, leg in eleven",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Gold powder spilled over her and people called la bailarina",
+     "sources": [
+      "ng"
+     ]
+    },
+    {
+     "text": "Special easel from her mother, her father's paints, a mirror over the bed",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "143 paintings, 55 self-portraits",
+     "sources": [
+      "ng"
+     ]
+    }
+   ],
+   "visual_idea": "Gold dust"
+  },
+  {
+   "id": "b04",
+   "purpose": "Diego",
+   "narration": "Ayağa durdum, rəsmləri qoltuğuma vurub Dieqonun yanına getdim! Taxtanın üstündə işləyirdi! Qışqırdım: aşağı düş! Tərif lazım deyil, ciddi adamın sözü lazımdır! Baxdı, baxdı, dedi: istedadın var, çək! Bazar günü də durub bizə gəldi! Rəsmə baxmağa gəlmişdi, amma gözü rəsmdə deyildi! Onun qırx üç yaşı, mənim iyirmi iki! O nəhəng, mən balaca! Anam başını tutdu: bu, fil ilə göyərçinin toyudur! Danışırlar ki, atam Dieqonu kənara çəkib: qızımın içində şeytan var, bilirsən? Dieqo: bilirəm! Atam: yaxşı, mən xəbərdarlıq elədim! İyirmi doqquzun avqustunda evləndik! Gəlinliyim yox idi: ətəyi də, köynəyi də, şalı da qulluqçumuzdan borc aldım! Dieqo təzə kostyumda idi, gəlin isə kirayədə! Sonra Meksikanın teuana paltarlarını geyindim: uzun ətək, tikmə köynək, başımda güllər! Nazik ayağım gizləndi, özümü isə bütün küçə görürdü! Qaşlarım bitişik idi, bığım da vardı! Başqası gizlədərdi, mən ikisini də böyük-böyük çəkirdim! Bəyənməyən o biri divara baxsın!",
+   "claims": [
+    {
+     "text": "She asked him for the criticism of a serious man",
+     "sources": [
+      "mflove"
+     ]
+    },
+    {
+     "text": "Married on 21 August 1929; elephant and dove",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "The father's warning about the devil and the borrowed clothes come from the biographies",
+     "sources": [
+      "ng"
+     ]
+    },
+    {
+     "text": "Proud of her eyebrows and moustache",
+     "sources": [
+      "ng"
+     ]
+    }
+   ],
+   "visual_idea": "Elephant and dove"
+  },
+  {
+   "id": "b05",
+   "purpose": "America",
+   "narration": "Mən Frida Kalo! Otuzuncu ildə Dieqonu Amerikaya divar çəkməyə çağırdılar! San-Fransiskoda uşaqlar paltarımı görüb soruşurdu: bəs sirk haradadır? Güldüm! Uşaqlar düz görürdü: bir güllü qız, yanında da bir fil! Bilet satsaydıq, Dieqonun divarından çox qazanardıq! Detroytda maşın kralı Henri Ford bizi qonaq çağırdı! Yəhudiləri sevmədiyini hamı bilirdi! Süfrədə ucadan soruşdum: cənab Ford, düzdür ki, siz yəhudisiniz? Süfrə dondu! Çəngəllər havada qaldı! Mənim atamın da əsli yəhudi idi, ona görə cavab mənə doğrudan da maraqlı idi! Qəzetçi gəldi: ərinizdən öyrənib siz də çəkirsiniz? Dedim: o, balaca oğlan üçün pis çəkmir, amma böyük rəssam mənəm! Nyu-Yorkda Dieqo milyarder Rokfellerin divarına Lenini çəkdi! Dedilər: sil! Dedi: silmirəm! Pulunu verib qovdular, sonra divarı da qırıb tökdülər! Detroytda uşağımı itirdim. Həmin payız anamı da. Danışmağa söz tapmayanda çəkirdim. Rəsm mənim gündəliyim idi.",
+   "claims": [
+    {
+     "text": "Children asked where the circus was",
+     "sources": [
+      "cw"
+     ]
+    },
+    {
+     "text": "Mr Ford, is it true that you are Jewish",
+     "sources": [
+      "fwd"
+     ]
+    },
+    {
+     "text": "He does well for a little boy, she is the big artist",
+     "sources": [
+      "ng"
+     ]
+    },
+    {
+     "text": "Rivera was fired from Rockefeller Center",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Lost a pregnancy and her mother in 1932",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Circus"
+  },
+  {
+   "id": "b06",
+   "purpose": "the Blue House guests",
+   "narration": "Meksikada iki ev tikdirdik: mavisi mənim, çəhrayısı Dieqonun, arada da körpü! Küsəndə qapını yox, körpünü bağlayırdım! Ailə səadəti budur! Sonra bildim ki, Dieqo mənə öz bacım Kristina ilə xəyanət edib. Evdən çıxdım. Ən pis sınığım onurğamda deyildi. Axırda ikisini də bağışladım. Sonralar deyirdim: həyatımda iki ağır qəza olub, biri tramvay, o biri Dieqo! Dieqo daha betəri idi! Dieqo çimməyi sevmirdi! Vannaya oyuncaqlar atırdım: nəhəng rəssam ördəklə oynayırdı, mən də arxasını yuyurdum! Ərim vardı, amma ən çox uşağa oxşayırdı! Otuz yeddinci ildə Mavi Evimizə sürgündə olan Trotski köçdü! Stalindən gizlənirdi! Qapıya keşikçi qoyduq, ev oldu qala, mən də qala komendantı! Aramızda qısa bir sevda da oldu! Deyirlər, məktubları kitabın arasında ötürürdü! Ad günündə ona öz portretimi bağışladım, sevda bitdi, portret qaldı!",
+   "claims": [
+    {
+     "text": "Two houses in San Angel, blue and pink",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "The affair with Cristina, later reconciled",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Toys in Diego's bath",
+     "sources": [
+      "ng"
+     ]
+    },
+    {
+     "text": "Trotsky lived in the Blue House from January 1937; a brief affair; a self-portrait dedicated to him",
+     "sources": [
+      "trot"
+     ]
+    }
+   ],
+   "visual_idea": "Roof bridge"
+  },
+  {
+   "id": "b07",
+   "purpose": "own name",
+   "narration": "Evimdə kim yox idi! Meymunum Fulanq Çanq, maral balası Qranizo, tüksüz itlər, hətta qartal! Qonaq gələndə bilmirdi, kimə salam versin! Tutuquşum Bonito stolun üstündə bir tikə kərə yağına görə hoqqa çıxarırdı! Çox rəssam tanıyıram, o da belə işləyirdi, yağın adı sifariş idi! Hollivud aktyoru Edvard Robinson gəlib dörd rəsmimi birdən aldı, hərəsi iki yüz dollara! Quruyub qaldım! Deməli, daha Dieqodan pul istəməyəcəm! Fransız şair Andre Breton rəsmlərimə baxıb dedi: bu, bombaya bağlanmış lentdir! Məni sürrealist elan elədi! Mən isə yuxu yox, öz həyatımı çəkirdim! Otuz səkkizinci ildə Nyu-Yorkda ilk fərdi sərgim açıldı! İyirmi beş rəsmin yarısı satıldı! Həmin axşam mən Riveranın arvadı yox, Frida idim!",
+   "claims": [
+    {
+     "text": "Fulang Chang, Granizo, Bonito and butter",
+     "sources": [
+      "pets"
+     ]
+    },
+    {
+     "text": "Edward G. Robinson bought four pictures at 200 dollars each",
+     "sources": [
+      "ng"
+     ]
+    },
+    {
+     "text": "A ribbon around a bomb; half of the 25 paintings sold in New York",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Ribbon bomb"
+  },
+  {
+   "id": "b08",
+   "purpose": "Paris",
+   "narration": "Breton Parisə çağırdı: gəl, sərgin hazırdır! Gəldim: rəsmlərim gömrükdə qalıb, zal da yoxdur! Bax, sürrealizmi orada başa düşdüm! Parisli ziyalılar kafedə saatlarla oturub özlərinə qulaq asırdı! Dostuma yazdım: Tolukada bazarda yerdə oturub çörək satmaq bundan yaxşıdır! Axır ki, sərgi açıldı! Kandinski məni təbrik elədi! Pikasso isə sırğa bağışladı, üstəlik bir ispan mahnısı öyrətdi! Sırğanı taxdım, mahnını Dieqoya saxladım! Luvr da avtoportretimi aldı! Luvrun aldığı ilk Meksika rəssamı mən oldum! Dieqo bunu eşidəndə, deyəsən, papağını tapa bilmədi!",
+   "claims": [
+    {
+     "text": "Paintings left at customs, no gallery",
+     "sources": [
+      "par"
+     ]
+    },
+    {
+     "text": "Picasso gave her earrings and taught her a Spanish song",
+     "sources": [
+      "bonj"
+     ]
+    },
+    {
+     "text": "The Louvre bought The Frame, the first Mexican artist in its collection",
+     "sources": [
+      "wiki"
+     ]
+    }
+   ],
+   "visual_idea": "Earrings"
+  },
+  {
+   "id": "b09",
+   "purpose": "divorce and second wedding",
+   "narration": "Evə qayıtdım, Dieqo boşanmaq istədi. Otuz doqquzun noyabrında ayrıldıq. Onda iki Frida çəkdim: əl-ələ tutublar, çünki başqa tutan yox idi. Dieqo uzun saçımı sevirdi! Mən də qayçını götürüb hamısını kəsdim! Kişi kostyumu geyinib özümü elə çəkdim! Saçım uzanar, sənin peşmançılığın da! Qırxıncı ilin avqustunda Trotskini öldürdülər. Polis məni bacımla birlikdə iki gün saxladı, sonra buraxdı. Həyət heç vaxt o qədər səssiz olmamışdı. Müalicəyə San-Fransiskoya getdim, Dieqo da orada idi! Yenidən evlənək dedi! Şərt qoydum: xərc yarı-yarı, hərə öz pulunu qazanır! Dərhal razılaşdı! Dekabrın səkkizində, Dieqonun ad günündə yenidən evləndik! Hədiyyə fikirləşməyə ehtiyac qalmadı: özüm gəldim! Qaytarmaq da olmurdu, qəbz yox idi!",
+   "claims": [
+    {
+     "text": "Divorced in November 1939, remarried on 8 December 1940",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Held for two days after Trotsky's murder",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Self-Portrait with Cropped Hair, 1940",
+     "sources": [
+      "moma"
+     ]
+    }
+   ],
+   "visual_idea": "Cut braids"
+  },
+  {
+   "id": "b10",
+   "purpose": "teacher",
+   "narration": "Qırx üçüncü ildə rəsm müəllimi oldum! İlk gün dedim: sizə öyrədəcək heç nəyim yoxdur, mən sizdən öyrənməyə gəlmişəm! Direktor maaşımı xatırladı! Ağrıdan yol gedə bilməyəndə dərsi Mavi Evin bağına köçürdüm! Axıra qədər qalan dörd şagirdə Fridolar dedilər! Meymunlar da dərsə gəlirdi, jurnalsız! Şagirdlərimlə küncdəki meyxananın divarlarını bəzədik, açılışına bütün tanınmışlar gəldi! Muzey axşam bağlanır, meyxana isə təzə açılır! Onurğam məni saxlamırdı, iyirmidən çox korset dəyişdim: gips, dəri, polad! Gips olanların üstünə gül, quş çəkirdim! Zindandırsa, qoy divarı gözəl olsun! Nyu-Yorkda belimi əməliyyat elədilər, fəqərələrimi metalla birləşdirdilər. Kömək eləmədi. Mən isə özümü oxlanmış maral kimi çəkdim: yaralıdır, amma qaçır. Hamı məni hələ də Riveranın arvadı kimi tanıyırdı! Dieqo isə Pikassoya məktub yazıb məni tərifləyirdi! Bax, buna görə onu iki dəfə bağışladım!",
+   "claims": [
+    {
+     "text": "Los Fridos, garden lessons, pulqueria murals",
+     "sources": [
+      "mnd"
+     ]
+    },
+    {
+     "text": "About 25 corsets, some painted",
+     "sources": [
+      "museo"
+     ]
+    },
+    {
+     "text": "The Wounded Deer, 1946; Diego wrote to Picasso praising her work",
+     "sources": [
+      "ng"
+     ]
+    }
+   ],
+   "visual_idea": "Painted corset"
+  },
+  {
+   "id": "b11",
+   "purpose": "exhibition in bed",
+   "narration": "Mən Frida Kalo! Əlli üçüncü ildə, nəhayət, vətənimdə ilk fərdi sərgim açılırdı! Həkim isə dedi: yataqdan durmaq qəti qadağandır! Həkimə qulaq asdım, yataqdan durmadım! Yatağı sərgiyə göndərdim! Zalın ortasına çarpayımı qoydular, qonaqlar elə bildi, bu da əsərdir! Küçədə sirena səsi! Təcili yardım qapıda dayandı, məni xərəkdə içəri apardılar, düz çarpayıma! Jurnalistlərin ağzı açıq qaldı! Bütün gecə yataqda qonaq qəbul elədim! İçdik, mahnı oxuduq, hamı növbə ilə yanıma gəldi! O zalda ayaqları ağrımayan tək adam mən idim! Həmin yay sağ ayağımı dizdən aşağı kəsdilər. Gündəliyimə yazdım: ayaqlar, sizi neynirəm, uçmağa qanadlarım var! Protez gətirdilər: boz, darıxdırıcı! Ona qırmızı çəkmə geyindirdim, üstünə zəng də asdım! Qoy hamı eşitsin: Frida gəlir!",
+   "claims": [
+    {
+     "text": "April 1953, Lola Alvarez Bravo's gallery, ambulance, stretcher, four-poster bed",
+     "sources": [
+      "far"
+     ]
+    },
+    {
+     "text": "Leg amputated in August 1953",
+     "sources": [
+      "cw"
+     ]
+    },
+    {
+     "text": "The red boot with a little bell",
+     "sources": [
+      "cw"
+     ]
+    }
+   ],
+   "visual_idea": "Ambulance"
+  },
+  {
+   "id": "b12",
+   "purpose": "farewell",
+   "narration": "Əlli dördün iyulunda əlil arabasında nümayişə çıxdım! Həkim yenə qadağan eləmişdi, mən yenə eşitməmişdim! Dieqo yanımda idi: fil göyərçini gəzdirirdi! Son günlərimdə qıpqırmızı qarpızlar çəkdim, üstünə də yazdım: yaşasın həyat! Əlim ağrıdan əsirdi, yazı isə düz alındı! On üç iyulda Mavi Evdə gözümü yumdum, qırx yeddi yaşım var idi. Gündəliyimin son sözləri: ümid edirəm gediş sevinclidir, bir də qayıtmaram. Dieqo dedi: Fridanı nə qədər sevdiyimi gec başa düşdüm. Mavi Evi xalqa bağışladı, paltarlarım olan otağı isə bağlatdırdı: on beş il açmayın! On beş il oldu az qala əlli! İki min dördüncü ildə açdılar: üç yüzə yaxın əşya, paltarlar, korsetlər, qırmızı çəkmə! Hamısı məni gözləyirdi, ütüsüz! Yatağımı çəkdiyim rəsm səksəninci ildə əlli bir min dollara getmişdi! İki min iyirmi beşdə əlli dörd milyon yeddi yüz minə satıldı! Hərracda qadın rəssamların rekordu! Sağ olanda mənə Riveranın arvadı deyirdilər! İndi Dieqonu belə tanıdırlar: Fridanın əri! Göyərçin fili keçdi, özü də uçmadan, yataqda! Mən Frida Kalo! Həyat səni yatağa salsa, güzgünü as, fırçanı götür! Bəyənin, abunə olun, növbəti qəhrəmanı da yazın!",
+   "claims": [
+    {
+     "text": "2 July 1954 march in a wheelchair; died on 13 July 1954 at 47; last diary words",
+     "sources": [
+      "wiki"
+     ]
+    },
+    {
+     "text": "Viva la Vida on the watermelons",
+     "sources": [
+      "smith"
+     ]
+    },
+    {
+     "text": "The room stayed locked for decades, about 300 objects",
+     "sources": [
+      "cw"
+     ]
+    },
+    {
+     "text": "54.7 million dollars on 20 November 2025, 51,000 in 1980",
+     "sources": [
+      "cbs"
+     ]
+    }
+   ],
+   "visual_idea": "Ofrenda"
+  }
+ ],
+ "cast": [
+  {
+   "id": "m",
+   "name": "Frida Kahlo",
+   "role": "hero",
+   "age_variants": [
+    "kid",
+    "teen",
+    "adult"
+   ]
+  },
+  {
+   "id": "die",
+   "name": "Diego Rivera",
+   "role": "husband",
+   "age_variants": [
+    "adult",
+    "elder"
+   ]
+  },
+  {
+   "id": "tro",
+   "name": "Leon Trotsky",
+   "role": "guest",
+   "age_variants": [
+    "adult"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Coyoacan",
+   "lon": -99.16,
+   "lat": 19.35,
+   "source": "wiki"
+  }
+ ],
+ "thumbnail": {
+  "text": "YATAQDA RƏSSAM",
+  "numeral": "1925"
+ },
+ "sources": {
+  "wiki": "https://en.wikipedia.org/wiki/Frida_Kahlo",
+  "museo": "https://www.museofridakahlo.org.mx/wp/wp-content/uploads/2022/08/Biografias-Frida-Kahlo-ingles.pdf",
+  "ng": "https://www.nationalgeographic.com/culture/article/excerpt-frida-kahlo-artist-praise-difficult-women",
+  "smith": "https://www.smithsonianmag.com/arts-culture/frida.html",
+  "mflove": "https://www.mentalfloss.com/art/artists/frida-kahlo-diego-rivera-love-story-facts",
+  "cw": "https://collectorsweekly.com/articles/uncovering-clues-in-frida-kahlos-private-wardrobe",
+  "fwd": "https://forward.com/news/8195/beyond-mexicanidad-the-other-roots-of-frida-kahlo",
+  "trot": "https://en.wikipedia.org/wiki/Self-Portrait_Dedicated_to_Leon_Trotsky",
+  "pets": "https://www.anothermag.com/design-living/1467/frida-kahlos-monkeys-dogs-birds",
+  "par": "https://www.thehistoryofart.org/frida-kahlo/paris/",
+  "bonj": "https://bonjourparis.com/fashion/frida-in-paris-the-clothes-the-exhibition-the-affair/",
+  "moma": "https://www.moma.org/collection/works/78333",
+  "mnd": "https://mexiconewsdaily.com/culture/the-legacy-of-an-icon-frida-kahlos-students/",
+  "far": "https://faroutmagazine.co.uk/story-frida-kahlo-only-exhibition-in-mexico-city/",
+  "cbs": "https://www.cbsnews.com/amp/texas/news/frida-kahlo-self-portrait-sale-shatters-auction-record-female-artists"
+ }
+}

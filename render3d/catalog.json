@@ -113,7 +113,17 @@
   "white_train": "All-white luxury railway car, landscape runs past",
   "hollywood": "Hollywood film lot: stages, palms, hill sign, lamps. time",
   "ritz": "Suite at the Ritz: windows on the Vendome column, lacquer screen, sofa. time; grey: true = war years",
-  "lake_geneva": "Lake Geneva promenade, Alps, white steamer. time; grave: true = cemetery garden above the lake"
+  "lake_geneva": "Lake Geneva promenade, Alps, white steamer. time; grave: true = cemetery garden above the lake",
+  "casa_azul": "Frida's Blue House in Coyoacan: cobalt courtyard, little pyramid, cactus, flowers. time; easels: true = art class",
+  "frida_room": "Frida's bedroom: yellow and blue, canopy bed with a mirror, butterflies, brushes. time; bare: true = no bed",
+  "prepa": "Old Mexican college: two floors of arches, fountain. time; mural: true = painted wall with a scaffold",
+  "mexico_street": "Mexico City around 1925: coloured houses, tram rails, church, volcanoes. time",
+  "mural_hall": "Hall with a huge wall painting and a scaffold. kind: mexico | detroit (machines) | lenin; erased: true = knocked off; time",
+  "san_francisco": "San Francisco 1930: wooden houses, cable car, bay. time",
+  "twin_houses": "Two modern houses, blue and pink, joined by a roof bridge, cactus fence. time",
+  "gallery": "Art gallery with Frida's pictures. wall (colour), title (sign), guests: true, empty: true, kinds: [five names of frida_art kinds], time",
+  "pulqueria": "Mexican bar La Rosita with painted walls. time",
+  "ofrenda": "Day of the Dead altar: marigolds, candles, picture. time; kind = frida_art kind"
  },
  "times": [
   "day",
@@ -425,7 +435,29 @@
   "airing_suit",
   "playbill",
   "needle",
-  "cadillac"
+  "cadillac",
+  "frida_art",
+  "frida_framed",
+  "easel_bed",
+  "tram_bus",
+  "gold_dust",
+  "plaster_corset",
+  "red_boot",
+  "xolo",
+  "spider_monkey",
+  "butter_parrot",
+  "ribbon_bomb",
+  "hand_earrings",
+  "toy_tub",
+  "elephant_dove",
+  "wheelchair",
+  "ambulance",
+  "sealed_door",
+  "tehuana",
+  "cut_braids",
+  "soap_steps",
+  "mended_paper",
+  "brushes"
  ],
  "prop_params": {
   "flag": "colors: [stripes], vertical, crescent: colour, mark: text",
@@ -494,7 +526,13 @@
   "long_bread": "broken: true = two halves",
   "swan_ashtray": "flip: true = it turns over and the swans become elephants",
   "mannequin": "kind: black | jersey | tweed | white | navy | red | corset | none",
-  "quilted_bag": "open: true = burgundy lining and a letter"
+  "quilted_bag": "open: true = burgundy lining and a letter",
+  "frida_art": "kind: self | monkey | two | bed | melons | hair | deer | curtain | frame | couple; text = plate",
+  "frida_framed": "kind (as frida_art), wide: true; text = plate",
+  "easel_bed": "easel: false",
+  "plaster_corset": "kind: painted | plain",
+  "sealed_door": "open: true",
+  "tehuana": "color (skirt), blouse"
  },
  "prop_text": [
   "letter",
@@ -526,7 +564,10 @@
   "hair_jar",
   "melt_framed",
   "perfume",
-  "playbill"
+  "playbill",
+  "frida_art",
+  "frida_framed",
+  "mended_paper"
  ],
  "poses": [
   "stand",
@@ -694,7 +735,8 @@
    "empire_coat",
    "greatcoat",
    "spacesuit",
-   "tweed"
+   "tweed",
+   "tehuana"
   ],
   "hat": [
    "top_hat",
@@ -756,7 +798,8 @@
    "velvet_bow",
    "boater",
    "bird_hat",
-   "nun_veil"
+   "nun_veil",
+   "flower_crown"
   ],
   "accessories": [
    "bow_tie",
@@ -785,7 +828,11 @@
    "fur_collar",
    "pearl_rope",
    "scissors",
-   "two_tone"
+   "two_tone",
+   "rebozo",
+   "jade",
+   "drop_earrings",
+   "monkey"
   ]
  }
 }
